@@ -1,0 +1,66 @@
+import json
+import threading
+from http.server import ThreadingHTTPServer
+from urllib.request import Request, urlopen
+
+from elysium.observer.server import ElysiumSimulationService, STATIC_DIR, make_handler
+
+
+def _start_test_server(tmp_path):
+    service = ElysiumSimulationService(
+        world_clock_path=tmp_path / "world_clock.json",
+        citizen_path=tmp_path / "citizens.json",
+        needs_state_path=tmp_path / "needs_state.json",
+    )
+    server = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(service))
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    return server, server.server_address[1]
+
+
+def test_static_frontend_files_exist():
+    assert (STATIC_DIR / "index.html").exists()
+    assert (STATIC_DIR / "styles.css").exists()
+    assert (STATIC_DIR / "city.js").exists()
+
+
+def test_observer_api_state_and_controls(tmp_path):
+    server, port = _start_test_server(tmp_path)
+    base = f"http://127.0.0.1:{port}"
+    try:
+        # 1. Serves HTML at root
+        with urlopen(f"{base}/") as resp:
+            assert resp.status == 200
+            html = resp.read().decode("utf-8")
+            assert "PROJECT ELYSIUM" in html
+
+        # 2. Returns full state JSON
+        with urlopen(f"{base}/api/state") as resp:
+            assert resp.status == 200
+            state = json.loads(resp.read().decode("utf-8"))
+            assert state["world"]["population"] == 10
+            assert len(state["citizens"]) == 10
+            assert "location" in state["citizens"][0]
+            assert "life_state" in state["citizens"][0]
+
+        # 3. Assigns activity and updates location
+        req = Request(
+            f"{base}/api/activity",
+            data=json.dumps({"citizen_id": "CIT-0001", "activity": "eat", "hours": 1.0}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(req) as resp:
+            updated = json.loads(resp.read().decode("utf-8"))
+            arin = next(c for c in updated["citizens"] if c["citizen_id"] == "CIT-0001")
+            assert arin["current_activity"] == "eat"
+            assert arin["location"] == "dining_hall"
+
+        # 4. Pauses simulation
+        pause_req = Request(f"{base}/api/pause", data=b"{}", method="POST")
+        with urlopen(pause_req) as resp:
+            paused_state = json.loads(resp.read().decode("utf-8"))
+            assert paused_state["world"]["paused"] is True
+    finally:
+        server.shutdown()
+        server.server_close()

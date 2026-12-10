@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Elysium — 3D AI City Observer</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="scene-container"></div>
+
+  <!-- Top Control Bar -->
+  <header class="hud-topbar glass">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <div>
+        <h1>PROJECT ELYSIUM</h1>
+        <p class="subtitle">Autonomous AI City • 3D Observer</p>
+      </div>
+    </div>
+
+    <div class="world-metrics">
+      <div class="metric">
+        <span class="label">WORLD TIME</span>
+        <span id="world-time" class="value mono">Year 01 | Month 01 | Day 01 | 08:00:00</span>
+      </div>
+      <div class="metric">
+        <span class="label">POPULATION</span>
+        <span id="population" class="value">10 / 100</span>
+      </div>
+      <div class="metric">
+        <span class="label">STATUS</span>
+        <span id="sim-status" class="badge badge-running">RUNNING</span>
+      </div>
+      <div class="metric">
+        <span class="label">CONNECTION</span>
+        <span id="conn-status" class="badge badge-live">CONNECTING</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="btn-toggle-pause" class="btn btn-primary" title="Pause or Resume Simulation">Pause</button>
+      <select id="speed-select" class="select" title="Simulation Speed">
+        <option value="1">1x</option>
+        <option value="10" selected>10x</option>
+        <option value="60">60x</option>
+        <option value="120">120x</option>
+        <option value="360">360x</option>
+      </select>
+      <button id="btn-advance-1h" class="btn" title="Advance 1 simulation hour">+1h</button>
+      <button id="btn-advance-4h" class="btn" title="Advance 4 simulation hours">+4h</button>
+      <button id="btn-reset-cam" class="btn" title="Reset 3D Camera">Reset Cam</button>
+    </div>
+  </header>
+
+  <!-- Left Panel: Citizen Roster -->
+  <aside class="hud-left glass">
+    <div class="panel-header">
+      <h2>Citizens</h2>
+      <span id="roster-count" class="pill">10</span>
+    </div>
+    <div id="citizen-list" class="citizen-list"></div>
+  </aside>
+
+  <!-- Right Panel: Selected Citizen Inspector -->
+  <aside class="hud-right glass" id="inspector-panel">
+    <div class="panel-header">
+      <div>
+        <h2 id="insp-name">Select a Citizen</h2>
+        <span id="insp-meta" class="muted">Click a citizen in 3D or the roster</span>
+      </div>
+      <span id="insp-life-badge" class="badge badge-healthy">Healthy</span>
+    </div>
+
+    <div id="inspector-body" class="inspector-body hidden">
+      <div class="info-grid">
+        <div><span class="label">ID</span><span id="insp-id" class="mono">CIT-0001</span></div>
+        <div><span class="label">AGE</span><span id="insp-age">25</span></div>
+        <div><span class="label">LOCATION</span><span id="insp-location" class="highlight">home</span></div>
+        <div><span class="label">ACTIVITY</span><span id="insp-activity">Idle (0.0h)</span></div>
+      </div>
+
+      <p id="insp-bio" class="bio"></p>
+
+      <div class="section-title">Needs</div>
+      <div id="insp-needs" class="bars"></div>
+
+      <div class="section-title">Personality</div>
+      <div id="insp-personality" class="bars compact"></div>
+
+      <div class="section-title">Assign Activity</div>
+      <form id="assign-form" class="assign-form">
+        <select id="assign-activity" class="select">
+          <option value="work">Work</option>
+          <option value="eat">Eat</option>
+          <option value="sleep">Sleep</option>
+          <option value="socialize">Socialize</option>
+          <option value="idle">Idle</option>
+        </select>
+        <input id="assign-hours" type="number" min="0.5" max="24" step="0.5" value="2" class="input" title="Hours" />
+        <button type="submit" class="btn btn-primary">Assign</button>
+      </form>
+      <div class="follow-row">
+        <button id="btn-follow" class="btn btn-full">Follow Citizen in 3D</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Bottom Left Hint & Location Quick-Jump -->
+  <footer class="hud-bottom glass">
+    <div class="hint">
+      <strong>3D Controls:</strong> Left-drag Orbit • Scroll Zoom • Right-drag Pan • Click Citizen/Building to Inspect
+    </div>
+    <div id="district-bar" class="district-bar"></div>
+  </footer>
+
+  <!-- Offline/Error Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="city.js"></script>
+</body>
+</html>

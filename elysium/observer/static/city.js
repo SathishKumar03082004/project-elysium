@@ -1,0 +1,887 @@
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+// ---------------------------------------------------------------------------
+// City Layout & Building Definitions (mapped 1:1 to ActivitySystem locations)
+// ---------------------------------------------------------------------------
+const BUILDINGS = [
+  { id: "plaza", name: "Central Plaza", x: 0, z: 0, w: 12, d: 12, h: 1.2, color: 0x38bdf8, type: "plaza" },
+  { id: "home", name: "Residential Quarter", x: -24, z: -22, w: 12, d: 10, h: 8, color: 0xf59e0b, type: "residential" },
+  { id: "dining_hall", name: "Dining Hall", x: -22, z: 0, w: 10, d: 8, h: 5, color: 0xf97316, type: "dining" },
+  { id: "market", name: "Merchant Market", x: -22, z: 22, w: 11, d: 9, h: 4.5, color: 0xeab308, type: "market" },
+  { id: "research_lab", name: "Research Lab", x: 0, z: -24, w: 11, d: 9, h: 9, color: 0x06b6d4, type: "lab" },
+  { id: "observatory", name: "Observatory", x: 24, z: -24, w: 10, d: 10, h: 10, color: 0x6366f1, type: "observatory" },
+  { id: "workshop", name: "Engineering Workshop", x: 24, z: 0, w: 11, d: 9, h: 6.5, color: 0x64748b, type: "workshop" },
+  { id: "construction_site", name: "Construction Site", x: 24, z: 24, w: 12, d: 10, h: 7, color: 0xfacc15, type: "construction" },
+  { id: "school", name: "Elysium Academy", x: 0, z: 24, w: 12, d: 9, h: 6.5, color: 0x3b82f6, type: "school" },
+  { id: "clinic", name: "Medical Clinic", x: -42, z: -12, w: 10, d: 8, h: 6, color: 0x10b981, type: "clinic" },
+  { id: "studio", name: "Art Studio", x: -42, z: 14, w: 9, d: 8, h: 5.5, color: 0xec4899, type: "studio" },
+  { id: "library", name: "Grand Library", x: 42, z: -12, w: 10, d: 9, h: 7.5, color: 0x8b5cf6, type: "library" },
+  { id: "farm", name: "Hydroponic Farm", x: 42, z: 14, w: 12, d: 10, h: 4.2, color: 0x22c55e, type: "farm" },
+];
+
+const BUILDING_MAP = Object.fromEntries(BUILDINGS.map((b) => [b.id, b]));
+
+const CITIZEN_COLORS = [
+  0x38bdf8, 0xf59e0b, 0x22c55e, 0xec4899, 0xa855f7,
+  0x14b8a6, 0xf97316, 0x6366f1, 0xeab308, 0xf43f5e,
+];
+
+const FALLBACK_STATE = {
+  world: {
+    name: "Project Elysium",
+    version: "0.5.0",
+    world_time: "Year 01 | Month 01 | Day 01 | 10:30:00",
+    calendar: { year: 1, month: 1, day: 1, hour: 10, minute: 30, second: 0 },
+    time_scale: 60,
+    paused: false,
+    population: 10,
+    maximum_population: 100,
+  },
+  citizens: [
+    { citizen_id: "CIT-0001", name: "Arin", age: 25, occupation: "Researcher", location: "research_lab", current_activity: "work", activity_remaining_hours: 3.2, life_state: "healthy", status: "alive", biography: "A curious researcher interested in science and discovery.", needs: { energy: 85, hunger: 25, happiness: 82, health: 100, social: 30, comfort: 88 }, personality: { curiosity: 90, creativity: 80, sociability: 45, discipline: 70, confidence: 75, empathy: 65 } },
+    { citizen_id: "CIT-0002", name: "Mira", age: 28, occupation: "Engineer", location: "workshop", current_activity: "work", activity_remaining_hours: 2.8, life_state: "healthy", status: "alive", biography: "An engineer who enjoys designing practical solutions.", needs: { energy: 78, hunger: 32, happiness: 79, health: 100, social: 40, comfort: 80 }, personality: { curiosity: 75, creativity: 85, sociability: 60, discipline: 90, confidence: 80, empathy: 55 } },
+    { citizen_id: "CIT-0003", name: "Kiran", age: 32, occupation: "Farmer", location: "farm", current_activity: "work", activity_remaining_hours: 3.5, life_state: "healthy", status: "alive", biography: "A farmer who values nature and sustainable living.", needs: { energy: 82, hunger: 28, happiness: 85, health: 100, social: 25, comfort: 90 }, personality: { curiosity: 60, creativity: 65, sociability: 75, discipline: 85, confidence: 70, empathy: 80 } },
+    { citizen_id: "CIT-0004", name: "Elena", age: 26, occupation: "Teacher", location: "school", current_activity: "work", activity_remaining_hours: 2.1, life_state: "healthy", status: "alive", biography: "A teacher who enjoys sharing knowledge.", needs: { energy: 80, hunger: 22, happiness: 88, health: 100, social: 20, comfort: 86 }, personality: { curiosity: 80, creativity: 75, sociability: 90, discipline: 80, confidence: 75, empathy: 95 } },
+    { citizen_id: "CIT-0005", name: "Noah", age: 35, occupation: "Builder", location: "construction_site", current_activity: "work", activity_remaining_hours: 3.0, life_state: "healthy", status: "alive", biography: "A builder interested in architecture and construction.", needs: { energy: 72, hunger: 40, happiness: 76, health: 100, social: 35, comfort: 75 }, personality: { curiosity: 65, creativity: 70, sociability: 55, discipline: 95, confidence: 85, empathy: 60 } },
+    { citizen_id: "CIT-0006", name: "Sara", age: 30, occupation: "Doctor", location: "clinic", current_activity: "work", activity_remaining_hours: 3.6, life_state: "healthy", status: "alive", biography: "A doctor dedicated to improving people's well-being.", needs: { energy: 84, hunger: 18, happiness: 90, health: 100, social: 28, comfort: 92 }, personality: { curiosity: 85, creativity: 65, sociability: 80, discipline: 95, confidence: 85, empathy: 95 } },
+    { citizen_id: "CIT-0007", name: "Dev", age: 23, occupation: "Artist", location: "studio", current_activity: "work", activity_remaining_hours: 1.9, life_state: "healthy", status: "alive", biography: "An artist who enjoys expressing ideas through creativity.", needs: { energy: 76, hunger: 35, happiness: 84, health: 100, social: 32, comfort: 84 }, personality: { curiosity: 80, creativity: 98, sociability: 70, discipline: 55, confidence: 75, empathy: 80 } },
+    { citizen_id: "CIT-0008", name: "Lina", age: 29, occupation: "Scientist", location: "observatory", current_activity: "work", activity_remaining_hours: 2.5, life_state: "healthy", status: "alive", biography: "A scientist fascinated by natural phenomena.", needs: { energy: 81, hunger: 26, happiness: 83, health: 100, social: 38, comfort: 85 }, personality: { curiosity: 95, creativity: 85, sociability: 55, discipline: 90, confidence: 80, empathy: 70 } },
+    { citizen_id: "CIT-0009", name: "Omar", age: 34, occupation: "Merchant", location: "market", current_activity: "work", activity_remaining_hours: 2.4, life_state: "healthy", status: "alive", biography: "A merchant interested in trade and human relationships.", needs: { energy: 79, hunger: 30, happiness: 86, health: 100, social: 15, comfort: 82 }, personality: { curiosity: 70, creativity: 75, sociability: 95, discipline: 80, confidence: 90, empathy: 75 } },
+    { citizen_id: "CIT-0010", name: "Riya", age: 24, occupation: "Writer", location: "plaza", current_activity: "socialize", activity_remaining_hours: 0.8, life_state: "healthy", status: "alive", biography: "A writer who enjoys stories, history, and culture.", needs: { energy: 86, hunger: 20, happiness: 89, health: 100, social: 18, comfort: 90 }, personality: { curiosity: 90, creativity: 95, sociability: 65, discipline: 75, confidence: 70, empathy: 85 } },
+  ],
+};
+
+// ---------------------------------------------------------------------------
+// Global Scene & State
+// ---------------------------------------------------------------------------
+let worldState = null;
+let selectedCitizenId = null;
+let followSelected = false;
+let isLiveConnected = false;
+
+const container = document.getElementById("scene-container");
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0b1528);
+scene.fog = new THREE.FogExp2(0x0b1528, 0.0065);
+
+const camera = new THREE.PerspectiveCamera(
+  52,
+  window.innerWidth / window.innerHeight,
+  0.5,
+  450
+);
+camera.position.set(42, 36, 48);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+container.appendChild(renderer.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.07;
+controls.maxPolarAngle = Math.PI / 2 - 0.05;
+controls.minDistance = 12;
+controls.maxDistance = 140;
+controls.target.set(0, 1, 0);
+
+// Lights
+const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x1e293b, 0.85);
+scene.add(hemiLight);
+
+const sunLight = new THREE.DirectionalLight(0xfffbeb, 1.45);
+sunLight.position.set(45, 65, 30);
+sunLight.castShadow = true;
+sunLight.shadow.mapSize.set(2048, 2048);
+sunLight.shadow.camera.left = -65;
+sunLight.shadow.camera.right = 65;
+sunLight.shadow.camera.top = 65;
+sunLight.shadow.camera.bottom = -65;
+scene.add(sunLight);
+
+// Dynamic visual groups
+const streetLampBulbs = [];
+const buildingWindows = [];
+const clickableMeshes = [];
+const citizenEntities = new Map();
+let plazaCrystal = null;
+
+// ---------------------------------------------------------------------------
+// Sprite Label Helper (crisp floating labels without external CSS2DRenderer)
+// ---------------------------------------------------------------------------
+function makeTextSprite(text, bgColor = "rgba(15, 23, 42, 0.82)", textColor = "#f8fafc", scale = 1) {
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d");
+  canvas.width = 512;
+  canvas.height = 112;
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = bgColor;
+  ctx.strokeStyle = "rgba(56, 189, 248, 0.55)";
+  ctx.lineWidth = 4;
+
+  const r = 20;
+  ctx.beginPath();
+  ctx.moveTo(r + 8, 12);
+  ctx.lineTo(canvas.width - r - 8, 12);
+  ctx.quadraticCurveTo(canvas.width - 8, 12, canvas.width - 8, 12 + r);
+  ctx.lineTo(canvas.width - 8, canvas.height - r - 12);
+  ctx.quadraticCurveTo(canvas.width - 8, canvas.height - 12, canvas.width - r - 8, canvas.height - 12);
+  ctx.lineTo(r + 8, canvas.height - 12);
+  ctx.quadraticCurveTo(8, canvas.height - 12, 8, canvas.height - r - 12);
+  ctx.lineTo(8, 12 + r);
+  ctx.quadraticCurveTo(8, 12, r + 8, 12);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.font = "bold 36px Inter, Segoe UI, sans-serif";
+  ctx.fillStyle = textColor;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.needsUpdate = true;
+  const material = new THREE.SpriteMaterial({ map: texture, transparent: true, depthWrite: false });
+  const sprite = new THREE.Sprite(material);
+  sprite.scale.set(6.5 * scale, 1.45 * scale, 1);
+  return { sprite, canvas, ctx, texture };
+}
+
+function updateTextSprite(entry, text, bgColor = "rgba(15, 23, 42, 0.85)", textColor = "#f8fafc") {
+  if (entry.lastText === text && entry.lastBg === bgColor) return;
+  entry.lastText = text;
+  entry.lastBg = bgColor;
+  const { ctx, canvas, texture } = entry;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = bgColor;
+  ctx.strokeStyle = "rgba(56, 189, 248, 0.6)";
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.roundRect(8, 12, canvas.width - 16, canvas.height - 24, 20);
+  ctx.fill();
+  ctx.stroke();
+  ctx.font = "bold 32px Inter, Segoe UI, sans-serif";
+  ctx.fillStyle = textColor;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+  texture.needsUpdate = true;
+}
+
+// ---------------------------------------------------------------------------
+// Build 3D Environment: Ground, Streets, Sidewalks, Streetlights, Trees
+// ---------------------------------------------------------------------------
+function buildCityEnvironment() {
+  // Base grass terrain
+  const ground = new THREE.Mesh(
+    new THREE.PlaneGeometry(160, 140),
+    new THREE.MeshStandardMaterial({ color: 0x16241d, roughness: 0.95 })
+  );
+  ground.rotation.x = -Math.PI / 2;
+  ground.receiveShadow = true;
+  scene.add(ground);
+
+  // Subtle city grid lines
+  const grid = new THREE.GridHelper(140, 28, 0x1e3a3a, 0x182825);
+  grid.position.y = 0.01;
+  scene.add(grid);
+
+  const roadMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.85 });
+  const sidewalkMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.9 });
+  const stripeMat = new THREE.MeshBasicMaterial({ color: 0xe2e8f0 });
+
+  function addRoad(x, z, w, d, horizontal) {
+    // Sidewalk base
+    const sw = new THREE.Mesh(new THREE.BoxGeometry(w + 1.8, 0.08, d + 1.8), sidewalkMat);
+    sw.position.set(x, 0.04, z);
+    sw.receiveShadow = true;
+    scene.add(sw);
+
+    // Asphalt road
+    const rd = new THREE.Mesh(new THREE.BoxGeometry(w, 0.1, d), roadMat);
+    rd.position.set(x, 0.055, z);
+    rd.receiveShadow = true;
+    scene.add(rd);
+
+    // Dashed lane centerlines
+    const length = horizontal ? w : d;
+    const count = Math.floor(length / 4.5);
+    for (let i = 0; i < count; i++) {
+      const offset = -length / 2 + 2.25 + i * 4.5;
+      const dash = new THREE.Mesh(
+        new THREE.BoxGeometry(horizontal ? 2.0 : 0.22, 0.02, horizontal ? 0.22 : 2.0),
+        stripeMat
+      );
+      dash.position.set(horizontal ? x + offset : x, 0.11, horizontal ? z : z + offset);
+      scene.add(dash);
+    }
+  }
+
+  // Main avenues & cross streets connecting all buildings
+  addRoad(0, -12, 110, 5.2, true);
+  addRoad(0, 12, 110, 5.2, true);
+  addRoad(-12, 0, 5.2, 80, false);
+  addRoad(12, 0, 5.2, 80, false);
+  addRoad(-32, 0, 4.4, 62, false);
+  addRoad(32, 0, 4.4, 62, false);
+
+  // Streetlights along main avenues
+  const poleMat = new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.7, roughness: 0.3 });
+  const lampPositions = [
+    [-16, -9.2], [0, -9.2], [16, -9.2], [-16, 9.2], [0, 9.2], [16, 9.2],
+    [-9.2, -18], [-9.2, 18], [9.2, -18], [9.2, 18],
+    [-29.5, -16], [-29.5, 16], [29.5, -16], [29.5, 16],
+  ];
+
+  lampPositions.forEach(([lx, lz]) => {
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.14, 3.8, 8), poleMat);
+    pole.position.set(lx, 1.9, lz);
+    pole.castShadow = true;
+    scene.add(pole);
+
+    const bulbMat = new THREE.MeshStandardMaterial({
+      color: 0xfef08a,
+      emissive: 0xfbbf24,
+      emissiveIntensity: 0.6,
+    });
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.28, 10, 10), bulbMat);
+    bulb.position.set(lx, 3.9, lz);
+    scene.add(bulb);
+    streetLampBulbs.push(bulbMat);
+  });
+
+  // Decorative trees in park corners & roadside
+  const treePositions = [
+    [-6, -6], [6, -6], [-6, 6], [6, 6],
+    [-18, -17], [-28, -10], [18, -17], [28, -10],
+    [-18, 17], [18, 17], [-36, -4], [36, 4],
+    [-16, -30], [16, -30], [-16, 30], [16, 30],
+  ];
+
+  const trunkMat = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.9 });
+  const leafMat = new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.8 });
+
+  treePositions.forEach(([tx, tz]) => {
+    const group = new THREE.Group();
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.3, 1.5, 7), trunkMat);
+    trunk.position.y = 0.75;
+    trunk.castShadow = true;
+    group.add(trunk);
+
+    const cone1 = new THREE.Mesh(new THREE.ConeGeometry(1.4, 2.4, 8), leafMat);
+    cone1.position.y = 2.4;
+    cone1.castShadow = true;
+    group.add(cone1);
+
+    const cone2 = new THREE.Mesh(new THREE.ConeGeometry(1.05, 1.8, 8), leafMat);
+    cone2.position.y = 3.5;
+    cone2.castShadow = true;
+    group.add(cone2);
+
+    group.position.set(tx, 0, tz);
+    scene.add(group);
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Build 13 Distinct City Buildings
+// ---------------------------------------------------------------------------
+function addWindowsToBox(parent, w, h, d, color = 0xfef08a) {
+  const winMat = new THREE.MeshStandardMaterial({
+    color,
+    emissive: color,
+    emissiveIntensity: 0.35,
+  });
+  buildingWindows.push(winMat);
+
+  const floors = Math.max(1, Math.floor(h / 2.2));
+  const cols = Math.max(2, Math.floor(w / 2.6));
+  for (let f = 0; f < floors; f++) {
+    const wy = 1.3 + f * 2.0;
+    if (wy > h - 0.8) break;
+    for (let c = 0; c < cols; c++) {
+      const wx = -w / 2 + 1.4 + c * ((w - 2.8) / Math.max(1, cols - 1));
+      const frontWin = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.0), winMat);
+      frontWin.position.set(wx, wy, d / 2 + 0.02);
+      parent.add(frontWin);
+
+      const backWin = frontWin.clone();
+      backWin.position.z = -d / 2 - 0.02;
+      backWin.rotation.y = Math.PI;
+      parent.add(backWin);
+    }
+  }
+}
+
+function buildBuildings() {
+  BUILDINGS.forEach((b) => {
+    const group = new THREE.Group();
+    group.position.set(b.x, 0, b.z);
+
+    if (b.type === "plaza") {
+      // Circular stone plaza & glowing cyan monument
+      const disc = new THREE.Mesh(
+        new THREE.CylinderGeometry(7.2, 7.5, 0.25, 32),
+        new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.7 })
+      );
+      disc.position.y = 0.125;
+      disc.receiveShadow = true;
+      disc.userData = { buildingId: b.id };
+      clickableMeshes.push(disc);
+      group.add(disc);
+
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(4.2, 0.18, 12, 40),
+        new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.6 })
+      );
+      ring.rotation.x = Math.PI / 2;
+      ring.position.y = 0.3;
+      group.add(ring);
+
+      plazaCrystal = new THREE.Mesh(
+        new THREE.OctahedronGeometry(1.15, 0),
+        new THREE.MeshStandardMaterial({ color: 0x67e8f9, emissive: 0x06b6d4, emissiveIntensity: 0.9, metalness: 0.3, roughness: 0.2 })
+      );
+      plazaCrystal.position.y = 2.6;
+      plazaCrystal.castShadow = true;
+      group.add(plazaCrystal);
+    } else {
+      // Main building body
+      const bodyMat = new THREE.MeshStandardMaterial({ color: b.color, roughness: 0.65, metalness: 0.1 });
+      const body = new THREE.Mesh(new THREE.BoxGeometry(b.w, b.h, b.d), bodyMat);
+      body.position.y = b.h / 2;
+      body.castShadow = true;
+      body.receiveShadow = true;
+      body.userData = { buildingId: b.id };
+      clickableMeshes.push(body);
+      group.add(body);
+
+      addWindowsToBox(group, b.w, b.h, b.d);
+
+      // Architectural accents per building type
+      if (b.type === "observatory") {
+        const dome = new THREE.Mesh(
+          new THREE.SphereGeometry(b.w * 0.42, 20, 14, 0, Math.PI * 2, 0, Math.PI / 2),
+          new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.5, roughness: 0.3 })
+        );
+        dome.position.y = b.h;
+        group.add(dome);
+      } else if (b.type === "farm") {
+        const glassRoof = new THREE.Mesh(
+          new THREE.CylinderGeometry(b.d * 0.45, b.d * 0.45, b.w * 0.9, 14, 1, false, 0, Math.PI),
+          new THREE.MeshStandardMaterial({ color: 0x86efac, transparent: true, opacity: 0.55 })
+        );
+        glassRoof.rotation.z = Math.PI / 2;
+        glassRoof.position.y = b.h;
+        group.add(glassRoof);
+      } else if (b.type === "construction") {
+        // Crane mast & boom
+        const craneMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.4 });
+        const mast = new THREE.Mesh(new THREE.BoxGeometry(0.6, 7, 0.6), craneMat);
+        mast.position.set(b.w / 2 - 1.2, b.h + 3.5, 0);
+        group.add(mast);
+        const boom = new THREE.Mesh(new THREE.BoxGeometry(8, 0.5, 0.5), craneMat);
+        boom.position.set(b.w / 2 - 3.5, b.h + 6.8, 0);
+        group.add(boom);
+      } else if (b.type === "clinic") {
+        const crossMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0x34d399, emissiveIntensity: 0.6 });
+        const vBar = new THREE.Mesh(new THREE.BoxGeometry(0.6, 2.2, 0.3), crossMat);
+        vBar.position.set(0, b.h + 1.2, b.d / 2 - 0.5);
+        const hBar = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.6, 0.3), crossMat);
+        hBar.position.set(0, b.h + 1.2, b.d / 2 - 0.5);
+        group.add(vBar, hBar);
+      } else if (b.type === "lab") {
+        const dish = new THREE.Mesh(new THREE.ConeGeometry(1.5, 1.2, 14), new THREE.MeshStandardMaterial({ color: 0x67e8f9 }));
+        dish.position.set(0, b.h + 0.8, 0);
+        dish.rotation.x = Math.PI;
+        group.add(dish);
+      } else {
+        // Pitched or stepped roof trim
+        const trim = new THREE.Mesh(
+          new THREE.BoxGeometry(b.w + 0.4, 0.45, b.d + 0.4),
+          new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.5 })
+        );
+        trim.position.y = b.h + 0.22;
+        group.add(trim);
+      }
+    }
+
+    const label = makeTextSprite(b.name, "rgba(15, 23, 42, 0.78)", "#e2e8f0", 1.05);
+    label.sprite.position.set(0, (b.h || 2) + 3.0, 0);
+    group.add(label.sprite);
+
+    scene.add(group);
+  });
+}
+
+// ---------------------------------------------------------------------------
+// 3D Citizen Avatars
+// ---------------------------------------------------------------------------
+function getCitizenTargetPosition(citizen, index) {
+  const b = BUILDING_MAP[citizen.location] || BUILDING_MAP["home"];
+  const angle = ((index % 10) / 10) * Math.PI * 2;
+  const radius = b.type === "plaza" ? 3.5 : Math.max(b.w, b.d) * 0.5 + 2.2;
+  return new THREE.Vector3(
+    b.x + Math.cos(angle) * radius,
+    0,
+    b.z + Math.sin(angle) * radius
+  );
+}
+
+function createCitizenMesh(citizen, index) {
+  const color = CITIZEN_COLORS[index % CITIZEN_COLORS.length];
+  const group = new THREE.Group();
+
+  // Selection/status ground ring
+  const ringMat = new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide, transparent: true, opacity: 0.7 });
+  const ring = new THREE.Mesh(new THREE.RingGeometry(0.65, 0.9, 24), ringMat);
+  ring.rotation.x = -Math.PI / 2;
+  ring.position.y = 0.12;
+  group.add(ring);
+
+  // Legs
+  const legMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.7 });
+  const leftLeg = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.85, 0.28), legMat);
+  leftLeg.position.set(-0.2, 0.425, 0);
+  const rightLeg = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.85, 0.28), legMat);
+  rightLeg.position.set(0.2, 0.425, 0);
+  group.add(leftLeg, rightLeg);
+
+  // Torso
+  const torso = new THREE.Mesh(
+    new THREE.BoxGeometry(0.85, 1.05, 0.48),
+    new THREE.MeshStandardMaterial({ color, roughness: 0.45 })
+  );
+  torso.position.y = 1.38;
+  torso.castShadow = true;
+  torso.userData = { citizenId: citizen.citizen_id };
+  clickableMeshes.push(torso);
+  group.add(torso);
+
+  // Head
+  const head = new THREE.Mesh(
+    new THREE.SphereGeometry(0.38, 16, 16),
+    new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.5 })
+  );
+  head.position.y = 2.28;
+  head.castShadow = true;
+  head.userData = { citizenId: citizen.citizen_id };
+  clickableMeshes.push(head);
+  group.add(head);
+
+  const label = makeTextSprite(`${citizen.name} • ${citizen.current_activity}`, "rgba(15, 23, 42, 0.88)", "#f8fafc", 0.85);
+  label.sprite.position.set(0, 3.35, 0);
+  group.add(label.sprite);
+
+  const startPos = getCitizenTargetPosition(citizen, index);
+  group.position.copy(startPos);
+  scene.add(group);
+
+  return {
+    group,
+    leftLeg,
+    rightLeg,
+    ring,
+    ringMat,
+    label,
+    targetPos: startPos.clone(),
+    citizen,
+    index,
+  };
+}
+
+function syncCitizens3D(citizens) {
+  citizens.forEach((citizen, index) => {
+    let entity = citizenEntities.get(citizen.citizen_id);
+    if (!entity) {
+      entity = createCitizenMesh(citizen, index);
+      citizenEntities.set(citizen.citizen_id, entity);
+    }
+    entity.citizen = citizen;
+    entity.targetPos = getCitizenTargetPosition(citizen, index);
+
+    const badgeText = `${citizen.name} (${citizen.current_activity})`;
+    const isSelected = citizen.citizen_id === selectedCitizenId;
+    const bg = isSelected ? "rgba(14, 165, 233, 0.9)" : "rgba(15, 23, 42, 0.85)";
+    updateTextSprite(entity.label, badgeText, bg);
+
+    if (citizen.status !== "alive") {
+      entity.ringMat.color.setHex(0xef4444);
+    } else if (isSelected) {
+      entity.ringMat.color.setHex(0x38bdf8);
+    } else {
+      entity.ringMat.color.setHex(CITIZEN_COLORS[index % CITIZEN_COLORS.length]);
+    }
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Day/Night Lighting Sync
+// ---------------------------------------------------------------------------
+function updateAtmosphere(calendar) {
+  if (!calendar) return;
+  const hourFloat = calendar.hour + calendar.minute / 60;
+  const isDay = hourFloat >= 6 && hourFloat < 19;
+
+  // Compute daylight intensity curve (0 at midnight, 1 at noon)
+  const daylight = Math.max(0, Math.sin(((hourFloat - 6) / 13) * Math.PI));
+  const nightMix = isDay ? daylight : 0;
+
+  const nightColor = new THREE.Color(0x070d1d);
+  const dayColor = new THREE.Color(0x1e3a5f);
+  const sky = nightColor.clone().lerp(dayColor, nightMix * 0.85);
+  scene.background.copy(sky);
+  scene.fog.color.copy(sky);
+
+  sunLight.intensity = 0.35 + nightMix * 1.45;
+  hemiLight.intensity = 0.45 + nightMix * 0.65;
+
+  const sunAngle = ((hourFloat - 6) / 24) * Math.PI * 2;
+  sunLight.position.set(Math.cos(sunAngle) * 55, Math.max(12, Math.sin(sunAngle) * 65 + 20), 30);
+
+  const lampIntensity = isDay ? 0.15 : 1.5;
+  streetLampBulbs.forEach((m) => (m.emissiveIntensity = lampIntensity));
+  const winIntensity = isDay ? 0.18 : 0.85;
+  buildingWindows.forEach((m) => (m.emissiveIntensity = winIntensity));
+}
+
+// ---------------------------------------------------------------------------
+// HUD Rendering & Interaction
+// ---------------------------------------------------------------------------
+function needBarColor(name, value) {
+  const highIsBad = name === "hunger" || name === "social";
+  const goodScore = highIsBad ? 100 - value : value;
+  if (goodScore >= 60) return "#22c55e";
+  if (goodScore >= 30) return "#f59e0b";
+  return "#ef4444";
+}
+
+function renderHUD(state) {
+  const { world, citizens } = state;
+
+  document.getElementById("world-time").textContent = world.world_time;
+  document.getElementById("population").textContent = `${world.population} / ${world.maximum_population}`;
+
+  const statusBadge = document.getElementById("sim-status");
+  statusBadge.textContent = world.paused ? "PAUSED" : "RUNNING";
+  statusBadge.className = `badge ${world.paused ? "badge-paused" : "badge-running"}`;
+
+  const pauseBtn = document.getElementById("btn-toggle-pause");
+  pauseBtn.textContent = world.paused ? "Resume" : "Pause";
+
+  const speedSel = document.getElementById("speed-select");
+  const speedStr = String(Math.round(world.time_scale));
+  if ([...speedSel.options].some((o) => o.value === speedStr)) {
+    speedSel.value = speedStr;
+  }
+
+  document.getElementById("roster-count").textContent = String(citizens.length);
+
+  const listEl = document.getElementById("citizen-list");
+  listEl.innerHTML = "";
+  citizens.forEach((c) => {
+    const card = document.createElement("div");
+    card.className = `citizen-card ${c.citizen_id === selectedCitizenId ? "active" : ""}`;
+    card.innerHTML = `
+      <div class="citizen-card-top">
+        <span>${c.name}</span>
+        <span class="badge badge-${c.life_state}">${c.life_state}</span>
+      </div>
+      <div class="citizen-card-sub">
+        <span>${c.occupation} • ${c.current_activity}</span>
+        <span class="tag-loc">${c.location}</span>
+      </div>
+    `;
+    card.addEventListener("click", () => selectCitizen(c.citizen_id, true));
+    listEl.appendChild(card);
+  });
+
+  if (!selectedCitizenId && citizens.length > 0) {
+    selectedCitizenId = citizens[0].citizen_id;
+  }
+  const selected = citizens.find((c) => c.citizen_id === selectedCitizenId);
+  renderInspector(selected);
+  updateAtmosphere(world.calendar);
+}
+
+function renderInspector(citizen) {
+  const body = document.getElementById("inspector-body");
+  if (!citizen) {
+    body.classList.add("hidden");
+    return;
+  }
+  body.classList.remove("hidden");
+
+  document.getElementById("insp-name").textContent = citizen.name;
+  document.getElementById("insp-meta").textContent = `${citizen.occupation} • ${citizen.status}`;
+  const lifeBadge = document.getElementById("insp-life-badge");
+  lifeBadge.textContent = citizen.life_state;
+  lifeBadge.className = `badge badge-${citizen.life_state}`;
+
+  document.getElementById("insp-id").textContent = citizen.citizen_id;
+  document.getElementById("insp-age").textContent = String(citizen.age);
+  document.getElementById("insp-location").textContent = citizen.location;
+  document.getElementById("insp-activity").textContent = `${citizen.current_activity} (${citizen.activity_remaining_hours.toFixed(1)}h)`;
+  document.getElementById("insp-bio").textContent = citizen.biography;
+
+  const needsEl = document.getElementById("insp-needs");
+  needsEl.innerHTML = "";
+  Object.entries(citizen.needs).forEach(([key, val]) => {
+    const row = document.createElement("div");
+    row.className = "bar-row";
+    const color = needBarColor(key, val);
+    row.innerHTML = `
+      <div class="bar-label"><span>${key.toUpperCase()}</span><span>${val.toFixed(1)}</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, Math.max(0, val))}%; background:${color};"></div></div>
+    `;
+    needsEl.appendChild(row);
+  });
+
+  const persEl = document.getElementById("insp-personality");
+  persEl.innerHTML = "";
+  Object.entries(citizen.personality).forEach(([key, val]) => {
+    const row = document.createElement("div");
+    row.className = "bar-row";
+    row.innerHTML = `
+      <div class="bar-label"><span>${key}</span><span>${val}</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${val}%; background:#38bdf8;"></div></div>
+    `;
+    persEl.appendChild(row);
+  });
+}
+
+function selectCitizen(citizenId, focusCamera = false) {
+  selectedCitizenId = citizenId;
+  if (worldState) {
+    renderHUD(worldState);
+    syncCitizens3D(worldState.citizens);
+  }
+  if (focusCamera) {
+    const entity = citizenEntities.get(citizenId);
+    if (entity) {
+      controls.target.copy(entity.group.position).setY(1.5);
+    }
+  }
+}
+
+function showToast(msg) {
+  const toast = document.getElementById("toast");
+  toast.textContent = msg;
+  toast.classList.remove("hidden");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => toast.classList.add("hidden"), 2800);
+}
+
+// ---------------------------------------------------------------------------
+// Backend API Sync
+// ---------------------------------------------------------------------------
+async function apiFetch(path, options = {}) {
+  const res = await fetch(path, {
+    headers: { "Content-Type": "application/json" },
+    ...options,
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: res.statusText }));
+    throw new Error(err.error || "Request failed");
+  }
+  return res.json();
+}
+
+async function pollState() {
+  const connBadge = document.getElementById("conn-status");
+  try {
+    const data = await apiFetch("/api/state");
+    isLiveConnected = true;
+    connBadge.textContent = "LIVE API";
+    connBadge.className = "badge badge-live";
+    worldState = data;
+    syncCitizens3D(data.citizens);
+    renderHUD(data);
+  } catch {
+    if (!worldState) {
+      worldState = structuredClone(FALLBACK_STATE);
+      syncCitizens3D(worldState.citizens);
+      renderHUD(worldState);
+    }
+    isLiveConnected = false;
+    connBadge.textContent = "PREVIEW";
+    connBadge.className = "badge badge-offline";
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Wire UI Events & 3D Raycasting
+// ---------------------------------------------------------------------------
+function initUI() {
+  const districtBar = document.getElementById("district-bar");
+  BUILDINGS.slice(0, 7).forEach((b) => {
+    const btn = document.createElement("button");
+    btn.className = "district-chip";
+    btn.textContent = b.name;
+    btn.addEventListener("click", () => {
+      followSelected = false;
+      document.getElementById("btn-follow").textContent = "Follow Citizen in 3D";
+      controls.target.set(b.x, 1.5, b.z);
+    });
+    districtBar.appendChild(btn);
+  });
+
+  document.getElementById("btn-toggle-pause").addEventListener("click", async () => {
+    if (!isLiveConnected) return showToast("Start observer server (`python -m elysium.observer.server`) for live control.");
+    const endpoint = worldState?.world?.paused ? "/api/resume" : "/api/pause";
+    worldState = await apiFetch(endpoint, { method: "POST" });
+    syncCitizens3D(worldState.citizens);
+    renderHUD(worldState);
+  });
+
+  document.getElementById("speed-select").addEventListener("change", async (e) => {
+    if (!isLiveConnected) return showToast("Preview mode: start observer server for live speed control.");
+    worldState = await apiFetch("/api/speed", {
+      method: "POST",
+      body: JSON.stringify({ speed: Number(e.target.value) }),
+    });
+    renderHUD(worldState);
+  });
+
+  document.getElementById("btn-advance-1h").addEventListener("click", async () => {
+    if (!isLiveConnected) return showToast("Preview mode: start observer server to advance time.");
+    worldState = await apiFetch("/api/advance", { method: "POST", body: JSON.stringify({ hours: 1 }) });
+    syncCitizens3D(worldState.citizens);
+    renderHUD(worldState);
+  });
+
+  document.getElementById("btn-advance-4h").addEventListener("click", async () => {
+    if (!isLiveConnected) return showToast("Preview mode: start observer server to advance time.");
+    worldState = await apiFetch("/api/advance", { method: "POST", body: JSON.stringify({ hours: 4 }) });
+    syncCitizens3D(worldState.citizens);
+    renderHUD(worldState);
+  });
+
+  document.getElementById("btn-reset-cam").addEventListener("click", () => {
+    followSelected = false;
+    document.getElementById("btn-follow").textContent = "Follow Citizen in 3D";
+    camera.position.set(42, 36, 48);
+    controls.target.set(0, 1, 0);
+  });
+
+  document.getElementById("btn-follow").addEventListener("click", () => {
+    followSelected = !followSelected;
+    document.getElementById("btn-follow").textContent = followSelected ? "Stop Following" : "Follow Citizen in 3D";
+  });
+
+  document.getElementById("assign-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!selectedCitizenId) return;
+    if (!isLiveConnected) return showToast("Preview mode: start observer server to assign activities.");
+    const activity = document.getElementById("assign-activity").value;
+    const hours = Number(document.getElementById("assign-hours").value || 1);
+    try {
+      worldState = await apiFetch("/api/activity", {
+        method: "POST",
+        body: JSON.stringify({ citizen_id: selectedCitizenId, activity, hours }),
+      });
+      syncCitizens3D(worldState.citizens);
+      renderHUD(worldState);
+      showToast(`Assigned ${activity} (${hours}h) to ${selectedCitizenId}`);
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
+
+  // 3D Click picking
+  const raycaster = new THREE.Raycaster();
+  const pointer = new THREE.Vector2();
+  let downPos = { x: 0, y: 0 };
+
+  renderer.domElement.addEventListener("pointerdown", (e) => {
+    downPos = { x: e.clientX, y: e.clientY };
+  });
+
+  renderer.domElement.addEventListener("pointerup", (e) => {
+    const dist = Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y);
+    if (dist > 5) return; // ignore orbit drags
+
+    pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+    pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+    raycaster.setFromCamera(pointer, camera);
+
+    const hits = raycaster.intersectObjects(clickableMeshes, false);
+    if (hits.length === 0) return;
+
+    const { citizenId, buildingId } = hits[0].object.userData;
+    if (citizenId) {
+      selectCitizen(citizenId, true);
+    } else if (buildingId && BUILDING_MAP[buildingId]) {
+      const b = BUILDING_MAP[buildingId];
+      followSelected = false;
+      controls.target.set(b.x, 1.5, b.z);
+      showToast(`Focused on ${b.name}`);
+    }
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Animation Loop
+// ---------------------------------------------------------------------------
+const clock3D = new THREE.Clock();
+
+function animate() {
+  requestAnimationFrame(animate);
+  const dt = Math.min(clock3D.getDelta(), 0.1);
+  const elapsed = clock3D.elapsedTime;
+
+  if (plazaCrystal) {
+    plazaCrystal.rotation.y += dt * 0.9;
+    plazaCrystal.position.y = 2.6 + Math.sin(elapsed * 2) * 0.25;
+  }
+
+  citizenEntities.forEach((entity) => {
+    const pos = entity.group.position;
+    const dist = pos.distanceTo(entity.targetPos);
+    if (dist > 0.15) {
+      const step = Math.min(dist, dt * 8.5);
+      const dir = entity.targetPos.clone().sub(pos).normalize();
+      pos.addScaledVector(dir, step);
+      entity.group.rotation.y = Math.atan2(dir.x, dir.z);
+
+      // Walking swing
+      const swing = Math.sin(elapsed * 10 + entity.index) * 0.5;
+      entity.leftLeg.rotation.x = swing;
+      entity.rightLeg.rotation.x = -swing;
+    } else {
+      entity.leftLeg.rotation.x = 0;
+      entity.rightLeg.rotation.x = 0;
+      // Subtle activity bob
+      if (entity.citizen.status === "alive") {
+        entity.group.position.y = Math.abs(Math.sin(elapsed * 2.5 + entity.index)) * 0.08;
+      }
+    }
+  });
+
+  if (followSelected && selectedCitizenId && citizenEntities.has(selectedCitizenId)) {
+    const target = citizenEntities.get(selectedCitizenId).group.position;
+    controls.target.lerp(new THREE.Vector3(target.x, 1.5, target.z), 0.08);
+  }
+
+  controls.update();
+  renderer.render(scene, camera);
+}
+
+window.addEventListener("resize", () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// Boot
+buildCityEnvironment();
+buildBuildings();
+initUI();
+pollState();
+setInterval(pollState, 1000);
+animate();

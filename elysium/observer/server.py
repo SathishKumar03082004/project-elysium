@@ -1,0 +1,345 @@
+"""Lightweight HTTP server and JSON API for the Project Elysium 3D City Observer."""
+
+from __future__ import annotations
+
+import json
+import threading
+import time
+from http import HTTPStatus
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from typing import Any
+from urllib.parse import urlparse
+
+from config.settings import ROOT_DIR, load_yaml
+from elysium.agents.citizen_factory import CitizenFactory
+from elysium.agents.citizen_registry import CitizenRegistry
+from elysium.core.world_clock import WorldClock
+from elysium.simulation.activity_system import ActivitySystem
+from elysium.simulation.needs_system import NeedsSystem
+
+
+STATIC_DIR = Path(__file__).resolve().parent / "static"
+WORLD_CLOCK_PATH = ROOT_DIR / "data" / "world_clock.json"
+CITIZEN_PATH = ROOT_DIR / "data" / "citizens.json"
+NEEDS_STATE_PATH = ROOT_DIR / "data" / "needs_state.json"
+
+
+class ElysiumSimulationService:
+    """Thread-safe controller wrapping the Elysium simulation state for web observation."""
+
+    def __init__(
+        self,
+        world_clock_path: Path = WORLD_CLOCK_PATH,
+        citizen_path: Path = CITIZEN_PATH,
+        needs_state_path: Path = NEEDS_STATE_PATH,
+    ):
+        self.lock = threading.RLock()
+        self.world_clock_path = world_clock_path
+        self.citizen_path = citizen_path
+        self.needs_state_path = needs_state_path
+
+        self.config = load_yaml("simulation.yaml")
+        self.clock = WorldClock.from_config(self.config, self.world_clock_path)
+        self.registry = self._load_or_init_citizens()
+        self.needs_system = NeedsSystem()
+        self.activity_system = ActivitySystem()
+
+        self.needs_system.load_state(
+            self.needs_state_path,
+            self.clock.simulation_time,
+        )
+        self._catch_up_offline_time()
+        self._last_autosave = time.monotonic()
+
+    def _load_or_init_citizens(self) -> CitizenRegistry:
+        max_pop = self.config["population"]["maximum_population"]
+        if self.citizen_path.exists():
+            registry = CitizenRegistry.load(
+                self.citizen_path,
+                maximum_population=max_pop,
+            )
+        else:
+            registry = CitizenRegistry(maximum_population=max_pop)
+
+        if registry.population == 0:
+            cal = self.config["calendar"]
+            world_time = self.clock.get_status(
+                days_per_month=cal["days_per_month"],
+                months_per_year=cal["months_per_year"],
+            )
+            citizens = CitizenFactory.create_initial_population(
+                count=self.config["population"]["initial_population"],
+                world_time=world_time,
+            )
+            for citizen in citizens:
+                registry.register(citizen)
+            registry.save(self.citizen_path)
+
+        return registry
+
+    def _catch_up_offline_time(self) -> None:
+        previous_time = self.needs_system.last_update_simulation_time
+        if previous_time is not None:
+            elapsed = (self.clock.simulation_time - previous_time).total_seconds()
+            if elapsed > 0:
+                self.activity_system.advance(
+                    self.registry,
+                    elapsed,
+                    self.needs_system,
+                    previous_time,
+                )
+        self.needs_system.last_update_simulation_time = self.clock.simulation_time
+
+    def tick(self) -> None:
+        """Advance simulation clock and citizen activities under lock."""
+        with self.lock:
+            previous_time = self.needs_system.last_update_simulation_time
+            self.clock.tick()
+
+            if previous_time is None:
+                self.needs_system.last_update_simulation_time = (
+                    self.clock.simulation_time
+                )
+                return
+
+            elapsed = (self.clock.simulation_time - previous_time).total_seconds()
+            if elapsed > 0:
+                self.activity_system.advance(
+                    self.registry,
+                    elapsed,
+                    self.needs_system,
+                    previous_time,
+                )
+            self.needs_system.last_update_simulation_time = (
+                self.clock.simulation_time
+            )
+
+            autosave_enabled = self.config.get("system", {}).get(
+                "autosave_enabled",
+                True,
+            )
+            autosave_interval = self.config["simulation"].get(
+                "autosave_interval_seconds",
+                10,
+            )
+            if (
+                autosave_enabled
+                and time.monotonic() - self._last_autosave >= autosave_interval
+            ):
+                self.save()
+
+    def save(self) -> None:
+        with self.lock:
+            self.registry.save(self.citizen_path)
+            self.needs_system.save_state(self.needs_state_path)
+            self.clock.save(self.world_clock_path)
+            self._last_autosave = time.monotonic()
+
+    def get_state(self) -> dict[str, Any]:
+        with self.lock:
+            self.tick()
+            cal = self.config["calendar"]
+            calendar = self.clock.get_calendar(
+                days_per_month=cal["days_per_month"],
+                months_per_year=cal["months_per_year"],
+            )
+            world_time = self.clock.get_status(
+                days_per_month=cal["days_per_month"],
+                months_per_year=cal["months_per_year"],
+            )
+
+            citizens_payload = []
+            for citizen in self.registry.get_all():
+                data = citizen.to_dict()
+                data["life_state"] = citizen.life_state
+                citizens_payload.append(data)
+
+            return {
+                "world": {
+                    "name": self.config["world"]["name"],
+                    "version": self.config["world"]["version"],
+                    "world_time": world_time,
+                    "simulation_time": self.clock.simulation_time.isoformat(),
+                    "calendar": calendar,
+                    "time_scale": self.clock.time_scale,
+                    "paused": self.clock.paused,
+                    "population": self.registry.population,
+                    "maximum_population": self.registry.maximum_population,
+                },
+                "locations": {
+                    "activities": ActivitySystem.ACTIVITY_LOCATIONS,
+                    "workplaces": ActivitySystem.OCCUPATION_WORKPLACES,
+                },
+                "citizens": citizens_payload,
+            }
+
+    def pause(self) -> dict[str, Any]:
+        with self.lock:
+            self.tick()
+            self.clock.pause()
+            self.save()
+            return self.get_state()
+
+    def resume(self) -> dict[str, Any]:
+        with self.lock:
+            self.clock.resume()
+            self.save()
+            return self.get_state()
+
+    def set_speed(self, speed: float) -> dict[str, Any]:
+        with self.lock:
+            self.tick()
+            self.clock.set_speed(speed)
+            self.save()
+            return self.get_state()
+
+    def advance_hours(self, hours: float) -> dict[str, Any]:
+        if hours <= 0:
+            raise ValueError("Hours must be greater than zero.")
+        with self.lock:
+            self.tick()
+            previous_time = self.clock.simulation_time
+            from datetime import timedelta
+
+            self.clock.simulation_time += timedelta(hours=hours)
+            self.activity_system.advance(
+                self.registry,
+                hours * 3600.0,
+                self.needs_system,
+                previous_time,
+            )
+            self.needs_system.last_update_simulation_time = (
+                self.clock.simulation_time
+            )
+            self.save()
+            return self.get_state()
+
+    def assign_activity(
+        self,
+        citizen_id: str,
+        activity: str,
+        hours: float = 1.0,
+        location: str | None = None,
+    ) -> dict[str, Any]:
+        with self.lock:
+            self.tick()
+            citizen = self.registry.get(citizen_id)
+            if citizen is None:
+                raise KeyError(f"Citizen {citizen_id} not found.")
+            self.activity_system.start_activity(
+                citizen,
+                activity,
+                duration_hours=hours,
+                location=location,
+            )
+            self.save()
+            return self.get_state()
+
+
+def make_handler(service: ElysiumSimulationService):
+    """Build an HTTP request handler bound to a simulation service instance."""
+
+    class ObserverRequestHandler(SimpleHTTPRequestHandler):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, directory=str(STATIC_DIR), **kwargs)
+
+        def log_message(self, format: str, *args: Any) -> None:
+            # Keep terminal output clean; API requests don't need noisy per-poll logs.
+            return
+
+        def _send_json(self, payload: dict[str, Any], status: int = HTTPStatus.OK) -> None:
+            body = json.dumps(payload).encode("utf-8")
+            self.send_response(status)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(body)
+
+        def _read_json_body(self) -> dict[str, Any]:
+            length = int(self.headers.get("Content-Length", "0"))
+            if length <= 0:
+                return {}
+            raw = self.rfile.read(length)
+            return json.loads(raw.decode("utf-8"))
+
+        def do_GET(self) -> None:
+            parsed = urlparse(self.path)
+            if parsed.path == "/api/state":
+                self._send_json(service.get_state())
+                return
+            if parsed.path == "/":
+                self.path = "/index.html"
+            super().do_GET()
+
+        def do_POST(self) -> None:
+            parsed = urlparse(self.path)
+            try:
+                body = self._read_json_body()
+                if parsed.path == "/api/pause":
+                    self._send_json(service.pause())
+                elif parsed.path == "/api/resume":
+                    self._send_json(service.resume())
+                elif parsed.path == "/api/speed":
+                    speed = float(body["speed"])
+                    self._send_json(service.set_speed(speed))
+                elif parsed.path == "/api/advance":
+                    hours = float(body.get("hours", 1.0))
+                    self._send_json(service.advance_hours(hours))
+                elif parsed.path == "/api/activity":
+                    citizen_id = str(body["citizen_id"])
+                    activity = str(body["activity"])
+                    hours = float(body.get("hours", 1.0))
+                    location = body.get("location")
+                    self._send_json(
+                        service.assign_activity(
+                            citizen_id,
+                            activity,
+                            hours=hours,
+                            location=location,
+                        )
+                    )
+                elif parsed.path == "/api/save":
+                    service.save()
+                    self._send_json({"ok": True})
+                else:
+                    self._send_json(
+                        {"error": "Endpoint not found"},
+                        status=HTTPStatus.NOT_FOUND,
+                    )
+            except KeyError as exc:
+                self._send_json(
+                    {"error": str(exc)},
+                    status=HTTPStatus.NOT_FOUND,
+                )
+            except (ValueError, TypeError, json.JSONDecodeError) as exc:
+                self._send_json(
+                    {"error": str(exc)},
+                    status=HTTPStatus.BAD_REQUEST,
+                )
+
+    return ObserverRequestHandler
+
+
+def run_server(host: str = "127.0.0.1", port: int = 8000) -> None:
+    service = ElysiumSimulationService()
+    server = ThreadingHTTPServer((host, port), make_handler(service))
+    print(f"[OBSERVER] Project Elysium 3D City running at http://{host}:{port}")
+    print("[OBSERVER] Press Ctrl+C to save and stop.")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\n[OBSERVER] Saving world state and shutting down...")
+        service.save()
+        server.server_close()
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Project Elysium 3D City Observer Server")
+    parser.add_argument("--host", default="127.0.0.1", help="Bind host (default: 127.0.0.1)")
+    parser.add_argument("--port", type=int, default=8000, help="Bind port (default: 8000)")
+    args = parser.parse_args()
+    run_server(host=args.host, port=args.port)

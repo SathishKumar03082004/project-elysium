@@ -18,16 +18,16 @@
             },
             "needs": {
                 "energy": 100.0,
-                "hunger": 49.44083655555501,
-                "happiness": 1.4543955766665408,
+                "hunger": 50.834504911110564,
+                "happiness": 1.7331292477776525,
                 "health": 100.0,
-                "social": 36.252640499999956,
+                "social": 36.94947467777772,
                 "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "sleep",
-            "activity_remaining_hours": 3.2280221166672116,
+            "activity_remaining_hours": 1.834353761111656,
             "location": "home"
         },
         {
@@ -46,16 +46,16 @@
             },
             "needs": {
                 "energy": 100.0,
-                "hunger": 48.44083655555593,
-                "happiness": 1.4543955766667227,
+                "hunger": 49.83450491111149,
+                "happiness": 1.7331292477778344,
                 "health": 100.0,
-                "social": 34.25264050000041,
+                "social": 34.94947467777818,
                 "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "sleep",
-            "activity_remaining_hours": 3.228022116666302,
+            "activity_remaining_hours": 1.8343537611107466,
             "location": "home"
         },
         {
@@ -74,16 +74,16 @@
             },
             "needs": {
                 "energy": 100.0,
-                "hunger": 48.44083655555593,
-                "happiness": 1.4543955766667227,
+                "hunger": 49.83450491111149,
+                "happiness": 1.7331292477778344,
                 "health": 100.0,
-                "social": 34.252640500000425,
+                "social": 34.94947467777819,
                 "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "sleep",
-            "activity_remaining_hours": 3.228022116666302,
+            "activity_remaining_hours": 1.8343537611107466,
             "location": "home"
         },
         {
@@ -101,17 +101,17 @@
                 "empathy": 95
             },
             "needs": {
-                "energy": 100.0,
-                "hunger": 48.44083655555458,
-                "happiness": 1.4543955766665408,
+                "energy": 99.96011388888888,
+                "hunger": 49.87439102222121,
+                "happiness": 1.7251520255554298,
                 "health": 100.0,
-                "social": 34.252640499999956,
+                "social": 34.96941773333329,
                 "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "sleep",
-            "activity_remaining_hours": 3.2280221166672116,
+            "current_activity": "idle",
+            "activity_remaining_hours": 1.960113888888889,
             "location": "home"
         },
         {
@@ -129,17 +129,17 @@
                 "empathy": 60
             },
             "needs": {
-                "energy": 87.439557666674,
-                "hunger": 40.44083655555548,
-                "happiness": 1.2543955766667225,
+                "energy": 100.0,
+                "hunger": 41.83450491111103,
+                "happiness": 1.5331292477778342,
                 "health": 100.0,
-                "social": 30.752640500000084,
+                "social": 31.44947467777786,
                 "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "sleep",
-            "activity_remaining_hours": 4.228022116666274,
+            "activity_remaining_hours": 2.8343537611107186,
             "location": "home"
         },
         {
@@ -157,17 +157,17 @@
                 "empathy": 95
             },
             "needs": {
-                "energy": 87.439557666674,
-                "hunger": 40.440836555555464,
-                "happiness": 1.2543955766667225,
+                "energy": 100.0,
+                "hunger": 41.83450491111102,
+                "happiness": 1.5331292477778342,
                 "health": 100.0,
-                "social": 30.75264050000007,
+                "social": 31.449474677777847,
                 "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "sleep",
-            "activity_remaining_hours": 4.228022116666274,
+            "activity_remaining_hours": 2.8343537611107186,
             "location": "home"
         },
         {
@@ -185,17 +185,17 @@
                 "empathy": 80
             },
             "needs": {
-                "energy": 87.439557666674,
-                "hunger": 40.44083655555548,
-                "happiness": 1.2543955766667225,
+                "energy": 100.0,
+                "hunger": 41.83450491111103,
+                "happiness": 1.5331292477778342,
                 "health": 100.0,
-                "social": 30.752640500000084,
+                "social": 31.44947467777786,
                 "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "sleep",
-            "activity_remaining_hours": 4.228022116666274,
+            "activity_remaining_hours": 2.8343537611107186,
             "location": "home"
         },
         {
@@ -213,17 +213,17 @@
                 "empathy": 70
             },
             "needs": {
-                "energy": 87.439557666674,
-                "hunger": 40.440836555555464,
-                "happiness": 1.2543955766667225,
+                "energy": 100.0,
+                "hunger": 41.83450491111102,
+                "happiness": 1.5331292477778342,
                 "health": 100.0,
-                "social": 30.75264050000007,
+                "social": 31.449474677777847,
                 "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "sleep",
-            "activity_remaining_hours": 4.228022116666274,
+            "activity_remaining_hours": 2.8343537611107186,
             "location": "home"
         },
         {
@@ -241,17 +241,17 @@
                 "empathy": 75
             },
             "needs": {
-                "energy": 87.43955766665582,
-                "hunger": 40.44083655555434,
-                "happiness": 1.2543955766665407,
+                "energy": 100.0,
+                "hunger": 41.834504911109896,
+                "happiness": 1.5331292477776524,
                 "health": 100.0,
-                "social": 30.752640500000012,
+                "social": 31.44947467777779,
                 "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "sleep",
-            "activity_remaining_hours": 4.228022116667184,
+            "activity_remaining_hours": 2.834353761111628,
             "location": "home"
         },
         {
@@ -269,17 +269,17 @@
                 "empathy": 85
             },
             "needs": {
-                "energy": 87.439557666674,
-                "hunger": 40.44083655555525,
-                "happiness": 1.2543955766667225,
+                "energy": 100.0,
+                "hunger": 41.834504911110805,
+                "happiness": 1.5331292477778342,
                 "health": 100.0,
-                "social": 30.75264050000048,
+                "social": 31.44947467777826,
                 "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "sleep",
-            "activity_remaining_hours": 4.228022116666274,
+            "activity_remaining_hours": 2.8343537611107186,
             "location": "home"
         }
     ]

@@ -113,7 +113,14 @@ python -m elysium.main --activity CIT-0001 work --hours 4
 python -m elysium.main --activity CIT-0001 socialize --hours 2 --location plaza
 ```
 
-### 7. Reset Saved World State
+### 7. Launch the 3D City Observer (Three.js)
+
+```powershell
+# Start the live 3D City web server at http://127.0.0.1:8000
+.\.venv\Scripts\python.exe -m elysium.observer.server
+```
+
+### 8. Reset Saved World State
 
 ```powershell
 Remove-Item data\world_clock.json, data\citizens.json, data\needs_state.json -ErrorAction SilentlyContinue
