@@ -34,8 +34,15 @@ def display_world(clock, config):
     table.add_column("Property", style="cyan")
     table.add_column("Value", style="green")
 
+    calendar_config = config["calendar"]
+    calendar_status = clock.get_status(
+        days_per_month=calendar_config["days_per_month"],
+        months_per_year=calendar_config["months_per_year"]
+    )
+
     table.add_row("World", config["world"]["name"])
     table.add_row("Version", config["world"]["version"])
+    table.add_row("World Time", calendar_status)
     table.add_row(
         "Simulation Time",
         clock.simulation_time.isoformat()
@@ -57,6 +64,8 @@ def display_citizens(registry):
     table.add_column("Age")
     table.add_column("Occupation")
     table.add_column("Activity", style="green")
+    table.add_column("Location", style="magenta")
+    table.add_column("Life State")
     table.add_column("Status")
 
     for citizen in registry.get_all():
@@ -66,6 +75,8 @@ def display_citizens(registry):
             str(citizen.age),
             citizen.occupation,
             citizen.current_activity.capitalize(),
+            citizen.location,
+            citizen.life_state.capitalize(),
             citizen.status
         )
 
@@ -109,6 +120,8 @@ def display_citizen(citizen):
 [cyan]Age:[/cyan] {citizen.age}
 [cyan]Occupation:[/cyan] {citizen.occupation}
 [cyan]Status:[/cyan] {citizen.status}
+[cyan]Life State:[/cyan] {citizen.life_state.capitalize()}
+[cyan]Location:[/cyan] {citizen.location}
 
 [cyan]Biography:[/cyan]
 {citizen.biography}
@@ -133,6 +146,8 @@ def display_activities(registry):
     table.add_column("Name")
     table.add_column("Occupation")
     table.add_column("Current Activity", style="green")
+    table.add_column("Location", style="magenta")
+    table.add_column("Life State")
     table.add_column("Remaining Hours", justify="right")
 
     for citizen in registry.get_all():
@@ -141,6 +156,8 @@ def display_activities(registry):
             citizen.name,
             citizen.occupation,
             citizen.current_activity.capitalize(),
+            citizen.location,
+            citizen.life_state.capitalize(),
             f"{citizen.activity_remaining_hours:.2f}"
         )
 
@@ -166,10 +183,15 @@ def initialize_citizens(clock, config):
 
     if registry.population == 0:
         initial_count = config["population"]["initial_population"]
+        calendar_config = config["calendar"]
+        world_time = clock.get_status(
+            days_per_month=calendar_config["days_per_month"],
+            months_per_year=calendar_config["months_per_year"]
+        )
 
         citizens = CitizenFactory.create_initial_population(
             count=initial_count,
-            world_time=clock.simulation_time.isoformat()
+            world_time=world_time
         )
 
         for citizen in citizens:
@@ -308,7 +330,7 @@ def initialize_elysium():
         Panel(
             "[bold green]PROJECT ELYSIUM[/bold green]\n"
             "Autonomous AI Civilization\n"
-            "Day 5 - Citizen Activity System",
+            "Day 5 - Citizen State & Activity System",
             title="Initialization"
         )
     )
@@ -393,6 +415,13 @@ def run_simulation():
         type=float,
         default=1.0,
         help="Activity duration in simulation hours"
+    )
+
+    parser.add_argument(
+        "--location",
+        type=str,
+        default=None,
+        help="Optional location override for manual activity assignment"
     )
 
     args = parser.parse_args()
@@ -492,7 +521,8 @@ def run_simulation():
             activity_system.start_activity(
                 citizen,
                 activity,
-                args.hours
+                args.hours,
+                location=args.location
             )
 
             save_world(
@@ -504,7 +534,7 @@ def run_simulation():
 
             console.print(
                 f"[green]{citizen.name} started "
-                f"{activity} for {args.hours} "
+                f"{activity} at {citizen.location} for {args.hours} "
                 f"simulation hours.[/green]"
             )
 
@@ -566,6 +596,11 @@ def run_simulation():
     # CONTINUOUS SIMULATION
     # -----------------------------------------------------
 
+    autosave_enabled = config.get("system", {}).get(
+        "autosave_enabled",
+        True
+    )
+
     autosave_interval = config["simulation"].get(
         "autosave_interval_seconds",
         10
@@ -594,7 +629,8 @@ def run_simulation():
 
             # Periodic autosave.
             if (
-                time.monotonic() - last_autosave
+                autosave_enabled
+                and time.monotonic() - last_autosave
                 >= autosave_interval
             ):
 

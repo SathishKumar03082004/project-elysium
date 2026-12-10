@@ -56,27 +56,14 @@ class NeedsSystem:
     def clamp(value):
         return max(0.0, min(100.0, value))
 
-    def update_citizen(self, citizen, elapsed_hours):
-        """Apply passive idle changes over simulation time."""
+    def _apply_condition_effects(self, citizen, elapsed_hours):
+        """Update happiness, health, and life status based on current needs."""
 
         if elapsed_hours <= 0:
             return
 
         needs = citizen.needs
 
-        needs.hunger = self.clamp(
-            needs.hunger + self.HUNGER_INCREASE * elapsed_hours
-        )
-
-        needs.energy = self.clamp(
-            needs.energy - self.ENERGY_DECREASE * elapsed_hours
-        )
-
-        needs.social = self.clamp(
-            needs.social + self.SOCIAL_INCREASE * elapsed_hours
-        )
-
-        # Happiness is affected by unmet needs.
         happiness_change = 0.0
 
         if needs.hunger >= 80:
@@ -122,6 +109,33 @@ class NeedsSystem:
             needs.health = self.clamp(
                 needs.health + 0.1 * elapsed_hours
             )
+
+        if needs.health <= 0:
+            citizen.status = "deceased"
+            citizen.current_activity = "none"
+            citizen.activity_remaining_hours = 0.0
+
+    def update_citizen(self, citizen, elapsed_hours):
+        """Apply passive idle changes over simulation time."""
+
+        if elapsed_hours <= 0 or citizen.status != "alive":
+            return
+
+        needs = citizen.needs
+
+        needs.hunger = self.clamp(
+            needs.hunger + self.HUNGER_INCREASE * elapsed_hours
+        )
+
+        needs.energy = self.clamp(
+            needs.energy - self.ENERGY_DECREASE * elapsed_hours
+        )
+
+        needs.social = self.clamp(
+            needs.social + self.SOCIAL_INCREASE * elapsed_hours
+        )
+
+        self._apply_condition_effects(citizen, elapsed_hours)
 
     def advance(self, registry, current_simulation_time):
         """
@@ -190,6 +204,8 @@ class NeedsSystem:
             needs.happiness = self.clamp(
                 needs.happiness + 0.5 * duration_hours
             )
+
+        self._apply_condition_effects(citizen, duration_hours)
 
     def save_state(self, file_path):
         """Persist the last needs update time."""

@@ -60,6 +60,7 @@ class Citizen:
 
     current_activity: str = "idle"
     activity_remaining_hours: float = 0.0
+    location: str = "home"
 
     def __post_init__(self):
 
@@ -78,6 +79,33 @@ class Citizen:
         if self.activity_remaining_hours < 0:
             raise ValueError("Activity remaining hours cannot be negative")
 
+        if not self.location.strip():
+            raise ValueError("Citizen location cannot be empty")
+
+    @property
+    def life_state(self) -> str:
+        """Return a descriptive life state derived from status and needs."""
+        if self.status != "alive" or self.needs.health <= 0:
+            return "deceased"
+
+        if (
+            self.needs.health <= 20
+            or self.needs.hunger >= 90
+            or self.needs.energy <= 5
+        ):
+            return "critical"
+
+        if (
+            self.needs.hunger >= 70
+            or self.needs.energy <= 25
+            or self.needs.happiness <= 30
+            or self.needs.social >= 80
+            or self.needs.comfort <= 25
+        ):
+            return "strained"
+
+        return "healthy"
+
 
     def to_dict(self) -> dict[str, Any]:
 
@@ -92,7 +120,8 @@ class Citizen:
             "status": self.status,
             "created_at_world_time": self.created_at_world_time,
             "current_activity": self.current_activity,
-            "activity_remaining_hours": self.activity_remaining_hours
+            "activity_remaining_hours": self.activity_remaining_hours,
+            "location": self.location
         }
 
     @classmethod
@@ -121,5 +150,6 @@ class Citizen:
             ),
 
             current_activity=data.get("current_activity", "idle"),
-            activity_remaining_hours=data.get("activity_remaining_hours", 0.0)
+            activity_remaining_hours=data.get("activity_remaining_hours", 0.0),
+            location=data.get("location", "home")
         )

@@ -133,3 +133,33 @@ def test_citizen_save_and_restore(tmp_path):
     assert restored_citizen.personality.curiosity == 50
 
     assert restored_citizen.needs.health == 100
+
+    assert restored_citizen.location == "home"
+
+
+def test_citizen_life_state_transitions():
+
+    citizen = create_test_citizen()
+    assert citizen.life_state == "healthy"
+
+    citizen.needs.hunger = 75
+    assert citizen.life_state == "strained"
+
+    citizen.needs.hunger = 95
+    assert citizen.life_state == "critical"
+
+    citizen.status = "deceased"
+    assert citizen.life_state == "deceased"
+
+
+def test_empty_location_rejected():
+
+    with pytest.raises(ValueError):
+        Citizen(
+            citizen_id="CIT-0002",
+            name="Mira",
+            age=28,
+            biography="An engineer.",
+            occupation="Engineer",
+            location="   "
+        )

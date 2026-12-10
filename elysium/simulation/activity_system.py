@@ -11,8 +11,42 @@ class ActivitySystem:
         "socialize": 1.0,
     }
 
+    ACTIVITY_LOCATIONS = {
+        "idle": "home",
+        "sleep": "home",
+        "eat": "dining_hall",
+        "socialize": "plaza",
+        "work": "workplace",
+    }
+
+    OCCUPATION_WORKPLACES = {
+        "Researcher": "research_lab",
+        "Engineer": "workshop",
+        "Farmer": "farm",
+        "Teacher": "school",
+        "Builder": "construction_site",
+        "Doctor": "clinic",
+        "Artist": "studio",
+        "Scientist": "observatory",
+        "Merchant": "market",
+        "Writer": "library",
+    }
+
     def __init__(self):
         self.max_transitions_per_update = 1000
+
+    def get_location_for_activity(self, citizen, activity):
+        """Resolve the default city location for a citizen's activity."""
+
+        activity = activity.lower().strip()
+
+        if activity == "work":
+            return self.OCCUPATION_WORKPLACES.get(
+                citizen.occupation,
+                "workplace"
+            )
+
+        return self.ACTIVITY_LOCATIONS.get(activity, "home")
 
     def can_perform(self, citizen, activity):
         """Check whether a citizen can perform an activity."""
@@ -47,9 +81,11 @@ class ActivitySystem:
         self,
         citizen,
         activity,
-        duration_hours=None
+        duration_hours=None,
+        location=None,
+        check_requirements=False
     ):
-        """Start or manually assign an activity."""
+        """Start or manually assign an activity and update citizen location."""
 
         activity = activity.lower().strip()
 
@@ -63,7 +99,7 @@ class ActivitySystem:
                 "Cannot assign an activity to a non-living citizen."
             )
 
-        if not self.can_perform(citizen, activity):
+        if check_requirements and not self.can_perform(citizen, activity):
             raise ValueError(
                 f"{citizen.name} cannot perform {activity} right now."
             )
@@ -79,8 +115,18 @@ class ActivitySystem:
                 "Activity duration must be greater than zero."
             )
 
+        resolved_location = (
+            location.strip()
+            if location is not None
+            else self.get_location_for_activity(citizen, activity)
+        )
+
+        if not resolved_location:
+            raise ValueError("Location cannot be empty.")
+
         citizen.current_activity = activity
         citizen.activity_remaining_hours = float(duration)
+        citizen.location = resolved_location
 
     def choose_next_activity(self, citizen, world_time):
         """
@@ -114,8 +160,10 @@ class ActivitySystem:
 
         # At night, prioritize sleep if energy is not high.
         if (
-            world_time.hour >= 22 or world_time.hour < 6
-        ) and needs.energy < 90:
+            (world_time.hour >= 22 or world_time.hour < 6)
+            and needs.energy < 90
+            and self.can_perform(citizen, "sleep")
+        ):
             return "sleep"
 
         return "idle"
@@ -128,7 +176,9 @@ class ActivitySystem:
         # Don't schedule work beyond the normal workday.
         if activity == "work":
             remaining_workday = 17.0 - (
-                world_time.hour + world_time.minute / 60.0
+                world_time.hour
+                + world_time.minute / 60.0
+                + world_time.second / 3600.0
             )
 
             duration = min(duration, remaining_workday)
@@ -157,19 +207,26 @@ class ActivitySystem:
             return
 
         remaining_world_hours = elapsed_seconds / 3600.0
-        world_time = start_simulation_time
+        transition_limit = max(
+            self.max_transitions_per_update,
+            int(remaining_world_hours * 10) + 100
+        )
 
         for citizen in registry.get_all():
 
             if citizen.status != "alive":
                 continue
 
+            world_time = start_simulation_time
             remaining = remaining_world_hours
             transitions = 0
 
             while remaining > 1e-9:
 
-                if transitions >= self.max_transitions_per_update:
+                if citizen.status != "alive":
+                    break
+
+                if transitions >= transition_limit:
                     raise RuntimeError(
                         f"Too many activity transitions for "
                         f"{citizen.citizen_id}"
@@ -191,7 +248,8 @@ class ActivitySystem:
                     self.start_activity(
                         citizen,
                         next_activity,
-                        duration
+                        duration,
+                        check_requirements=True
                     )
 
                     transitions += 1
@@ -214,7 +272,7 @@ class ActivitySystem:
                 world_time += timedelta(hours=segment_hours)
 
     def get_activity_report(self, registry):
-        """Return current activity information for all citizens."""
+        """Return current activity and state information for all citizens."""
 
         report = []
 
@@ -224,6 +282,9 @@ class ActivitySystem:
                 "name": citizen.name,
                 "occupation": citizen.occupation,
                 "activity": citizen.current_activity,
+                "location": citizen.location,
+                "life_state": citizen.life_state,
+                "status": citizen.status,
                 "remaining_hours": citizen.activity_remaining_hours,
             })
 

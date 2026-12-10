@@ -29,8 +29,93 @@ through their experiences.
 
 ## Current Version
 
-0.1.0
+0.5.0
 
 ## Development Status
 
-Day 1 - Project Foundation
+Day 5 - Citizen State & Activity System
+
+## Run Commands (PowerShell)
+
+### 1. Activate Virtual Environment
+
+```powershell
+cd D:\project-elysium
+.\.venv\Scripts\Activate.ps1
+```
+
+*(Without activating the virtual environment, use `.\.venv\Scripts\python.exe` and `.\.venv\Scripts\pytest.exe` instead of `python` and `pytest`.)*
+
+### 2. Run Unit Tests
+
+```powershell
+# Run the full test suite
+pytest -v
+
+# Run individual test modules
+pytest tests/test_world_clock.py -v
+pytest tests/test_citizen.py -v
+pytest tests/test_needs_system.py -v
+pytest tests/test_activity_system.py -v
+```
+
+### 3. Run the Simulation
+
+```powershell
+# Show all CLI options
+python -m elysium.main --help
+
+# Initialize, update once, and save
+python -m elysium.main --once
+
+# Start the continuous simulation loop (press Ctrl+C to save and stop)
+python -m elysium.main
+```
+
+### 4. World Clock Controls
+
+```powershell
+# Pause the saved simulation
+python -m elysium.main --pause
+
+# Resume and run the simulation
+python -m elysium.main --resume
+
+# Set simulation speed (e.g., 1x, 60x, 120x) and run
+python -m elysium.main --speed 120
+```
+
+### 5. Inspect Citizens, Needs, Locations & Activities
+
+```powershell
+# List all citizens (activity, location, life state, status)
+python -m elysium.main --citizens
+
+# Inspect a single citizen (profile, location, life state, activity, needs)
+python -m elysium.main --citizen CIT-0001
+
+# View the activity table for all citizens
+python -m elysium.main --activities
+```
+
+### 6. Manually Assign Activities
+
+Valid activities: `idle`, `sleep`, `eat`, `work`, `socialize`.
+
+```powershell
+# Assign an activity with default duration (1.0 simulation hour) and auto-resolved location
+python -m elysium.main --activity CIT-0001 eat
+
+# Assign an activity with a custom duration (in simulation hours)
+python -m elysium.main --activity CIT-0001 work --hours 4
+
+# Assign an activity with a custom duration and location override
+python -m elysium.main --activity CIT-0001 socialize --hours 2 --location plaza
+```
+
+### 7. Reset Saved World State
+
+```powershell
+Remove-Item data\world_clock.json, data\citizens.json, data\needs_state.json -ErrorAction SilentlyContinue
+python -m elysium.main --once
+```

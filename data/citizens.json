@@ -17,17 +17,18 @@
                 "empathy": 65
             },
             "needs": {
-                "energy": 97.12282948333306,
-                "hunger": 47.466533038889246,
-                "happiness": 88.21121920055467,
+                "energy": 100.0,
+                "hunger": 49.44083655555501,
+                "happiness": 1.4543955766665408,
                 "health": 100.0,
-                "social": 59.75826651944452,
+                "social": 36.252640499999956,
                 "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "idle",
-            "activity_remaining_hours": 0.12282948333332523
+            "current_activity": "sleep",
+            "activity_remaining_hours": 3.2280221166672116,
+            "location": "home"
         },
         {
             "citizen_id": "CIT-0002",
@@ -44,17 +45,18 @@
                 "empathy": 55
             },
             "needs": {
-                "energy": 96.33949614999976,
-                "hunger": 44.68319970555586,
-                "happiness": 86.80288586722133,
+                "energy": 100.0,
+                "hunger": 48.44083655555593,
+                "happiness": 1.4543955766667227,
                 "health": 100.0,
-                "social": 57.758266519444476,
+                "social": 34.25264050000041,
                 "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "idle",
-            "activity_remaining_hours": 0.3394961500000231
+            "current_activity": "sleep",
+            "activity_remaining_hours": 3.228022116666302,
+            "location": "home"
         },
         {
             "citizen_id": "CIT-0003",
@@ -71,17 +73,18 @@
                 "empathy": 80
             },
             "needs": {
-                "energy": 95.07282948333305,
-                "hunger": 44.91653303888928,
-                "happiness": 86.68621920055466,
+                "energy": 100.0,
+                "hunger": 48.44083655555593,
+                "happiness": 1.4543955766667227,
                 "health": 100.0,
-                "social": 57.75826651944453,
+                "social": 34.252640500000425,
                 "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "idle",
-            "activity_remaining_hours": 0.5728294833333103
+            "current_activity": "sleep",
+            "activity_remaining_hours": 3.228022116666302,
+            "location": "home"
         },
         {
             "citizen_id": "CIT-0004",
@@ -98,17 +101,18 @@
                 "empathy": 95
             },
             "needs": {
-                "energy": 91.56162816666686,
-                "hunger": 44.34370355555544,
-                "happiness": 86.97263394222104,
+                "energy": 100.0,
+                "hunger": 48.44083655555458,
+                "happiness": 1.4543955766665408,
                 "health": 100.0,
-                "social": 57.758266519444504,
-                "comfort": 99.90308140833304
+                "social": 34.252640499999956,
+                "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "work",
-            "activity_remaining_hours": 3.8061628166666717
+            "current_activity": "sleep",
+            "activity_remaining_hours": 3.2280221166672116,
+            "location": "home"
         },
         {
             "citizen_id": "CIT-0005",
@@ -125,17 +129,18 @@
                 "empathy": 60
             },
             "needs": {
-                "energy": 73.72829483333355,
-                "hunger": 46.34370355555543,
-                "happiness": 85.97263394222104,
+                "energy": 87.439557666674,
+                "hunger": 40.44083655555548,
+                "happiness": 1.2543955766667225,
                 "health": 100.0,
-                "social": 57.758266519444504,
-                "comfort": 99.01141474166637
+                "social": 30.752640500000084,
+                "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "work",
-            "activity_remaining_hours": 2.0228294833333402
+            "current_activity": "sleep",
+            "activity_remaining_hours": 4.228022116666274,
+            "location": "home"
         },
         {
             "citizen_id": "CIT-0006",
@@ -152,17 +157,18 @@
                 "empathy": 95
             },
             "needs": {
-                "energy": 56.06162816666659,
-                "hunger": 47.34370355555547,
-                "happiness": 85.47263394222102,
+                "energy": 87.439557666674,
+                "hunger": 40.440836555555464,
+                "happiness": 1.2543955766667225,
                 "health": 100.0,
-                "social": 57.75826651944452,
-                "comfort": 98.12808140833303
+                "social": 30.75264050000007,
+                "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "work",
-            "activity_remaining_hours": 0.25616281666665186
+            "current_activity": "sleep",
+            "activity_remaining_hours": 4.228022116666274,
+            "location": "home"
         },
         {
             "citizen_id": "CIT-0007",
@@ -179,17 +185,18 @@
                 "empathy": 80
             },
             "needs": {
-                "energy": 38.22829483333356,
-                "hunger": 47.343703555555386,
-                "happiness": 85.47263394222104,
+                "energy": 87.439557666674,
+                "hunger": 40.44083655555548,
+                "happiness": 1.2543955766667225,
                 "health": 100.0,
-                "social": 57.75826651944449,
-                "comfort": 98.23641474166638
+                "social": 30.752640500000084,
+                "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "work",
-            "activity_remaining_hours": 2.4728294833333573
+            "current_activity": "sleep",
+            "activity_remaining_hours": 4.228022116666274,
+            "location": "home"
         },
         {
             "citizen_id": "CIT-0008",
@@ -206,17 +213,18 @@
                 "empathy": 70
             },
             "needs": {
-                "energy": 20.561628166666953,
-                "hunger": 47.343703555555344,
-                "happiness": 85.47263394222105,
+                "energy": 87.439557666674,
+                "hunger": 40.440836555555464,
+                "happiness": 1.2543955766667225,
                 "health": 100.0,
-                "social": 57.758266519444476,
-                "comfort": 97.35308140833305
+                "social": 30.75264050000007,
+                "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "work",
-            "activity_remaining_hours": 0.7061628166666929
+            "current_activity": "sleep",
+            "activity_remaining_hours": 4.228022116666274,
+            "location": "home"
         },
         {
             "citizen_id": "CIT-0009",
@@ -233,17 +241,18 @@
                 "empathy": 75
             },
             "needs": {
-                "energy": 34.71007700000026,
-                "hunger": 45.22269585555526,
-                "happiness": 86.2149866372209,
+                "energy": 87.43955766665582,
+                "hunger": 40.44083655555434,
+                "happiness": 1.2543955766665407,
                 "health": 100.0,
-                "social": 57.22801459444492,
-                "comfort": 98.06050385000027
+                "social": 30.752640500000012,
+                "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "sleep",
-            "activity_remaining_hours": 6.939496149999973
+            "activity_remaining_hours": 4.228022116667184,
+            "location": "home"
         },
         {
             "citizen_id": "CIT-0010",
@@ -260,17 +269,18 @@
                 "empathy": 85
             },
             "needs": {
-                "energy": 60.87674366666632,
-                "hunger": 41.65602918888855,
-                "happiness": 87.61331997055424,
+                "energy": 87.439557666674,
+                "hunger": 40.44083655555525,
+                "happiness": 1.2543955766667225,
                 "health": 100.0,
-                "social": 56.58634792777824,
-                "comfort": 99.34383718333358
+                "social": 30.75264050000048,
+                "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "sleep",
-            "activity_remaining_hours": 5.65616281666667
+            "activity_remaining_hours": 4.228022116666274,
+            "location": "home"
         }
     ]
 }

@@ -138,3 +138,17 @@ def test_offline_progress_is_applied():
     assert citizen.needs.hunger == pytest.approx(20.0)
     assert citizen.needs.energy == pytest.approx(90.0)
     assert citizen.needs.social == pytest.approx(30.0)
+
+
+def test_critical_needs_cause_health_decay_and_death_during_activity():
+    system = NeedsSystem()
+    citizen = create_citizen()
+    citizen.needs.hunger = 95.0
+    citizen.needs.health = 1.0
+
+    system.apply_activity(citizen, "idle", 1.0)
+
+    assert citizen.needs.health == 0.0
+    assert citizen.status == "deceased"
+    assert citizen.life_state == "deceased"
+    assert citizen.current_activity == "none"
