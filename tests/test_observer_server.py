@@ -11,6 +11,7 @@ def _start_test_server(tmp_path):
         world_clock_path=tmp_path / "world_clock.json",
         citizen_path=tmp_path / "citizens.json",
         needs_state_path=tmp_path / "needs_state.json",
+        memory_path=tmp_path / "memories.json",
     )
     server = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(service))
     thread = threading.Thread(target=server.serve_forever, daemon=True)
@@ -34,7 +35,7 @@ def test_observer_api_state_and_controls(tmp_path):
             html = resp.read().decode("utf-8")
             assert "PROJECT ELYSIUM" in html
 
-        # 2. Returns full state JSON
+        # 2. Returns full state JSON including memories
         with urlopen(f"{base}/api/state") as resp:
             assert resp.status == 200
             state = json.loads(resp.read().decode("utf-8"))
@@ -42,8 +43,9 @@ def test_observer_api_state_and_controls(tmp_path):
             assert len(state["citizens"]) == 10
             assert "location" in state["citizens"][0]
             assert "life_state" in state["citizens"][0]
+            assert len(state["citizens"][0]["memories"]) >= 1
 
-        # 3. Assigns activity and updates location
+        # 3. Assigns activity and updates location + records memory
         req = Request(
             f"{base}/api/activity",
             data=json.dumps({"citizen_id": "CIT-0001", "activity": "eat", "hours": 1.0}).encode("utf-8"),
@@ -55,6 +57,7 @@ def test_observer_api_state_and_controls(tmp_path):
             arin = next(c for c in updated["citizens"] if c["citizen_id"] == "CIT-0001")
             assert arin["current_activity"] == "eat"
             assert arin["location"] == "dining_hall"
+            assert any("Manually assigned to eat" in m["description"] for m in arin["memories"])
 
         # 4. Pauses simulation
         pause_req = Request(f"{base}/api/pause", data=b"{}", method="POST")

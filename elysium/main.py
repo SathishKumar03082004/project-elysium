@@ -14,6 +14,7 @@ from elysium.agents.citizen_registry import CitizenRegistry
 
 from elysium.simulation.needs_system import NeedsSystem
 from elysium.simulation.activity_system import ActivitySystem
+from elysium.memory.memory_system import MemorySystem
 
 
 console = Console()
@@ -22,6 +23,7 @@ console = Console()
 WORLD_CLOCK_PATH = ROOT_DIR / "data" / "world_clock.json"
 CITIZEN_PATH = ROOT_DIR / "data" / "citizens.json"
 NEEDS_STATE_PATH = ROOT_DIR / "data" / "needs_state.json"
+MEMORY_PATH = ROOT_DIR / "data" / "memories.json"
 
 
 # ---------------------------------------------------------
@@ -111,7 +113,32 @@ def display_needs(citizen):
     console.print(table)
 
 
-def display_citizen(citizen):
+def display_memories(citizen, memory_system, limit=10):
+    memories = memory_system.get_recent_memories(citizen.citizen_id, limit=limit)
+
+    table = Table(title=f"{citizen.name} - Recent Memories ({len(memories)})")
+    table.add_column("Time", style="cyan")
+    table.add_column("Type", style="yellow")
+    table.add_column("Imp", justify="right")
+    table.add_column("Location", style="magenta")
+    table.add_column("Description")
+
+    if not memories:
+        table.add_row("-", "-", "-", "-", "No memories recorded yet.")
+    else:
+        for memory in memories:
+            table.add_row(
+                memory.timestamp,
+                memory.event_type,
+                str(memory.importance),
+                memory.location,
+                memory.description
+            )
+
+    console.print(table)
+
+
+def display_citizen(citizen, memory_system=None, memory_limit=5):
     console.print(
         Panel(
             f"""
@@ -137,6 +164,9 @@ def display_citizen(citizen):
     )
 
     display_needs(citizen)
+
+    if memory_system is not None:
+        display_memories(citizen, memory_system, limit=memory_limit)
 
 
 def display_activities(registry):
@@ -210,7 +240,8 @@ def advance_world(
     clock,
     registry,
     needs_system,
-    activity_system
+    activity_system,
+    memory_system=None
 ):
     """
     Advance the world clock and update all citizen activities.
@@ -238,7 +269,8 @@ def advance_world(
             registry,
             elapsed_seconds,
             needs_system,
-            previous_time
+            previous_time,
+            memory_system=memory_system
         )
 
     needs_system.last_update_simulation_time = (
@@ -254,7 +286,8 @@ def save_world(
     clock,
     registry,
     needs_system,
-    activity_system
+    activity_system,
+    memory_system=None
 ):
     """Update and persist all world systems."""
 
@@ -262,7 +295,8 @@ def save_world(
         clock,
         registry,
         needs_system,
-        activity_system
+        activity_system,
+        memory_system=memory_system
     )
 
     registry.save(CITIZEN_PATH)
@@ -275,6 +309,9 @@ def save_world(
         WORLD_CLOCK_PATH
     )
 
+    if memory_system is not None:
+        memory_system.save(MEMORY_PATH)
+
     console.print(
         "[dim]World state saved.[/dim]"
     )
@@ -286,6 +323,12 @@ def save_world(
 
 def initialize_elysium():
     config = load_yaml("simulation.yaml")
+    defaults = load_yaml("citizen_defaults.yaml")
+    memory_cfg = defaults.get("citizen_defaults", {}).get("memory", {})
+    memory_enabled = (
+        config.get("citizens", {}).get("memory_enabled", True)
+        and memory_cfg.get("enabled", True)
+    )
 
     clock = WorldClock.from_config(
         config,
@@ -299,6 +342,15 @@ def initialize_elysium():
 
     needs_system = NeedsSystem()
     activity_system = ActivitySystem()
+    memory_system = MemorySystem.load(
+        MEMORY_PATH,
+        enabled=memory_enabled,
+        short_term_limit=int(memory_cfg.get("short_term_limit", 20)),
+        reflection_enabled=bool(memory_cfg.get("reflection_enabled", False)),
+    )
+
+    for citizen in registry.get_all():
+        memory_system.ensure_arrival_memory(citizen, clock.simulation_time)
 
     # Restore the previous needs update timestamp.
     needs_system.load_state(
@@ -319,7 +371,8 @@ def initialize_elysium():
                 registry,
                 elapsed_seconds,
                 needs_system,
-                previous_time
+                previous_time,
+                memory_system=memory_system
             )
 
     needs_system.last_update_simulation_time = (
@@ -330,7 +383,7 @@ def initialize_elysium():
         Panel(
             "[bold green]PROJECT ELYSIUM[/bold green]\n"
             "Autonomous AI Civilization\n"
-            "Day 5 - Citizen State & Activity System",
+            "Day 6 - Citizen Memory Foundation",
             title="Initialization"
         )
     )
@@ -343,7 +396,8 @@ def initialize_elysium():
         clock,
         registry,
         needs_system,
-        activity_system
+        activity_system,
+        memory_system
     )
 
 
@@ -424,6 +478,20 @@ def run_simulation():
         help="Optional location override for manual activity assignment"
     )
 
+    # Memory inspection
+    parser.add_argument(
+        "--memories",
+        type=str,
+        help="Inspect recorded memories for a citizen by ID"
+    )
+
+    parser.add_argument(
+        "--memory-limit",
+        type=int,
+        default=10,
+        help="Number of recent memories to display (default: 10)"
+    )
+
     args = parser.parse_args()
 
     if args.pause and args.resume:
@@ -437,13 +505,17 @@ def run_simulation():
     if args.speed is not None and args.speed <= 0:
         parser.error("--speed must be greater than zero.")
 
-    # Initialize all five components.
+    if args.memory_limit <= 0:
+        parser.error("--memory-limit must be greater than zero.")
+
+    # Initialize all six components.
     (
         config,
         clock,
         registry,
         needs_system,
-        activity_system
+        activity_system,
+        memory_system
     ) = initialize_elysium()
 
     # -----------------------------------------------------
@@ -457,7 +529,8 @@ def run_simulation():
             clock,
             registry,
             needs_system,
-            activity_system
+            activity_system,
+            memory_system
         )
 
         console.print(
@@ -476,7 +549,8 @@ def run_simulation():
             clock,
             registry,
             needs_system,
-            activity_system
+            activity_system,
+            memory_system
         )
 
         console.print(
@@ -494,7 +568,8 @@ def run_simulation():
             clock,
             registry,
             needs_system,
-            activity_system
+            activity_system,
+            memory_system
         )
 
         console.print(
@@ -525,11 +600,24 @@ def run_simulation():
                 location=args.location
             )
 
+            memory_system.record_event(
+                citizen=citizen,
+                event_type="activity",
+                description=(
+                    f"Manually assigned to {activity} at "
+                    f"{citizen.location} ({args.hours:.1f}h)."
+                ),
+                world_time=clock.simulation_time,
+                importance=6,
+                tags=["manual", activity, citizen.location],
+            )
+
             save_world(
                 clock,
                 registry,
                 needs_system,
-                activity_system
+                activity_system,
+                memory_system
             )
 
             console.print(
@@ -538,7 +626,7 @@ def run_simulation():
                 f"simulation hours.[/green]"
             )
 
-            display_citizen(citizen)
+            display_citizen(citizen, memory_system, args.memory_limit)
 
         except ValueError as error:
             console.print(
@@ -568,7 +656,23 @@ def run_simulation():
             )
             return
 
-        display_citizen(citizen)
+        display_citizen(citizen, memory_system, args.memory_limit)
+        return
+
+    # -----------------------------------------------------
+    # DISPLAY CITIZEN MEMORIES
+    # -----------------------------------------------------
+
+    if args.memories:
+        citizen = registry.get(args.memories)
+
+        if citizen is None:
+            console.print(
+                "[red]Citizen not found.[/red]"
+            )
+            return
+
+        display_memories(citizen, memory_system, limit=args.memory_limit)
         return
 
     # -----------------------------------------------------
@@ -588,7 +692,8 @@ def run_simulation():
             clock,
             registry,
             needs_system,
-            activity_system
+            activity_system,
+            memory_system
         )
         return
 
@@ -624,7 +729,8 @@ def run_simulation():
                 clock,
                 registry,
                 needs_system,
-                activity_system
+                activity_system,
+                memory_system
             )
 
             # Periodic autosave.
@@ -638,7 +744,8 @@ def run_simulation():
                     clock,
                     registry,
                     needs_system,
-                    activity_system
+                    activity_system,
+                    memory_system
                 )
 
                 last_autosave = time.monotonic()
@@ -655,7 +762,8 @@ def run_simulation():
             clock,
             registry,
             needs_system,
-            activity_system
+            activity_system,
+            memory_system
         )
 
         console.print(

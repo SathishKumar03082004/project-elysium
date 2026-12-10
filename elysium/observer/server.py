@@ -15,6 +15,7 @@ from config.settings import ROOT_DIR, load_yaml
 from elysium.agents.citizen_factory import CitizenFactory
 from elysium.agents.citizen_registry import CitizenRegistry
 from elysium.core.world_clock import WorldClock
+from elysium.memory.memory_system import MemorySystem
 from elysium.simulation.activity_system import ActivitySystem
 from elysium.simulation.needs_system import NeedsSystem
 
@@ -23,6 +24,7 @@ STATIC_DIR = Path(__file__).resolve().parent / "static"
 WORLD_CLOCK_PATH = ROOT_DIR / "data" / "world_clock.json"
 CITIZEN_PATH = ROOT_DIR / "data" / "citizens.json"
 NEEDS_STATE_PATH = ROOT_DIR / "data" / "needs_state.json"
+MEMORY_PATH = ROOT_DIR / "data" / "memories.json"
 
 
 class ElysiumSimulationService:
@@ -33,17 +35,35 @@ class ElysiumSimulationService:
         world_clock_path: Path = WORLD_CLOCK_PATH,
         citizen_path: Path = CITIZEN_PATH,
         needs_state_path: Path = NEEDS_STATE_PATH,
+        memory_path: Path = MEMORY_PATH,
     ):
         self.lock = threading.RLock()
         self.world_clock_path = world_clock_path
         self.citizen_path = citizen_path
         self.needs_state_path = needs_state_path
+        self.memory_path = memory_path
 
         self.config = load_yaml("simulation.yaml")
+        defaults = load_yaml("citizen_defaults.yaml")
+        memory_cfg = defaults.get("citizen_defaults", {}).get("memory", {})
+        memory_enabled = (
+            self.config.get("citizens", {}).get("memory_enabled", True)
+            and memory_cfg.get("enabled", True)
+        )
+
         self.clock = WorldClock.from_config(self.config, self.world_clock_path)
         self.registry = self._load_or_init_citizens()
         self.needs_system = NeedsSystem()
         self.activity_system = ActivitySystem()
+        self.memory_system = MemorySystem.load(
+            self.memory_path,
+            enabled=memory_enabled,
+            short_term_limit=int(memory_cfg.get("short_term_limit", 20)),
+            reflection_enabled=bool(memory_cfg.get("reflection_enabled", False)),
+        )
+
+        for citizen in self.registry.get_all():
+            self.memory_system.ensure_arrival_memory(citizen, self.clock.simulation_time)
 
         self.needs_system.load_state(
             self.needs_state_path,
@@ -88,6 +108,7 @@ class ElysiumSimulationService:
                     elapsed,
                     self.needs_system,
                     previous_time,
+                    memory_system=self.memory_system,
                 )
         self.needs_system.last_update_simulation_time = self.clock.simulation_time
 
@@ -110,6 +131,7 @@ class ElysiumSimulationService:
                     elapsed,
                     self.needs_system,
                     previous_time,
+                    memory_system=self.memory_system,
                 )
             self.needs_system.last_update_simulation_time = (
                 self.clock.simulation_time
@@ -134,6 +156,7 @@ class ElysiumSimulationService:
             self.registry.save(self.citizen_path)
             self.needs_system.save_state(self.needs_state_path)
             self.clock.save(self.world_clock_path)
+            self.memory_system.save(self.memory_path)
             self._last_autosave = time.monotonic()
 
     def get_state(self) -> dict[str, Any]:
@@ -153,6 +176,13 @@ class ElysiumSimulationService:
             for citizen in self.registry.get_all():
                 data = citizen.to_dict()
                 data["life_state"] = citizen.life_state
+                data["memories"] = [
+                    m.to_dict()
+                    for m in self.memory_system.get_recent_memories(
+                        citizen.citizen_id,
+                        limit=8,
+                    )
+                ]
                 citizens_payload.append(data)
 
             return {
@@ -208,6 +238,7 @@ class ElysiumSimulationService:
                 hours * 3600.0,
                 self.needs_system,
                 previous_time,
+                memory_system=self.memory_system,
             )
             self.needs_system.last_update_simulation_time = (
                 self.clock.simulation_time
@@ -232,6 +263,17 @@ class ElysiumSimulationService:
                 activity,
                 duration_hours=hours,
                 location=location,
+            )
+            self.memory_system.record_event(
+                citizen=citizen,
+                event_type="activity",
+                description=(
+                    f"Manually assigned to {activity} at "
+                    f"{citizen.location} ({hours:.1f}h)."
+                ),
+                world_time=self.clock.simulation_time,
+                importance=6,
+                tags=["manual", activity, citizen.location],
             )
             self.save()
             return self.get_state()

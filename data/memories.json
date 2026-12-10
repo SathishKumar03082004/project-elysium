@@ -1,0 +1,171 @@
+{
+    "short_term_limit": 20,
+    "promotion_threshold": 7,
+    "short_term": {
+        "CIT-0001": [
+            {
+                "memory_id": "MEM-000001",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0001-12-12T23:38:52",
+                "event_type": "milestone",
+                "location": "home",
+                "description": "Arrived in Project Elysium as a Researcher at home.",
+                "importance": 8,
+                "tags": [
+                    "origin",
+                    "researcher"
+                ]
+            }
+        ],
+        "CIT-0002": [
+            {
+                "memory_id": "MEM-000002",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0001-12-12T23:38:52",
+                "event_type": "milestone",
+                "location": "home",
+                "description": "Arrived in Project Elysium as a Engineer at home.",
+                "importance": 8,
+                "tags": [
+                    "origin",
+                    "engineer"
+                ]
+            }
+        ],
+        "CIT-0003": [
+            {
+                "memory_id": "MEM-000003",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0001-12-12T23:38:52",
+                "event_type": "milestone",
+                "location": "home",
+                "description": "Arrived in Project Elysium as a Farmer at home.",
+                "importance": 8,
+                "tags": [
+                    "origin",
+                    "farmer"
+                ]
+            },
+            {
+                "memory_id": "MEM-000011",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0001-12-12T23:51:56",
+                "event_type": "activity",
+                "location": "home",
+                "description": "Manually assigned to sleep at home (2.0h).",
+                "importance": 6,
+                "tags": [
+                    "manual",
+                    "sleep",
+                    "home"
+                ]
+            }
+        ],
+        "CIT-0004": [
+            {
+                "memory_id": "MEM-000004",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0001-12-12T23:38:52",
+                "event_type": "milestone",
+                "location": "home",
+                "description": "Arrived in Project Elysium as a Teacher at home.",
+                "importance": 8,
+                "tags": [
+                    "origin",
+                    "teacher"
+                ]
+            }
+        ],
+        "CIT-0005": [
+            {
+                "memory_id": "MEM-000005",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0001-12-12T23:38:52",
+                "event_type": "milestone",
+                "location": "home",
+                "description": "Arrived in Project Elysium as a Builder at home.",
+                "importance": 8,
+                "tags": [
+                    "origin",
+                    "builder"
+                ]
+            }
+        ],
+        "CIT-0006": [
+            {
+                "memory_id": "MEM-000006",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0001-12-12T23:38:52",
+                "event_type": "milestone",
+                "location": "home",
+                "description": "Arrived in Project Elysium as a Doctor at home.",
+                "importance": 8,
+                "tags": [
+                    "origin",
+                    "doctor"
+                ]
+            }
+        ],
+        "CIT-0007": [
+            {
+                "memory_id": "MEM-000007",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0001-12-12T23:38:52",
+                "event_type": "milestone",
+                "location": "home",
+                "description": "Arrived in Project Elysium as a Artist at home.",
+                "importance": 8,
+                "tags": [
+                    "origin",
+                    "artist"
+                ]
+            }
+        ],
+        "CIT-0008": [
+            {
+                "memory_id": "MEM-000008",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0001-12-12T23:38:52",
+                "event_type": "milestone",
+                "location": "home",
+                "description": "Arrived in Project Elysium as a Scientist at home.",
+                "importance": 8,
+                "tags": [
+                    "origin",
+                    "scientist"
+                ]
+            }
+        ],
+        "CIT-0009": [
+            {
+                "memory_id": "MEM-000009",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0001-12-12T23:38:52",
+                "event_type": "milestone",
+                "location": "home",
+                "description": "Arrived in Project Elysium as a Merchant at home.",
+                "importance": 8,
+                "tags": [
+                    "origin",
+                    "merchant"
+                ]
+            }
+        ],
+        "CIT-0010": [
+            {
+                "memory_id": "MEM-000010",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0001-12-12T23:38:52",
+                "event_type": "milestone",
+                "location": "home",
+                "description": "Arrived in Project Elysium as a Writer at home.",
+                "importance": 8,
+                "tags": [
+                    "origin",
+                    "writer"
+                ]
+            }
+        ]
+    },
+    "long_term": {}
+}

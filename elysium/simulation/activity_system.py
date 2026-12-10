@@ -194,7 +194,8 @@ class ActivitySystem:
         registry,
         elapsed_seconds,
         needs_system,
-        start_simulation_time
+        start_simulation_time,
+        memory_system=None
     ):
         """
         Advance every citizen's activity by elapsed simulation time.
@@ -220,6 +221,8 @@ class ActivitySystem:
             world_time = start_simulation_time
             remaining = remaining_world_hours
             transitions = 0
+            activity_total_hours = citizen.activity_remaining_hours
+            had_active_task = citizen.activity_remaining_hours > 1e-9
 
             while remaining > 1e-9:
 
@@ -252,24 +255,45 @@ class ActivitySystem:
                         check_requirements=True
                     )
 
+                    activity_total_hours = duration
+                    had_active_task = True
                     transitions += 1
 
                 segment_hours = min(
                     remaining,
                     citizen.activity_remaining_hours
                 )
+                active_activity = citizen.current_activity
+                active_location = citizen.location
 
                 # Apply Day 4 needs effects.
                 needs_system.apply_activity(
                     citizen,
-                    citizen.current_activity,
+                    active_activity,
                     segment_hours
                 )
 
-                citizen.activity_remaining_hours -= segment_hours
-                remaining -= segment_hours
+                if citizen.status == "alive":
+                    citizen.activity_remaining_hours -= segment_hours
 
+                remaining -= segment_hours
                 world_time += timedelta(hours=segment_hours)
+
+                if memory_system is not None:
+                    memory_system.record_state_transitions(citizen, world_time)
+                    if (
+                        citizen.status == "alive"
+                        and had_active_task
+                        and citizen.activity_remaining_hours <= 1e-9
+                    ):
+                        memory_system.record_activity_completed(
+                            citizen,
+                            active_activity,
+                            active_location,
+                            activity_total_hours,
+                            world_time,
+                        )
+                        had_active_task = False
 
     def get_activity_report(self, registry):
         """Return current activity and state information for all citizens."""

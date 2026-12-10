@@ -653,6 +653,28 @@ function renderInspector(citizen) {
     `;
     persEl.appendChild(row);
   });
+
+  const memEl = document.getElementById("insp-memories");
+  if (memEl) {
+    memEl.innerHTML = "";
+    const memories = citizen.memories || [];
+    if (memories.length === 0) {
+      memEl.innerHTML = `<div class="muted">No memories recorded yet.</div>`;
+    } else {
+      memories.forEach((m) => {
+        const item = document.createElement("div");
+        item.className = "memory-item";
+        item.innerHTML = `
+          <div class="memory-meta">
+            <span>${m.event_type.toUpperCase()} • imp ${m.importance}/10</span>
+            <span>${m.location}</span>
+          </div>
+          <div class="memory-desc">${m.description}</div>
+        `;
+        memEl.appendChild(item);
+      });
+    }
+  }
 }
 
 function selectCitizen(citizenId, focusCamera = false) {

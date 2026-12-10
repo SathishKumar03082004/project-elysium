@@ -29,11 +29,11 @@ through their experiences.
 
 ## Current Version
 
-0.5.0
+0.6.0
 
 ## Development Status
 
-Day 5 - Citizen State & Activity System
+Day 6 - Citizen Memory Foundation
 
 ## Run Commands (PowerShell)
 
@@ -96,6 +96,9 @@ python -m elysium.main --citizen CIT-0001
 
 # View the activity table for all citizens
 python -m elysium.main --activities
+
+# Inspect a citizen's recent memories
+python -m elysium.main --memories CIT-0001 --memory-limit 15
 ```
 
 ### 6. Manually Assign Activities
@@ -123,6 +126,6 @@ python -m elysium.main --activity CIT-0001 socialize --hours 2 --location plaza
 ### 8. Reset Saved World State
 
 ```powershell
-Remove-Item data\world_clock.json, data\citizens.json, data\needs_state.json -ErrorAction SilentlyContinue
+Remove-Item data\world_clock.json, data\citizens.json, data\needs_state.json, data\memories.json -ErrorAction SilentlyContinue
 python -m elysium.main --once
 ```
