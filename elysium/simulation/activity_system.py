@@ -9,6 +9,7 @@ class ActivitySystem:
         "eat": 0.5,
         "work": 4.0,
         "socialize": 1.0,
+        "walk": 0.5,
     }
 
     ACTIVITY_LOCATIONS = {
@@ -17,6 +18,7 @@ class ActivitySystem:
         "eat": "dining_hall",
         "socialize": "plaza",
         "work": "workplace",
+        "walk": "plaza",
     }
 
     OCCUPATION_WORKPLACES = {
@@ -75,6 +77,9 @@ class ActivitySystem:
         if activity == "socialize":
             return needs.social >= 10
 
+        if activity == "walk":
+            return needs.energy > 10 and needs.health > 15
+
         return True
 
     def start_activity(
@@ -83,7 +88,10 @@ class ActivitySystem:
         activity,
         duration_hours=None,
         location=None,
-        check_requirements=False
+        check_requirements=False,
+        thought=None,
+        goal=None,
+        decision_source="manual"
     ):
         """Start or manually assign an activity and update citizen location."""
 
@@ -127,6 +135,17 @@ class ActivitySystem:
         citizen.current_activity = activity
         citizen.activity_remaining_hours = float(duration)
         citizen.location = resolved_location
+        if thought is not None:
+            citizen.current_thought = thought
+        elif decision_source == "manual":
+            citizen.current_thought = (
+                f"Assigned to {activity} at {resolved_location.replace('_', ' ')}."
+            )
+        if goal is not None:
+            citizen.current_goal = goal
+        elif decision_source == "manual":
+            citizen.current_goal = f"{activity.capitalize()} ({duration:.1f}h)"
+        citizen.decision_source = decision_source
 
     def choose_next_activity(self, citizen, world_time):
         """
@@ -195,7 +214,10 @@ class ActivitySystem:
         elapsed_seconds,
         needs_system,
         start_simulation_time,
-        memory_system=None
+        memory_system=None,
+        decision_engine=None,
+        allow_llm=False,
+        max_llm_calls=3
     ):
         """
         Advance every citizen's activity by elapsed simulation time.
@@ -212,6 +234,7 @@ class ActivitySystem:
             self.max_transitions_per_update,
             int(remaining_world_hours * 10) + 100
         )
+        llm_calls_used = 0
 
         for citizen in registry.get_all():
 
@@ -238,22 +261,51 @@ class ActivitySystem:
                 # Start a new activity when the previous one finishes.
                 if citizen.activity_remaining_hours <= 1e-9:
 
-                    next_activity = self.choose_next_activity(
-                        citizen,
-                        world_time
-                    )
+                    if decision_engine is not None:
+                        can_call_llm = allow_llm and llm_calls_used < max_llm_calls
+                        decision = decision_engine.decide(
+                            citizen=citizen,
+                            world_time=world_time,
+                            activity_system=self,
+                            memory_system=memory_system,
+                            allow_llm=can_call_llm,
+                        )
+                        if decision.source == "llm":
+                            llm_calls_used += 1
 
-                    duration = self.get_activity_duration(
-                        next_activity,
-                        world_time
-                    )
+                        duration = self.get_activity_duration(
+                            decision.activity,
+                            world_time
+                        )
 
-                    self.start_activity(
-                        citizen,
-                        next_activity,
-                        duration,
-                        check_requirements=True
-                    )
+                        self.start_activity(
+                            citizen,
+                            decision.activity,
+                            duration,
+                            location=decision.location,
+                            check_requirements=True,
+                            thought=decision.thought,
+                            goal=decision.goal,
+                            decision_source=decision.source,
+                        )
+                    else:
+                        next_activity = self.choose_next_activity(
+                            citizen,
+                            world_time
+                        )
+
+                        duration = self.get_activity_duration(
+                            next_activity,
+                            world_time
+                        )
+
+                        self.start_activity(
+                            citizen,
+                            next_activity,
+                            duration,
+                            check_requirements=True,
+                            decision_source="heuristic",
+                        )
 
                     activity_total_hours = duration
                     had_active_task = True
@@ -309,6 +361,9 @@ class ActivitySystem:
                 "location": citizen.location,
                 "life_state": citizen.life_state,
                 "status": citizen.status,
+                "goal": citizen.current_goal,
+                "thought": citizen.current_thought,
+                "decision_source": citizen.decision_source,
                 "remaining_hours": citizen.activity_remaining_hours,
             })
 

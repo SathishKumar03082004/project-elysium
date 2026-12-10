@@ -59,7 +59,20 @@ def test_observer_api_state_and_controls(tmp_path):
             assert arin["location"] == "dining_hall"
             assert any("Manually assigned to eat" in m["description"] for m in arin["memories"])
 
-        # 4. Pauses simulation
+        # 4. Triggers autonomous think endpoint
+        think_req = Request(
+            f"{base}/api/think",
+            data=json.dumps({"citizen_id": "CIT-0001"}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(think_req) as resp:
+            thought_state = json.loads(resp.read().decode("utf-8"))
+            arin = next(c for c in thought_state["citizens"] if c["citizen_id"] == "CIT-0001")
+            assert arin["current_thought"]
+            assert arin["current_goal"]
+
+        # 5. Pauses simulation
         pause_req = Request(f"{base}/api/pause", data=b"{}", method="POST")
         with urlopen(pause_req) as resp:
             paused_state = json.loads(resp.read().decode("utf-8"))

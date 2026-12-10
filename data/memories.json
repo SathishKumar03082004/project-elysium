@@ -15,6 +15,19 @@
                     "origin",
                     "researcher"
                 ]
+            },
+            {
+                "memory_id": "MEM-000012",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0001-12-13T00:30:00",
+                "event_type": "activity",
+                "location": "home",
+                "description": "Completed sleep at home (0.6h).",
+                "importance": 4,
+                "tags": [
+                    "sleep",
+                    "home"
+                ]
             }
         ],
         "CIT-0002": [
@@ -29,6 +42,47 @@
                 "tags": [
                     "origin",
                     "engineer"
+                ]
+            },
+            {
+                "memory_id": "MEM-000013",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0001-12-13T00:30:00",
+                "event_type": "activity",
+                "location": "home",
+                "description": "Completed sleep at home (0.6h).",
+                "importance": 4,
+                "tags": [
+                    "sleep",
+                    "home"
+                ]
+            },
+            {
+                "memory_id": "MEM-000021",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0001-12-13T02:16:30",
+                "event_type": "thought",
+                "location": "home",
+                "description": "Decided (heuristic): Taking a quiet moment to unwind at home.",
+                "importance": 5,
+                "tags": [
+                    "autonomous",
+                    "idle",
+                    "heuristic"
+                ]
+            },
+            {
+                "memory_id": "MEM-000022",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0001-12-13T02:17:12",
+                "event_type": "thought",
+                "location": "home",
+                "description": "Decided (heuristic): Taking a quiet moment to unwind at home.",
+                "importance": 5,
+                "tags": [
+                    "autonomous",
+                    "idle",
+                    "heuristic"
                 ]
             }
         ],
@@ -58,6 +112,47 @@
                     "manual",
                     "sleep",
                     "home"
+                ]
+            },
+            {
+                "memory_id": "MEM-000014",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0001-12-13T01:51:56",
+                "event_type": "activity",
+                "location": "home",
+                "description": "Completed sleep at home (2.0h).",
+                "importance": 4,
+                "tags": [
+                    "sleep",
+                    "home"
+                ]
+            },
+            {
+                "memory_id": "MEM-000023",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0001-12-13T02:17:22",
+                "event_type": "thought",
+                "location": "home",
+                "description": "Decided (heuristic): Taking a quiet moment to unwind at home.",
+                "importance": 5,
+                "tags": [
+                    "autonomous",
+                    "idle",
+                    "heuristic"
+                ]
+            },
+            {
+                "memory_id": "MEM-000024",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0001-12-13T02:17:34",
+                "event_type": "thought",
+                "location": "home",
+                "description": "Decided (heuristic): Taking a quiet moment to unwind at home.",
+                "importance": 5,
+                "tags": [
+                    "autonomous",
+                    "idle",
+                    "heuristic"
                 ]
             }
         ],
@@ -89,6 +184,19 @@
                     "origin",
                     "builder"
                 ]
+            },
+            {
+                "memory_id": "MEM-000015",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0001-12-13T01:30:00",
+                "event_type": "activity",
+                "location": "home",
+                "description": "Completed sleep at home (1.6h).",
+                "importance": 4,
+                "tags": [
+                    "sleep",
+                    "home"
+                ]
             }
         ],
         "CIT-0006": [
@@ -103,6 +211,19 @@
                 "tags": [
                     "origin",
                     "doctor"
+                ]
+            },
+            {
+                "memory_id": "MEM-000016",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0001-12-13T01:30:00",
+                "event_type": "activity",
+                "location": "home",
+                "description": "Completed sleep at home (1.6h).",
+                "importance": 4,
+                "tags": [
+                    "sleep",
+                    "home"
                 ]
             }
         ],
@@ -119,6 +240,19 @@
                     "origin",
                     "artist"
                 ]
+            },
+            {
+                "memory_id": "MEM-000017",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0001-12-13T01:30:00",
+                "event_type": "activity",
+                "location": "home",
+                "description": "Completed sleep at home (1.6h).",
+                "importance": 4,
+                "tags": [
+                    "sleep",
+                    "home"
+                ]
             }
         ],
         "CIT-0008": [
@@ -133,6 +267,19 @@
                 "tags": [
                     "origin",
                     "scientist"
+                ]
+            },
+            {
+                "memory_id": "MEM-000018",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0001-12-13T01:30:00",
+                "event_type": "activity",
+                "location": "home",
+                "description": "Completed sleep at home (1.6h).",
+                "importance": 4,
+                "tags": [
+                    "sleep",
+                    "home"
                 ]
             }
         ],
@@ -149,6 +296,19 @@
                     "origin",
                     "merchant"
                 ]
+            },
+            {
+                "memory_id": "MEM-000019",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0001-12-13T01:30:00",
+                "event_type": "activity",
+                "location": "home",
+                "description": "Completed sleep at home (1.6h).",
+                "importance": 4,
+                "tags": [
+                    "sleep",
+                    "home"
+                ]
             }
         ],
         "CIT-0010": [
@@ -163,6 +323,19 @@
                 "tags": [
                     "origin",
                     "writer"
+                ]
+            },
+            {
+                "memory_id": "MEM-000020",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0001-12-13T01:30:00",
+                "event_type": "activity",
+                "location": "home",
+                "description": "Completed sleep at home (1.6h).",
+                "importance": 4,
+                "tags": [
+                    "sleep",
+                    "home"
                 ]
             }
         ]

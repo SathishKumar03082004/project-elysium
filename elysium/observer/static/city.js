@@ -420,6 +420,87 @@ function buildBuildings() {
 }
 
 // ---------------------------------------------------------------------------
+// Road Network Graph for Street-Aware Citizen Walking
+// ---------------------------------------------------------------------------
+const ROAD_NODES = {
+  n_nw: { x: -32, z: -12 },
+  n_w1: { x: -12, z: -12 },
+  n_e1: { x: 12, z: -12 },
+  n_ne: { x: 32, z: -12 },
+  n_sw: { x: -32, z: 12 },
+  n_w2: { x: -12, z: 12 },
+  n_e2: { x: 12, z: 12 },
+  n_se: { x: 32, z: 12 },
+  n_n1: { x: -12, z: -24 },
+  n_n2: { x: 12, z: -24 },
+  n_s1: { x: -12, z: 24 },
+  n_s2: { x: 12, z: 24 },
+  n_plaza_w: { x: -12, z: 0 },
+  n_plaza_e: { x: 12, z: 0 },
+};
+
+const ROAD_EDGES = {
+  n_nw: ["n_w1", "n_sw"],
+  n_w1: ["n_nw", "n_e1", "n_n1", "n_plaza_w"],
+  n_e1: ["n_w1", "n_ne", "n_n2", "n_plaza_e"],
+  n_ne: ["n_e1", "n_se"],
+  n_sw: ["n_nw", "n_w2"],
+  n_w2: ["n_sw", "n_e2", "n_s1", "n_plaza_w"],
+  n_e2: ["n_w2", "n_se", "n_s2", "n_plaza_e"],
+  n_se: ["n_ne", "n_e2"],
+  n_n1: ["n_w1", "n_n2"],
+  n_n2: ["n_e1", "n_n1"],
+  n_s1: ["n_w2", "n_s2"],
+  n_s2: ["n_e2", "n_s1"],
+  n_plaza_w: ["n_w1", "n_w2", "n_plaza_e"],
+  n_plaza_e: ["n_e1", "n_e2", "n_plaza_w"],
+};
+
+function nearestRoadNode(pos) {
+  let best = "n_plaza_w";
+  let bestDist = Infinity;
+  for (const [id, node] of Object.entries(ROAD_NODES)) {
+    const d = Math.hypot(pos.x - node.x, pos.z - node.z);
+    if (d < bestDist) {
+      bestDist = d;
+      best = id;
+    }
+  }
+  return best;
+}
+
+function findStreetPath(startPos, endPos) {
+  const directDist = startPos.distanceTo(endPos);
+  if (directDist < 10) return [endPos.clone()];
+
+  const startNode = nearestRoadNode(startPos);
+  const endNode = nearestRoadNode(endPos);
+
+  const queue = [[startNode]];
+  const visited = new Set([startNode]);
+  let nodePath = [startNode];
+
+  while (queue.length > 0) {
+    const path = queue.shift();
+    const curr = path[path.length - 1];
+    if (curr === endNode) {
+      nodePath = path;
+      break;
+    }
+    for (const nxt of ROAD_EDGES[curr] || []) {
+      if (!visited.has(nxt)) {
+        visited.add(nxt);
+        queue.push([...path, nxt]);
+      }
+    }
+  }
+
+  const waypoints = nodePath.map((id) => new THREE.Vector3(ROAD_NODES[id].x, 0, ROAD_NODES[id].z));
+  waypoints.push(endPos.clone());
+  return waypoints;
+}
+
+// ---------------------------------------------------------------------------
 // 3D Citizen Avatars
 // ---------------------------------------------------------------------------
 function getCitizenTargetPosition(citizen, index) {
@@ -444,24 +525,38 @@ function createCitizenMesh(citizen, index) {
   ring.position.y = 0.12;
   group.add(ring);
 
+  // Articulated body pivot (allows reclining for sleep, leaning for work)
+  const bodyPivot = new THREE.Group();
+  group.add(bodyPivot);
+
   // Legs
   const legMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.7 });
-  const leftLeg = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.85, 0.28), legMat);
+  const leftLeg = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.85, 0.26), legMat);
   leftLeg.position.set(-0.2, 0.425, 0);
-  const rightLeg = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.85, 0.28), legMat);
+  const rightLeg = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.85, 0.26), legMat);
   rightLeg.position.set(0.2, 0.425, 0);
-  group.add(leftLeg, rightLeg);
+  bodyPivot.add(leftLeg, rightLeg);
 
   // Torso
   const torso = new THREE.Mesh(
-    new THREE.BoxGeometry(0.85, 1.05, 0.48),
+    new THREE.BoxGeometry(0.82, 1.05, 0.46),
     new THREE.MeshStandardMaterial({ color, roughness: 0.45 })
   );
   torso.position.y = 1.38;
   torso.castShadow = true;
   torso.userData = { citizenId: citizen.citizen_id };
   clickableMeshes.push(torso);
-  group.add(torso);
+  bodyPivot.add(torso);
+
+  // Arms
+  const armMat = new THREE.MeshStandardMaterial({ color, roughness: 0.55 });
+  const leftArm = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.82, 0.24), armMat);
+  leftArm.position.set(-0.56, 1.38, 0);
+  leftArm.castShadow = true;
+  const rightArm = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.82, 0.24), armMat);
+  rightArm.position.set(0.56, 1.38, 0);
+  rightArm.castShadow = true;
+  bodyPivot.add(leftArm, rightArm);
 
   // Head
   const head = new THREE.Mesh(
@@ -472,7 +567,7 @@ function createCitizenMesh(citizen, index) {
   head.castShadow = true;
   head.userData = { citizenId: citizen.citizen_id };
   clickableMeshes.push(head);
-  group.add(head);
+  bodyPivot.add(head);
 
   const label = makeTextSprite(`${citizen.name} • ${citizen.current_activity}`, "rgba(15, 23, 42, 0.88)", "#f8fafc", 0.85);
   label.sprite.position.set(0, 3.35, 0);
@@ -484,12 +579,17 @@ function createCitizenMesh(citizen, index) {
 
   return {
     group,
+    bodyPivot,
     leftLeg,
     rightLeg,
+    leftArm,
+    rightArm,
     ring,
     ringMat,
     label,
     targetPos: startPos.clone(),
+    waypoints: [],
+    lastLocation: citizen.location,
     citizen,
     index,
   };
@@ -503,9 +603,16 @@ function syncCitizens3D(citizens) {
       citizenEntities.set(citizen.citizen_id, entity);
     }
     entity.citizen = citizen;
-    entity.targetPos = getCitizenTargetPosition(citizen, index);
+    const nextTarget = getCitizenTargetPosition(citizen, index);
+    if (entity.lastLocation !== citizen.location || entity.targetPos.distanceTo(nextTarget) > 0.5) {
+      entity.lastLocation = citizen.location;
+      entity.targetPos = nextTarget;
+      entity.waypoints = findStreetPath(entity.group.position, nextTarget);
+    }
 
-    const badgeText = `${citizen.name} (${citizen.current_activity})`;
+    const badgeText = citizen.current_activity === "sleep"
+      ? `${citizen.name} (sleeping Zzz)`
+      : `${citizen.name} (${citizen.current_activity})`;
     const isSelected = citizen.citizen_id === selectedCitizenId;
     const bg = isSelected ? "rgba(14, 165, 233, 0.9)" : "rgba(15, 23, 42, 0.85)";
     updateTextSprite(entity.label, badgeText, bg);
@@ -628,6 +735,9 @@ function renderInspector(citizen) {
   document.getElementById("insp-location").textContent = citizen.location;
   document.getElementById("insp-activity").textContent = `${citizen.current_activity} (${citizen.activity_remaining_hours.toFixed(1)}h)`;
   document.getElementById("insp-bio").textContent = citizen.biography;
+  document.getElementById("insp-source").textContent = (citizen.decision_source || "heuristic").toUpperCase();
+  document.getElementById("insp-goal").textContent = citizen.current_goal || "Maintain daily balance";
+  document.getElementById("insp-thought").textContent = `"${citizen.current_thought || "Taking in the day in Project Elysium."}"`;
 
   const needsEl = document.getElementById("insp-needs");
   needsEl.innerHTML = "";
@@ -793,7 +903,32 @@ function initUI() {
 
   document.getElementById("btn-follow").addEventListener("click", () => {
     followSelected = !followSelected;
-    document.getElementById("btn-follow").textContent = followSelected ? "Stop Following" : "Follow Citizen in 3D";
+    document.getElementById("btn-follow").textContent = followSelected ? "Stop Following" : "Follow in 3D";
+  });
+
+  document.getElementById("btn-think").addEventListener("click", async () => {
+    if (!selectedCitizenId) return;
+    if (!isLiveConnected) return showToast("Start observer server (`python -m elysium.observer.server`) to trigger AI thinking.");
+    const btn = document.getElementById("btn-think");
+    btn.textContent = "Thinking...";
+    btn.disabled = true;
+    try {
+      worldState = await apiFetch("/api/think", {
+        method: "POST",
+        body: JSON.stringify({ citizen_id: selectedCitizenId }),
+      });
+      syncCitizens3D(worldState.citizens);
+      renderHUD(worldState);
+      const updated = worldState.citizens.find((c) => c.citizen_id === selectedCitizenId);
+      if (updated) {
+        showToast(`${updated.name} (${updated.decision_source}): "${updated.current_thought}"`);
+      }
+    } catch (err) {
+      showToast(err.message);
+    } finally {
+      btn.textContent = "Think Now";
+      btn.disabled = false;
+    }
   });
 
   document.getElementById("assign-form").addEventListener("submit", async (e) => {
@@ -864,23 +999,75 @@ function animate() {
 
   citizenEntities.forEach((entity) => {
     const pos = entity.group.position;
-    const dist = pos.distanceTo(entity.targetPos);
-    if (dist > 0.15) {
-      const step = Math.min(dist, dt * 8.5);
-      const dir = entity.targetPos.clone().sub(pos).normalize();
+    const activeWaypoint = entity.waypoints.length > 0 ? entity.waypoints[0] : entity.targetPos;
+    const dist = pos.distanceTo(activeWaypoint);
+
+    // Reset posture transforms before applying state animation
+    entity.bodyPivot.rotation.x = 0;
+    entity.bodyPivot.position.y = 0;
+    entity.leftArm.rotation.x = 0;
+    entity.rightArm.rotation.x = 0;
+
+    if (dist > 0.25) {
+      const step = Math.min(dist, dt * 10.5);
+      const dir = activeWaypoint.clone().sub(pos).normalize();
       pos.addScaledVector(dir, step);
       entity.group.rotation.y = Math.atan2(dir.x, dir.z);
 
-      // Walking swing
-      const swing = Math.sin(elapsed * 10 + entity.index) * 0.5;
+      // Full street-walking stride (legs + opposite arms)
+      const swing = Math.sin(elapsed * 11 + entity.index) * 0.55;
       entity.leftLeg.rotation.x = swing;
       entity.rightLeg.rotation.x = -swing;
+      entity.leftArm.rotation.x = -swing * 0.85;
+      entity.rightArm.rotation.x = swing * 0.85;
+      entity.bodyPivot.position.y = Math.abs(Math.sin(elapsed * 11 + entity.index)) * 0.08;
+    } else if (entity.waypoints.length > 0) {
+      entity.waypoints.shift();
     } else {
       entity.leftLeg.rotation.x = 0;
       entity.rightLeg.rotation.x = 0;
-      // Subtle activity bob
-      if (entity.citizen.status === "alive") {
-        entity.group.position.y = Math.abs(Math.sin(elapsed * 2.5 + entity.index)) * 0.08;
+      const act = entity.citizen.current_activity;
+
+      if (entity.citizen.status !== "alive") {
+        entity.bodyPivot.rotation.x = -Math.PI / 2;
+        entity.bodyPivot.position.y = 0.35;
+      } else if (act === "sleep") {
+        entity.bodyPivot.rotation.x = -Math.PI / 2;
+        entity.bodyPivot.position.y = 0.42 + Math.sin(elapsed * 1.5 + entity.index) * 0.03;
+      } else if (act === "work") {
+        entity.bodyPivot.rotation.x = 0.12;
+        entity.leftArm.rotation.x = -0.6 + Math.sin(elapsed * 7 + entity.index) * 0.35;
+        entity.rightArm.rotation.x = -0.6 - Math.sin(elapsed * 7 + entity.index) * 0.35;
+      } else if (act === "eat") {
+        entity.rightArm.rotation.x = -0.9 + Math.sin(elapsed * 5 + entity.index) * 0.35;
+        entity.leftArm.rotation.x = -0.3;
+      } else if (act === "socialize") {
+        entity.leftArm.rotation.x = -0.4 + Math.sin(elapsed * 4.5 + entity.index) * 0.3;
+        entity.rightArm.rotation.x = -0.4 + Math.cos(elapsed * 4.5 + entity.index) * 0.3;
+        entity.group.rotation.y += dt * 0.6;
+      } else if (act === "walk") {
+        // Patrol stroll around current destination
+        const b = BUILDING_MAP[entity.citizen.location] || BUILDING_MAP["plaza"];
+        const patrolAngle = elapsed * 0.65 + entity.index;
+        const r = b.type === "plaza" ? 4.2 : Math.max(b.w, b.d) * 0.5 + 2.6;
+        const patrolTarget = new THREE.Vector3(
+          b.x + Math.cos(patrolAngle) * r,
+          0,
+          b.z + Math.sin(patrolAngle) * r
+        );
+        const pDir = patrolTarget.clone().sub(pos);
+        if (pDir.length() > 0.1) {
+          pDir.normalize();
+          pos.addScaledVector(pDir, dt * 3.5);
+          entity.group.rotation.y = Math.atan2(pDir.x, pDir.z);
+          const swing = Math.sin(elapsed * 8 + entity.index) * 0.45;
+          entity.leftLeg.rotation.x = swing;
+          entity.rightLeg.rotation.x = -swing;
+          entity.leftArm.rotation.x = -swing * 0.7;
+          entity.rightArm.rotation.x = swing * 0.7;
+        }
+      } else {
+        entity.bodyPivot.position.y = Math.abs(Math.sin(elapsed * 2.2 + entity.index)) * 0.06;
       }
     }
   });

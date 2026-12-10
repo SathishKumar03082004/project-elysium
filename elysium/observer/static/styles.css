@@ -380,6 +380,47 @@ body {
   margin-top: 8px;
 }
 
+.follow-row.dual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.thought-box {
+  background: rgba(14, 165, 233, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 9px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+}
+
+.thought-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.thought-head .label {
+  font-size: 0.64rem;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+}
+
+.thought-goal {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #f8fafc;
+  margin-bottom: 3px;
+}
+
+.thought-text {
+  font-size: 0.74rem;
+  font-style: italic;
+  color: #cbd5e1;
+  line-height: 1.35;
+}
+
 .memories-list {
   display: flex;
   flex-direction: column;

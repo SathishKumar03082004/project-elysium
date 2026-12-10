@@ -29,11 +29,11 @@ through their experiences.
 
 ## Current Version
 
-0.6.0
+0.7.0
 
 ## Development Status
 
-Day 6 - Citizen Memory Foundation
+Day 7 - Autonomous Citizen Intelligence & 3D Street Animations
 
 ## Run Commands (PowerShell)
 
@@ -99,11 +99,14 @@ python -m elysium.main --activities
 
 # Inspect a citizen's recent memories
 python -m elysium.main --memories CIT-0001 --memory-limit 15
+
+# Trigger autonomous AI decision-making for a citizen (uses OpenAI if .env key is set)
+python -m elysium.main --think CIT-0001
 ```
 
 ### 6. Manually Assign Activities
 
-Valid activities: `idle`, `sleep`, `eat`, `work`, `socialize`.
+Valid activities: `idle`, `sleep`, `eat`, `work`, `socialize`, `walk`.
 
 ```powershell
 # Assign an activity with default duration (1.0 simulation hour) and auto-resolved location

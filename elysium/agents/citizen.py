@@ -61,6 +61,9 @@ class Citizen:
     current_activity: str = "idle"
     activity_remaining_hours: float = 0.0
     location: str = "home"
+    current_thought: str = "Taking in the day in Project Elysium."
+    current_goal: str = "Maintain daily balance"
+    decision_source: str = "heuristic"
 
     def __post_init__(self):
 
@@ -121,7 +124,10 @@ class Citizen:
             "created_at_world_time": self.created_at_world_time,
             "current_activity": self.current_activity,
             "activity_remaining_hours": self.activity_remaining_hours,
-            "location": self.location
+            "location": self.location,
+            "current_thought": self.current_thought,
+            "current_goal": self.current_goal,
+            "decision_source": self.decision_source
         }
 
     @classmethod
@@ -151,5 +157,11 @@ class Citizen:
 
             current_activity=data.get("current_activity", "idle"),
             activity_remaining_hours=data.get("activity_remaining_hours", 0.0),
-            location=data.get("location", "home")
+            location=data.get("location", "home"),
+            current_thought=data.get(
+                "current_thought",
+                "Taking in the day in Project Elysium."
+            ),
+            current_goal=data.get("current_goal", "Maintain daily balance"),
+            decision_source=data.get("decision_source", "heuristic")
         )

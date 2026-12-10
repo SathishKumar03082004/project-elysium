@@ -17,18 +17,21 @@
                 "empathy": 65
             },
             "needs": {
-                "energy": 100.0,
-                "hunger": 52.03622462499942,
-                "happiness": 1.9734731905554295,
+                "energy": 98.19913531416717,
+                "hunger": 56.270588043887734,
+                "happiness": 2.0999999999999828,
                 "health": 100.0,
-                "social": 37.55033453472224,
+                "social": 39.667516244166364,
                 "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "sleep",
-            "activity_remaining_hours": 0.632634047222767,
-            "location": "home"
+            "current_activity": "idle",
+            "activity_remaining_hours": 0.199135314167212,
+            "location": "home",
+            "current_thought": "Taking a quiet moment to unwind at home.",
+            "current_goal": "Relax at home",
+            "decision_source": "heuristic"
         },
         {
             "citizen_id": "CIT-0002",
@@ -45,18 +48,21 @@
                 "empathy": 55
             },
             "needs": {
-                "energy": 100.0,
-                "hunger": 51.036224625000344,
-                "happiness": 1.9734731905556113,
+                "energy": 98.19913531416626,
+                "hunger": 55.27058804388957,
+                "happiness": 2.0999999999999828,
                 "health": 100.0,
-                "social": 35.550334534722694,
+                "social": 37.667516244167274,
                 "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "sleep",
-            "activity_remaining_hours": 0.6326340472218575,
-            "location": "home"
+            "current_activity": "idle",
+            "activity_remaining_hours": 0.9857033333333333,
+            "location": "home",
+            "current_thought": "Taking a quiet moment to unwind at home.",
+            "current_goal": "Relax at home",
+            "decision_source": "heuristic"
         },
         {
             "citizen_id": "CIT-0003",
@@ -73,18 +79,21 @@
                 "empathy": 80
             },
             "needs": {
-                "energy": 100.0,
-                "hunger": 51.036224625000344,
-                "happiness": 1.9734731905556113,
+                "energy": 99.56461321138885,
+                "hunger": 53.905110146666985,
+                "happiness": 2.3730955794445,
                 "health": 100.0,
-                "social": 35.55033453472271,
+                "social": 36.98477729555599,
                 "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "sleep",
-            "activity_remaining_hours": 1.9981119444444442,
-            "location": "home"
+            "current_activity": "idle",
+            "activity_remaining_hours": 0.9916711111111111,
+            "location": "home",
+            "current_thought": "Taking a quiet moment to unwind at home.",
+            "current_goal": "Relax at home",
+            "decision_source": "heuristic"
         },
         {
             "citizen_id": "CIT-0004",
@@ -101,18 +110,21 @@
                 "empathy": 95
             },
             "needs": {
-                "energy": 98.75839417499985,
-                "hunger": 52.27783044999899,
+                "energy": 96.32489544194424,
+                "hunger": 57.14482791611007,
                 "happiness": 1.7251520255554298,
                 "health": 100.0,
-                "social": 36.171137447222144,
+                "social": 38.60463618027765,
                 "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "idle",
-            "activity_remaining_hours": 0.7583941749999998,
-            "location": "home"
+            "activity_remaining_hours": 0.3248954419444441,
+            "location": "home",
+            "current_thought": "Taking a quiet moment to unwind at home.",
+            "current_goal": "Relax at home",
+            "decision_source": "heuristic"
         },
         {
             "citizen_id": "CIT-0005",
@@ -129,18 +141,21 @@
                 "empathy": 60
             },
             "needs": {
-                "energy": 100.0,
-                "hunger": 43.03622462499989,
-                "happiness": 1.7734731905556111,
+                "energy": 99.19913531416623,
+                "hunger": 46.27058804388914,
+                "happiness": 2.099999999999977,
                 "health": 100.0,
-                "social": 32.050334534722374,
+                "social": 33.66751624416697,
                 "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "sleep",
-            "activity_remaining_hours": 1.6326340472218286,
-            "location": "home"
+            "current_activity": "idle",
+            "activity_remaining_hours": 0.19913531416627364,
+            "location": "home",
+            "current_thought": "Taking a quiet moment to unwind at home.",
+            "current_goal": "Relax at home",
+            "decision_source": "heuristic"
         },
         {
             "citizen_id": "CIT-0006",
@@ -157,18 +172,21 @@
                 "empathy": 95
             },
             "needs": {
-                "energy": 100.0,
-                "hunger": 43.036224624999875,
-                "happiness": 1.7734731905556111,
+                "energy": 99.19913531416623,
+                "hunger": 46.27058804388913,
+                "happiness": 2.099999999999977,
                 "health": 100.0,
-                "social": 32.05033453472236,
+                "social": 33.667516244166954,
                 "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "sleep",
-            "activity_remaining_hours": 1.6326340472218286,
-            "location": "home"
+            "current_activity": "idle",
+            "activity_remaining_hours": 0.19913531416627364,
+            "location": "home",
+            "current_thought": "Taking a quiet moment to unwind at home.",
+            "current_goal": "Relax at home",
+            "decision_source": "heuristic"
         },
         {
             "citizen_id": "CIT-0007",
@@ -185,18 +203,21 @@
                 "empathy": 80
             },
             "needs": {
-                "energy": 100.0,
-                "hunger": 43.03622462499989,
-                "happiness": 1.7734731905556111,
+                "energy": 99.19913531416623,
+                "hunger": 46.27058804388914,
+                "happiness": 2.099999999999977,
                 "health": 100.0,
-                "social": 32.050334534722374,
+                "social": 33.66751624416697,
                 "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "sleep",
-            "activity_remaining_hours": 1.6326340472218286,
-            "location": "home"
+            "current_activity": "idle",
+            "activity_remaining_hours": 0.19913531416627364,
+            "location": "home",
+            "current_thought": "Taking a quiet moment to unwind at home.",
+            "current_goal": "Relax at home",
+            "decision_source": "heuristic"
         },
         {
             "citizen_id": "CIT-0008",
@@ -213,18 +234,21 @@
                 "empathy": 70
             },
             "needs": {
-                "energy": 100.0,
-                "hunger": 43.036224624999875,
-                "happiness": 1.7734731905556111,
+                "energy": 99.19913531416623,
+                "hunger": 46.27058804388913,
+                "happiness": 2.099999999999977,
                 "health": 100.0,
-                "social": 32.05033453472236,
+                "social": 33.667516244166954,
                 "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "sleep",
-            "activity_remaining_hours": 1.6326340472218286,
-            "location": "home"
+            "current_activity": "idle",
+            "activity_remaining_hours": 0.19913531416627364,
+            "location": "home",
+            "current_thought": "Taking a quiet moment to unwind at home.",
+            "current_goal": "Relax at home",
+            "decision_source": "heuristic"
         },
         {
             "citizen_id": "CIT-0009",
@@ -241,18 +265,21 @@
                 "empathy": 75
             },
             "needs": {
-                "energy": 100.0,
-                "hunger": 43.03622462499875,
-                "happiness": 1.7734731905554293,
+                "energy": 99.19913531416714,
+                "hunger": 46.270588043887095,
+                "happiness": 2.099999999999977,
                 "health": 100.0,
-                "social": 32.0503345347223,
+                "social": 33.66751624416644,
                 "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "sleep",
-            "activity_remaining_hours": 1.632634047222738,
-            "location": "home"
+            "current_activity": "idle",
+            "activity_remaining_hours": 0.19913531416718314,
+            "location": "home",
+            "current_thought": "Taking a quiet moment to unwind at home.",
+            "current_goal": "Relax at home",
+            "decision_source": "heuristic"
         },
         {
             "citizen_id": "CIT-0010",
@@ -269,18 +296,21 @@
                 "empathy": 85
             },
             "needs": {
-                "energy": 100.0,
-                "hunger": 43.03622462499966,
-                "happiness": 1.7734731905556111,
+                "energy": 99.19913531416623,
+                "hunger": 46.270588043888914,
+                "happiness": 2.099999999999977,
                 "health": 100.0,
-                "social": 32.05033453472277,
+                "social": 33.667516244167366,
                 "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "sleep",
-            "activity_remaining_hours": 1.6326340472218286,
-            "location": "home"
+            "current_activity": "idle",
+            "activity_remaining_hours": 0.19913531416627364,
+            "location": "home",
+            "current_thought": "Taking a quiet moment to unwind at home.",
+            "current_goal": "Relax at home",
+            "decision_source": "heuristic"
         }
     ]
 }

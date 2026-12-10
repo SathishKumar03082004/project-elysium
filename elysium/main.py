@@ -6,7 +6,7 @@ from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
 
-from config.settings import ROOT_DIR, load_yaml
+from config.settings import ROOT_DIR, load_yaml, settings
 
 from elysium.core.world_clock import WorldClock
 from elysium.agents.citizen_factory import CitizenFactory
@@ -15,6 +15,7 @@ from elysium.agents.citizen_registry import CitizenRegistry
 from elysium.simulation.needs_system import NeedsSystem
 from elysium.simulation.activity_system import ActivitySystem
 from elysium.memory.memory_system import MemorySystem
+from elysium.intelligence import DecisionEngine, LLMClient
 
 
 console = Console()
@@ -158,6 +159,12 @@ def display_citizen(citizen, memory_system=None, memory_limit=5):
 
 [cyan]Remaining Activity Hours:[/cyan]
 {citizen.activity_remaining_hours:.2f}
+
+[cyan]Current Goal ({citizen.decision_source}):[/cyan]
+{citizen.current_goal}
+
+[cyan]Thought:[/cyan]
+"{citizen.current_thought}"
             """,
             title="Citizen Information"
         )
@@ -241,7 +248,9 @@ def advance_world(
     registry,
     needs_system,
     activity_system,
-    memory_system=None
+    memory_system=None,
+    decision_engine=None,
+    allow_llm=False
 ):
     """
     Advance the world clock and update all citizen activities.
@@ -270,7 +279,9 @@ def advance_world(
             elapsed_seconds,
             needs_system,
             previous_time,
-            memory_system=memory_system
+            memory_system=memory_system,
+            decision_engine=decision_engine,
+            allow_llm=allow_llm
         )
 
     needs_system.last_update_simulation_time = (
@@ -287,7 +298,9 @@ def save_world(
     registry,
     needs_system,
     activity_system,
-    memory_system=None
+    memory_system=None,
+    decision_engine=None,
+    allow_llm=False
 ):
     """Update and persist all world systems."""
 
@@ -296,7 +309,9 @@ def save_world(
         registry,
         needs_system,
         activity_system,
-        memory_system=memory_system
+        memory_system=memory_system,
+        decision_engine=decision_engine,
+        allow_llm=allow_llm
     )
 
     registry.save(CITIZEN_PATH)
@@ -325,9 +340,14 @@ def initialize_elysium():
     config = load_yaml("simulation.yaml")
     defaults = load_yaml("citizen_defaults.yaml")
     memory_cfg = defaults.get("citizen_defaults", {}).get("memory", {})
+    autonomy_cfg = defaults.get("citizen_defaults", {}).get("autonomy", {})
     memory_enabled = (
         config.get("citizens", {}).get("memory_enabled", True)
         and memory_cfg.get("enabled", True)
+    )
+    autonomous_enabled = (
+        config.get("citizens", {}).get("autonomous", True)
+        and autonomy_cfg.get("enabled", True)
     )
 
     clock = WorldClock.from_config(
@@ -348,6 +368,15 @@ def initialize_elysium():
         short_term_limit=int(memory_cfg.get("short_term_limit", 20)),
         reflection_enabled=bool(memory_cfg.get("reflection_enabled", False)),
     )
+    llm_client = LLMClient(
+        api_key=settings.OPENAI_API_KEY,
+        model=settings.OPENAI_MODEL,
+    )
+    decision_engine = DecisionEngine(
+        llm_client=llm_client,
+        autonomous=autonomous_enabled,
+        use_llm=settings.LLM_ENABLED,
+    )
 
     for citizen in registry.get_all():
         memory_system.ensure_arrival_memory(citizen, clock.simulation_time)
@@ -358,7 +387,7 @@ def initialize_elysium():
         clock.simulation_time
     )
 
-    # Catch up activities during offline simulation time.
+    # Catch up activities during offline simulation time (deterministic for speed).
     previous_time = needs_system.last_update_simulation_time
 
     if previous_time is not None:
@@ -372,7 +401,9 @@ def initialize_elysium():
                 elapsed_seconds,
                 needs_system,
                 previous_time,
-                memory_system=memory_system
+                memory_system=memory_system,
+                decision_engine=decision_engine,
+                allow_llm=False
             )
 
     needs_system.last_update_simulation_time = (
@@ -383,7 +414,7 @@ def initialize_elysium():
         Panel(
             "[bold green]PROJECT ELYSIUM[/bold green]\n"
             "Autonomous AI Civilization\n"
-            "Day 6 - Citizen Memory Foundation",
+            "Day 7 - Autonomous Citizen Intelligence",
             title="Initialization"
         )
     )
@@ -397,7 +428,8 @@ def initialize_elysium():
         registry,
         needs_system,
         activity_system,
-        memory_system
+        memory_system,
+        decision_engine
     )
 
 
@@ -492,6 +524,12 @@ def run_simulation():
         help="Number of recent memories to display (default: 10)"
     )
 
+    parser.add_argument(
+        "--think",
+        type=str,
+        help="Have a citizen autonomously decide their next action (uses OpenAI if configured)"
+    )
+
     args = parser.parse_args()
 
     if args.pause and args.resume:
@@ -508,14 +546,15 @@ def run_simulation():
     if args.memory_limit <= 0:
         parser.error("--memory-limit must be greater than zero.")
 
-    # Initialize all six components.
+    # Initialize all seven components.
     (
         config,
         clock,
         registry,
         needs_system,
         activity_system,
-        memory_system
+        memory_system,
+        decision_engine
     ) = initialize_elysium()
 
     # -----------------------------------------------------
@@ -530,7 +569,8 @@ def run_simulation():
             registry,
             needs_system,
             activity_system,
-            memory_system
+            memory_system,
+            decision_engine
         )
 
         console.print(
@@ -550,7 +590,8 @@ def run_simulation():
             registry,
             needs_system,
             activity_system,
-            memory_system
+            memory_system,
+            decision_engine
         )
 
         console.print(
@@ -569,13 +610,66 @@ def run_simulation():
             registry,
             needs_system,
             activity_system,
-            memory_system
+            memory_system,
+            decision_engine
         )
 
         console.print(
             f"[green]Simulation speed set to "
             f"{args.speed}x.[/green]"
         )
+
+    # -----------------------------------------------------
+    # AUTONOMOUS THINK TRIGGER
+    # -----------------------------------------------------
+
+    if args.think:
+        citizen = registry.get(args.think)
+
+        if citizen is None:
+            console.print(
+                f"[red]Citizen {args.think} not found.[/red]"
+            )
+            return
+
+        decision = decision_engine.decide(
+            citizen=citizen,
+            world_time=clock.simulation_time,
+            activity_system=activity_system,
+            memory_system=memory_system,
+            allow_llm=True
+        )
+        duration = activity_system.get_activity_duration(
+            decision.activity,
+            clock.simulation_time
+        )
+        activity_system.start_activity(
+            citizen,
+            decision.activity,
+            duration,
+            location=decision.location,
+            thought=decision.thought,
+            goal=decision.goal,
+            decision_source=decision.source
+        )
+        memory_system.record_event(
+            citizen=citizen,
+            event_type="thought",
+            description=f"Decided ({decision.source}): {decision.thought}",
+            world_time=clock.simulation_time,
+            importance=5,
+            tags=["autonomous", decision.activity, decision.source]
+        )
+        save_world(
+            clock,
+            registry,
+            needs_system,
+            activity_system,
+            memory_system,
+            decision_engine
+        )
+        display_citizen(citizen, memory_system, args.memory_limit)
+        return
 
     # -----------------------------------------------------
     # MANUAL ACTIVITY
@@ -617,7 +711,8 @@ def run_simulation():
                 registry,
                 needs_system,
                 activity_system,
-                memory_system
+                memory_system,
+                decision_engine
             )
 
             console.print(
@@ -693,7 +788,8 @@ def run_simulation():
             registry,
             needs_system,
             activity_system,
-            memory_system
+            memory_system,
+            decision_engine
         )
         return
 
@@ -730,7 +826,9 @@ def run_simulation():
                 registry,
                 needs_system,
                 activity_system,
-                memory_system
+                memory_system,
+                decision_engine,
+                allow_llm=True
             )
 
             # Periodic autosave.
@@ -745,7 +843,8 @@ def run_simulation():
                     registry,
                     needs_system,
                     activity_system,
-                    memory_system
+                    memory_system,
+                    decision_engine
                 )
 
                 last_autosave = time.monotonic()
@@ -763,7 +862,8 @@ def run_simulation():
             registry,
             needs_system,
             activity_system,
-            memory_system
+            memory_system,
+            decision_engine
         )
 
         console.print(

@@ -11,10 +11,11 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
-from config.settings import ROOT_DIR, load_yaml
+from config.settings import ROOT_DIR, load_yaml, settings
 from elysium.agents.citizen_factory import CitizenFactory
 from elysium.agents.citizen_registry import CitizenRegistry
 from elysium.core.world_clock import WorldClock
+from elysium.intelligence import DecisionEngine, LLMClient
 from elysium.memory.memory_system import MemorySystem
 from elysium.simulation.activity_system import ActivitySystem
 from elysium.simulation.needs_system import NeedsSystem
@@ -36,19 +37,26 @@ class ElysiumSimulationService:
         citizen_path: Path = CITIZEN_PATH,
         needs_state_path: Path = NEEDS_STATE_PATH,
         memory_path: Path = MEMORY_PATH,
+        enable_llm: bool = False,
     ):
         self.lock = threading.RLock()
         self.world_clock_path = world_clock_path
         self.citizen_path = citizen_path
         self.needs_state_path = needs_state_path
         self.memory_path = memory_path
+        self.enable_llm = enable_llm
 
         self.config = load_yaml("simulation.yaml")
         defaults = load_yaml("citizen_defaults.yaml")
         memory_cfg = defaults.get("citizen_defaults", {}).get("memory", {})
+        autonomy_cfg = defaults.get("citizen_defaults", {}).get("autonomy", {})
         memory_enabled = (
             self.config.get("citizens", {}).get("memory_enabled", True)
             and memory_cfg.get("enabled", True)
+        )
+        autonomous_enabled = (
+            self.config.get("citizens", {}).get("autonomous", True)
+            and autonomy_cfg.get("enabled", True)
         )
 
         self.clock = WorldClock.from_config(self.config, self.world_clock_path)
@@ -61,6 +69,15 @@ class ElysiumSimulationService:
             short_term_limit=int(memory_cfg.get("short_term_limit", 20)),
             reflection_enabled=bool(memory_cfg.get("reflection_enabled", False)),
         )
+        self.llm_client = LLMClient(
+            api_key=settings.OPENAI_API_KEY,
+            model=settings.OPENAI_MODEL,
+        )
+        self.decision_engine = DecisionEngine(
+            llm_client=self.llm_client,
+            autonomous=autonomous_enabled,
+            use_llm=enable_llm and settings.LLM_ENABLED,
+        )
 
         for citizen in self.registry.get_all():
             self.memory_system.ensure_arrival_memory(citizen, self.clock.simulation_time)
@@ -71,6 +88,8 @@ class ElysiumSimulationService:
         )
         self._catch_up_offline_time()
         self._last_autosave = time.monotonic()
+        self._stop_event = threading.Event()
+        self._bg_thread: threading.Thread | None = None
 
     def _load_or_init_citizens(self) -> CitizenRegistry:
         max_pop = self.config["population"]["maximum_population"]
@@ -109,11 +128,31 @@ class ElysiumSimulationService:
                     self.needs_system,
                     previous_time,
                     memory_system=self.memory_system,
+                    decision_engine=self.decision_engine,
+                    allow_llm=False,
                 )
         self.needs_system.last_update_simulation_time = self.clock.simulation_time
 
-    def tick(self) -> None:
-        """Advance simulation clock and citizen activities under lock."""
+    def start_background_loop(self) -> None:
+        """Run autonomous ticks in a background thread so /api/state stays non-blocking."""
+        if self._bg_thread is not None and self._bg_thread.is_alive():
+            return
+
+        def _loop() -> None:
+            while not self._stop_event.wait(1.0):
+                try:
+                    self.tick(allow_llm=self.enable_llm)
+                except Exception:
+                    continue
+
+        self._bg_thread = threading.Thread(target=_loop, daemon=True)
+        self._bg_thread.start()
+
+    def stop_background_loop(self) -> None:
+        self._stop_event.set()
+
+    def tick(self, allow_llm: bool = False) -> None:
+        """Advance simulation clock and citizen activities."""
         with self.lock:
             previous_time = self.needs_system.last_update_simulation_time
             self.clock.tick()
@@ -132,6 +171,9 @@ class ElysiumSimulationService:
                     self.needs_system,
                     previous_time,
                     memory_system=self.memory_system,
+                    decision_engine=self.decision_engine,
+                    allow_llm=allow_llm,
+                    max_llm_calls=1,
                 )
             self.needs_system.last_update_simulation_time = (
                 self.clock.simulation_time
@@ -239,9 +281,52 @@ class ElysiumSimulationService:
                 self.needs_system,
                 previous_time,
                 memory_system=self.memory_system,
+                decision_engine=self.decision_engine,
+                allow_llm=False,
             )
             self.needs_system.last_update_simulation_time = (
                 self.clock.simulation_time
+            )
+            self.save()
+            return self.get_state()
+
+    def think_citizen(self, citizen_id: str) -> dict[str, Any]:
+        """Trigger immediate autonomous decision-making for a citizen."""
+        with self.lock:
+            self.tick(allow_llm=False)
+            citizen = self.registry.get(citizen_id)
+            if citizen is None:
+                raise KeyError(f"Citizen {citizen_id} not found.")
+            if citizen.status != "alive":
+                raise ValueError("Non-living citizens cannot make decisions.")
+
+            decision = self.decision_engine.decide(
+                citizen=citizen,
+                world_time=self.clock.simulation_time,
+                activity_system=self.activity_system,
+                memory_system=self.memory_system,
+                allow_llm=self.enable_llm,
+            )
+            duration = self.activity_system.get_activity_duration(
+                decision.activity,
+                self.clock.simulation_time,
+            )
+            self.activity_system.start_activity(
+                citizen,
+                decision.activity,
+                duration_hours=duration,
+                location=decision.location,
+                thought=decision.thought,
+                goal=decision.goal,
+                decision_source=decision.source,
+            )
+            self.memory_system.record_event(
+                citizen=citizen,
+                event_type="thought",
+                description=f"Decided ({decision.source}): {decision.thought}",
+                world_time=self.clock.simulation_time,
+                importance=5,
+                tags=["autonomous", decision.activity, decision.source],
             )
             self.save()
             return self.get_state()
@@ -342,6 +427,9 @@ def make_handler(service: ElysiumSimulationService):
                             location=location,
                         )
                     )
+                elif parsed.path == "/api/think":
+                    citizen_id = str(body["citizen_id"])
+                    self._send_json(service.think_citizen(citizen_id))
                 elif parsed.path == "/api/save":
                     service.save()
                     self._send_json({"ok": True})
@@ -365,14 +453,17 @@ def make_handler(service: ElysiumSimulationService):
 
 
 def run_server(host: str = "127.0.0.1", port: int = 8000) -> None:
-    service = ElysiumSimulationService()
+    service = ElysiumSimulationService(enable_llm=True)
+    service.start_background_loop()
     server = ThreadingHTTPServer((host, port), make_handler(service))
-    print(f"[OBSERVER] Project Elysium 3D City running at http://{host}:{port}")
+    llm_mode = "OpenAI LLM + Heuristic" if service.llm_client.is_configured else "Heuristic"
+    print(f"[OBSERVER] Project Elysium 3D City running at http://{host}:{port} ({llm_mode})")
     print("[OBSERVER] Press Ctrl+C to save and stop.")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
         print("\n[OBSERVER] Saving world state and shutting down...")
+        service.stop_background_loop()
         service.save()
         server.server_close()
 

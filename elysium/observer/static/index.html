@@ -90,6 +90,15 @@
 
       <p id="insp-bio" class="bio"></p>
 
+      <div class="thought-box">
+        <div class="thought-head">
+          <span class="label">CURRENT GOAL &amp; THOUGHT</span>
+          <span id="insp-source" class="pill">heuristic</span>
+        </div>
+        <div id="insp-goal" class="thought-goal">Maintain daily balance</div>
+        <div id="insp-thought" class="thought-text">"Taking in the day in Project Elysium."</div>
+      </div>
+
       <div class="section-title">Needs</div>
       <div id="insp-needs" class="bars"></div>
 
@@ -103,6 +112,7 @@
       <form id="assign-form" class="assign-form">
         <select id="assign-activity" class="select">
           <option value="work">Work</option>
+          <option value="walk">Walk</option>
           <option value="eat">Eat</option>
           <option value="sleep">Sleep</option>
           <option value="socialize">Socialize</option>
@@ -111,8 +121,9 @@
         <input id="assign-hours" type="number" min="0.5" max="24" step="0.5" value="2" class="input" title="Hours" />
         <button type="submit" class="btn btn-primary">Assign</button>
       </form>
-      <div class="follow-row">
-        <button id="btn-follow" class="btn btn-full">Follow Citizen in 3D</button>
+      <div class="follow-row dual">
+        <button id="btn-think" class="btn btn-primary">Think Now</button>
+        <button id="btn-follow" class="btn">Follow in 3D</button>
       </div>
     </div>
   </aside>

@@ -47,6 +47,13 @@ class NeedsSystem:
             "social": -50.0,
             "comfort": 1.0,
         },
+        "walk": {
+            "energy": -3.0,
+            "hunger": 2.5,
+            "happiness": 1.5,
+            "social": -1.0,
+            "comfort": 0.5,
+        },
     }
 
     def __init__(self):

@@ -17,6 +17,8 @@ class Settings(BaseSettings):
     DATABASE_URL: str = "sqlite:///./data/elysium.db"
 
     OPENAI_API_KEY: str = ""
+    OPENAI_MODEL: str = "gpt-4o-mini"
+    LLM_ENABLED: bool = True
 
     model_config = SettingsConfigDict(
         env_file=ROOT_DIR / ".env",
