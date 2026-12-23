@@ -221,6 +221,21 @@ class DecisionEngine:
                 if learned_model is not None
                 else None
             ),
+            "ppo_policy_probs": (
+                {
+                    k: round(v, 3)
+                    for k, v in learned_model.action_probs(
+                        extract_state_features(
+                            citizen,
+                            world_time,
+                            crowd_density=max(0, len(nearby_citizens)) / 4.0,
+                        ),
+                        valid_actions=allowed_activities,
+                    ).items()
+                }
+                if learned_model is not None and learned_model.ppo is not None and learned_model.ppo.updates > 0
+                else None
+            ),
             "nearby_citizens": nearby_citizens,
             "city_hotspots": city_hotspots,
             "recent_memories": recent_memories,
@@ -468,15 +483,27 @@ class DecisionEngine:
                     candidates[idx] = (score + 12.0, cand)
                     break
 
-        # Blend trained contextual Q-learning preferences into candidate scores
-        if learned_model is not None and learned_model.episodes > 0:
+        # Blend trained PPO actor policy probabilities (or legacy Q-values) into candidate scores
+        if learned_model is not None and (
+            (learned_model.ppo is not None and learned_model.ppo.updates > 0)
+            or learned_model.episodes > 0
+        ):
             crowd_here = max(0, len(citizens_by_loc.get(citizen.location, [])) - 1) / 4.0
             features = extract_state_features(citizen, world_time, crowd_density=crowd_here)
-            q_scores = learned_model.predict_scores(features)
-            q_weight = min(18.0, learned_model.episodes * 0.45)
-            for idx, (score, cand) in enumerate(candidates):
-                q_val = max(-2.0, min(2.0, q_scores.get(cand.activity, 0.0)))
-                candidates[idx] = (score + q_val * q_weight, cand)
+            if learned_model.ppo is not None and learned_model.ppo.updates > 0:
+                valid_acts = [cand.activity for _, cand in candidates]
+                probs = learned_model.action_probs(features, valid_actions=valid_acts)
+                uniform = 1.0 / max(1, len(valid_acts))
+                ppo_weight = min(32.0, learned_model.ppo.updates * 0.8)
+                for idx, (score, cand) in enumerate(candidates):
+                    adv_prob = probs.get(cand.activity, uniform) - uniform
+                    candidates[idx] = (score + adv_prob * ppo_weight, cand)
+            else:
+                q_scores = learned_model.predict_scores(features)
+                q_weight = min(18.0, learned_model.episodes * 0.45)
+                for idx, (score, cand) in enumerate(candidates):
+                    q_val = max(-2.0, min(2.0, q_scores.get(cand.activity, 0.0)))
+                    candidates[idx] = (score + q_val * q_weight, cand)
 
         candidates.sort(key=lambda item: item[0], reverse=True)
         chosen = candidates[0][1]

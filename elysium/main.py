@@ -166,12 +166,19 @@ def display_relationships(citizen, social_system, registry):
 
 
 def display_training_summary(report):
-    table = Table(title=f"AI Model Training Summary ({report['epochs']} epochs)")
+    algo = report.get("algorithm", "PPO")
+    ppo_epochs = report.get("ppo_epochs", 4)
+    table = Table(
+        title=f"AI Model Training Summary - {algo} ({report['epochs']} steps, {ppo_epochs} PPO epochs)"
+    )
     table.add_column("ID", style="cyan")
     table.add_column("Name")
     table.add_column("Episodes", justify="right")
+    table.add_column("PPO Upd", justify="right", style="magenta")
     table.add_column("Avg Reward", justify="right", style="green")
-    table.add_column("Epsilon", justify="right")
+    table.add_column("Entropy", justify="right")
+    table.add_column("Clip Frac", justify="right")
+    table.add_column("V-Loss", justify="right")
     table.add_column("Top Day Action", style="yellow")
 
     for cid, stats in report["results"].items():
@@ -179,8 +186,11 @@ def display_training_summary(report):
             cid,
             stats["name"],
             str(stats["episodes"]),
+            str(stats.get("ppo_updates", 0)),
             f"{stats['avg_reward']:+.3f}",
-            f"{stats['epsilon']:.3f}",
+            f"{stats.get('entropy', 0.0):.3f}",
+            f"{stats.get('clip_fraction', 0.0):.3f}",
+            f"{stats.get('value_loss', 0.0):.3f}",
             stats["top_day_action"].capitalize(),
         )
     console.print(table)
@@ -262,18 +272,26 @@ def display_citizen(
             occupation=citizen.occupation
         )
         dp = model_info["domain_progress"]
+        ppo_info = model_info.get("ppo", {})
+        insights = ", ".join(model_info.get("insights", [])) or "Untrained"
         k_lines = "\n".join(
             f"- [{'DOMAIN' if k.get('in_domain') else 'CROSS'}] {k['topic']} ({k.get('source', 'web')}): {k['summary']}"
             for k in model_info["knowledge"][:6]
         ) or "No domain knowledge learned yet."
         console.print(
             Panel(
+                f"[cyan]Algorithm:[/cyan] {model_info.get('algorithm', 'PPO')}  "
+                f"[cyan]PPO Updates:[/cyan] {ppo_info.get('updates', 0)}  "
+                f"[cyan]Entropy:[/cyan] {ppo_info.get('entropy', 0.0):.3f}  "
+                f"[cyan]Clip Frac:[/cyan] {ppo_info.get('clip_fraction', 0.0):.3f}  "
+                f"[cyan]V-Loss:[/cyan] {ppo_info.get('value_loss', 0.0):.3f}  "
+                f"[cyan]Approx KL:[/cyan] {ppo_info.get('approx_kl', 0.0):.5f}\n"
                 f"[cyan]Domain:[/cyan] {dp['domain']}  "
                 f"[cyan]Mastery:[/cyan] {dp['learned_count']}/{dp['total_topics']} ({dp['mastery_pct']:.0f}%)  "
                 f"[cyan]Next Topic:[/cyan] {dp['next_topic'] or 'All mastered!'}\n"
                 f"[cyan]Episodes:[/cyan] {model_info['episodes']}  "
                 f"[cyan]Avg Reward:[/cyan] {model_info['avg_reward']:+.3f}  "
-                f"[cyan]Epsilon:[/cyan] {model_info['epsilon']:.3f}\n"
+                f"[cyan]Policy Insights:[/cyan] {insights}\n"
                 f"[cyan]Skills:[/cyan] {model_info['skills'] or 'None'}\n\n"
                 f"[cyan]Learned Knowledge:[/cyan]\n{k_lines}",
                 title=f"{citizen.name} - AI Learning Model"
@@ -546,7 +564,7 @@ def initialize_elysium():
         Panel(
             "[bold green]PROJECT ELYSIUM[/bold green]\n"
             "Autonomous AI Civilization\n"
-            "Day 8 - RL Learning & Internet Knowledge",
+            "Day 10 - PPO Actor-Critic & Domain Knowledge",
             title="Initialization"
         )
     )
@@ -668,14 +686,28 @@ def run_simulation():
     parser.add_argument(
         "--train",
         action="store_true",
-        help="Train all citizen AI reinforcement-learning models"
+        help="Train all citizen AI models using Proximal Policy Optimization (PPO)"
     )
 
     parser.add_argument(
         "--train-epochs",
         type=int,
         default=40,
-        help="Number of training epochs per citizen (default: 40)"
+        help="Number of rollout steps per citizen (default: 40)"
+    )
+
+    parser.add_argument(
+        "--ppo-epochs",
+        type=int,
+        default=4,
+        help="Number of PPO optimization epochs per rollout batch (default: 4)"
+    )
+
+    parser.add_argument(
+        "--clip-epsilon",
+        type=float,
+        default=0.2,
+        help="PPO policy ratio clipping range epsilon in (0, 1) (default: 0.2)"
     )
 
     parser.add_argument(
@@ -738,6 +770,12 @@ def run_simulation():
 
     if args.train_epochs <= 0:
         parser.error("--train-epochs must be greater than zero.")
+
+    if args.ppo_epochs <= 0:
+        parser.error("--ppo-epochs must be greater than zero.")
+
+    if not (0.0 < args.clip_epsilon < 1.0):
+        parser.error("--clip-epsilon must be between 0 and 1.")
 
     # Initialize all nine components.
     (
@@ -826,6 +864,8 @@ def run_simulation():
             epochs=args.train_epochs,
             memory_system=memory_system,
             world_time=clock.simulation_time,
+            ppo_epochs=args.ppo_epochs,
+            clip_epsilon=args.clip_epsilon,
         )
         save_world(
             clock,

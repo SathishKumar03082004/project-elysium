@@ -1047,12 +1047,16 @@ function renderInspector(citizen) {
   });
 
   const learning = citizen.learning || {};
+  const ppo = learning.ppo || {};
   const rlStatsEl = document.getElementById("insp-rl-stats");
   const rlEpsEl = document.getElementById("insp-rl-eps");
   if (rlStatsEl && rlEpsEl) {
     const avg = typeof learning.avg_reward === "number" ? learning.avg_reward.toFixed(3) : "0.000";
-    rlStatsEl.textContent = `EPISODES: ${learning.episodes || 0} • REWARD: ${avg}`;
-    rlEpsEl.textContent = `ε ${(learning.epsilon ?? 0.25).toFixed(2)}`;
+    const algo = learning.algorithm || "PPO";
+    const ent = typeof ppo.entropy === "number" ? ppo.entropy.toFixed(2) : "0.00";
+    const clip = typeof ppo.clip_fraction === "number" ? ppo.clip_fraction.toFixed(2) : "0.00";
+    rlStatsEl.textContent = `${algo} • ${learning.episodes || 0} ep • R ${avg} • H ${ent} • Clip ${clip}`;
+    rlEpsEl.textContent = `${ppo.updates || 0} upd`;
   }
 
   const dp = learning.domain_progress || {};
@@ -1087,11 +1091,13 @@ function renderInspector(citizen) {
   if (knowEl) {
     knowEl.innerHTML = "";
     const insights = learning.insights || [];
-    if (insights.length > 0 && (learning.episodes || 0) > 0) {
+    if (insights.length > 0 && ((ppo.updates || 0) > 0 || (learning.episodes || 0) > 0)) {
       const insCard = document.createElement("div");
       insCard.className = "memory-item";
+      const vLoss = typeof ppo.value_loss === "number" ? ppo.value_loss.toFixed(3) : "0.000";
+      const kl = typeof ppo.approx_kl === "number" ? ppo.approx_kl.toFixed(4) : "0.0000";
       insCard.innerHTML = `
-        <div class="memory-meta"><span>Learned RL Policy</span><span>${learning.episodes} eps</span></div>
+        <div class="memory-meta"><span>Learned PPO Policy</span><span>V-Loss ${vLoss} • KL ${kl}</span></div>
         <div class="memory-desc">${insights.join(" • ")}</div>
       `;
       knowEl.appendChild(insCard);
@@ -1340,11 +1346,11 @@ function initUI() {
       try {
         worldState = await apiFetch("/api/train", {
           method: "POST",
-          body: JSON.stringify({ epochs: 40 }),
+          body: JSON.stringify({ epochs: 40, ppo_epochs: 4 }),
         });
         syncCitizens3D(worldState.citizens);
         renderHUD(worldState);
-        showToast("Trained all 10 citizen RL Q-learning models (40 epochs)!");
+        showToast("Trained all 10 citizen PPO actor-critic models (40 steps, 4 PPO epochs)!");
       } catch (err) {
         showToast(err.message);
       } finally {

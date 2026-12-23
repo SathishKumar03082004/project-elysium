@@ -17,24 +17,24 @@
                 "empathy": 65
             },
             "needs": {
-                "energy": 48.218442195834996,
-                "hunger": 9.317964836804194,
+                "energy": 47.57997498000167,
+                "hunger": 9.85002084999864,
                 "happiness": 100.0,
                 "health": 100.0,
-                "social": 6.072814065278298,
-                "comfort": 99.96359296735994
+                "social": 5.859991660000514,
+                "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "walk",
-            "activity_remaining_hours": 0.1645015458333336,
-            "location": "library",
-            "current_thought": "Learned Cryptography (Scientific Research): Cryptography, or cryptology, is the practice and study of techniques for secur",
-            "current_goal": "Apply Cryptography knowledge",
+            "activity_remaining_hours": 0.4741536111111113,
+            "location": "observatory",
+            "current_thought": "Enjoying the sunset glow on a stroll to the observatory.",
+            "current_goal": "Explore observatory",
             "decision_source": "heuristic",
             "planned_next": [
                 "sleep at home",
-                "idle at home"
+                "work at research_lab"
             ]
         },
         {
@@ -52,23 +52,23 @@
                 "empathy": 55
             },
             "needs": {
-                "energy": 51.24196438166898,
-                "hunger": 7.523431435972733,
+                "energy": 50.616514136391224,
+                "hunger": 8.048978963889395,
                 "happiness": 100.0,
                 "health": 100.0,
-                "social": 14.09434202111136,
-                "comfort": 99.4584177548606
+                "social": 13.24368805861138,
+                "comfort": 99.57133744277702
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "walk",
-            "activity_remaining_hours": 0.17395904583333366,
-            "location": "workshop",
-            "current_thought": "Learned Full stack (Engineering): Full stack, full-stack or fullstack may refer to:Full stack, a player position",
-            "current_goal": "Apply Full stack knowledge",
+            "activity_remaining_hours": 0.4741536111111113,
+            "location": "construction_site",
+            "current_thought": "Enjoying the sunset glow on a stroll to the construction site.",
+            "current_goal": "Explore construction site",
             "decision_source": "heuristic",
             "planned_next": [
-                "socialize at market",
+                "socialize at dining_hall",
                 "sleep at home"
             ]
         },
@@ -87,24 +87,24 @@
                 "empathy": 80
             },
             "needs": {
-                "energy": 39.430317005001925,
-                "hunger": 16.250356696388984,
+                "energy": 38.881747671390826,
+                "hunger": 15.377758299861215,
                 "happiness": 100.0,
                 "health": 92.0,
-                "social": 8.390785176944377,
-                "comfort": 99.15311832194361
+                "social": 8.200437242222156,
+                "comfort": 99.29324123041563
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "walk",
-            "activity_remaining_hours": 0.1645015458333336,
-            "location": "farm",
-            "current_thought": "Learned Integrated pest management (Agriculture & Sustainability): Integrated pest management (IPM), also known as integrated pest control (",
-            "current_goal": "Apply Integrated pest management knowledge",
+            "activity_remaining_hours": 0.4741536111111113,
+            "location": "market",
+            "current_thought": "Enjoying the sunset glow on a stroll to the market.",
+            "current_goal": "Explore market",
             "decision_source": "heuristic",
             "planned_next": [
-                "eat at dining_hall",
-                "sleep at home"
+                "sleep at home",
+                "eat at dining_hall"
             ]
         },
         {
@@ -122,20 +122,20 @@
                 "empathy": 95
             },
             "needs": {
-                "energy": 38.92694149944792,
-                "hunger": 15.25018792111115,
+                "energy": 38.2884742836146,
+                "hunger": 15.782243934305596,
                 "happiness": 100.0,
                 "health": 35.261124148667804,
-                "social": 8.390700789305527,
-                "comfort": 99.15294954666591
+                "social": 8.177878384027748,
+                "comfort": 99.25936074930456
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "walk",
-            "activity_remaining_hours": 0.1645015458333336,
-            "location": "library",
-            "current_thought": "Learned Critical thinking (Education & Pedagogy): Critical thinking is the process of analyzing available facts, evidence, obser",
-            "current_goal": "Apply Critical thinking knowledge",
+            "activity_remaining_hours": 0.4741536111111113,
+            "location": "school",
+            "current_thought": "Enjoying the sunset glow on a stroll to the school.",
+            "current_goal": "Explore school",
             "decision_source": "heuristic",
             "planned_next": [
                 "eat at dining_hall",
@@ -157,24 +157,24 @@
                 "empathy": 60
             },
             "needs": {
-                "energy": 56.2184421958321,
-                "hunger": 2.317964836806604,
+                "energy": 55.579974979998774,
+                "hunger": 2.85002085000105,
                 "happiness": 100.0,
                 "health": 100.0,
-                "social": 6.572814065277337,
-                "comfort": 99.71359296736043
+                "social": 6.359991659999553,
+                "comfort": 99.82000416999908
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "walk",
-            "activity_remaining_hours": 0.1645015458333336,
-            "location": "construction_site",
-            "current_thought": "Learned Acoustics (Architecture & Construction): Acoustics is a branch of continuum mechanics that deals with the study of mech",
-            "current_goal": "Apply Acoustics knowledge",
+            "activity_remaining_hours": 0.4741536111111113,
+            "location": "market",
+            "current_thought": "Enjoying the sunset glow on a stroll to the market.",
+            "current_goal": "Explore market",
             "decision_source": "heuristic",
             "planned_next": [
                 "sleep at home",
-                "idle at home"
+                "work at construction_site"
             ]
         },
         {
@@ -192,20 +192,20 @@
                 "empathy": 95
             },
             "needs": {
-                "energy": 50.62910589917692,
-                "hunger": 18.89830046013982,
+                "energy": 50.08053656556582,
+                "hunger": 18.025702063612044,
                 "happiness": 100.0,
                 "health": 100.0,
                 "social": 0.0,
-                "comfort": 99.25469059652791
+                "comfort": 99.39481350499993
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "walk",
-            "activity_remaining_hours": 0.1645015458333336,
-            "location": "clinic",
-            "current_thought": "Learned Sleep medicine (Medicine & Healthcare): Sleep medicine or somnology is a medical specialty or subspecialty devoted to ",
-            "current_goal": "Apply Sleep medicine knowledge",
+            "activity_remaining_hours": 0.4741536111111113,
+            "location": "dining_hall",
+            "current_thought": "Enjoying the sunset glow on a stroll to the dining hall.",
+            "current_goal": "Explore dining hall",
             "decision_source": "heuristic",
             "planned_next": [
                 "eat at dining_hall",
@@ -227,24 +227,24 @@
                 "empathy": 80
             },
             "needs": {
-                "energy": 78.73999143167701,
-                "hunger": 2.5233327884727745,
+                "energy": 78.10152421584384,
+                "hunger": 3.055388801667221,
                 "happiness": 100.0,
                 "health": 100.0,
-                "social": 9.344292697361327,
+                "social": 1.1314702920835478,
                 "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "walk",
-            "activity_remaining_hours": 0.1645015458333336,
-            "location": "studio",
-            "current_thought": "Learned Impressionism (Visual & Digital Arts): Impressionism was a 19th-century art movement characterised by visible brush s",
-            "current_goal": "Apply Impressionism knowledge",
+            "activity_remaining_hours": 0.4741536111111113,
+            "location": "plaza",
+            "current_thought": "Told Omar: \"How has your merchant work been going today?\"",
+            "current_goal": "Explore plaza",
             "decision_source": "heuristic",
             "planned_next": [
-                "idle at home",
-                "sleep at home"
+                "sleep at home",
+                "work at studio"
             ]
         },
         {
@@ -262,24 +262,24 @@
                 "empathy": 70
             },
             "needs": {
-                "energy": 50.425477388343424,
-                "hunger": 19.00011471555643,
+                "energy": 49.89039572806559,
+                "hunger": 17.916771423195293,
                 "happiness": 100.0,
                 "health": 100.0,
-                "social": 13.890664186528205,
-                "comfort": 99.15287634111081
+                "social": 13.703688170139314,
+                "comfort": 99.29805712708288
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "walk",
-            "activity_remaining_hours": 0.1645015458333336,
-            "location": "observatory",
-            "current_thought": "Learned Evolution (Natural Sciences): Evolution is the change in the heritable characteristics of biological populat",
-            "current_goal": "Apply Evolution knowledge",
+            "current_activity": "eat",
+            "activity_remaining_hours": 0.4741536111111113,
+            "location": "dining_hall",
+            "current_thought": "Heading to the Dining Hall to refuel. Maybe I'll see Mira there.",
+            "current_goal": "Enjoy a meal",
             "decision_source": "heuristic",
             "planned_next": [
-                "eat at dining_hall",
-                "socialize at market"
+                "walk at research_lab",
+                "socialize at dining_hall"
             ]
         },
         {
@@ -297,20 +297,20 @@
                 "empathy": 75
             },
             "needs": {
-                "energy": 38.925477388325206,
-                "hunger": 15.250114715555018,
+                "energy": 38.28701017249188,
+                "hunger": 15.782170728749463,
                 "happiness": 100.0,
                 "health": 24.86111682811,
-                "social": 0.3906641865274843,
-                "comfort": 99.15287634110977
+                "social": 0.0,
+                "comfort": 99.25928754374843
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "walk",
-            "activity_remaining_hours": 0.1645015458333336,
-            "location": "market",
-            "current_thought": "Learned Finance (Commerce & Trade): Finance refers to the management, movement, investment, and raising of money.\n",
-            "current_goal": "Apply Finance knowledge",
+            "activity_remaining_hours": 0.4741536111111113,
+            "location": "plaza",
+            "current_thought": "Learned about Impressionism from Dev!",
+            "current_goal": "Explore plaza",
             "decision_source": "heuristic",
             "planned_next": [
                 "eat at dining_hall",
@@ -332,24 +332,24 @@
                 "empathy": 85
             },
             "needs": {
-                "energy": 58.2184421958321,
-                "hunger": 6.317964836806615,
+                "energy": 57.579974979998774,
+                "hunger": 6.85002085000106,
                 "happiness": 100.0,
                 "health": 100.0,
-                "social": 5.072814065277337,
+                "social": 4.859991659999553,
                 "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "walk",
-            "activity_remaining_hours": 0.1645015458333336,
-            "location": "library",
-            "current_thought": "Learned Journalism (Literature & Storytelling): Journalism is the production and distribution of reports on events, facts, ide",
-            "current_goal": "Apply Journalism knowledge",
+            "activity_remaining_hours": 0.4741536111111113,
+            "location": "dining_hall",
+            "current_thought": "Enjoying the sunset glow on a stroll to the dining hall.",
+            "current_goal": "Explore dining hall",
             "decision_source": "heuristic",
             "planned_next": [
                 "sleep at home",
-                "idle at home"
+                "work at library"
             ]
         }
     ]

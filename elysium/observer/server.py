@@ -500,10 +500,19 @@ class ElysiumSimulationService:
             self.save()
             return self.get_state()
 
-    def train_models(self, epochs: int = 40) -> dict[str, Any]:
-        """Run RL Q-learning training across all citizen models and store insights in memory."""
+    def train_models(
+        self,
+        epochs: int = 40,
+        ppo_epochs: int = 4,
+        clip_epsilon: float | None = None,
+    ) -> dict[str, Any]:
+        """Run PPO actor-critic training across all citizen models and store insights in memory."""
         if epochs <= 0:
             raise ValueError("epochs must be greater than zero.")
+        if ppo_epochs <= 0:
+            raise ValueError("ppo_epochs must be greater than zero.")
+        if clip_epsilon is not None and not (0.0 < clip_epsilon < 1.0):
+            raise ValueError("clip_epsilon must be between 0 and 1.")
         with self.lock:
             report = self.learning_system.train_all(
                 registry=self.registry,
@@ -512,6 +521,8 @@ class ElysiumSimulationService:
                 epochs=epochs,
                 memory_system=self.memory_system,
                 world_time=self.clock.simulation_time,
+                ppo_epochs=ppo_epochs,
+                clip_epsilon=clip_epsilon,
             )
             self.save()
             state = self.get_state()
@@ -669,7 +680,16 @@ def make_handler(service: ElysiumSimulationService):
                     self._send_json(service.think_city())
                 elif parsed.path == "/api/train":
                     epochs = int(body.get("epochs", 40))
-                    self._send_json(service.train_models(epochs=epochs))
+                    ppo_epochs = int(body.get("ppo_epochs", 4))
+                    raw_clip = body.get("clip_epsilon")
+                    clip_epsilon = float(raw_clip) if raw_clip is not None else None
+                    self._send_json(
+                        service.train_models(
+                            epochs=epochs,
+                            ppo_epochs=ppo_epochs,
+                            clip_epsilon=clip_epsilon,
+                        )
+                    )
                 elif parsed.path == "/api/learn":
                     citizen_id = body.get("citizen_id")
                     topic = body.get("topic")

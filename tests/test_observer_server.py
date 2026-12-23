@@ -125,17 +125,21 @@ def test_observer_api_state_and_controls(tmp_path):
             assert "planned_next" in city_state["citizens"][0]
             assert "learning" in city_state["citizens"][0]
 
-        # 4d. Trains all 10 citizen RL Q-learning models
+        # 4d. Trains all 10 citizen PPO actor-critic models
         train_req = Request(
             f"{base}/api/train",
-            data=json.dumps({"epochs": 15}).encode("utf-8"),
+            data=json.dumps({"epochs": 16, "ppo_epochs": 3, "clip_epsilon": 0.2}).encode("utf-8"),
             headers={"Content-Type": "application/json"},
             method="POST",
         )
         with urlopen(train_req) as resp:
             trained_state = json.loads(resp.read().decode("utf-8"))
+            assert trained_state["training_report"]["algorithm"] == "PPO"
             assert trained_state["training_report"]["citizens_trained"] == 10
-            assert trained_state["citizens"][0]["learning"]["episodes"] >= 15
+            assert trained_state["training_report"]["ppo_epochs"] == 3
+            assert trained_state["citizens"][0]["learning"]["algorithm"] == "PPO"
+            assert trained_state["citizens"][0]["learning"]["episodes"] >= 16
+            assert trained_state["citizens"][0]["learning"]["ppo"]["updates"] > 0
 
         # 4e. Teaches a citizen a topic via web learner endpoint
         learn_req = Request(

@@ -18,6 +18,13 @@ from elysium.intelligence.learning import (
     extract_state_features,
 )
 from elysium.intelligence.llm_client import LLMClient
+from elysium.intelligence.ppo import (
+    PPOAgent,
+    center_features,
+    compute_gae,
+    normalize_advantages,
+    softmax,
+)
 from elysium.intelligence.web_learner import WebKnowledgeFetcher
 
 __all__ = [
@@ -28,8 +35,11 @@ __all__ = [
     "DecisionEngine",
     "LLMClient",
     "LearningSystem",
+    "PPOAgent",
     "WebKnowledgeFetcher",
+    "center_features",
     "classify_domain_for_topic",
+    "compute_gae",
     "compute_transition_reward",
     "extract_state_features",
     "get_curriculum_summary",
@@ -37,4 +47,6 @@ __all__ = [
     "get_domain_topics",
     "get_next_unlearned_topic",
     "is_topic_in_domain",
+    "normalize_advantages",
+    "softmax",
 ]

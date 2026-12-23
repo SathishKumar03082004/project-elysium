@@ -29,11 +29,11 @@ through their experiences.
 
 ## Current Version
 
-0.9.0
+0.10.0
 
 ## Development Status
 
-Day 9 - Domain-Specific AI Knowledge Curricula
+Day 10 - PPO Actor-Critic Learning & Domain Knowledge
 
 ## Run Commands (PowerShell)
 
@@ -103,8 +103,8 @@ python -m elysium.main --memories CIT-0001 --memory-limit 15
 # Trigger autonomous AI decision-making for a citizen (uses OpenAI if .env key is set)
 python -m elysium.main --think CIT-0001
 
-# Train all 10 citizen RL Q-learning models
-python -m elysium.main --train --train-epochs 50
+# Train all 10 citizen AI models with Proximal Policy Optimization (PPO)
+python -m elysium.main --train --train-epochs 80 --ppo-epochs 4 --clip-epsilon 0.2
 
 # Teach a citizen a live topic from the internet (Wikipedia / DuckDuckGo)
 python -m elysium.main --learn CIT-0001 "Quantum computing"

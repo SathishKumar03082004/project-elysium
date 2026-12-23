@@ -20,6 +20,7 @@ from elysium.intelligence.domain_knowledge import (
     get_next_unlearned_topic,
     is_topic_in_domain,
 )
+from elysium.intelligence.ppo import PPOAgent
 
 
 ACTIONS = ("idle", "sleep", "eat", "work", "socialize", "walk")
@@ -76,14 +77,23 @@ def compute_transition_reward(
     reward = hunger_relief + energy_gain + social_relief + happiness_delta + health_delta
 
     hour = world_time.hour
-    if activity == "work" and 8 <= hour < 17 and post.energy > 30 and post.hunger < 75:
-        reward += 0.85 * (citizen.personality.discipline / 100.0)
+    healthy_workday = (
+        8 <= hour < 17
+        and pre_needs["energy"] > 35
+        and pre_needs["hunger"] < 65
+        and pre_needs["social"] < 70
+    )
+    if activity == "work" and healthy_workday:
+        reward += 2.6 + 0.9 * (citizen.personality.discipline / 100.0)
+    elif healthy_workday and activity != "work":
+        # Opportunity cost for idling/unneeded recovery during a healthy workday
+        reward -= 1.0
     if activity == "sleep" and (hour >= 22 or hour < 6) and pre_needs["energy"] < 85:
-        reward += 0.65
+        reward += 0.9
     if activity == "eat" and pre_needs["hunger"] >= 50:
-        reward += 0.8
+        reward += 0.9
     if activity == "socialize" and pre_needs["social"] >= 45:
-        reward += 0.6 * (citizen.personality.sociability / 100.0)
+        reward += 0.8 + 0.6 * (citizen.personality.sociability / 100.0)
     if activity == "walk" and pre_needs["happiness"] < 80:
         reward += 0.45 * (citizen.personality.curiosity / 100.0)
 
@@ -93,13 +103,13 @@ def compute_transition_reward(
     if pre_needs["energy"] <= 30 and activity != "sleep":
         reward -= 1.8
     if pre_needs["social"] >= 70 and activity != "socialize" and pre_needs["hunger"] < 65 and pre_needs["energy"] > 30:
-        reward -= 0.7
-    if activity == "eat" and pre_needs["hunger"] < 35:
         reward -= 1.0
-    if activity == "sleep" and pre_needs["energy"] > 75 and not (hour >= 22 or hour < 6):
-        reward -= 1.0
-    if activity == "socialize" and pre_needs["social"] < 35:
-        reward -= 0.8
+    if activity == "eat" and pre_needs["hunger"] < 40:
+        reward -= 1.5
+    if activity == "sleep" and pre_needs["energy"] > 65 and not (hour >= 22 or hour < 6):
+        reward -= 1.4
+    if activity == "socialize" and pre_needs["social"] < 40:
+        reward -= 1.1
 
     if citizen.status != "alive":
         reward -= 5.0
@@ -111,7 +121,7 @@ def compute_transition_reward(
 
 @dataclass
 class CitizenLearningModel:
-    """Per-citizen linear Q-learning weights, experience stats, and learned knowledge."""
+    """Per-citizen PPO actor-critic policy (+ legacy Q-weights), stats, and learned knowledge."""
 
     citizen_id: str
     weights: dict[str, list[float]] = field(default_factory=dict)
@@ -123,6 +133,8 @@ class CitizenLearningModel:
     knowledge: list[dict[str, Any]] = field(default_factory=list)
     skills: dict[str, float] = field(default_factory=dict)
     action_counts: dict[str, int] = field(default_factory=dict)
+    algorithm: str = "PPO"
+    ppo: PPOAgent | None = None
 
     def __post_init__(self) -> None:
         n_features = len(FEATURE_NAMES)
@@ -130,6 +142,8 @@ class CitizenLearningModel:
             if action not in self.weights or len(self.weights[action]) != n_features:
                 self.weights[action] = [0.0] * n_features
             self.action_counts.setdefault(action, 0)
+        if self.ppo is None:
+            self.ppo = PPOAgent(actions=ACTIONS, n_features=n_features)
 
     @property
     def avg_reward(self) -> float:
@@ -250,18 +264,33 @@ class CitizenLearningModel:
             "all_topics": all_topics,
         }
 
+    def action_probs(
+        self,
+        features: list[float],
+        valid_actions: list[str] | None = None,
+    ) -> dict[str, float]:
+        """Return the citizen's PPO policy probability distribution over actions."""
+        assert self.ppo is not None
+        return self.ppo.action_probs(features, valid_actions=valid_actions)
+
     def top_action(self, features: list[float]) -> str:
+        if self.ppo is not None and self.ppo.updates > 0:
+            probs = self.ppo.action_probs(features)
+            return max(probs.items(), key=lambda pair: pair[1])[0]
         scores = self.predict_scores(features)
         return max(scores.items(), key=lambda pair: pair[1])[0]
 
     def summary(self, occupation: str | None = None) -> dict[str, Any]:
+        assert self.ppo is not None
         data: dict[str, Any] = {
+            "algorithm": self.algorithm,
             "episodes": self.episodes,
             "avg_reward": self.avg_reward,
             "epsilon": round(self.epsilon, 3),
             "skills": dict(self.skills),
             "insights": self.learned_insights(),
             "action_counts": dict(self.action_counts),
+            "ppo": self.ppo.metrics(),
             "knowledge_count": len(self.knowledge),
             "knowledge": self.knowledge[:12],
         }
@@ -272,6 +301,7 @@ class CitizenLearningModel:
     def to_dict(self) -> dict[str, Any]:
         return {
             "citizen_id": self.citizen_id,
+            "algorithm": self.algorithm,
             "weights": self.weights,
             "episodes": self.episodes,
             "total_reward": self.total_reward,
@@ -281,10 +311,17 @@ class CitizenLearningModel:
             "knowledge": self.knowledge,
             "skills": self.skills,
             "action_counts": self.action_counts,
+            "ppo": self.ppo.to_dict() if self.ppo is not None else None,
         }
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> CitizenLearningModel:
+        ppo_data = data.get("ppo")
+        ppo = (
+            PPOAgent.from_dict(ppo_data, ACTIONS, len(FEATURE_NAMES))
+            if isinstance(ppo_data, dict)
+            else PPOAgent(actions=ACTIONS, n_features=len(FEATURE_NAMES))
+        )
         return cls(
             citizen_id=data["citizen_id"],
             weights=data.get("weights", {}),
@@ -296,6 +333,8 @@ class CitizenLearningModel:
             knowledge=list(data.get("knowledge", [])),
             skills=dict(data.get("skills", {})),
             action_counts=dict(data.get("action_counts", {})),
+            algorithm=str(data.get("algorithm", "PPO")),
+            ppo=ppo,
         )
 
 
@@ -361,6 +400,17 @@ class LearningSystem:
             post_features,
             valid_next_actions=valid_next_actions,
         )
+        # Buffer real transition for online PPO-Clip actor-critic updates
+        if model.ppo is not None:
+            model.ppo.store_transition(
+                features=pre_features,
+                action=activity,
+                reward=reward,
+                next_features=post_features,
+                done=(citizen.status != "alive"),
+                valid_actions=valid_next_actions,
+                auto_update=True,
+            )
         self.replay_buffer.append({
             "citizen_id": citizen.citizen_id,
             "features": pre_features,
@@ -376,42 +426,85 @@ class LearningSystem:
         registry: Any,
         needs_system: Any,
         activity_system: Any,
-        epochs: int = 30,
+        epochs: int = 40,
         seed: int = 42,
         memory_system: Any | None = None,
         world_time: datetime | str | None = None,
+        ppo_epochs: int = 4,
+        clip_epsilon: float | None = None,
+        rollout_horizon: int = 16,
     ) -> dict[str, Any]:
-        """Train every citizen's Q-model with UCB + experience replay and store insights in memory."""
+        """Train every citizen's PPO actor-critic policy with GAE-lambda and clipped objective."""
         from copy import deepcopy
 
         rng = random.Random(seed)
         results: dict[str, dict[str, Any]] = {}
+        trajectory_len = 4
 
         for citizen in registry.get_all():
             model = self.get_model(citizen.citizen_id)
+            assert model.ppo is not None
+            if clip_epsilon is not None:
+                model.ppo.clip_epsilon = float(clip_epsilon)
+
             sim_citizen = deepcopy(citizen)
             sim_citizen.status = "alive"
+            rollout: list[dict[str, Any]] = []
+            sim_time = datetime(1, 1, 1, 8, 0, 0)
+            crowd = 0.4
 
-            for epoch in range(epochs):
-                sim_citizen.needs.hunger = rng.uniform(5.0, 90.0)
-                sim_citizen.needs.energy = rng.uniform(10.0, 100.0)
-                sim_citizen.needs.social = rng.uniform(5.0, 90.0)
-                sim_citizen.needs.happiness = rng.uniform(30.0, 95.0)
-                sim_citizen.needs.health = rng.uniform(60.0, 100.0)
-                sim_citizen.needs.comfort = rng.uniform(40.0, 100.0)
+            for step_idx in range(epochs):
+                is_reset = (step_idx % trajectory_len == 0)
+                if is_reset:
+                    # Cycle through balanced, hungry, tired, lonely, night, and random scenarios
+                    scenario = (step_idx // trajectory_len) % 6
+                    if scenario == 0:  # Hungry (across day and evening to avoid spurious workday bias)
+                        sim_citizen.needs.hunger = rng.uniform(68.0, 92.0)
+                        sim_citizen.needs.energy = rng.uniform(50.0, 95.0)
+                        sim_citizen.needs.social = rng.uniform(10.0, 45.0)
+                        hour = rng.choice([7, 12, 18, 20])
+                    elif scenario == 1:  # Exhausted / tired
+                        sim_citizen.needs.hunger = rng.uniform(10.0, 45.0)
+                        sim_citizen.needs.energy = rng.uniform(8.0, 28.0)
+                        sim_citizen.needs.social = rng.uniform(10.0, 45.0)
+                        hour = rng.choice([22, 23, 0, 1, 2])
+                    elif scenario == 2:  # Lonely / social evening
+                        sim_citizen.needs.hunger = rng.uniform(10.0, 45.0)
+                        sim_citizen.needs.energy = rng.uniform(50.0, 95.0)
+                        sim_citizen.needs.social = rng.uniform(70.0, 95.0)
+                        hour = rng.randint(17, 21)
+                    elif scenario == 3:  # Balanced productive workday
+                        sim_citizen.needs.hunger = rng.uniform(5.0, 35.0)
+                        sim_citizen.needs.energy = rng.uniform(60.0, 100.0)
+                        sim_citizen.needs.social = rng.uniform(5.0, 35.0)
+                        hour = rng.randint(8, 16)
+                    elif scenario == 4:  # Nighttime recovery
+                        sim_citizen.needs.hunger = rng.uniform(10.0, 50.0)
+                        sim_citizen.needs.energy = rng.uniform(25.0, 75.0)
+                        sim_citizen.needs.social = rng.uniform(10.0, 50.0)
+                        hour = rng.choice([22, 23, 0, 1, 2, 3, 4])
+                    else:  # Mixed exploratory state
+                        sim_citizen.needs.hunger = rng.uniform(5.0, 90.0)
+                        sim_citizen.needs.energy = rng.uniform(10.0, 100.0)
+                        sim_citizen.needs.social = rng.uniform(5.0, 90.0)
+                        hour = rng.randint(0, 23)
 
-                hour = (epoch * 3 + rng.randint(0, 2)) % 24
-                sim_time = datetime(1, 1, 1, hour, 0, 0)
-                features = extract_state_features(sim_citizen, sim_time, crowd_density=0.4)
+                    sim_citizen.needs.happiness = rng.uniform(35.0, 95.0)
+                    sim_citizen.needs.health = rng.uniform(65.0, 100.0)
+                    sim_citizen.needs.comfort = rng.uniform(45.0, 100.0)
+                    sim_time = datetime(1, 1, 1, hour, 0, 0)
+                    crowd = rng.uniform(0.1, 0.9)
 
+                features = extract_state_features(sim_citizen, sim_time, crowd_density=crowd)
                 valid_actions = [a for a in ACTIONS if activity_system.can_perform(sim_citizen, a)]
                 if not valid_actions:
                     valid_actions = ["idle"]
 
-                if rng.random() < model.epsilon:
-                    action = rng.choice(valid_actions)
-                else:
-                    action = model.select_ucb_action(features, valid_actions)
+                action, old_log_p, value = model.ppo.select_action(
+                    features,
+                    valid_actions=valid_actions,
+                    rng=rng,
+                )
 
                 pre_needs = {
                     "hunger": sim_citizen.needs.hunger,
@@ -422,49 +515,82 @@ class LearningSystem:
                 }
                 duration = 0.5 if action in {"eat", "walk"} else 1.5
                 needs_system.apply_activity(sim_citizen, action, duration)
-                if sim_citizen.status != "alive":
+                died = sim_citizen.status != "alive"
+                if died:
                     sim_citizen.status = "alive"
                     sim_citizen.needs.health = 70.0
 
                 next_time = sim_time + timedelta(hours=duration)
-                next_features = extract_state_features(sim_citizen, next_time, crowd_density=0.4)
+                next_features = extract_state_features(sim_citizen, next_time, crowd_density=crowd)
                 reward = compute_transition_reward(pre_needs, action, sim_citizen, sim_time)
+                done = died or ((step_idx + 1) % trajectory_len == 0)
+
+                rollout.append({
+                    "features": features,
+                    "action": action,
+                    "reward": reward,
+                    "next_features": next_features,
+                    "done": done,
+                    "valid_actions": valid_actions,
+                    "old_log_prob": old_log_p,
+                    "value": value,
+                })
+
+                # Keep legacy linear Q-weights & stats synced on the same step
                 next_valid = [a for a in ACTIONS if activity_system.can_perform(sim_citizen, a)] or ["idle"]
                 model.update(features, action, reward, next_features, valid_next_actions=next_valid)
 
-            # Also replay stored real experiences for this citizen
-            citizen_replays = [r for r in self.replay_buffer if r["citizen_id"] == citizen.citizen_id]
-            for exp in citizen_replays[-25:]:
-                model.update(exp["features"], exp["action"], exp["reward"], exp["next_features"])
+                sim_time = next_time
 
+                # Run PPO-Clip update once a full rollout batch is collected
+                if len(rollout) >= max(4, rollout_horizon):
+                    model.ppo.update(rollout, ppo_epochs=ppo_epochs, rng=rng)
+                    rollout = []
+
+            # Flush any remaining transitions in the current rollout (or pending online buffer >= 4)
+            if rollout:
+                model.ppo.update(rollout, ppo_epochs=ppo_epochs, rng=rng)
+            elif len(model.ppo.rollout_buffer) >= 4:
+                model.ppo.update_from_buffer(ppo_epochs=ppo_epochs, rng=rng)
+
+            ppo_metrics = model.ppo.metrics()
             insights = model.learned_insights()
             if memory_system is not None:
                 memory_system.record_learned_memory(
                     citizen=citizen,
-                    topic="Behavior Policy",
+                    topic="PPO Behavior Policy",
                     summary=(
-                        f"Trained {epochs} epochs (avg reward {model.avg_reward:+.2f}): "
+                        f"PPO trained {epochs} steps ({ppo_metrics['updates']} updates, "
+                        f"avg reward {model.avg_reward:+.2f}, entropy {ppo_metrics['entropy']:.2f}, "
+                        f"clip frac {ppo_metrics['clip_fraction']:.2f}): "
                         f"{', '.join(insights[:3])}."
                     ),
                     world_time=world_time or "0001-01-01T08:00:00",
-                    source="rl-training",
+                    source="ppo-training",
                     importance=8,
-                    tags=["rl", "policy", "training"],
+                    tags=["ppo", "rl", "policy", "training"],
                 )
 
-            # Compute daytime preference snapshot
             day_probe = extract_state_features(citizen, datetime(1, 1, 1, 11, 0), crowd_density=0.4)
             results[citizen.citizen_id] = {
                 "name": citizen.name,
+                "algorithm": "PPO",
                 "episodes": model.episodes,
                 "avg_reward": model.avg_reward,
                 "epsilon": round(model.epsilon, 3),
+                "ppo_updates": ppo_metrics["updates"],
+                "entropy": ppo_metrics["entropy"],
+                "clip_fraction": ppo_metrics["clip_fraction"],
+                "value_loss": ppo_metrics["value_loss"],
+                "approx_kl": ppo_metrics["approx_kl"],
                 "top_day_action": model.top_action(day_probe),
                 "insights": insights,
             }
 
         return {
+            "algorithm": "PPO",
             "epochs": epochs,
+            "ppo_epochs": ppo_epochs,
             "citizens_trained": len(results),
             "results": results,
         }
