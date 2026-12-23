@@ -166,11 +166,24 @@ function renderMessages(citizen) {
       ? `<div class="chat-action-pill">→ Started ${escapeHtml(msg.action_taken.activity)} at ${escapeHtml(msg.action_taken.location)} (${escapeHtml(msg.action_taken.duration_hours)}h)</div>`
       : "";
     const lw = msg.learned_web;
-    const webHtml = lw
-      ? lw.url
-        ? `<a class="chat-web-pill" href="${escapeHtml(lw.url)}" target="_blank" rel="noopener noreferrer">🌐 ${lw.newly_learned ? "Learned & saved" : "From memory"}: ${escapeHtml(lw.topic)} (${escapeHtml(lw.source || "web")}) ↗</a>`
-        : `<div class="chat-web-pill">🌐 ${lw.newly_learned ? "Learned & saved" : "From memory"}: ${escapeHtml(lw.topic)}</div>`
-      : "";
+    let webHtml = "";
+    if (lw) {
+      const sources = Array.isArray(lw.sources) && lw.sources.length > 0
+        ? lw.sources
+        : lw.url
+        ? [{ title: lw.topic, url: lw.url, domain: lw.source || "web" }]
+        : [];
+      const prefix = lw.newly_learned ? "Learned & saved" : "From memory";
+      if (sources.length > 0) {
+        const links = sources
+          .slice(0, 4)
+          .map((s) => `<a class="chat-web-pill" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(s.title || s.url)}">🌐 ${escapeHtml(s.domain || lw.source || "web")} ↗</a>`)
+          .join("");
+        webHtml = `<div class="chat-sources-row"><span class="chat-sources-label">${prefix}:</span>${links}</div>`;
+      } else {
+        webHtml = `<div class="chat-web-pill">🌐 ${prefix}: ${escapeHtml(lw.topic)}</div>`;
+      }
+    }
 
     if (isUser) {
       row.innerHTML = `

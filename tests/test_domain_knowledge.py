@@ -130,7 +130,8 @@ def test_learn_from_internet_progresses_and_prefers_live_web():
     assert second["source"] == "wikipedia"
     assert first["topic"] == "Renewable energy"
     assert second["topic"] == "Mechanical engineering"
-    assert len(calls) == 2
+    assert len([u for u in calls if "wikipedia.org" in u]) == 2
+    assert len(calls) >= 2
 
     # Cross-domain topic earns lower skill gain (+2.5) than in-domain (+5.0)
     cross = learning.learn_from_internet(

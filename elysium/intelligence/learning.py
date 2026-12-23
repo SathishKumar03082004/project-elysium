@@ -675,6 +675,7 @@ class LearningSystem:
             "summary": insight,
             "source_url": article.get("url", ""),
             "source": article.get("source", "web"),
+            "sources": list(article.get("sources", []))[:4],
             "domain": domain_name,
             "skill": skill,
             "in_domain": in_domain,

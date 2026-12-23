@@ -143,6 +143,7 @@ class ChatEngine:
                         "summary": existing.get("summary", ""),
                         "url": existing.get("source_url", ""),
                         "source": existing.get("source", "memory"),
+                        "sources": list(existing.get("sources", []))[:4],
                         "domain": existing.get("domain", ""),
                         "in_domain": bool(existing.get("in_domain")),
                         "newly_learned": False,
@@ -163,6 +164,7 @@ class ChatEngine:
                             "summary": fetched["summary"],
                             "url": fetched.get("source_url", ""),
                             "source": fetched.get("source", "web"),
+                            "sources": list(fetched.get("sources", []))[:4],
                             "domain": fetched.get("domain", ""),
                             "in_domain": bool(fetched.get("in_domain")),
                             "newly_learned": True,
@@ -505,12 +507,12 @@ class ChatEngine:
     )
 
     _FORCE_WEB_RE = re.compile(
-        r"\b(?:learn about|study about|study|research|search for|search about|search|look up|google|find out about|read about|browse)\s+(.+)",
+        r"\b(?:learn about|study about|study|research|search the web for|search the internet for|search for|search about|search|look up|google|find out about|find info on|read about|browse|summarize|latest news (?:on|about)|news about)\s+(.+)",
         re.IGNORECASE,
     )
 
     _QUESTION_TOPIC_RE = re.compile(
-        r"\b(?:what is|what are|what was|what were|who is|who was|who invented|who discovered|explain|tell me about|define|how does|how do|why is|why do|do you know about|have you heard of|teach me about|what do you know about|describe)\s+(.+)",
+        r"\b(?:what is|what's the latest on|what are|what was|what were|who is|who was|who invented|who discovered|explain|tell me about|define|how does|how do|why is|why do|do you know about|have you heard of|teach me about|what do you know about|describe)\s+(.+)",
         re.IGNORECASE,
     )
 
@@ -537,6 +539,12 @@ class ChatEngine:
 
     @classmethod
     def _extract_query_topic(cls, message: str) -> tuple[str | None, bool]:
+        from elysium.intelligence.web_learner import WebKnowledgeFetcher
+
+        direct_url = WebKnowledgeFetcher.extract_first_url(message)
+        if direct_url:
+            return direct_url, True
+
         lower = message.lower().strip()
         if any(term in lower for term in cls._SELF_QUERY_TERMS):
             return None, False
@@ -595,8 +603,15 @@ class ChatEngine:
             snippet = summary[:250].rstrip() + ("..." if len(summary) > 250 else "")
             if learned_web.get("newly_learned"):
                 src = learned_web.get("source", "web")
+                sources = learned_web.get("sources") or []
+                domains = list(dict.fromkeys(s.get("domain", "") for s in sources if s.get("domain")))
+                src_desc = (
+                    f"{len(sources)} web source(s): {', '.join(domains[:3])}"
+                    if len(sources) > 1 and domains
+                    else src
+                )
                 reply = (
-                    f"I just searched the internet ({src}) and learned about {learned_web['topic']}, "
+                    f"I searched the internet ({src_desc}) and learned about {learned_web['topic']}, "
                     f"saving it to my memory! {snippet}"
                 )
                 return {

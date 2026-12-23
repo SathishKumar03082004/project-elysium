@@ -570,7 +570,7 @@ def initialize_elysium():
         Panel(
             "[bold green]PROJECT ELYSIUM[/bold green]\n"
             "Autonomous AI Civilization\n"
-            "Day 11 - Interactive AI Citizen Dialogue",
+            "Day 12 - Open-Web Internet Learning & Dialogue",
             title="Initialization"
         )
     )
@@ -1086,9 +1086,18 @@ def run_simulation():
             web_note = ""
             if res.get("learned_web"):
                 lw = res["learned_web"]
-                status_lbl = "Learned from web & saved" if lw.get("newly_learned") else "Recalled from memory"
-                url_part = f" — {lw['url']}" if lw.get("url") else ""
-                web_note = f"\n[magenta]{status_lbl} ({lw.get('source', 'web')}):[/magenta] {lw['topic']}{url_part}"
+                status_lbl = "Learned from internet & saved" if lw.get("newly_learned") else "Recalled from memory"
+                sources = lw.get("sources") or []
+                if sources:
+                    src_lines = "\n".join(
+                        f"  - {s.get('domain', 'web')}: {s.get('url', '')}"
+                        for s in sources[:4]
+                        if s.get("url")
+                    )
+                    web_note = f"\n[magenta]{status_lbl}:[/magenta] {lw['topic']}\n{src_lines}"
+                else:
+                    url_part = f" — {lw['url']}" if lw.get("url") else ""
+                    web_note = f"\n[magenta]{status_lbl} ({lw.get('source', 'web')}):[/magenta] {lw['topic']}{url_part}"
             console.print(
                 Panel(
                     f"[cyan]You:[/cyan] {res['message']}\n\n"

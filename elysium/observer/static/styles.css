@@ -613,6 +613,20 @@ a.chat-web-pill:hover {
   color: #f3e8ff;
 }
 
+.chat-sources-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  margin-top: 4px;
+}
+
+.chat-sources-label {
+  font-size: 0.62rem;
+  color: #c4b5fd;
+  margin-right: 3px;
+}
+
 .cw-web-toggle {
   display: inline-flex;
   align-items: center;

@@ -29,11 +29,11 @@ through their experiences.
 
 ## Current Version
 
-0.11.0
+0.12.0
 
 ## Development Status
 
-Day 11 - Interactive AI Citizen Dialogue
+Day 12 - Open-Web Internet Learning & Dialogue
 
 ## Run Commands (PowerShell)
 
@@ -103,8 +103,11 @@ python -m elysium.main --memories CIT-0001 --memory-limit 15
 # Trigger autonomous AI decision-making for a citizen (uses OpenAI if .env key is set)
 python -m elysium.main --think CIT-0001
 
-# Send a direct message to a citizen (in-character OpenAI reply with grounded fallback)
-python -m elysium.main --talk CIT-0002 "What did you learn about control theory?"
+# Ask a citizen any question (searches Bing/DDG/HN/arXiv/Wikipedia + reads web pages)
+python -m elysium.main --talk CIT-0001 "Search latest James Webb Space Telescope discovery"
+
+# Paste any public website URL for a citizen to read and remember
+python -m elysium.main --talk CIT-0002 "Summarize https://science.nasa.gov/mission/webb/"
 
 # Start a live multi-turn terminal chat session with a citizen (type exit to stop)
 python -m elysium.main --chat CIT-0001

@@ -4,40 +4,6 @@
     "short_term": {
         "CIT-0001": [
             {
-                "memory_id": "MEM-000324",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0001-12-26T18:49:30",
-                "event_type": "learning",
-                "location": "library",
-                "description": "Learned (wikipedia) [Scientific method]: The scientific method is an empirical method for acquiring knowledge through careful observation, rigorous skepticism, hypothesis testing, and experimental validation. Developed fr...",
-                "importance": 9,
-                "tags": [
-                    "scientific method",
-                    "research",
-                    "scientific research",
-                    "wikipedia",
-                    "domain",
-                    "learning"
-                ]
-            },
-            {
-                "memory_id": "MEM-000325",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0001-12-26T18:49:30",
-                "event_type": "learning",
-                "location": "library",
-                "description": "Learned (wikipedia) [Quantum computing]: A quantum computer is a computer that represents and processes information using quantum states. Quantum computations exploit phenomena such as superposition, interference, and ent...",
-                "importance": 9,
-                "tags": [
-                    "research",
-                    "scientific research",
-                    "wikipedia",
-                    "domain",
-                    "quantum computing",
-                    "learning"
-                ]
-            },
-            {
                 "memory_id": "MEM-000326",
                 "citizen_id": "CIT-0001",
                 "timestamp": "0001-12-26T18:49:30",
@@ -346,89 +312,43 @@
                     "quantum",
                     "entanglement"
                 ]
+            },
+            {
+                "memory_id": "MEM-000502",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0001-12-26T19:30:37",
+                "event_type": "learning",
+                "location": "dining_hall",
+                "description": "Learned (ndtv.com) [latest James Webb Space Telescope discovery]: NDTV.com provides latest news from India and around the world. Get breaking news alerts from India and follow today’s live news updates in field of politics, business, technology, ...",
+                "importance": 8,
+                "tags": [
+                    "research",
+                    "latest james webb space telescope discovery",
+                    "ndtv.com",
+                    "scientific research",
+                    "learning"
+                ]
+            },
+            {
+                "memory_id": "MEM-000503",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0001-12-26T19:30:37",
+                "event_type": "social",
+                "location": "dining_hall",
+                "description": "Talked with You at dining_hall: \"Search latest James Webb Space Telescope discovery\" -> replied \"I searched the internet (4 web source(s): ndtv.com, news.google.com, indiatoday.in) and learned about latest J\"",
+                "importance": 7,
+                "tags": [
+                    "chat",
+                    "conversation",
+                    "visitor",
+                    "dining_hall",
+                    "search",
+                    "latest",
+                    "james"
+                ]
             }
         ],
         "CIT-0002": [
-            {
-                "memory_id": "MEM-000334",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0001-12-26T18:49:30",
-                "event_type": "learning",
-                "location": "workshop",
-                "description": "Learned (wikipedia) [Electrical engineering]: Electrical engineering is an engineering discipline concerned with the study, design, and application of equipment, devices, and systems that use electricity, electronics, and elec...",
-                "importance": 9,
-                "tags": [
-                    "engineering",
-                    "wikipedia",
-                    "electrical engineering",
-                    "domain",
-                    "learning"
-                ]
-            },
-            {
-                "memory_id": "MEM-000335",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0001-12-26T18:49:30",
-                "event_type": "learning",
-                "location": "workshop",
-                "description": "Learned (wikipedia) [Civil engineering]: Civil engineering is a professional engineering discipline that deals with the design, construction, and maintenance of the physical and naturally built environment, including publ...",
-                "importance": 9,
-                "tags": [
-                    "engineering",
-                    "wikipedia",
-                    "domain",
-                    "civil engineering",
-                    "learning"
-                ]
-            },
-            {
-                "memory_id": "MEM-000336",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0001-12-26T18:49:30",
-                "event_type": "learning",
-                "location": "workshop",
-                "description": "Learned (wikipedia) [Robotics]: Robotics is the interdisciplinary study and practice of the design, construction, operation, and use of robots. A roboticist is someone who specializes in robotics. Robotics usuall...",
-                "importance": 9,
-                "tags": [
-                    "robotics",
-                    "engineering",
-                    "wikipedia",
-                    "domain",
-                    "learning"
-                ]
-            },
-            {
-                "memory_id": "MEM-000337",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0001-12-26T18:49:30",
-                "event_type": "learning",
-                "location": "workshop",
-                "description": "Learned (wikipedia) [Thermodynamics]: Thermodynamics is a branch of physics that deals with heat, work, and temperature, and their relation to energy, entropy, and the physical properties of matter and radiation. The b...",
-                "importance": 9,
-                "tags": [
-                    "engineering",
-                    "wikipedia",
-                    "domain",
-                    "thermodynamics",
-                    "learning"
-                ]
-            },
-            {
-                "memory_id": "MEM-000338",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0001-12-26T18:49:30",
-                "event_type": "learning",
-                "location": "workshop",
-                "description": "Learned (wikipedia) [Materials science]: Materials science is an interdisciplinary field concerned with understanding the relationships between the structure of materials and their properties and using this knowledge to d...",
-                "importance": 9,
-                "tags": [
-                    "materials science",
-                    "engineering",
-                    "wikipedia",
-                    "domain",
-                    "learning"
-                ]
-            },
             {
                 "memory_id": "MEM-000339",
                 "citizen_id": "CIT-0002",
@@ -679,6 +599,86 @@
                     "full",
                     "stack",
                     "development"
+                ]
+            },
+            {
+                "memory_id": "MEM-000503",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0001-12-26T19:30:43",
+                "event_type": "learning",
+                "location": "construction_site",
+                "description": "Learned (science.nasa.gov) [James Webb Space Telescope]: James Webb Space Telescope Home. Featured and Latest Images/Article, Latest News. Webb is the largest and most powerful observatory ever sent to space, serving thousands of astrono...",
+                "importance": 8,
+                "tags": [
+                    "learning",
+                    "science.nasa.gov",
+                    "james webb space telescope",
+                    "engineering"
+                ]
+            },
+            {
+                "memory_id": "MEM-000504",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0001-12-26T19:30:43",
+                "event_type": "social",
+                "location": "construction_site",
+                "description": "Talked with You at construction_site: \"Summarize https://science.nasa.gov/mission/webb/\" -> replied \"I searched the internet (science.nasa.gov) and learned about James Webb Space Telescope, saving it to my memor\"",
+                "importance": 7,
+                "tags": [
+                    "chat",
+                    "conversation",
+                    "visitor",
+                    "construction_site",
+                    "summarize",
+                    "https",
+                    "science"
+                ]
+            },
+            {
+                "memory_id": "MEM-000504",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0001-12-26T19:31:36",
+                "event_type": "learning",
+                "location": "construction_site",
+                "description": "Learned (github.com) [unity in game dev]: Leaked system prompts of ChatGPT, Claude, Gemini and more. The hidden system prompt of every popular chatbot, in full, every version since May 2025. Also Anthropic Claude Code, Ope...",
+                "importance": 8,
+                "tags": [
+                    "engineering",
+                    "unity in game dev",
+                    "learning",
+                    "github.com"
+                ]
+            },
+            {
+                "memory_id": "MEM-000505",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0001-12-26T19:31:36",
+                "event_type": "social",
+                "location": "construction_site",
+                "description": "Talked with You at construction_site: \"what is unity in game dev\" -> replied \"I searched the internet (4 web source(s): github.com, zhihu.com, reddit.com) and learned about unity in game d\"",
+                "importance": 7,
+                "tags": [
+                    "chat",
+                    "conversation",
+                    "visitor",
+                    "construction_site",
+                    "unity",
+                    "game",
+                    "dev"
+                ]
+            },
+            {
+                "memory_id": "MEM-000506",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0001-12-26T19:32:28",
+                "event_type": "thought",
+                "location": "construction_site",
+                "description": "Decided (heuristic): Enjoying the sunset glow on a stroll to the construction site.",
+                "importance": 5,
+                "tags": [
+                    "autonomous",
+                    "walk",
+                    "heuristic"
                 ]
             }
         ],
@@ -3834,6 +3834,22 @@
                     "wikipedia",
                     "domain"
                 ]
+            },
+            {
+                "memory_id": "MEM-000502",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0001-12-26T19:30:37",
+                "event_type": "learning",
+                "location": "dining_hall",
+                "description": "Learned (ndtv.com) [latest James Webb Space Telescope discovery]: NDTV.com provides latest news from India and around the world. Get breaking news alerts from India and follow today’s live news updates in field of politics, business, technology, ...",
+                "importance": 8,
+                "tags": [
+                    "research",
+                    "latest james webb space telescope discovery",
+                    "ndtv.com",
+                    "scientific research",
+                    "learning"
+                ]
             }
         ],
         "CIT-0002": [
@@ -4359,6 +4375,36 @@
                     "solution stack",
                     "engineering",
                     "wikipedia"
+                ]
+            },
+            {
+                "memory_id": "MEM-000503",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0001-12-26T19:30:43",
+                "event_type": "learning",
+                "location": "construction_site",
+                "description": "Learned (science.nasa.gov) [James Webb Space Telescope]: James Webb Space Telescope Home. Featured and Latest Images/Article, Latest News. Webb is the largest and most powerful observatory ever sent to space, serving thousands of astrono...",
+                "importance": 8,
+                "tags": [
+                    "learning",
+                    "science.nasa.gov",
+                    "james webb space telescope",
+                    "engineering"
+                ]
+            },
+            {
+                "memory_id": "MEM-000504",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0001-12-26T19:31:36",
+                "event_type": "learning",
+                "location": "construction_site",
+                "description": "Learned (github.com) [unity in game dev]: Leaked system prompts of ChatGPT, Claude, Gemini and more. The hidden system prompt of every popular chatbot, in full, every version since May 2025. Also Anthropic Claude Code, Ope...",
+                "importance": 8,
+                "tags": [
+                    "engineering",
+                    "unity in game dev",
+                    "learning",
+                    "github.com"
                 ]
             }
         ],

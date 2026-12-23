@@ -1252,11 +1252,18 @@ function renderChatLog(citizen) {
       ? `<div class="chat-action-pill">→ ${escapeHtml(msg.action_taken.activity)} @ ${escapeHtml(msg.action_taken.location)}</div>`
       : "";
     const lw = msg.learned_web;
-    const webHtml = lw
-      ? lw.url
-        ? `<a class="chat-web-pill" href="${escapeHtml(lw.url)}" target="_blank" rel="noopener noreferrer">🌐 ${escapeHtml(lw.topic)} ↗</a>`
-        : `<div class="chat-web-pill">🌐 ${escapeHtml(lw.topic)}</div>`
-      : "";
+    let webHtml = "";
+    if (lw) {
+      const sources = Array.isArray(lw.sources) && lw.sources.length > 0
+        ? lw.sources
+        : lw.url
+        ? [{ url: lw.url, domain: lw.source || lw.topic }]
+        : [];
+      webHtml = sources
+        .slice(0, 3)
+        .map((s) => `<a class="chat-web-pill" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">🌐 ${escapeHtml(s.domain || lw.topic)} ↗</a>`)
+        .join("");
+    }
     row.innerHTML = `
       <div class="chat-meta"><span>${escapeHtml(metaLabel)}</span><span>${escapeHtml((msg.timestamp || "").slice(11, 16))}</span></div>
       <div>${escapeHtml(msg.text)}</div>

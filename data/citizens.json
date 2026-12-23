@@ -17,7 +17,7 @@
                 "empathy": 65
             },
             "needs": {
-                "energy": 47.375355734446075,
+                "energy": 47.47551623722382,
                 "hunger": 0.0,
                 "happiness": 100.0,
                 "health": 100.0,
@@ -27,10 +27,10 @@
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "eat",
-            "activity_remaining_hours": 0.3231460088888895,
+            "activity_remaining_hours": 0.22298550611111123,
             "location": "dining_hall",
-            "current_thought": "Learned Quantum entanglement from wikipedia while chatting!",
-            "current_goal": "Apply Quantum entanglement knowledge",
+            "current_thought": "Learned latest James Webb Space Telescope discovery from ndtv.com while chatting!",
+            "current_goal": "Apply latest James Webb Space Tele knowledge",
             "decision_source": "heuristic",
             "planned_next": [
                 "sleep at home",
@@ -52,20 +52,20 @@
                 "empathy": 55
             },
             "needs": {
-                "energy": 49.704478926391246,
-                "hunger": 8.809008305556013,
+                "energy": 49.40399741805793,
+                "hunger": 9.059409562500456,
                 "happiness": 100.0,
                 "health": 100.0,
                 "social": 0.0,
-                "comfort": 99.72334331111004
+                "comfort": 99.77342356249876
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "walk",
-            "activity_remaining_hours": 0.3104376755555565,
+            "activity_remaining_hours": 0.4967144444444446,
             "location": "construction_site",
-            "current_thought": "Learned Solution stack from wikipedia while chatting!",
-            "current_goal": "Apply Solution stack knowledge",
+            "current_thought": "Enjoying the sunset glow on a stroll to the construction site.",
+            "current_goal": "Explore construction site",
             "decision_source": "heuristic",
             "planned_next": [
                 "sleep at home",
@@ -87,17 +87,17 @@
                 "empathy": 80
             },
             "needs": {
-                "energy": 42.32964592361314,
-                "hunger": 15.853444154861219,
+                "energy": 44.33285597916869,
+                "hunger": 15.95360465763899,
                 "happiness": 100.0,
                 "health": 92.0,
-                "social": 8.180768992222125,
-                "comfort": 99.54002826097154
+                "social": 8.230849243611003,
+                "comfort": 99.64018876374948
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "sleep",
-            "activity_remaining_hours": 7.810437675555548,
+            "activity_remaining_hours": 7.710277172777764,
             "location": "home",
             "current_thought": "Taking a short rest at home to restore my energy.",
             "current_goal": "Restorative nap",
@@ -122,17 +122,17 @@
                 "empathy": 95
             },
             "needs": {
-                "energy": 37.37643907361462,
-                "hunger": 16.542273275972214,
+                "energy": 37.07595756528131,
+                "hunger": 16.792674532916635,
                 "happiness": 100.0,
                 "health": 35.261124148667804,
-                "social": 7.873866647361098,
-                "comfort": 99.41136661763758
+                "social": 7.773706144583314,
+                "comfort": 99.4614468690263
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "walk",
-            "activity_remaining_hours": 0.3104376755555565,
+            "activity_remaining_hours": 0.21027717277777833,
             "location": "school",
             "current_thought": "Enjoying the sunset glow on a stroll to the school.",
             "current_goal": "Explore school",
@@ -157,17 +157,17 @@
                 "empathy": 60
             },
             "needs": {
-                "energy": 54.667939769998796,
-                "hunger": 3.6100501916677246,
+                "energy": 54.36745826166548,
+                "hunger": 3.8604514486121766,
                 "happiness": 100.0,
                 "health": 100.0,
-                "social": 6.055979923332878,
-                "comfort": 99.9720100383321
+                "social": 5.955819420555095,
+                "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "walk",
-            "activity_remaining_hours": 0.3104376755555565,
+            "activity_remaining_hours": 0.21027717277777833,
             "location": "market",
             "current_thought": "Enjoying the sunset glow on a stroll to the market.",
             "current_goal": "Explore market",
@@ -192,17 +192,17 @@
                 "empathy": 95
             },
             "needs": {
-                "energy": 49.168501355565844,
-                "hunger": 18.785731405278664,
+                "energy": 48.86801984723253,
+                "hunger": 19.036132662223086,
                 "happiness": 100.0,
                 "health": 100.0,
                 "social": 0.0,
-                "comfort": 99.54681937333295
+                "comfort": 99.59689962472167
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "walk",
-            "activity_remaining_hours": 0.3104376755555565,
+            "activity_remaining_hours": 0.21027717277777833,
             "location": "dining_hall",
             "current_thought": "Enjoying the sunset glow on a stroll to the dining hall.",
             "current_goal": "Explore dining hall",
@@ -227,8 +227,8 @@
                 "empathy": 80
             },
             "needs": {
-                "energy": 77.18948900584388,
-                "hunger": 3.815418143333895,
+                "energy": 76.88900749751056,
+                "hunger": 4.065819400278339,
                 "happiness": 100.0,
                 "health": 100.0,
                 "social": 0.0,
@@ -237,7 +237,7 @@
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "walk",
-            "activity_remaining_hours": 0.3104376755555565,
+            "activity_remaining_hours": 0.21027717277777833,
             "location": "plaza",
             "current_thought": "Told Omar: \"How has your merchant work been going today?\"",
             "current_goal": "Explore plaza",
@@ -262,17 +262,17 @@
                 "empathy": 70
             },
             "needs": {
-                "energy": 49.43615816695452,
-                "hunger": 11.523712500973025,
+                "energy": 49.13567665862121,
+                "hunger": 11.774113757917467,
                 "happiness": 100.0,
                 "health": 100.0,
-                "social": 13.514125845694865,
-                "comfort": 99.62173711374923
+                "social": 13.413965342917093,
+                "comfort": 99.67181736513795
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "walk",
-            "activity_remaining_hours": 0.3104376755555565,
+            "activity_remaining_hours": 0.21027717277777833,
             "location": "research_lab",
             "current_thought": "Enjoying the sunset glow on a stroll to the research lab.",
             "current_goal": "Explore research lab",
@@ -297,17 +297,17 @@
                 "empathy": 75
             },
             "needs": {
-                "energy": 37.374974962491905,
-                "hunger": 16.542200070416083,
+                "energy": 37.07449345415859,
+                "hunger": 16.792601327360504,
                 "happiness": 100.0,
                 "health": 24.86111682811,
                 "social": 0.0,
-                "comfort": 99.41129341208145
+                "comfort": 99.46137366347017
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "walk",
-            "activity_remaining_hours": 0.3104376755555565,
+            "activity_remaining_hours": 0.21027717277777833,
             "location": "plaza",
             "current_thought": "Learned about Printmaking from Dev!",
             "current_goal": "Explore plaza",
@@ -332,17 +332,17 @@
                 "empathy": 85
             },
             "needs": {
-                "energy": 56.667939769998796,
-                "hunger": 7.610050191667739,
+                "energy": 56.36745826166548,
+                "hunger": 7.860451448612182,
                 "happiness": 100.0,
                 "health": 100.0,
-                "social": 4.555979923332878,
+                "social": 4.455819420555095,
                 "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "walk",
-            "activity_remaining_hours": 0.3104376755555565,
+            "activity_remaining_hours": 0.21027717277777833,
             "location": "dining_hall",
             "current_thought": "Enjoying the sunset glow on a stroll to the dining hall.",
             "current_goal": "Explore dining hall",
