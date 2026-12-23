@@ -1,0 +1,464 @@
+const AVATAR_COLORS = [
+  "#38bdf8",
+  "#a855f7",
+  "#22c55e",
+  "#f59e0b",
+  "#f43f5e",
+  "#14b8a6",
+  "#ec4899",
+  "#6366f1",
+  "#eab308",
+  "#fb7185",
+];
+
+let worldState = null;
+let selectedCitizenId = new URLSearchParams(window.location.search).get("citizen") || null;
+let isLiveConnected = false;
+let lastMessagesSig = "";
+let searchQuery = "";
+
+const FALLBACK_CITIZENS = [
+  { citizen_id: "CIT-0001", name: "Arin", age: 25, occupation: "Researcher", location: "library", current_activity: "idle", life_state: "healthy", status: "alive", current_goal: "Explore knowledge", current_thought: "Start the observer server for live AI conversations.", needs: { energy: 80, hunger: 20, happiness: 75, health: 100, social: 25, comfort: 85 }, learning: { ppo: { updates: 0 }, insights: [], knowledge: [], domain_progress: { domain: "Scientific Research", mastery_pct: 0 } }, relationships: [], memories: [], chat_history: [] },
+  { citizen_id: "CIT-0002", name: "Mira", age: 28, occupation: "Engineer", location: "workshop", current_activity: "work", life_state: "healthy", status: "alive", current_goal: "Design practical solutions", current_thought: "Start the observer server for live AI conversations.", needs: { energy: 75, hunger: 25, happiness: 80, health: 100, social: 30, comfort: 80 }, learning: { ppo: { updates: 0 }, insights: [], knowledge: [], domain_progress: { domain: "Engineering", mastery_pct: 0 } }, relationships: [], memories: [], chat_history: [] },
+];
+
+function escapeHtml(raw) {
+  return String(raw ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function needBarColor(name, value) {
+  const highIsBad = name === "hunger" || name === "social";
+  const goodScore = highIsBad ? 100 - value : value;
+  if (goodScore >= 60) return "#22c55e";
+  if (goodScore >= 30) return "#f59e0b";
+  return "#ef4444";
+}
+
+function avatarColor(citizenId, fallbackIdx = 0) {
+  const match = String(citizenId || "").match(/(\d+)$/);
+  const num = match ? Math.max(0, parseInt(match[1], 10) - 1) : fallbackIdx;
+  return AVATAR_COLORS[num % AVATAR_COLORS.length];
+}
+
+function showToast(msg) {
+  const el = document.getElementById("cw-toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.remove("hidden");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.add("hidden"), 2800);
+}
+
+async function apiFetch(path, options = {}) {
+  const res = await fetch(path, {
+    headers: { "Content-Type": "application/json" },
+    ...options,
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: res.statusText }));
+    throw new Error(err.error || "Request failed");
+  }
+  return res.json();
+}
+
+function getSelectedCitizen() {
+  if (!worldState?.citizens?.length) return null;
+  let found = worldState.citizens.find((c) => c.citizen_id === selectedCitizenId);
+  if (!found) {
+    found = worldState.citizens[0];
+    selectedCitizenId = found.citizen_id;
+  }
+  return found;
+}
+
+function renderRoster(citizens) {
+  const el = document.getElementById("cw-roster");
+  if (!el) return;
+  el.innerHTML = "";
+
+  const q = searchQuery.trim().toLowerCase();
+  const filtered = citizens.filter((c) => {
+    if (!q) return true;
+    return (
+      c.name.toLowerCase().includes(q) ||
+      c.occupation.toLowerCase().includes(q) ||
+      c.location.toLowerCase().includes(q)
+    );
+  });
+
+  if (filtered.length === 0) {
+    el.innerHTML = `<div class="muted" style="padding:12px;">No citizens match "${escapeHtml(q)}".</div>`;
+    return;
+  }
+
+  filtered.forEach((c, idx) => {
+    const hist = c.chat_history || [];
+    const lastMsg = hist.length > 0 ? hist[hist.length - 1] : null;
+    const preview = lastMsg
+      ? `${lastMsg.role === "user" ? "You: " : ""}${lastMsg.text}`
+      : `${c.current_activity} @ ${c.location.replace("_", " ")}`;
+    const item = document.createElement("button");
+    item.type = "button";
+    item.className = `cw-roster-item ${c.citizen_id === selectedCitizenId ? "active" : ""}`;
+    const col = avatarColor(c.citizen_id, idx);
+    item.innerHTML = `
+      <div class="cw-avatar sm" style="background:${col}28; border-color:${col}; color:${col};">${escapeHtml(c.name[0] || "?")}</div>
+      <div class="cw-roster-body">
+        <div class="cw-roster-top">
+          <span class="cw-roster-name">${escapeHtml(c.name)}</span>
+          <span class="cw-roster-role">${escapeHtml(c.occupation)}</span>
+        </div>
+        <div class="cw-roster-preview">${escapeHtml(preview.slice(0, 48))}</div>
+      </div>
+      ${hist.length > 0 ? `<span class="pill cw-msg-count">${Math.ceil(hist.length / 2)}</span>` : ""}
+    `;
+    item.addEventListener("click", () => {
+      selectedCitizenId = c.citizen_id;
+      const url = new URL(window.location.href);
+      url.searchParams.set("citizen", c.citizen_id);
+      window.history.replaceState({}, "", url);
+      lastMessagesSig = "";
+      renderAll();
+      document.getElementById("cw-input")?.focus();
+    });
+    el.appendChild(item);
+  });
+}
+
+function renderMessages(citizen) {
+  const container = document.getElementById("cw-messages");
+  if (!container || !citizen) return;
+
+  const history = citizen.chat_history || [];
+  const last = history.length > 0 ? history[history.length - 1] : null;
+  const sig = `${citizen.citizen_id}:${history.length}:${last ? last.timestamp + last.text : ""}`;
+  if (sig === lastMessagesSig) return;
+  lastMessagesSig = sig;
+
+  container.innerHTML = "";
+  const col = avatarColor(citizen.citizen_id);
+
+  if (history.length === 0) {
+    const dp = citizen.learning?.domain_progress;
+    const domainLabel = dp?.domain || citizen.occupation;
+    const empty = document.createElement("div");
+    empty.className = "cw-empty";
+    empty.innerHTML = `
+      <div class="cw-avatar lg" style="background:${col}28; border-color:${col}; color:${col};">${escapeHtml(citizen.name[0] || "?")}</div>
+      <h3>Start a conversation with ${escapeHtml(citizen.name)}</h3>
+      <p class="muted">${escapeHtml(citizen.occupation)} • Expert in ${escapeHtml(domainLabel)} • Currently ${escapeHtml(citizen.current_activity)} at ${escapeHtml(citizen.location.replace("_", " "))}</p>
+      <p class="cw-empty-bio">${escapeHtml(citizen.biography || "")}</p>
+    `;
+    container.appendChild(empty);
+    return;
+  }
+
+  history.forEach((msg) => {
+    const isUser = msg.role === "user";
+    const row = document.createElement("div");
+    row.className = `cw-msg-row ${isUser ? "user" : "assistant"}`;
+    const timeStr = (msg.timestamp || "").replace("T", " ").slice(11, 16);
+    const actionHtml = msg.action_taken
+      ? `<div class="chat-action-pill">→ Started ${escapeHtml(msg.action_taken.activity)} at ${escapeHtml(msg.action_taken.location)} (${escapeHtml(msg.action_taken.duration_hours)}h)</div>`
+      : "";
+
+    if (isUser) {
+      row.innerHTML = `
+        <div class="cw-bubble user">
+          <div class="cw-bubble-meta"><span>${escapeHtml(msg.sender || "You")}</span><span>${escapeHtml(timeStr)}</span></div>
+          <div class="cw-bubble-text">${escapeHtml(msg.text)}</div>
+        </div>
+      `;
+    } else {
+      const badge = `${msg.mood || "thoughtful"} • ${msg.source || "ai"}`;
+      row.innerHTML = `
+        <div class="cw-avatar sm" style="background:${col}28; border-color:${col}; color:${col};">${escapeHtml(citizen.name[0] || "?")}</div>
+        <div class="cw-bubble assistant">
+          <div class="cw-bubble-meta">
+            <span><strong>${escapeHtml(msg.sender || citizen.name)}</strong> <span class="cw-mood-inline">${escapeHtml(badge)}</span></span>
+            <span>${escapeHtml(timeStr)}</span>
+          </div>
+          <div class="cw-bubble-text">${escapeHtml(msg.text)}</div>
+          ${actionHtml}
+        </div>
+      `;
+    }
+    container.appendChild(row);
+  });
+
+  container.scrollTop = container.scrollHeight;
+}
+
+function renderStageHeader(citizen) {
+  if (!citizen) return;
+  const col = avatarColor(citizen.citizen_id);
+  const avatar = document.getElementById("cw-active-avatar");
+  if (avatar) {
+    avatar.textContent = citizen.name[0] || "?";
+    avatar.style.background = `${col}28`;
+    avatar.style.borderColor = col;
+    avatar.style.color = col;
+  }
+  document.getElementById("cw-active-name").textContent = citizen.name;
+  const lifeEl = document.getElementById("cw-active-life");
+  lifeEl.textContent = citizen.life_state;
+  lifeEl.className = `badge badge-${citizen.life_state}`;
+
+  const hist = citizen.chat_history || [];
+  const lastAi = [...hist].reverse().find((m) => m.role === "assistant");
+  document.getElementById("cw-active-mood").textContent = lastAi
+    ? `${lastAi.mood || "ready"} • ${lastAi.source || "ai"}`
+    : "ready";
+  document.getElementById("cw-active-sub").textContent =
+    `${citizen.occupation} • ${citizen.current_activity} at ${citizen.location.replace("_", " ")} (${citizen.status})`;
+}
+
+function renderContext(citizen) {
+  if (!citizen) return;
+  document.getElementById("cw-ctx-title").textContent = `${citizen.name} • Mind`;
+  document.getElementById("cw-ctx-loc").textContent = `${citizen.citizen_id} • ${citizen.location.replace("_", " ")}`;
+  document.getElementById("cw-ctx-src").textContent = (citizen.decision_source || "heuristic").toUpperCase();
+  document.getElementById("cw-ctx-goal").textContent = citizen.current_goal || "Maintain daily balance";
+  document.getElementById("cw-ctx-thought").textContent = `"${citizen.current_thought || "Thinking..."}"`;
+
+  const needsEl = document.getElementById("cw-ctx-needs");
+  needsEl.innerHTML = "";
+  Object.entries(citizen.needs || {}).forEach(([k, v]) => {
+    const row = document.createElement("div");
+    row.className = "bar-row";
+    row.innerHTML = `
+      <div class="bar-label"><span>${k.toUpperCase()}</span><span>${Number(v).toFixed(1)}</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, Math.max(0, v))}%; background:${needBarColor(k, v)};"></div></div>
+    `;
+    needsEl.appendChild(row);
+  });
+
+  const learning = citizen.learning || {};
+  const ppo = learning.ppo || {};
+  const dp = learning.domain_progress || {};
+  document.getElementById("cw-ctx-ppo").textContent = `PPO • ${ppo.updates || 0} upd • H ${(ppo.entropy ?? 0).toFixed(2)}`;
+  document.getElementById("cw-ctx-mastery").textContent = `${Math.round(dp.mastery_pct ?? 0)}%`;
+  const insights = learning.insights || [];
+  document.getElementById("cw-ctx-insights").textContent = insights.length
+    ? insights.join(" • ")
+    : "Untrained policy";
+
+  const knowEl = document.getElementById("cw-ctx-knowledge");
+  knowEl.innerHTML = "";
+  const kItems = (learning.knowledge || []).slice(0, 4);
+  if (kItems.length === 0) {
+    knowEl.innerHTML = `<div class="muted">No learned topics yet.</div>`;
+  } else {
+    kItems.forEach((k) => {
+      const card = document.createElement("div");
+      card.className = "memory-item";
+      card.innerHTML = `
+        <div class="memory-meta"><span>${escapeHtml(k.topic)}</span><span>${escapeHtml(k.source || "web")}</span></div>
+        <div class="memory-desc">${escapeHtml(k.summary)}</div>
+      `;
+      knowEl.appendChild(card);
+    });
+  }
+
+  const relEl = document.getElementById("cw-ctx-rels");
+  relEl.innerHTML = "";
+  const rels = citizen.relationships || [];
+  if (rels.length === 0) {
+    relEl.innerHTML = `<div class="muted">No close bonds formed yet.</div>`;
+  } else {
+    rels.forEach((r) => {
+      const card = document.createElement("div");
+      card.className = "memory-item";
+      card.innerHTML = `
+        <div class="memory-meta"><span>${escapeHtml(r.name)} • ${escapeHtml(r.label)}</span><span>affinity ${r.affinity}</span></div>
+        <div class="memory-desc">${escapeHtml(r.last_topic || `${r.interactions} conversations`)}</div>
+      `;
+      relEl.appendChild(card);
+    });
+  }
+
+  const memEl = document.getElementById("cw-ctx-memories");
+  memEl.innerHTML = "";
+  const mems = (citizen.memories || []).slice(0, 5);
+  if (mems.length === 0) {
+    memEl.innerHTML = `<div class="muted">No memories recorded yet.</div>`;
+  } else {
+    mems.forEach((m) => {
+      const card = document.createElement("div");
+      card.className = "memory-item";
+      card.innerHTML = `
+        <div class="memory-meta"><span>${escapeHtml(m.event_type.toUpperCase())}</span><span>${escapeHtml(m.location)}</span></div>
+        <div class="memory-desc">${escapeHtml(m.description)}</div>
+      `;
+      memEl.appendChild(card);
+    });
+  }
+}
+
+function renderAll() {
+  if (!worldState) return;
+  document.getElementById("cw-world-time").textContent = worldState.world.world_time;
+  renderRoster(worldState.citizens);
+  const selected = getSelectedCitizen();
+  renderStageHeader(selected);
+  renderMessages(selected);
+  renderContext(selected);
+}
+
+async function pollState() {
+  const connBadge = document.getElementById("cw-conn-status");
+  try {
+    const data = await apiFetch("/api/state");
+    isLiveConnected = true;
+    connBadge.textContent = "LIVE API";
+    connBadge.className = "badge badge-live";
+    worldState = data;
+    renderAll();
+  } catch {
+    isLiveConnected = false;
+    connBadge.textContent = "PREVIEW";
+    connBadge.className = "badge badge-offline";
+    if (!worldState) {
+      worldState = {
+        world: { world_time: "Year 01 | Month 01 | Day 01 | 08:00:00" },
+        citizens: structuredClone(FALLBACK_CITIZENS),
+      };
+      renderAll();
+    }
+  }
+}
+
+async function sendMessage(rawText) {
+  const text = String(rawText || "").trim();
+  const citizen = getSelectedCitizen();
+  if (!text || !citizen) return;
+
+  const senderInput = document.getElementById("cw-sender-name");
+  const sender = (senderInput?.value || "You").trim() || "You";
+  const inputEl = document.getElementById("cw-input");
+  const sendBtn = document.getElementById("cw-send");
+
+  if (!isLiveConnected) {
+    const ts = new Date().toISOString().slice(0, 19);
+    citizen.chat_history = citizen.chat_history || [];
+    citizen.chat_history.push(
+      { role: "user", sender, text, timestamp: ts },
+      {
+        role: "assistant",
+        sender: citizen.name,
+        text: `Hi ${sender}! Start the observer server (\`python -m elysium.observer.server\`) for live AI replies saved to memory.`,
+        mood: "preview",
+        source: "offline",
+        timestamp: ts,
+      }
+    );
+    if (inputEl) {
+      inputEl.value = "";
+      inputEl.style.height = "auto";
+    }
+    lastMessagesSig = "";
+    renderAll();
+    return;
+  }
+
+  sendBtn.disabled = true;
+  sendBtn.textContent = "Thinking...";
+  try {
+    worldState = await apiFetch("/api/chat", {
+      method: "POST",
+      body: JSON.stringify({
+        citizen_id: citizen.citizen_id,
+        message: text,
+        sender,
+      }),
+    });
+    if (inputEl) {
+      inputEl.value = "";
+      inputEl.style.height = "auto";
+    }
+    const resp = worldState.chat_response;
+    if (resp?.action_taken) {
+      showToast(`${resp.citizen_name} started ${resp.action_taken.activity} at ${resp.action_taken.location}!`);
+    }
+    lastMessagesSig = "";
+    renderAll();
+    inputEl?.focus();
+  } catch (err) {
+    showToast(err.message);
+  } finally {
+    sendBtn.disabled = false;
+    sendBtn.textContent = "Send";
+  }
+}
+
+function init() {
+  const senderInput = document.getElementById("cw-sender-name");
+  const savedSender = localStorage.getItem("elysium_sender_name");
+  if (savedSender && senderInput) senderInput.value = savedSender;
+  senderInput?.addEventListener("input", () => {
+    localStorage.setItem("elysium_sender_name", senderInput.value.trim() || "You");
+  });
+
+  document.getElementById("cw-search")?.addEventListener("input", (e) => {
+    searchQuery = e.target.value || "";
+    if (worldState) renderRoster(worldState.citizens);
+  });
+
+  const inputEl = document.getElementById("cw-input");
+  inputEl?.addEventListener("input", () => {
+    inputEl.style.height = "auto";
+    inputEl.style.height = `${Math.min(120, inputEl.scrollHeight)}px`;
+  });
+  inputEl?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage(inputEl.value);
+    }
+  });
+
+  document.getElementById("cw-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    sendMessage(inputEl?.value || "");
+  });
+
+  document.querySelectorAll("#cw-chips .chat-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      sendMessage(chip.getAttribute("data-msg") || chip.textContent);
+    });
+  });
+
+  document.getElementById("cw-btn-toggle-info")?.addEventListener("click", () => {
+    document.getElementById("cw-context")?.classList.toggle("hidden");
+  });
+
+  document.getElementById("cw-btn-think")?.addEventListener("click", async () => {
+    const citizen = getSelectedCitizen();
+    if (!citizen) return;
+    if (!isLiveConnected) return showToast("Start observer server to trigger AI thinking.");
+    const btn = document.getElementById("cw-btn-think");
+    btn.disabled = true;
+    btn.textContent = "Thinking...";
+    try {
+      worldState = await apiFetch("/api/think", {
+        method: "POST",
+        body: JSON.stringify({ citizen_id: citizen.citizen_id }),
+      });
+      renderAll();
+      showToast(`${citizen.name} updated their plan!`);
+    } catch (err) {
+      showToast(err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Think Now";
+    }
+  });
+
+  pollState();
+  setInterval(pollState, 1500);
+}
+
+init();

@@ -77,3 +77,46 @@ class LLMClient:
         except Exception as exc:
             logger.debug("LLM decision fallback triggered: %s", exc)
             return None
+
+    def chat_with_citizen(self, prompt_payload: dict[str, Any]) -> dict[str, Any] | None:
+        """Generate an in-character conversational reply and optional action intent."""
+        if not self.is_configured:
+            return None
+
+        system_prompt = (
+            "You are an autonomous AI citizen living inside Project Elysium speaking directly "
+            "with a human visitor observing your city. Stay completely in character using your "
+            "name, occupation, biography, personality traits (0-100), current needs (0-100; "
+            "hunger & social are higher=worse, energy/happiness/health/comfort are higher=better), "
+            "current activity, location, memories, learned domain knowledge, relationships, and "
+            "recent chat history. Be warm, concise (1-3 sentences), specific, and authentic. "
+            "If the visitor clearly asks or suggests you perform an activity or move somewhere "
+            "(and it is in allowed_activities / allowed_locations), set action_intent and/or "
+            "location_intent; otherwise set them to null.\n\n"
+            "Respond ONLY with valid JSON containing keys:\n"
+            '- "reply": natural first-person spoken response (<= 280 chars)\n'
+            '- "mood": 1-2 word mood label (e.g. "curious", "happy", "tired", "focused", "grateful")\n'
+            '- "action_intent": one of allowed_activities or null\n'
+            '- "location_intent": one of allowed_locations or null\n'
+            '- "thought": brief updated inner thought after talking (<= 130 chars)'
+        )
+
+        try:
+            client = self._get_client()
+            response = client.chat.completions.create(
+                model=self.model,
+                messages=[
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": json.dumps(prompt_payload)},
+                ],
+                response_format={"type": "json_object"},
+                temperature=0.8,
+                max_tokens=260,
+            )
+            content = response.choices[0].message.content
+            if not content:
+                return None
+            return json.loads(content)
+        except Exception as exc:
+            logger.debug("LLM chat fallback triggered: %s", exc)
+            return None

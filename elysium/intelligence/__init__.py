@@ -1,5 +1,6 @@
 """Autonomous citizen intelligence, RL learning, and web knowledge acquisition."""
 
+from elysium.intelligence.chat_engine import ChatEngine
 from elysium.intelligence.decision_engine import CitizenDecision, DecisionEngine
 from elysium.intelligence.domain_knowledge import (
     DOMAIN_CURRICULA,
@@ -30,6 +31,7 @@ from elysium.intelligence.web_learner import WebKnowledgeFetcher
 __all__ = [
     "ACTIONS",
     "DOMAIN_CURRICULA",
+    "ChatEngine",
     "CitizenDecision",
     "CitizenLearningModel",
     "DecisionEngine",

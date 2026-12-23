@@ -48,6 +48,7 @@ def _start_test_server(tmp_path):
         memory_path=tmp_path / "memories.json",
         relationship_path=tmp_path / "relationships.json",
         learning_path=tmp_path / "learning_state.json",
+        chat_path=tmp_path / "conversations.json",
         web_fetcher=fetcher,
     )
     server = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(service))
@@ -58,6 +59,8 @@ def _start_test_server(tmp_path):
 
 def test_static_frontend_files_exist():
     assert (STATIC_DIR / "index.html").exists()
+    assert (STATIC_DIR / "chat.html").exists()
+    assert (STATIC_DIR / "chat.js").exists()
     assert (STATIC_DIR / "styles.css").exists()
     assert (STATIC_DIR / "city.js").exists()
 
@@ -66,11 +69,17 @@ def test_observer_api_state_and_controls(tmp_path):
     server, port = _start_test_server(tmp_path)
     base = f"http://127.0.0.1:{port}"
     try:
-        # 1. Serves HTML at root
+        # 1. Serves HTML at root and standalone chat window at /chat and /chat.html
         with urlopen(f"{base}/") as resp:
             assert resp.status == 200
             html = resp.read().decode("utf-8")
             assert "PROJECT ELYSIUM" in html
+
+        for chat_route in ("/chat", "/chat.html"):
+            with urlopen(f"{base}{chat_route}") as resp:
+                assert resp.status == 200
+                chat_html = resp.read().decode("utf-8")
+                assert "CITIZEN CHAT" in chat_html
 
         # 2. Returns full state JSON including memories
         with urlopen(f"{base}/api/state") as resp:
@@ -168,6 +177,26 @@ def test_observer_api_state_and_controls(tmp_path):
             assert mira["learning"]["domain_progress"]["domain"] == "Engineering"
             assert mira["learning"]["domain_progress"]["learned_count"] == 3
             assert mira["learning"]["domain_progress"]["total_topics"] == 10
+
+        # 4g. Interactive chat with Mira about her Engineering domain and action request
+        chat_req = Request(
+            f"{base}/api/chat",
+            data=json.dumps({
+                "citizen_id": "CIT-0002",
+                "message": "What have you learned in your domain?",
+                "sender": "Architect",
+            }).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(chat_req) as resp:
+            chat_state = json.loads(resp.read().decode("utf-8"))
+            assert chat_state["chat_response"]["citizen_id"] == "CIT-0002"
+            assert "Engineering" in chat_state["chat_response"]["reply"]
+            assert len(chat_state["chat_feed"]) == 1
+            mira = next(c for c in chat_state["citizens"] if c["citizen_id"] == "CIT-0002")
+            assert len(mira["chat_history"]) == 2
+            assert any("Talked with Architect" in m["description"] for m in mira["memories"])
 
         # 4c. Advances forward to target solar hour (sunset 18:15)
         sunset_req = Request(

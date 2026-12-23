@@ -4,57 +4,6 @@
     "short_term": {
         "CIT-0001": [
             {
-                "memory_id": "MEM-000279",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0001-12-26T18:33:14",
-                "event_type": "learning",
-                "location": "observatory",
-                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.73): eat when hungry, eat when tired, eat when lonely.",
-                "importance": 8,
-                "tags": [
-                    "rl-training",
-                    "policy",
-                    "behavior policy",
-                    "rl",
-                    "training",
-                    "learning"
-                ]
-            },
-            {
-                "memory_id": "MEM-000290",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0001-12-26T18:33:49",
-                "event_type": "learning",
-                "location": "observatory",
-                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.76): eat when hungry, sleep when tired, eat when lonely.",
-                "importance": 8,
-                "tags": [
-                    "learning",
-                    "policy",
-                    "rl",
-                    "behavior policy",
-                    "rl-training",
-                    "training"
-                ]
-            },
-            {
-                "memory_id": "MEM-000300",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0001-12-26T18:34:54",
-                "event_type": "learning",
-                "location": "observatory",
-                "description": "Learned (rl-training) [Behavior Policy]: Trained 40 epochs (avg reward +0.75): eat when hungry, sleep when tired, eat when lonely.",
-                "importance": 8,
-                "tags": [
-                    "policy",
-                    "rl",
-                    "learning",
-                    "rl-training",
-                    "training",
-                    "behavior policy"
-                ]
-            },
-            {
                 "memory_id": "MEM-000310",
                 "citizen_id": "CIT-0001",
                 "timestamp": "0001-12-26T18:36:04",
@@ -343,39 +292,63 @@
                     "rl",
                     "learning"
                 ]
+            },
+            {
+                "memory_id": "MEM-000503",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0001-12-26T19:15:53",
+                "event_type": "social",
+                "location": "observatory",
+                "description": "Talked with You at observatory: \"Hey! How are you feeling right now?\" -> replied \"Hey! I'm Arin, the researcher here in Elysium. I'm at the observatory right now (walk)—what's on your mind?\"",
+                "importance": 7,
+                "tags": [
+                    "chat",
+                    "conversation",
+                    "visitor",
+                    "observatory",
+                    "hey",
+                    "feeling",
+                    "right"
+                ]
+            },
+            {
+                "memory_id": "MEM-000504",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0001-12-26T19:16:02",
+                "event_type": "social",
+                "location": "dining_hall",
+                "description": "Talked with You at dining_hall: \"Go eat at the dining hall.\" -> replied \"Good idea—I'll switch to eat now. Thanks for checking in on me!\" (started eat at dining_hall)",
+                "importance": 7,
+                "tags": [
+                    "chat",
+                    "conversation",
+                    "visitor",
+                    "dining_hall",
+                    "eat",
+                    "dining",
+                    "hall"
+                ]
+            },
+            {
+                "memory_id": "MEM-000500",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0001-12-26T19:20:24",
+                "event_type": "social",
+                "location": "dining_hall",
+                "description": "Talked with You at dining_hall: \"Tell me about your PPO policy.\" -> replied \"My PPO policy has completed 260 updates (entropy 1.03). Right now I prefer to: eat when hungry, sleep when tir\"",
+                "importance": 7,
+                "tags": [
+                    "chat",
+                    "conversation",
+                    "visitor",
+                    "dining_hall",
+                    "tell",
+                    "about",
+                    "your"
+                ]
             }
         ],
         "CIT-0002": [
-            {
-                "memory_id": "MEM-000321",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0001-12-26T18:36:10",
-                "event_type": "learning",
-                "location": "workshop",
-                "description": "Learned (wikipedia) [Full stack]: Full stack, full-stack or fullstack may refer to:Full stack, a player positioning strategy in the sport of pickleball\nFullstack Academy, a software engineering bootcamp\nFull-stack ...",
-                "importance": 8,
-                "tags": [
-                    "learning",
-                    "full stack",
-                    "engineering",
-                    "wikipedia"
-                ]
-            },
-            {
-                "memory_id": "MEM-000322",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0001-12-26T18:36:32",
-                "event_type": "learning",
-                "location": "workshop",
-                "description": "Learned (duckduckgo) [U.N.I.T.Y.]: \"U.N.I.T.Y.\" is a song by American hip-hop artist Queen Latifah from her third studio album, Black Reign. The single was released by Motown on November 9, 1993, in the United State...",
-                "importance": 8,
-                "tags": [
-                    "learning",
-                    "duckduckgo",
-                    "engineering",
-                    "u.n.i.t.y."
-                ]
-            },
             {
                 "memory_id": "MEM-000332",
                 "citizen_id": "CIT-0002",
@@ -669,6 +642,42 @@
                 "tags": [
                     "walk",
                     "workshop"
+                ]
+            },
+            {
+                "memory_id": "MEM-000500",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0001-12-26T19:13:29",
+                "event_type": "social",
+                "location": "construction_site",
+                "description": "Talked with You at construction_site: \"Hey Mira! What did you learn about control theory and how is your PPO policy doing?\" -> replied \"Oh, I studied Control theory! Control theory is a field of control engineering and applied mathematics that de\"",
+                "importance": 7,
+                "tags": [
+                    "chat",
+                    "conversation",
+                    "visitor",
+                    "construction_site",
+                    "hey",
+                    "mira",
+                    "learn"
+                ]
+            },
+            {
+                "memory_id": "MEM-000500",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0001-12-26T19:14:17",
+                "event_type": "social",
+                "location": "construction_site",
+                "description": "Talked with You at construction_site: \"What did you learn about control theory?\" -> replied \"Oh, I studied Control theory! Control theory is a field of control engineering and applied mathematics that de\"",
+                "importance": 7,
+                "tags": [
+                    "chat",
+                    "conversation",
+                    "visitor",
+                    "construction_site",
+                    "learn",
+                    "about",
+                    "control"
                 ]
             }
         ],
@@ -2046,23 +2055,6 @@
         ],
         "CIT-0007": [
             {
-                "memory_id": "MEM-000306",
-                "citizen_id": "CIT-0007",
-                "timestamp": "0001-12-26T18:34:54",
-                "event_type": "learning",
-                "location": "dining_hall",
-                "description": "Learned (rl-training) [Behavior Policy]: Trained 40 epochs (avg reward +0.65): eat when hungry, sleep when tired, sleep when lonely.",
-                "importance": 8,
-                "tags": [
-                    "policy",
-                    "rl",
-                    "learning",
-                    "rl-training",
-                    "training",
-                    "behavior policy"
-                ]
-            },
-            {
                 "memory_id": "MEM-000316",
                 "citizen_id": "CIT-0007",
                 "timestamp": "0001-12-26T18:36:04",
@@ -2373,6 +2365,20 @@
                 "memory_id": "MEM-000500",
                 "citizen_id": "CIT-0007",
                 "timestamp": "0001-12-26T19:06:51",
+                "event_type": "social",
+                "location": "plaza",
+                "description": "Talked with Omar at plaza about life around the plaza.",
+                "importance": 6,
+                "tags": [
+                    "conversation",
+                    "omar",
+                    "plaza"
+                ]
+            },
+            {
+                "memory_id": "MEM-000500",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0001-12-26T19:15:16",
                 "event_type": "social",
                 "location": "plaza",
                 "description": "Talked with Omar at plaza about life around the plaza.",
@@ -2729,40 +2735,6 @@
         ],
         "CIT-0009": [
             {
-                "memory_id": "MEM-000318",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0001-12-26T18:36:04",
-                "event_type": "learning",
-                "location": "market",
-                "description": "Learned (rl-training) [Behavior Policy]: Trained 40 epochs (avg reward +0.72): eat when hungry, eat when tired, eat when lonely.",
-                "importance": 8,
-                "tags": [
-                    "policy",
-                    "rl-training",
-                    "rl",
-                    "training",
-                    "learning",
-                    "behavior policy"
-                ]
-            },
-            {
-                "memory_id": "MEM-000402",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0001-12-26T18:49:30",
-                "event_type": "learning",
-                "location": "market",
-                "description": "Learned (wikipedia) [Supply chain]: A supply chain is a complex logistics system that consists of facilities that convert raw materials into finished products and distribute them to end consumers or end customers, wh...",
-                "importance": 9,
-                "tags": [
-                    "supply chain",
-                    "wikipedia",
-                    "commerce & trade",
-                    "domain",
-                    "commerce",
-                    "learning"
-                ]
-            },
-            {
                 "memory_id": "MEM-000403",
                 "citizen_id": "CIT-0009",
                 "timestamp": "0001-12-26T18:49:30",
@@ -3064,6 +3036,37 @@
                     "creativity",
                     "learning",
                     "impressionism"
+                ]
+            },
+            {
+                "memory_id": "MEM-000501",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0001-12-26T19:15:16",
+                "event_type": "social",
+                "location": "plaza",
+                "description": "Talked with Dev at plaza about life around the plaza.",
+                "importance": 6,
+                "tags": [
+                    "conversation",
+                    "dev",
+                    "plaza"
+                ]
+            },
+            {
+                "memory_id": "MEM-000502",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0001-12-26T19:15:16",
+                "event_type": "learning",
+                "location": "plaza",
+                "description": "Learned (peer:Dev) [Printmaking]: Printmaking is the process of creating artworks by printing, normally on paper, but also on fabric, wood, metal, and other surfaces. \"Traditional printmaking\" normally covers only ... (taught by Dev)",
+                "importance": 8,
+                "tags": [
+                    "printmaking",
+                    "peer:dev",
+                    "creativity",
+                    "dev",
+                    "learning",
+                    "visual & digital arts"
                 ]
             }
         ],

@@ -15,7 +15,7 @@ from config.settings import ROOT_DIR, load_yaml, settings
 from elysium.agents.citizen_factory import CitizenFactory
 from elysium.agents.citizen_registry import CitizenRegistry
 from elysium.core.world_clock import WorldClock
-from elysium.intelligence import DecisionEngine, LLMClient, LearningSystem
+from elysium.intelligence import ChatEngine, DecisionEngine, LLMClient, LearningSystem
 from elysium.memory.memory_system import MemorySystem
 from elysium.simulation.activity_system import ActivitySystem
 from elysium.simulation.needs_system import NeedsSystem
@@ -29,6 +29,7 @@ NEEDS_STATE_PATH = ROOT_DIR / "data" / "needs_state.json"
 MEMORY_PATH = ROOT_DIR / "data" / "memories.json"
 RELATIONSHIP_PATH = ROOT_DIR / "data" / "relationships.json"
 LEARNING_STATE_PATH = ROOT_DIR / "data" / "learning_state.json"
+CHAT_HISTORY_PATH = ROOT_DIR / "data" / "conversations.json"
 
 
 class ElysiumSimulationService:
@@ -42,6 +43,7 @@ class ElysiumSimulationService:
         memory_path: Path = MEMORY_PATH,
         relationship_path: Path = RELATIONSHIP_PATH,
         learning_path: Path = LEARNING_STATE_PATH,
+        chat_path: Path = CHAT_HISTORY_PATH,
         enable_llm: bool = False,
         web_fetcher: Any | None = None,
     ):
@@ -52,6 +54,7 @@ class ElysiumSimulationService:
         self.memory_path = memory_path
         self.relationship_path = relationship_path
         self.learning_path = learning_path
+        self.chat_path = chat_path
         self.enable_llm = enable_llm
 
         self.config = load_yaml("simulation.yaml")
@@ -94,6 +97,10 @@ class ElysiumSimulationService:
             llm_client=self.llm_client,
             autonomous=autonomous_enabled,
             use_llm=enable_llm and settings.LLM_ENABLED,
+        )
+        self.chat_engine = ChatEngine.load(
+            self.chat_path,
+            llm_client=self.llm_client,
         )
 
         for citizen in self.registry.get_all():
@@ -223,6 +230,7 @@ class ElysiumSimulationService:
             self.memory_system.save(self.memory_path)
             self.social_system.save(self.relationship_path)
             self.learning_system.save(self.learning_path)
+            self.chat_engine.save(self.chat_path)
             self._last_autosave = time.monotonic()
 
     def get_state(self) -> dict[str, Any]:
@@ -257,6 +265,10 @@ class ElysiumSimulationService:
                         limit=8,
                     )
                 ]
+                data["chat_history"] = self.chat_engine.get_history(
+                    citizen.citizen_id,
+                    limit=24,
+                )
                 citizens_payload.append(data)
 
             return {
@@ -276,6 +288,7 @@ class ElysiumSimulationService:
                     "workplaces": ActivitySystem.OCCUPATION_WORKPLACES,
                 },
                 "social_feed": self.social_system.recent_conversations[:10],
+                "chat_feed": self.chat_engine.get_recent_exchanges(limit=15),
                 "citizens": citizens_payload,
             }
 
@@ -606,6 +619,35 @@ class ElysiumSimulationService:
             state["domain_report"] = report
             return state
 
+    def talk_to_citizen(
+        self,
+        citizen_id: str,
+        message: str,
+        sender: str = "You",
+    ) -> dict[str, Any]:
+        """Conduct an interactive conversation turn with a citizen."""
+        with self.lock:
+            self.tick(allow_llm=False)
+            citizen = self.registry.get(citizen_id)
+            if citizen is None:
+                raise KeyError(f"Citizen {citizen_id} not found.")
+            response = self.chat_engine.talk(
+                citizen=citizen,
+                message=message,
+                world_time=self.clock.simulation_time,
+                activity_system=self.activity_system,
+                memory_system=self.memory_system,
+                social_system=self.social_system,
+                learning_system=self.learning_system,
+                world_context=self.activity_system.build_world_context(self.registry),
+                allow_llm=self.enable_llm and settings.LLM_ENABLED,
+                sender_name=str(sender).strip() or "You",
+            )
+            self.save()
+            state = self.get_state()
+            state["chat_response"] = response
+            return state
+
 
 def make_handler(service: ElysiumSimulationService):
     """Build an HTTP request handler bound to a simulation service instance."""
@@ -641,6 +683,8 @@ def make_handler(service: ElysiumSimulationService):
                 return
             if parsed.path == "/":
                 self.path = "/index.html"
+            elif parsed.path == "/chat":
+                self.path = "/chat.html"
             super().do_GET()
 
         def do_POST(self) -> None:
@@ -678,6 +722,17 @@ def make_handler(service: ElysiumSimulationService):
                     self._send_json(service.think_citizen(citizen_id))
                 elif parsed.path == "/api/think_all":
                     self._send_json(service.think_city())
+                elif parsed.path == "/api/chat":
+                    citizen_id = str(body["citizen_id"])
+                    message = str(body.get("message", ""))
+                    sender = str(body.get("sender", "You"))
+                    self._send_json(
+                        service.talk_to_citizen(
+                            citizen_id=citizen_id,
+                            message=message,
+                            sender=sender,
+                        )
+                    )
                 elif parsed.path == "/api/train":
                     epochs = int(body.get("epochs", 40))
                     ppo_epochs = int(body.get("ppo_epochs", 4))

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Elysium — AI Citizen Chat</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="chat-page">
+  <!-- Header -->
+  <header class="chat-window-header glass">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <div>
+        <h1>PROJECT ELYSIUM • CITIZEN CHAT</h1>
+        <p class="subtitle">Direct Multi-Turn Dialogue with Autonomous AI Citizens</p>
+      </div>
+    </div>
+
+    <div class="world-metrics">
+      <div class="metric">
+        <span class="label">WORLD TIME</span>
+        <span id="cw-world-time" class="value mono">Year 01 | Month 01 | Day 01 | 08:00:00</span>
+      </div>
+      <div class="metric">
+        <span class="label">CONNECTION</span>
+        <span id="cw-conn-status" class="badge badge-live">CONNECTING</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <label class="cw-sender-wrap" title="Your display name shown to AI citizens">
+        <span class="label">AS</span>
+        <input id="cw-sender-name" type="text" class="input cw-sender-input" value="You" maxlength="24" />
+      </label>
+      <a href="index.html" class="btn btn-primary" title="Open the 3D City Observer">3D City ↗</a>
+    </div>
+  </header>
+
+  <!-- 3-Column Chat Workspace -->
+  <main class="chat-workspace">
+    <!-- Left Sidebar: Citizens Roster -->
+    <aside class="cw-sidebar glass">
+      <div class="cw-sidebar-top">
+        <input id="cw-search" type="search" class="input cw-search" placeholder="Search citizens or roles..." autocomplete="off" />
+      </div>
+      <div id="cw-roster" class="cw-roster"></div>
+    </aside>
+
+    <!-- Center Stage: Active Conversation -->
+    <section class="cw-stage glass">
+      <div class="cw-stage-header">
+        <div class="cw-active-identity">
+          <div id="cw-active-avatar" class="cw-avatar">A</div>
+          <div>
+            <div class="cw-active-title-row">
+              <h2 id="cw-active-name">Select a Citizen</h2>
+              <span id="cw-active-life" class="badge badge-healthy">Healthy</span>
+              <span id="cw-active-mood" class="pill">ready</span>
+            </div>
+            <p id="cw-active-sub" class="muted">Pick an AI citizen on the left to start talking.</p>
+          </div>
+        </div>
+        <div class="cw-stage-actions">
+          <button id="cw-btn-think" type="button" class="btn" title="Ask this citizen to re-evaluate their goal">Think Now</button>
+          <button id="cw-btn-toggle-info" type="button" class="btn" title="Show or hide citizen context drawer">Citizen Info</button>
+        </div>
+      </div>
+
+      <div id="cw-messages" class="cw-messages"></div>
+
+      <div class="cw-composer-area">
+        <div id="cw-chips" class="chat-chips">
+          <button type="button" class="chat-chip" data-msg="Hey! How are you feeling right now?">How are you?</button>
+          <button type="button" class="chat-chip" data-msg="What have you learned in your domain?">What did you learn?</button>
+          <button type="button" class="chat-chip" data-msg="Tell me about your PPO policy.">PPO policy?</button>
+          <button type="button" class="chat-chip" data-msg="Who is your closest friend here?">Friends?</button>
+          <button type="button" class="chat-chip" data-msg="What is a memory you remember well?">Recent memory?</button>
+          <button type="button" class="chat-chip" data-msg="Go eat at the dining hall.">Go eat</button>
+          <button type="button" class="chat-chip" data-msg="Take a break and go for a walk.">Take a walk</button>
+          <button type="button" class="chat-chip" data-msg="Go get some sleep.">Go sleep</button>
+        </div>
+        <form id="cw-form" class="cw-form">
+          <textarea id="cw-input" class="input cw-textarea" rows="1" placeholder="Type a message to talk with your AI citizen... (Enter to send, Shift+Enter for newline)"></textarea>
+          <button id="cw-send" type="submit" class="btn btn-primary cw-send-btn">Send</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Right Drawer: Live Citizen Context -->
+    <aside id="cw-context" class="cw-context glass">
+      <div class="panel-header">
+        <div>
+          <h2 id="cw-ctx-title">Citizen Mind</h2>
+          <span id="cw-ctx-loc" class="muted">Live simulation state</span>
+        </div>
+      </div>
+
+      <div class="thought-box">
+        <div class="thought-head">
+          <span class="label">CURRENT THOUGHT</span>
+          <span id="cw-ctx-src" class="pill">heuristic</span>
+        </div>
+        <div id="cw-ctx-goal" class="thought-goal">—</div>
+        <div id="cw-ctx-thought" class="thought-text">—</div>
+      </div>
+
+      <div class="section-title">Needs</div>
+      <div id="cw-ctx-needs" class="bars"></div>
+
+      <div class="section-title">PPO Learning &amp; Domain</div>
+      <div class="thought-box">
+        <div class="thought-head">
+          <span id="cw-ctx-ppo" class="label">PPO • 0 upd</span>
+          <span id="cw-ctx-mastery" class="pill">0%</span>
+        </div>
+        <div id="cw-ctx-insights" class="thought-plan">—</div>
+      </div>
+      <div id="cw-ctx-knowledge" class="memories-list"></div>
+
+      <div class="section-title">Relationships</div>
+      <div id="cw-ctx-rels" class="memories-list"></div>
+
+      <div class="section-title">Recent Memories</div>
+      <div id="cw-ctx-memories" class="memories-list"></div>
+    </aside>
+  </main>
+
+  <div id="cw-toast" class="toast hidden"></div>
+
+  <script type="module" src="chat.js"></script>
+</body>
+</html>

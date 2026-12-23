@@ -66,6 +66,7 @@
       <button id="btn-think-all" class="btn btn-primary" title="Trigger AI thinking across the city">City Think</button>
       <button id="btn-train-all" class="btn btn-primary" title="Train all citizen PPO actor-critic models">Train AIs</button>
       <button id="btn-learn-domains" class="btn btn-primary" title="Teach all citizens their occupation domain curricula">Learn Domains</button>
+      <button id="btn-open-chat" class="btn btn-primary" title="Open standalone AI Citizen Chat window">Chat Window</button>
       <button id="btn-reset-cam" class="btn" title="Reset 3D Camera">Reset Cam</button>
     </div>
   </header>
@@ -110,6 +111,29 @@
         <div id="insp-goal" class="thought-goal">Maintain daily balance</div>
         <div id="insp-thought" class="thought-text">"Taking in the day in Project Elysium."</div>
         <div id="insp-plan" class="thought-plan">Next: —</div>
+      </div>
+
+      <div class="section-title">Talk to <span id="chat-citizen-name">Citizen</span></div>
+      <div class="chat-box">
+        <div class="chat-head">
+          <span class="label">LIVE CONVERSATION</span>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <span id="chat-mood-pill" class="pill">ready</span>
+            <button type="button" id="btn-popout-chat" class="btn btn-xs" title="Open in separate chat window">Pop Out ↗</button>
+          </div>
+        </div>
+        <div id="insp-chat-log" class="chat-log"></div>
+        <div class="chat-chips">
+          <button type="button" class="chat-chip" data-msg="Hey! How are you feeling right now?">How are you?</button>
+          <button type="button" class="chat-chip" data-msg="What have you learned in your domain?">What did you learn?</button>
+          <button type="button" class="chat-chip" data-msg="Tell me about your PPO policy.">PPO policy?</button>
+          <button type="button" class="chat-chip" data-msg="Go eat at the dining hall.">Go eat</button>
+          <button type="button" class="chat-chip" data-msg="Take a break and go for a walk.">Take a walk</button>
+        </div>
+        <form id="chat-form" class="chat-form">
+          <input id="chat-input" type="text" placeholder="Say something or ask a question..." class="input chat-input" autocomplete="off" />
+          <button type="submit" id="btn-chat-send" class="btn btn-primary">Send</button>
+        </form>
       </div>
 
       <div class="section-title">Needs</div>

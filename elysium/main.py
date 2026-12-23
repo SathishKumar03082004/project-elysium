@@ -15,7 +15,7 @@ from elysium.agents.citizen_registry import CitizenRegistry
 from elysium.simulation.needs_system import NeedsSystem
 from elysium.simulation.activity_system import ActivitySystem
 from elysium.memory.memory_system import MemorySystem
-from elysium.intelligence import DecisionEngine, LLMClient, LearningSystem
+from elysium.intelligence import ChatEngine, DecisionEngine, LLMClient, LearningSystem
 from elysium.social import SocialSystem
 
 
@@ -28,6 +28,7 @@ NEEDS_STATE_PATH = ROOT_DIR / "data" / "needs_state.json"
 MEMORY_PATH = ROOT_DIR / "data" / "memories.json"
 RELATIONSHIP_PATH = ROOT_DIR / "data" / "relationships.json"
 LEARNING_STATE_PATH = ROOT_DIR / "data" / "learning_state.json"
+CHAT_HISTORY_PATH = ROOT_DIR / "data" / "conversations.json"
 
 
 # ---------------------------------------------------------
@@ -434,7 +435,8 @@ def save_world(
     decision_engine=None,
     allow_llm=False,
     social_system=None,
-    learning_system=None
+    learning_system=None,
+    chat_engine=None
 ):
     """Update and persist all world systems."""
 
@@ -468,6 +470,9 @@ def save_world(
 
     if learning_system is not None:
         learning_system.save(LEARNING_STATE_PATH)
+
+    if chat_engine is not None:
+        chat_engine.save(CHAT_HISTORY_PATH)
 
     console.print(
         "[dim]World state saved.[/dim]"
@@ -525,6 +530,7 @@ def initialize_elysium():
         autonomous=autonomous_enabled,
         use_llm=settings.LLM_ENABLED,
     )
+    chat_engine = ChatEngine.load(CHAT_HISTORY_PATH, llm_client=llm_client)
 
     for citizen in registry.get_all():
         memory_system.ensure_arrival_memory(citizen, clock.simulation_time)
@@ -564,7 +570,7 @@ def initialize_elysium():
         Panel(
             "[bold green]PROJECT ELYSIUM[/bold green]\n"
             "Autonomous AI Civilization\n"
-            "Day 10 - PPO Actor-Critic & Domain Knowledge",
+            "Day 11 - Interactive AI Citizen Dialogue",
             title="Initialization"
         )
     )
@@ -581,7 +587,8 @@ def initialize_elysium():
         memory_system,
         decision_engine,
         social_system,
-        learning_system
+        learning_system,
+        chat_engine
     )
 
 
@@ -682,6 +689,21 @@ def run_simulation():
         help="Have a citizen autonomously decide their next action (uses OpenAI if configured)"
     )
 
+    # Interactive citizen conversations
+    parser.add_argument(
+        "--talk",
+        nargs="+",
+        metavar=("CITIZEN_ID", "MESSAGE"),
+        help="Send a message to a citizen (e.g. --talk CIT-0001 'Hello Arin, what did you learn?')"
+    )
+
+    parser.add_argument(
+        "--chat",
+        type=str,
+        metavar="CITIZEN_ID",
+        help="Start an interactive multi-turn chat session with a citizen in the terminal"
+    )
+
     # Learning & Internet Knowledge
     parser.add_argument(
         "--train",
@@ -777,7 +799,7 @@ def run_simulation():
     if not (0.0 < args.clip_epsilon < 1.0):
         parser.error("--clip-epsilon must be between 0 and 1.")
 
-    # Initialize all nine components.
+    # Initialize all ten components.
     (
         config,
         clock,
@@ -787,7 +809,8 @@ def run_simulation():
         memory_system,
         decision_engine,
         social_system,
-        learning_system
+        learning_system,
+        chat_engine
     ) = initialize_elysium()
 
     # -----------------------------------------------------
@@ -1017,6 +1040,115 @@ def run_simulation():
             learning_system=learning_system
         )
         display_domain_status(registry, learning_system)
+        return
+
+    # -----------------------------------------------------
+    # INTERACTIVE CONVERSATION (--talk / --chat)
+    # -----------------------------------------------------
+
+    if args.talk:
+        citizen_id = args.talk[0]
+        message = " ".join(args.talk[1:]).strip()
+        if not message:
+            parser.error("--talk requires a message after CITIZEN_ID.")
+        citizen = registry.get(citizen_id)
+        if citizen is None:
+            console.print(f"[red]Citizen {citizen_id} not found.[/red]")
+            return
+        try:
+            res = chat_engine.talk(
+                citizen=citizen,
+                message=message,
+                world_time=clock.simulation_time,
+                activity_system=activity_system,
+                memory_system=memory_system,
+                social_system=social_system,
+                learning_system=learning_system,
+                world_context=activity_system.build_world_context(registry),
+                allow_llm=settings.LLM_ENABLED,
+            )
+            save_world(
+                clock,
+                registry,
+                needs_system,
+                activity_system,
+                memory_system,
+                decision_engine,
+                social_system=social_system,
+                learning_system=learning_system,
+                chat_engine=chat_engine,
+            )
+            action_note = (
+                f"\n[yellow]Action taken:[/yellow] {res['action_taken']['activity']} at {res['action_taken']['location']} ({res['action_taken']['duration_hours']}h)"
+                if res["action_taken"]
+                else ""
+            )
+            console.print(
+                Panel(
+                    f"[cyan]You:[/cyan] {res['message']}\n\n"
+                    f"[green]{citizen.name}[/green] [dim]({res['mood']} • {res['source']})[/dim]: "
+                    f"{res['reply']}{action_note}",
+                    title=f"Conversation with {citizen.name} ({citizen.occupation})"
+                )
+            )
+        except ValueError as err:
+            console.print(f"[red]{err}[/red]")
+        return
+
+    if args.chat:
+        citizen = registry.get(args.chat)
+        if citizen is None:
+            console.print(f"[red]Citizen {args.chat} not found.[/red]")
+            return
+        if citizen.status != "alive":
+            console.print(f"[red]{citizen.name} is no longer alive and cannot chat.[/red]")
+            return
+        console.print(
+            Panel(
+                f"Chatting with [bold green]{citizen.name}[/bold green] ({citizen.occupation} @ {citizen.location}).\n"
+                "Type your message and press Enter. Type [yellow]exit[/yellow] or [yellow]quit[/yellow] to end.",
+                title="Project Elysium - Live Citizen Chat"
+            )
+        )
+        try:
+            while True:
+                user_text = input("You > ").strip()
+                if not user_text:
+                    continue
+                if user_text.lower() in {"exit", "quit", "bye"}:
+                    console.print(f"[dim]Ended conversation with {citizen.name}.[/dim]")
+                    break
+                res = chat_engine.talk(
+                    citizen=citizen,
+                    message=user_text,
+                    world_time=clock.simulation_time,
+                    activity_system=activity_system,
+                    memory_system=memory_system,
+                    social_system=social_system,
+                    learning_system=learning_system,
+                    world_context=activity_system.build_world_context(registry),
+                    allow_llm=settings.LLM_ENABLED,
+                )
+                save_world(
+                    clock,
+                    registry,
+                    needs_system,
+                    activity_system,
+                    memory_system,
+                    decision_engine,
+                    social_system=social_system,
+                    learning_system=learning_system,
+                    chat_engine=chat_engine,
+                )
+                console.print(
+                    f"[green]{citizen.name}[/green] [dim]({res['mood']} • {res['source']})[/dim] > {res['reply']}"
+                )
+                if res["action_taken"]:
+                    console.print(
+                        f"[yellow]  → Started {res['action_taken']['activity']} at {res['action_taken']['location']}[/yellow]"
+                    )
+        except (EOFError, KeyboardInterrupt):
+            console.print(f"\n[dim]Conversation with {citizen.name} saved.[/dim]")
         return
 
     # -----------------------------------------------------

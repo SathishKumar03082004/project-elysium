@@ -29,11 +29,11 @@ through their experiences.
 
 ## Current Version
 
-0.10.0
+0.11.0
 
 ## Development Status
 
-Day 10 - PPO Actor-Critic Learning & Domain Knowledge
+Day 11 - Interactive AI Citizen Dialogue
 
 ## Run Commands (PowerShell)
 
@@ -103,6 +103,12 @@ python -m elysium.main --memories CIT-0001 --memory-limit 15
 # Trigger autonomous AI decision-making for a citizen (uses OpenAI if .env key is set)
 python -m elysium.main --think CIT-0001
 
+# Send a direct message to a citizen (in-character OpenAI reply with grounded fallback)
+python -m elysium.main --talk CIT-0002 "What did you learn about control theory?"
+
+# Start a live multi-turn terminal chat session with a citizen (type exit to stop)
+python -m elysium.main --chat CIT-0001
+
 # Train all 10 citizen AI models with Proximal Policy Optimization (PPO)
 python -m elysium.main --train --train-epochs 80 --ppo-epochs 4 --clip-epsilon 0.2
 
@@ -141,12 +147,13 @@ python -m elysium.main --activity CIT-0001 socialize --hours 2 --location plaza
 
 ```powershell
 # Start the live 3D City web server at http://127.0.0.1:8000
+# Standalone AI Citizen Chat Window: http://127.0.0.1:8000/chat
 .\.venv\Scripts\python.exe -m elysium.observer.server
 ```
 
 ### 8. Reset Saved World State
 
 ```powershell
-Remove-Item data\world_clock.json, data\citizens.json, data\needs_state.json, data\memories.json, data\relationships.json, data\learning_state.json -ErrorAction SilentlyContinue
+Remove-Item data\world_clock.json, data\citizens.json, data\needs_state.json, data\memories.json, data\relationships.json, data\learning_state.json, data\conversations.json -ErrorAction SilentlyContinue
 python -m elysium.main --once
 ```

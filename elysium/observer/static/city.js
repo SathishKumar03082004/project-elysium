@@ -625,11 +625,19 @@ function syncCitizens3D(citizens) {
       entity.waypoints = findStreetPath(entity.group.position, nextTarget);
     }
 
-    const badgeText = citizen.current_activity === "sleep"
+    const activeSpeech = speechBubbles.get(citizen.citizen_id);
+    const hasBubble = activeSpeech && activeSpeech.expiresAt > performance.now();
+    const badgeText = hasBubble
+      ? `💬 ${activeSpeech.text}`
+      : citizen.current_activity === "sleep"
       ? `${citizen.name} (sleeping Zzz)`
       : `${citizen.name} (${citizen.current_activity})`;
     const isSelected = citizen.citizen_id === selectedCitizenId;
-    const bg = isSelected ? "rgba(14, 165, 233, 0.9)" : "rgba(15, 23, 42, 0.85)";
+    const bg = hasBubble
+      ? "rgba(14, 116, 144, 0.96)"
+      : isSelected
+      ? "rgba(14, 165, 233, 0.9)"
+      : "rgba(15, 23, 42, 0.85)";
     updateTextSprite(entity.label, badgeText, bg);
 
     if (citizen.status !== "alive") {
@@ -946,6 +954,27 @@ function renderHUD(state) {
   const mindFeedEl = document.getElementById("mind-feed");
   if (mindFeedEl) {
     mindFeedEl.innerHTML = "";
+    const directChats = state.chat_feed || [];
+    if (directChats.length > 0) {
+      const chHdr = document.createElement("div");
+      chHdr.className = "section-title";
+      chHdr.textContent = "Your Conversations";
+      mindFeedEl.appendChild(chHdr);
+      directChats.slice(0, 4).forEach((ch) => {
+        const chCard = document.createElement("div");
+        chCard.className = "mind-card";
+        chCard.innerHTML = `
+          <div class="mind-card-top">
+            <span>You ↔ ${escapeHtml(ch.citizen_name)}</span>
+            <span class="pill">${escapeHtml(ch.mood || ch.source || "chat")}</span>
+          </div>
+          <div class="mind-card-thought">You: "${escapeHtml(ch.message)}"</div>
+          <div class="mind-card-thought">${escapeHtml(ch.citizen_name)}: "${escapeHtml(ch.reply)}"</div>
+        `;
+        chCard.addEventListener("click", () => selectCitizen(ch.citizen_id, true));
+        mindFeedEl.appendChild(chCard);
+      });
+    }
     const convos = state.social_feed || [];
     if (convos.length > 0) {
       const hdr = document.createElement("div");
@@ -1020,6 +1049,8 @@ function renderInspector(citizen) {
   if (planEl) {
     planEl.textContent = planSteps.length > 0 ? `Next Plan: ${planSteps.join(" → ")}` : "Next Plan: Adaptive";
   }
+
+  renderChatLog(citizen);
 
   const needsEl = document.getElementById("insp-needs");
   needsEl.innerHTML = "";
@@ -1165,6 +1196,121 @@ function renderInspector(citizen) {
         `;
         memEl.appendChild(item);
       });
+    }
+  }
+}
+
+const speechBubbles = new Map();
+let lastRenderedChatKey = "";
+
+function escapeHtml(raw) {
+  return String(raw ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function showSpeechBubble(citizenId, text, durationMs = 7000) {
+  const short = String(text || "").replace(/\s+/g, " ").trim().slice(0, 42);
+  const label = short.length === 42 ? `${short}...` : short;
+  speechBubbles.set(citizenId, { text: label, expiresAt: performance.now() + durationMs });
+  if (worldState) {
+    syncCitizens3D(worldState.citizens);
+  }
+}
+
+function renderChatLog(citizen) {
+  const nameEl = document.getElementById("chat-citizen-name");
+  const logEl = document.getElementById("insp-chat-log");
+  const moodEl = document.getElementById("chat-mood-pill");
+  if (!logEl) return;
+  if (nameEl) nameEl.textContent = citizen.name;
+
+  const history = citizen.chat_history || [];
+  const last = history.length > 0 ? history[history.length - 1] : null;
+  const sig = `${citizen.citizen_id}:${history.length}:${last ? last.timestamp + last.text : ""}`;
+  if (sig === lastRenderedChatKey) return;
+  lastRenderedChatKey = sig;
+
+  if (moodEl) {
+    const lastAi = [...history].reverse().find((m) => m.role === "assistant");
+    moodEl.textContent = lastAi ? `${lastAi.mood || "ready"} • ${lastAi.source || "ai"}` : "ready";
+  }
+
+  logEl.innerHTML = "";
+  if (history.length === 0) {
+    logEl.innerHTML = `<div class="muted">Say hi to ${escapeHtml(citizen.name)}! Ask about their studies, PPO habits, friends, or suggest what to do next.</div>`;
+    return;
+  }
+
+  history.forEach((msg) => {
+    const row = document.createElement("div");
+    row.className = `chat-msg ${msg.role === "user" ? "user" : "assistant"}`;
+    const metaLabel = msg.role === "user" ? (msg.sender || "You") : `${msg.sender || citizen.name} (${msg.mood || "ai"})`;
+    const actionHtml = msg.action_taken
+      ? `<div class="chat-action-pill">→ ${escapeHtml(msg.action_taken.activity)} @ ${escapeHtml(msg.action_taken.location)}</div>`
+      : "";
+    row.innerHTML = `
+      <div class="chat-meta"><span>${escapeHtml(metaLabel)}</span><span>${escapeHtml((msg.timestamp || "").slice(11, 16))}</span></div>
+      <div>${escapeHtml(msg.text)}</div>
+      ${actionHtml}
+    `;
+    logEl.appendChild(row);
+  });
+  logEl.scrollTop = logEl.scrollHeight;
+}
+
+async function sendChatMessage(message) {
+  const clean = String(message || "").trim();
+  if (!clean || !selectedCitizenId) return;
+  const input = document.getElementById("chat-input");
+  const sendBtn = document.getElementById("btn-chat-send");
+  if (!isLiveConnected) {
+    const localCitizen = worldState?.citizens?.find((c) => c.citizen_id === selectedCitizenId);
+    if (localCitizen) {
+      localCitizen.chat_history = localCitizen.chat_history || [];
+      const ts = new Date().toISOString().slice(0, 19);
+      const reply = `Hey! I'm ${localCitizen.name} (${localCitizen.occupation}). Start the observer server for live AI conversations and memory saving.`;
+      localCitizen.chat_history.push(
+        { role: "user", sender: "You", text: clean, timestamp: ts },
+        { role: "assistant", sender: localCitizen.name, text: reply, mood: "preview", source: "offline", timestamp: ts }
+      );
+      lastRenderedChatKey = "";
+      renderChatLog(localCitizen);
+      showSpeechBubble(localCitizen.citizen_id, reply);
+      if (input) input.value = "";
+    }
+    return;
+  }
+
+  if (sendBtn) {
+    sendBtn.textContent = "...";
+    sendBtn.disabled = true;
+  }
+  try {
+    worldState = await apiFetch("/api/chat", {
+      method: "POST",
+      body: JSON.stringify({ citizen_id: selectedCitizenId, message: clean, sender: "You" }),
+    });
+    if (input) input.value = "";
+    const resp = worldState.chat_response;
+    if (resp) {
+      showSpeechBubble(resp.citizen_id, resp.reply);
+      const actionNote = resp.action_taken
+        ? ` (started ${resp.action_taken.activity} at ${resp.action_taken.location})`
+        : "";
+      showToast(`${resp.citizen_name} [${resp.mood}]: "${resp.reply.slice(0, 80)}${resp.reply.length > 80 ? "..." : ""}"${actionNote}`);
+    }
+    lastRenderedChatKey = "";
+    syncCitizens3D(worldState.citizens);
+    renderHUD(worldState);
+  } catch (err) {
+    showToast(err.message);
+  } finally {
+    if (sendBtn) {
+      sendBtn.textContent = "Send";
+      sendBtn.disabled = false;
     }
   }
 }
@@ -1474,6 +1620,37 @@ function initUI() {
       btn.textContent = "Think Now";
       btn.disabled = false;
     }
+  });
+
+  function openChatWindow() {
+    const query = selectedCitizenId ? `?citizen=${encodeURIComponent(selectedCitizenId)}` : "";
+    const url = `chat.html${query}`;
+    const win = window.open(url, "elysium_chat", "width=1180,height=760,resizable=yes,scrollbars=yes");
+    if (!win) {
+      window.open(url, "_blank");
+    } else {
+      win.focus();
+    }
+  }
+
+  document.getElementById("btn-open-chat")?.addEventListener("click", openChatWindow);
+  document.getElementById("btn-popout-chat")?.addEventListener("click", openChatWindow);
+
+  const chatForm = document.getElementById("chat-form");
+  if (chatForm) {
+    chatForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("chat-input");
+      if (!input) return;
+      await sendChatMessage(input.value);
+    });
+  }
+
+  document.querySelectorAll(".chat-chip").forEach((chip) => {
+    chip.addEventListener("click", async () => {
+      const msg = chip.getAttribute("data-msg") || chip.textContent;
+      await sendChatMessage(msg);
+    });
   });
 
   document.getElementById("assign-form").addEventListener("submit", async (e) => {
