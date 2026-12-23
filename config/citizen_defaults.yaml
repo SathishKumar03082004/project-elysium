@@ -16,7 +16,7 @@ citizen_defaults:
   memory:
     enabled: true
     short_term_limit: 20
-    reflection_enabled: false
+    reflection_enabled: true
 
   autonomy:
     enabled: true

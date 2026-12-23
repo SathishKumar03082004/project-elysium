@@ -158,6 +158,11 @@ body {
   cursor: text;
 }
 
+.learn-input {
+  flex: 1;
+  width: auto;
+}
+
 /* Badges */
 .badge {
   display: inline-flex;
@@ -503,6 +508,12 @@ body {
   font-style: italic;
   color: #cbd5e1;
   line-height: 1.35;
+}
+
+.thought-plan {
+  margin-top: 5px;
+  font-size: 0.68rem;
+  color: #a5f3fc;
 }
 
 .memories-list {

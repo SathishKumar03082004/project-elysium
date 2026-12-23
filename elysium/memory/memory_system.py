@@ -204,6 +204,60 @@ class MemorySystem:
         self.store.add_long_term(reflection)
         return reflection
 
+    def record_learned_memory(
+        self,
+        citizen: Any,
+        topic: str,
+        summary: str,
+        world_time: datetime | str,
+        source: str = "internet",
+        importance: int = 8,
+        tags: list[str] | None = None,
+    ) -> MemoryEntry | None:
+        """Store a newly learned fact or policy insight in both short-term and long-term memory."""
+        if not self.enabled:
+            return None
+
+        clean_topic = topic.strip() or "New insight"
+        description = f"Learned ({source}) [{clean_topic}]: {summary.strip()}"
+        entry = MemoryEntry(
+            memory_id=self._next_id(),
+            citizen_id=citizen.citizen_id,
+            timestamp=self._format_timestamp(world_time),
+            event_type="learning",
+            location=citizen.location,
+            description=description,
+            importance=max(1, min(10, int(importance))),
+            tags=list({*(tags or []), "learning", source.lower(), clean_topic.lower()}),
+        )
+        self.store.add(entry)
+        self.store.add_long_term(entry)
+        return entry
+
+    def recall_relevant(
+        self,
+        citizen_id: str,
+        context_tags: list[str] | None = None,
+        limit: int = 6,
+    ) -> list[MemoryEntry]:
+        """Recall memories ranked by importance, tag overlap, and learned knowledge."""
+        candidates = self.store.get_recent(citizen_id, limit=50)
+        if not candidates:
+            return []
+
+        tag_set = {t.lower() for t in (context_tags or []) if t}
+
+        def _score(idx_entry: tuple[int, MemoryEntry]) -> float:
+            idx, entry = idx_entry
+            recency_bonus = max(0.0, (20 - idx) * 0.25)
+            learning_bonus = 3.0 if entry.event_type in {"learning", "reflection"} else 0.0
+            entry_tags = {t.lower() for t in entry.tags}
+            overlap_bonus = len(tag_set & entry_tags) * 2.5
+            return entry.importance + recency_bonus + learning_bonus + overlap_bonus
+
+        ranked = sorted(enumerate(candidates), key=_score, reverse=True)
+        return [entry for _, entry in ranked[:limit]]
+
     def get_recent_memories(self, citizen_id: str, limit: int = 10) -> list[MemoryEntry]:
         return self.store.get_recent(citizen_id, limit=limit)
 

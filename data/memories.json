@@ -4,214 +4,6 @@
     "short_term": {
         "CIT-0001": [
             {
-                "memory_id": "MEM-000233",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0001-12-24T20:00:00",
-                "event_type": "activity",
-                "location": "observatory",
-                "description": "Completed walk at observatory (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "observatory"
-                ]
-            },
-            {
-                "memory_id": "MEM-000234",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0001-12-24T20:30:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-000235",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0001-12-24T21:00:00",
-                "event_type": "activity",
-                "location": "dining_hall",
-                "description": "Completed eat at dining_hall (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "eat",
-                    "dining_hall"
-                ]
-            },
-            {
-                "memory_id": "MEM-000236",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0001-12-24T21:30:00",
-                "event_type": "activity",
-                "location": "library",
-                "description": "Completed walk at library (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "library"
-                ]
-            },
-            {
-                "memory_id": "MEM-000237",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0001-12-24T22:00:00",
-                "event_type": "activity",
-                "location": "observatory",
-                "description": "Completed walk at observatory (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "observatory"
-                ]
-            },
-            {
-                "memory_id": "MEM-000238",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0001-12-25T06:00:00",
-                "event_type": "activity",
-                "location": "home",
-                "description": "Completed sleep at home (8.0h).",
-                "importance": 4,
-                "tags": [
-                    "sleep",
-                    "home"
-                ]
-            },
-            {
-                "memory_id": "MEM-000239",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0001-12-25T06:30:00",
-                "event_type": "activity",
-                "location": "library",
-                "description": "Completed walk at library (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "library"
-                ]
-            },
-            {
-                "memory_id": "MEM-000240",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0001-12-25T07:00:00",
-                "event_type": "activity",
-                "location": "observatory",
-                "description": "Completed walk at observatory (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "observatory"
-                ]
-            },
-            {
-                "memory_id": "MEM-000241",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0001-12-25T07:30:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-000242",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0001-12-25T08:00:00",
-                "event_type": "activity",
-                "location": "library",
-                "description": "Completed walk at library (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "library"
-                ]
-            },
-            {
-                "memory_id": "MEM-000243",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0001-12-25T11:00:00",
-                "event_type": "activity",
-                "location": "research_lab",
-                "description": "Completed work at research_lab (3.0h).",
-                "importance": 5,
-                "tags": [
-                    "work",
-                    "research_lab"
-                ]
-            },
-            {
-                "memory_id": "MEM-000244",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0001-12-25T11:30:00",
-                "event_type": "activity",
-                "location": "dining_hall",
-                "description": "Completed eat at dining_hall (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "eat",
-                    "dining_hall"
-                ]
-            },
-            {
-                "memory_id": "MEM-000245",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0001-12-25T12:00:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-000246",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0001-12-25T15:00:00",
-                "event_type": "activity",
-                "location": "research_lab",
-                "description": "Completed work at research_lab (3.0h).",
-                "importance": 5,
-                "tags": [
-                    "work",
-                    "research_lab"
-                ]
-            },
-            {
-                "memory_id": "MEM-000247",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0001-12-25T23:00:00",
-                "event_type": "activity",
-                "location": "home",
-                "description": "Completed sleep at home (8.0h).",
-                "importance": 4,
-                "tags": [
-                    "sleep",
-                    "home"
-                ]
-            },
-            {
-                "memory_id": "MEM-000248",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0001-12-25T23:30:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
                 "memory_id": "MEM-000249",
                 "citizen_id": "CIT-0001",
                 "timestamp": "0001-12-26T00:00:00",
@@ -262,120 +54,54 @@
                     "walk",
                     "plaza"
                 ]
-            }
-        ],
-        "CIT-0002": [
+            },
             {
-                "memory_id": "MEM-000449",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0001-12-25T01:00:00",
+                "memory_id": "MEM-000267",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0001-12-26T02:00:00",
                 "event_type": "activity",
-                "location": "workshop",
-                "description": "Completed walk at workshop (0.5h).",
+                "location": "observatory",
+                "description": "Completed walk at observatory (0.0h).",
                 "importance": 4,
                 "tags": [
                     "walk",
-                    "workshop"
+                    "observatory"
                 ]
             },
             {
-                "memory_id": "MEM-000450",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0001-12-25T01:30:00",
-                "event_type": "activity",
-                "location": "dining_hall",
-                "description": "Completed eat at dining_hall (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "eat",
-                    "dining_hall"
-                ]
-            },
-            {
-                "memory_id": "MEM-000451",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0001-12-25T02:30:00",
+                "memory_id": "MEM-000277",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0001-12-26T03:00:00",
                 "event_type": "social",
                 "location": "plaza",
-                "description": "Completed socialize at plaza (1.0h).",
+                "description": "Talked with Elena at plaza about life around the plaza.",
                 "importance": 6,
                 "tags": [
-                    "socialize",
+                    "conversation",
+                    "elena",
                     "plaza"
                 ]
             },
             {
-                "memory_id": "MEM-000452",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0001-12-25T03:00:00",
+                "memory_id": "MEM-000285",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0001-12-26T03:30:00",
                 "event_type": "activity",
-                "location": "workshop",
-                "description": "Completed walk at workshop (0.5h).",
+                "location": "library",
+                "description": "Completed walk at library (0.1h).",
                 "importance": 4,
                 "tags": [
                     "walk",
-                    "workshop"
+                    "library"
                 ]
             },
             {
-                "memory_id": "MEM-000453",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0001-12-25T03:30:00",
-                "event_type": "activity",
-                "location": "construction_site",
-                "description": "Completed walk at construction_site (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "construction_site"
-                ]
-            },
-            {
-                "memory_id": "MEM-000454",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0001-12-25T04:00:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-000455",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0001-12-25T04:30:00",
-                "event_type": "activity",
-                "location": "workshop",
-                "description": "Completed walk at workshop (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "workshop"
-                ]
-            },
-            {
-                "memory_id": "MEM-000456",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0001-12-25T05:00:00",
-                "event_type": "activity",
-                "location": "construction_site",
-                "description": "Completed walk at construction_site (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "construction_site"
-                ]
-            },
-            {
-                "memory_id": "MEM-000457",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0001-12-25T13:00:00",
+                "memory_id": "MEM-000339",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0001-12-26T11:30:00",
                 "event_type": "activity",
                 "location": "home",
-                "description": "Completed sleep at home (8.0h).",
+                "description": "Completed sleep at home (0.9h).",
                 "importance": 4,
                 "tags": [
                     "sleep",
@@ -383,22 +109,22 @@
                 ]
             },
             {
-                "memory_id": "MEM-000458",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0001-12-25T17:00:00",
+                "memory_id": "MEM-000340",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0001-12-26T14:30:00",
                 "event_type": "activity",
-                "location": "workshop",
-                "description": "Completed work at workshop (4.0h).",
+                "location": "research_lab",
+                "description": "Completed work at research_lab (3.0h).",
                 "importance": 5,
                 "tags": [
                     "work",
-                    "workshop"
+                    "research_lab"
                 ]
             },
             {
-                "memory_id": "MEM-000459",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0001-12-25T17:30:00",
+                "memory_id": "MEM-000341",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0001-12-26T15:00:00",
                 "event_type": "activity",
                 "location": "plaza",
                 "description": "Completed walk at plaza (0.5h).",
@@ -409,9 +135,9 @@
                 ]
             },
             {
-                "memory_id": "MEM-000460",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0001-12-25T18:00:00",
+                "memory_id": "MEM-000342",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0001-12-26T15:30:00",
                 "event_type": "activity",
                 "location": "dining_hall",
                 "description": "Completed eat at dining_hall (0.5h).",
@@ -422,31 +148,144 @@
                 ]
             },
             {
-                "memory_id": "MEM-000461",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0001-12-25T18:30:00",
+                "memory_id": "MEM-000343",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0001-12-26T17:00:00",
                 "event_type": "activity",
-                "location": "workshop",
-                "description": "Completed walk at workshop (0.5h).",
-                "importance": 4,
+                "location": "research_lab",
+                "description": "Completed work at research_lab (1.5h).",
+                "importance": 5,
                 "tags": [
-                    "walk",
-                    "workshop"
+                    "work",
+                    "research_lab"
                 ]
             },
             {
-                "memory_id": "MEM-000462",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0001-12-25T19:00:00",
+                "memory_id": "MEM-000344",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0001-12-26T17:30:00",
                 "event_type": "activity",
-                "location": "construction_site",
-                "description": "Completed walk at construction_site (0.5h).",
+                "location": "plaza",
+                "description": "Completed walk at plaza (0.5h).",
                 "importance": 4,
                 "tags": [
                     "walk",
-                    "construction_site"
+                    "plaza"
                 ]
             },
+            {
+                "memory_id": "MEM-000345",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0001-12-26T18:00:00",
+                "event_type": "activity",
+                "location": "library",
+                "description": "Completed walk at library (0.5h).",
+                "importance": 4,
+                "tags": [
+                    "walk",
+                    "library"
+                ]
+            },
+            {
+                "memory_id": "MEM-000271",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0001-12-26T18:23:42",
+                "event_type": "learning",
+                "location": "observatory",
+                "description": "Learned from web about Full stack: Full stack, full-stack or fullstack may refer to:Full stack, a player positioning strategy in the sport of pickleball\nFullstack Academy, a software engineering bootcamp\nFull-stack ...",
+                "importance": 7,
+                "tags": [
+                    "internet",
+                    "learning",
+                    "research",
+                    "full stack"
+                ]
+            },
+            {
+                "memory_id": "MEM-000272",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0001-12-26T18:23:46",
+                "event_type": "learning",
+                "location": "observatory",
+                "description": "Learned from web about Artificial intelligence: Artificial intelligence (AI) is the capability of computational systems to perform tasks typically associated with human intelligence, such as learning, reasoning, problem-solving,...",
+                "importance": 7,
+                "tags": [
+                    "internet",
+                    "learning",
+                    "research",
+                    "artificial intelligence"
+                ]
+            },
+            {
+                "memory_id": "MEM-000269",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0001-12-26T18:32:41",
+                "event_type": "learning",
+                "location": "observatory",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 50 epochs (avg reward +0.73): socialize when hungry, socialize when tired, socialize when lonely.",
+                "importance": 8,
+                "tags": [
+                    "learning",
+                    "policy",
+                    "training",
+                    "rl-training",
+                    "behavior policy",
+                    "rl"
+                ]
+            },
+            {
+                "memory_id": "MEM-000279",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0001-12-26T18:33:14",
+                "event_type": "learning",
+                "location": "observatory",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.73): eat when hungry, eat when tired, eat when lonely.",
+                "importance": 8,
+                "tags": [
+                    "rl-training",
+                    "policy",
+                    "behavior policy",
+                    "rl",
+                    "training",
+                    "learning"
+                ]
+            },
+            {
+                "memory_id": "MEM-000290",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0001-12-26T18:33:49",
+                "event_type": "learning",
+                "location": "observatory",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.76): eat when hungry, sleep when tired, eat when lonely.",
+                "importance": 8,
+                "tags": [
+                    "learning",
+                    "policy",
+                    "rl",
+                    "behavior policy",
+                    "rl-training",
+                    "training"
+                ]
+            },
+            {
+                "memory_id": "MEM-000300",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0001-12-26T18:34:54",
+                "event_type": "learning",
+                "location": "observatory",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 40 epochs (avg reward +0.75): eat when hungry, sleep when tired, eat when lonely.",
+                "importance": 8,
+                "tags": [
+                    "policy",
+                    "rl",
+                    "learning",
+                    "rl-training",
+                    "training",
+                    "behavior policy"
+                ]
+            }
+        ],
+        "CIT-0002": [
             {
                 "memory_id": "MEM-000463",
                 "citizen_id": "CIT-0002",
@@ -524,120 +363,14 @@
                     "walk",
                     "construction_site"
                 ]
-            }
-        ],
-        "CIT-0003": [
-            {
-                "memory_id": "MEM-000647",
-                "citizen_id": "CIT-0003",
-                "timestamp": "0001-12-24T18:30:00",
-                "event_type": "activity",
-                "location": "farm",
-                "description": "Completed walk at farm (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "farm"
-                ]
             },
             {
-                "memory_id": "MEM-000648",
-                "citizen_id": "CIT-0003",
-                "timestamp": "0001-12-24T19:00:00",
-                "event_type": "activity",
-                "location": "market",
-                "description": "Completed walk at market (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "market"
-                ]
-            },
-            {
-                "memory_id": "MEM-000649",
-                "citizen_id": "CIT-0003",
-                "timestamp": "0001-12-24T19:30:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-000650",
-                "citizen_id": "CIT-0003",
-                "timestamp": "0001-12-24T20:00:00",
-                "event_type": "activity",
-                "location": "farm",
-                "description": "Completed walk at farm (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "farm"
-                ]
-            },
-            {
-                "memory_id": "MEM-000651",
-                "citizen_id": "CIT-0003",
-                "timestamp": "0001-12-24T20:30:00",
-                "event_type": "activity",
-                "location": "market",
-                "description": "Completed walk at market (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "market"
-                ]
-            },
-            {
-                "memory_id": "MEM-000652",
-                "citizen_id": "CIT-0003",
-                "timestamp": "0001-12-24T21:00:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-000653",
-                "citizen_id": "CIT-0003",
-                "timestamp": "0001-12-24T21:30:00",
-                "event_type": "activity",
-                "location": "farm",
-                "description": "Completed walk at farm (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "farm"
-                ]
-            },
-            {
-                "memory_id": "MEM-000654",
-                "citizen_id": "CIT-0003",
-                "timestamp": "0001-12-24T22:00:00",
-                "event_type": "activity",
-                "location": "market",
-                "description": "Completed walk at market (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "market"
-                ]
-            },
-            {
-                "memory_id": "MEM-000655",
-                "citizen_id": "CIT-0003",
-                "timestamp": "0001-12-25T06:00:00",
+                "memory_id": "MEM-000304",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0001-12-26T06:00:00",
                 "event_type": "activity",
                 "location": "home",
-                "description": "Completed sleep at home (8.0h).",
+                "description": "Completed sleep at home (0.0h).",
                 "importance": 4,
                 "tags": [
                     "sleep",
@@ -645,38 +378,38 @@
                 ]
             },
             {
-                "memory_id": "MEM-000656",
-                "citizen_id": "CIT-0003",
-                "timestamp": "0001-12-25T06:30:00",
+                "memory_id": "MEM-000311",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0001-12-26T06:30:00",
                 "event_type": "activity",
-                "location": "farm",
-                "description": "Completed walk at farm (0.5h).",
+                "location": "workshop",
+                "description": "Completed walk at workshop (0.0h).",
                 "importance": 4,
                 "tags": [
                     "walk",
-                    "farm"
+                    "workshop"
                 ]
             },
             {
-                "memory_id": "MEM-000657",
-                "citizen_id": "CIT-0003",
-                "timestamp": "0001-12-25T07:00:00",
+                "memory_id": "MEM-000318",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0001-12-26T07:00:00",
                 "event_type": "activity",
-                "location": "market",
-                "description": "Completed walk at market (0.5h).",
+                "location": "construction_site",
+                "description": "Completed walk at construction_site (0.0h).",
                 "importance": 4,
                 "tags": [
                     "walk",
-                    "market"
+                    "construction_site"
                 ]
             },
             {
-                "memory_id": "MEM-000658",
-                "citizen_id": "CIT-0003",
-                "timestamp": "0001-12-25T07:30:00",
+                "memory_id": "MEM-000325",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0001-12-26T07:30:00",
                 "event_type": "activity",
                 "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
+                "description": "Completed walk at plaza (0.1h).",
                 "importance": 4,
                 "tags": [
                     "walk",
@@ -684,9 +417,35 @@
                 ]
             },
             {
-                "memory_id": "MEM-000659",
-                "citizen_id": "CIT-0003",
-                "timestamp": "0001-12-25T08:00:00",
+                "memory_id": "MEM-000332",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0001-12-26T08:00:00",
+                "event_type": "activity",
+                "location": "workshop",
+                "description": "Completed walk at workshop (0.5h).",
+                "importance": 4,
+                "tags": [
+                    "walk",
+                    "workshop"
+                ]
+            },
+            {
+                "memory_id": "MEM-000346",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0001-12-26T12:00:00",
+                "event_type": "activity",
+                "location": "workshop",
+                "description": "Completed work at workshop (1.4h).",
+                "importance": 5,
+                "tags": [
+                    "work",
+                    "workshop"
+                ]
+            },
+            {
+                "memory_id": "MEM-000347",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0001-12-26T12:30:00",
                 "event_type": "activity",
                 "location": "dining_hall",
                 "description": "Completed eat at dining_hall (0.5h).",
@@ -697,25 +456,25 @@
                 ]
             },
             {
-                "memory_id": "MEM-000660",
-                "citizen_id": "CIT-0003",
-                "timestamp": "0001-12-25T12:00:00",
+                "memory_id": "MEM-000348",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0001-12-26T16:30:00",
                 "event_type": "activity",
-                "location": "farm",
-                "description": "Completed work at farm (4.0h).",
+                "location": "workshop",
+                "description": "Completed work at workshop (4.0h).",
                 "importance": 5,
                 "tags": [
                     "work",
-                    "farm"
+                    "workshop"
                 ]
             },
             {
-                "memory_id": "MEM-000661",
-                "citizen_id": "CIT-0003",
-                "timestamp": "0001-12-25T16:00:00",
+                "memory_id": "MEM-000349",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0001-12-26T16:30:00",
                 "event_type": "life_state",
-                "location": "farm",
-                "description": "Started feeling strained while at farm.",
+                "location": "workshop",
+                "description": "Started feeling strained while at workshop.",
                 "importance": 7,
                 "tags": [
                     "life_state",
@@ -723,22 +482,9 @@
                 ]
             },
             {
-                "memory_id": "MEM-000662",
-                "citizen_id": "CIT-0003",
-                "timestamp": "0001-12-25T16:00:00",
-                "event_type": "activity",
-                "location": "farm",
-                "description": "Completed work at farm (4.0h).",
-                "importance": 5,
-                "tags": [
-                    "work",
-                    "farm"
-                ]
-            },
-            {
-                "memory_id": "MEM-000663",
-                "citizen_id": "CIT-0003",
-                "timestamp": "0001-12-26T00:00:00",
+                "memory_id": "MEM-000350",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0001-12-26T18:15:00",
                 "event_type": "life_state",
                 "location": "home",
                 "description": "Recovered to a healthy state at home.",
@@ -748,6 +494,76 @@
                     "healthy"
                 ]
             },
+            {
+                "memory_id": "MEM-000270",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0001-12-26T18:32:41",
+                "event_type": "learning",
+                "location": "dining_hall",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 50 epochs (avg reward +0.60): socialize when hungry, socialize when tired, socialize when lonely.",
+                "importance": 8,
+                "tags": [
+                    "learning",
+                    "policy",
+                    "training",
+                    "rl-training",
+                    "behavior policy",
+                    "rl"
+                ]
+            },
+            {
+                "memory_id": "MEM-000280",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0001-12-26T18:33:14",
+                "event_type": "learning",
+                "location": "dining_hall",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.66): eat when hungry, sleep when tired, eat when lonely.",
+                "importance": 8,
+                "tags": [
+                    "rl-training",
+                    "policy",
+                    "behavior policy",
+                    "rl",
+                    "training",
+                    "learning"
+                ]
+            },
+            {
+                "memory_id": "MEM-000291",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0001-12-26T18:33:49",
+                "event_type": "learning",
+                "location": "dining_hall",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.70): eat when hungry, sleep when tired, sleep when lonely.",
+                "importance": 8,
+                "tags": [
+                    "learning",
+                    "policy",
+                    "rl",
+                    "behavior policy",
+                    "rl-training",
+                    "training"
+                ]
+            },
+            {
+                "memory_id": "MEM-000301",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0001-12-26T18:34:54",
+                "event_type": "learning",
+                "location": "dining_hall",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 40 epochs (avg reward +0.63): eat when hungry, sleep when tired, sleep when lonely.",
+                "importance": 8,
+                "tags": [
+                    "policy",
+                    "rl",
+                    "learning",
+                    "rl-training",
+                    "training",
+                    "behavior policy"
+                ]
+            }
+        ],
+        "CIT-0003": [
             {
                 "memory_id": "MEM-000664",
                 "citizen_id": "CIT-0003",
@@ -786,82 +602,54 @@
                     "walk",
                     "farm"
                 ]
-            }
-        ],
-        "CIT-0004": [
-            {
-                "memory_id": "MEM-000890",
-                "citizen_id": "CIT-0004",
-                "timestamp": "0001-12-25T01:30:00",
-                "event_type": "activity",
-                "location": "school",
-                "description": "Completed walk at school (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "school"
-                ]
             },
             {
-                "memory_id": "MEM-000891",
-                "citizen_id": "CIT-0004",
-                "timestamp": "0001-12-25T03:00:00",
+                "memory_id": "MEM-000271",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0001-12-26T02:30:00",
                 "event_type": "social",
                 "location": "plaza",
-                "description": "Socialized with Kiran at plaza (1.5h).",
+                "description": "Talked with Elena at plaza about life around the plaza.",
                 "importance": 6,
                 "tags": [
-                    "social",
-                    "plaza",
-                    "Kiran"
+                    "conversation",
+                    "elena",
+                    "plaza"
                 ]
             },
             {
-                "memory_id": "MEM-000892",
-                "citizen_id": "CIT-0004",
-                "timestamp": "0001-12-25T03:30:00",
+                "memory_id": "MEM-000279",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0001-12-26T03:00:00",
                 "event_type": "activity",
-                "location": "dining_hall",
-                "description": "Completed eat at dining_hall (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "eat",
-                    "dining_hall"
-                ]
-            },
-            {
-                "memory_id": "MEM-000893",
-                "citizen_id": "CIT-0004",
-                "timestamp": "0001-12-25T04:00:00",
-                "event_type": "activity",
-                "location": "library",
-                "description": "Completed walk at library (0.5h).",
+                "location": "market",
+                "description": "Completed walk at market (0.1h).",
                 "importance": 4,
                 "tags": [
                     "walk",
-                    "library"
+                    "market"
                 ]
             },
             {
-                "memory_id": "MEM-000894",
-                "citizen_id": "CIT-0004",
-                "timestamp": "0001-12-25T04:30:00",
+                "memory_id": "MEM-000294",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0001-12-26T04:30:00",
                 "event_type": "activity",
-                "location": "school",
-                "description": "Completed walk at school (0.5h).",
+                "location": "farm",
+                "description": "Completed walk at farm (0.0h).",
                 "importance": 4,
                 "tags": [
                     "walk",
-                    "school"
+                    "farm"
                 ]
             },
             {
-                "memory_id": "MEM-000895",
-                "citizen_id": "CIT-0004",
-                "timestamp": "0001-12-25T05:00:00",
+                "memory_id": "MEM-000305",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0001-12-26T06:00:00",
                 "event_type": "activity",
                 "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
+                "description": "Completed walk at plaza (0.0h).",
                 "importance": 4,
                 "tags": [
                     "walk",
@@ -869,38 +657,38 @@
                 ]
             },
             {
-                "memory_id": "MEM-000896",
-                "citizen_id": "CIT-0004",
-                "timestamp": "0001-12-25T05:30:00",
+                "memory_id": "MEM-000312",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0001-12-26T06:30:00",
                 "event_type": "activity",
-                "location": "library",
-                "description": "Completed walk at library (0.5h).",
+                "location": "market",
+                "description": "Completed walk at market (0.0h).",
                 "importance": 4,
                 "tags": [
                     "walk",
-                    "library"
+                    "market"
                 ]
             },
             {
-                "memory_id": "MEM-000897",
-                "citizen_id": "CIT-0004",
-                "timestamp": "0001-12-25T06:00:00",
+                "memory_id": "MEM-000319",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0001-12-26T07:00:00",
                 "event_type": "activity",
-                "location": "school",
-                "description": "Completed walk at school (0.5h).",
+                "location": "farm",
+                "description": "Completed walk at farm (0.0h).",
                 "importance": 4,
                 "tags": [
                     "walk",
-                    "school"
+                    "farm"
                 ]
             },
             {
-                "memory_id": "MEM-000898",
-                "citizen_id": "CIT-0004",
-                "timestamp": "0001-12-25T06:30:00",
+                "memory_id": "MEM-000326",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0001-12-26T07:30:00",
                 "event_type": "activity",
                 "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
+                "description": "Completed walk at plaza (0.1h).",
                 "importance": 4,
                 "tags": [
                     "walk",
@@ -908,61 +696,35 @@
                 ]
             },
             {
-                "memory_id": "MEM-000899",
-                "citizen_id": "CIT-0004",
-                "timestamp": "0001-12-25T07:00:00",
+                "memory_id": "MEM-000333",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0001-12-26T08:00:00",
                 "event_type": "activity",
-                "location": "library",
-                "description": "Completed walk at library (0.5h).",
+                "location": "market",
+                "description": "Completed walk at market (0.5h).",
                 "importance": 4,
                 "tags": [
                     "walk",
-                    "library"
+                    "market"
                 ]
             },
             {
-                "memory_id": "MEM-000900",
-                "citizen_id": "CIT-0004",
-                "timestamp": "0001-12-25T07:30:00",
+                "memory_id": "MEM-000351",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0001-12-26T12:00:00",
                 "event_type": "activity",
-                "location": "school",
-                "description": "Completed walk at school (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "school"
-                ]
-            },
-            {
-                "memory_id": "MEM-000901",
-                "citizen_id": "CIT-0004",
-                "timestamp": "0001-12-25T08:00:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-000902",
-                "citizen_id": "CIT-0004",
-                "timestamp": "0001-12-25T12:00:00",
-                "event_type": "activity",
-                "location": "school",
-                "description": "Completed work at school (4.0h).",
+                "location": "farm",
+                "description": "Completed work at farm (1.4h).",
                 "importance": 5,
                 "tags": [
                     "work",
-                    "school"
+                    "farm"
                 ]
             },
             {
-                "memory_id": "MEM-000903",
-                "citizen_id": "CIT-0004",
-                "timestamp": "0001-12-25T12:30:00",
+                "memory_id": "MEM-000352",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0001-12-26T12:30:00",
                 "event_type": "activity",
                 "location": "dining_hall",
                 "description": "Completed eat at dining_hall (0.5h).",
@@ -973,25 +735,25 @@
                 ]
             },
             {
-                "memory_id": "MEM-000904",
-                "citizen_id": "CIT-0004",
-                "timestamp": "0001-12-25T13:00:00",
+                "memory_id": "MEM-000353",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0001-12-26T16:30:00",
                 "event_type": "activity",
-                "location": "library",
-                "description": "Completed walk at library (0.5h).",
-                "importance": 4,
+                "location": "farm",
+                "description": "Completed work at farm (4.0h).",
+                "importance": 5,
                 "tags": [
-                    "walk",
-                    "library"
+                    "work",
+                    "farm"
                 ]
             },
             {
-                "memory_id": "MEM-000905",
-                "citizen_id": "CIT-0004",
-                "timestamp": "0001-12-25T17:00:00",
+                "memory_id": "MEM-000354",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0001-12-26T16:30:00",
                 "event_type": "life_state",
-                "location": "school",
-                "description": "Entered critical condition at school (health 41, hunger 13, energy 2).",
+                "location": "farm",
+                "description": "Entered critical condition at farm (health 92, hunger 13, energy 4).",
                 "importance": 9,
                 "tags": [
                     "life_state",
@@ -999,22 +761,9 @@
                 ]
             },
             {
-                "memory_id": "MEM-000906",
-                "citizen_id": "CIT-0004",
-                "timestamp": "0001-12-25T17:00:00",
-                "event_type": "activity",
-                "location": "school",
-                "description": "Completed work at school (4.0h).",
-                "importance": 5,
-                "tags": [
-                    "work",
-                    "school"
-                ]
-            },
-            {
-                "memory_id": "MEM-000907",
-                "citizen_id": "CIT-0004",
-                "timestamp": "0001-12-26T01:00:00",
+                "memory_id": "MEM-000355",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0001-12-26T18:15:00",
                 "event_type": "life_state",
                 "location": "home",
                 "description": "Recovered to a healthy state at home.",
@@ -1025,63 +774,210 @@
                 ]
             },
             {
-                "memory_id": "MEM-000908",
-                "citizen_id": "CIT-0004",
-                "timestamp": "0001-12-26T01:00:00",
-                "event_type": "activity",
-                "location": "home",
-                "description": "Completed sleep at home (8.0h).",
-                "importance": 4,
+                "memory_id": "MEM-000271",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0001-12-26T18:32:41",
+                "event_type": "learning",
+                "location": "market",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 50 epochs (avg reward +0.79): socialize when hungry, socialize when tired, socialize when lonely.",
+                "importance": 8,
                 "tags": [
-                    "sleep",
-                    "home"
+                    "learning",
+                    "policy",
+                    "training",
+                    "rl-training",
+                    "behavior policy",
+                    "rl"
                 ]
             },
             {
-                "memory_id": "MEM-000909",
+                "memory_id": "MEM-000281",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0001-12-26T18:33:14",
+                "event_type": "learning",
+                "location": "market",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.83): eat when hungry, eat when tired, eat when lonely.",
+                "importance": 8,
+                "tags": [
+                    "rl-training",
+                    "policy",
+                    "behavior policy",
+                    "rl",
+                    "training",
+                    "learning"
+                ]
+            },
+            {
+                "memory_id": "MEM-000292",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0001-12-26T18:33:49",
+                "event_type": "learning",
+                "location": "market",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.85): eat when hungry, sleep when tired, eat when lonely.",
+                "importance": 8,
+                "tags": [
+                    "learning",
+                    "policy",
+                    "rl",
+                    "behavior policy",
+                    "rl-training",
+                    "training"
+                ]
+            },
+            {
+                "memory_id": "MEM-000302",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0001-12-26T18:34:54",
+                "event_type": "learning",
+                "location": "market",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 40 epochs (avg reward +0.83): eat when hungry, sleep when tired, eat when lonely.",
+                "importance": 8,
+                "tags": [
+                    "policy",
+                    "rl",
+                    "learning",
+                    "rl-training",
+                    "training",
+                    "behavior policy"
+                ]
+            }
+        ],
+        "CIT-0004": [
+            {
+                "memory_id": "MEM-000280",
                 "citizen_id": "CIT-0004",
-                "timestamp": "0001-12-26T01:30:00",
+                "timestamp": "0001-12-26T03:00:00",
+                "event_type": "social",
+                "location": "plaza",
+                "description": "Talked with Riya at plaza about life around the plaza.",
+                "importance": 6,
+                "tags": [
+                    "conversation",
+                    "riya",
+                    "plaza"
+                ]
+            },
+            {
+                "memory_id": "MEM-000286",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0001-12-26T03:30:00",
+                "event_type": "activity",
+                "location": "library",
+                "description": "Completed walk at library (0.1h).",
+                "importance": 4,
+                "tags": [
+                    "walk",
+                    "library"
+                ]
+            },
+            {
+                "memory_id": "MEM-000290",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0001-12-26T04:00:00",
+                "event_type": "activity",
+                "location": "dining_hall",
+                "description": "Completed eat at dining_hall (0.1h).",
+                "importance": 4,
+                "tags": [
+                    "eat",
+                    "dining_hall"
+                ]
+            },
+            {
+                "memory_id": "MEM-000295",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0001-12-26T04:30:00",
                 "event_type": "activity",
                 "location": "school",
-                "description": "Completed walk at school (0.5h).",
+                "description": "Completed walk at school (0.0h).",
                 "importance": 4,
                 "tags": [
                     "walk",
                     "school"
                 ]
-            }
-        ],
-        "CIT-0005": [
+            },
             {
-                "memory_id": "MEM-001097",
-                "citizen_id": "CIT-0005",
-                "timestamp": "0001-12-24T18:30:00",
+                "memory_id": "MEM-000299",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0001-12-26T05:00:00",
                 "event_type": "activity",
-                "location": "construction_site",
-                "description": "Completed walk at construction_site (0.5h).",
+                "location": "plaza",
+                "description": "Completed walk at plaza (0.0h).",
                 "importance": 4,
                 "tags": [
                     "walk",
-                    "construction_site"
+                    "plaza"
                 ]
             },
             {
-                "memory_id": "MEM-001098",
-                "citizen_id": "CIT-0005",
-                "timestamp": "0001-12-24T19:00:00",
+                "memory_id": "MEM-000302",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0001-12-26T05:30:00",
                 "event_type": "activity",
-                "location": "market",
-                "description": "Completed walk at market (0.5h).",
+                "location": "library",
+                "description": "Completed walk at library (0.0h).",
                 "importance": 4,
                 "tags": [
                     "walk",
-                    "market"
+                    "library"
                 ]
             },
             {
-                "memory_id": "MEM-001099",
-                "citizen_id": "CIT-0005",
-                "timestamp": "0001-12-24T19:30:00",
+                "memory_id": "MEM-000306",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0001-12-26T06:00:00",
+                "event_type": "activity",
+                "location": "school",
+                "description": "Completed walk at school (0.0h).",
+                "importance": 4,
+                "tags": [
+                    "walk",
+                    "school"
+                ]
+            },
+            {
+                "memory_id": "MEM-000313",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0001-12-26T06:30:00",
+                "event_type": "activity",
+                "location": "plaza",
+                "description": "Completed walk at plaza (0.0h).",
+                "importance": 4,
+                "tags": [
+                    "walk",
+                    "plaza"
+                ]
+            },
+            {
+                "memory_id": "MEM-000320",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0001-12-26T07:00:00",
+                "event_type": "activity",
+                "location": "library",
+                "description": "Completed walk at library (0.0h).",
+                "importance": 4,
+                "tags": [
+                    "walk",
+                    "library"
+                ]
+            },
+            {
+                "memory_id": "MEM-000327",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0001-12-26T07:30:00",
+                "event_type": "activity",
+                "location": "school",
+                "description": "Completed walk at school (0.1h).",
+                "importance": 4,
+                "tags": [
+                    "walk",
+                    "school"
+                ]
+            },
+            {
+                "memory_id": "MEM-000334",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0001-12-26T08:00:00",
                 "event_type": "activity",
                 "location": "plaza",
                 "description": "Completed walk at plaza (0.5h).",
@@ -1092,152 +988,22 @@
                 ]
             },
             {
-                "memory_id": "MEM-001100",
-                "citizen_id": "CIT-0005",
-                "timestamp": "0001-12-24T20:00:00",
+                "memory_id": "MEM-000356",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0001-12-26T12:00:00",
                 "event_type": "activity",
-                "location": "construction_site",
-                "description": "Completed walk at construction_site (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "construction_site"
-                ]
-            },
-            {
-                "memory_id": "MEM-001101",
-                "citizen_id": "CIT-0005",
-                "timestamp": "0001-12-24T20:30:00",
-                "event_type": "activity",
-                "location": "market",
-                "description": "Completed walk at market (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "market"
-                ]
-            },
-            {
-                "memory_id": "MEM-001102",
-                "citizen_id": "CIT-0005",
-                "timestamp": "0001-12-24T21:00:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-001103",
-                "citizen_id": "CIT-0005",
-                "timestamp": "0001-12-24T21:30:00",
-                "event_type": "activity",
-                "location": "construction_site",
-                "description": "Completed walk at construction_site (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "construction_site"
-                ]
-            },
-            {
-                "memory_id": "MEM-001104",
-                "citizen_id": "CIT-0005",
-                "timestamp": "0001-12-24T22:00:00",
-                "event_type": "activity",
-                "location": "market",
-                "description": "Completed walk at market (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "market"
-                ]
-            },
-            {
-                "memory_id": "MEM-001105",
-                "citizen_id": "CIT-0005",
-                "timestamp": "0001-12-25T06:00:00",
-                "event_type": "activity",
-                "location": "home",
-                "description": "Completed sleep at home (8.0h).",
-                "importance": 4,
-                "tags": [
-                    "sleep",
-                    "home"
-                ]
-            },
-            {
-                "memory_id": "MEM-001106",
-                "citizen_id": "CIT-0005",
-                "timestamp": "0001-12-25T06:30:00",
-                "event_type": "activity",
-                "location": "construction_site",
-                "description": "Completed walk at construction_site (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "construction_site"
-                ]
-            },
-            {
-                "memory_id": "MEM-001107",
-                "citizen_id": "CIT-0005",
-                "timestamp": "0001-12-25T07:00:00",
-                "event_type": "activity",
-                "location": "market",
-                "description": "Completed walk at market (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "market"
-                ]
-            },
-            {
-                "memory_id": "MEM-001108",
-                "citizen_id": "CIT-0005",
-                "timestamp": "0001-12-25T07:30:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-001109",
-                "citizen_id": "CIT-0005",
-                "timestamp": "0001-12-25T08:00:00",
-                "event_type": "activity",
-                "location": "construction_site",
-                "description": "Completed walk at construction_site (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "construction_site"
-                ]
-            },
-            {
-                "memory_id": "MEM-001110",
-                "citizen_id": "CIT-0005",
-                "timestamp": "0001-12-25T12:00:00",
-                "event_type": "activity",
-                "location": "construction_site",
-                "description": "Completed work at construction_site (4.0h).",
+                "location": "school",
+                "description": "Completed work at school (1.4h).",
                 "importance": 5,
                 "tags": [
                     "work",
-                    "construction_site"
+                    "school"
                 ]
             },
             {
-                "memory_id": "MEM-001111",
-                "citizen_id": "CIT-0005",
-                "timestamp": "0001-12-25T12:30:00",
+                "memory_id": "MEM-000357",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0001-12-26T12:30:00",
                 "event_type": "activity",
                 "location": "dining_hall",
                 "description": "Completed eat at dining_hall (0.5h).",
@@ -1247,6 +1013,115 @@
                     "dining_hall"
                 ]
             },
+            {
+                "memory_id": "MEM-000358",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0001-12-26T16:30:00",
+                "event_type": "activity",
+                "location": "school",
+                "description": "Completed work at school (4.0h).",
+                "importance": 5,
+                "tags": [
+                    "work",
+                    "school"
+                ]
+            },
+            {
+                "memory_id": "MEM-000359",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0001-12-26T16:30:00",
+                "event_type": "life_state",
+                "location": "school",
+                "description": "Entered critical condition at school (health 35, hunger 12, energy 3).",
+                "importance": 9,
+                "tags": [
+                    "life_state",
+                    "critical"
+                ]
+            },
+            {
+                "memory_id": "MEM-000360",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0001-12-26T18:15:00",
+                "event_type": "life_state",
+                "location": "home",
+                "description": "Recovered to a healthy state at home.",
+                "importance": 6,
+                "tags": [
+                    "life_state",
+                    "healthy"
+                ]
+            },
+            {
+                "memory_id": "MEM-000272",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0001-12-26T18:32:41",
+                "event_type": "learning",
+                "location": "library",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 50 epochs (avg reward +0.35): eat when hungry, eat when tired, eat when lonely.",
+                "importance": 8,
+                "tags": [
+                    "learning",
+                    "policy",
+                    "training",
+                    "rl-training",
+                    "behavior policy",
+                    "rl"
+                ]
+            },
+            {
+                "memory_id": "MEM-000282",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0001-12-26T18:33:14",
+                "event_type": "learning",
+                "location": "library",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.46): eat when hungry, sleep when tired, eat when lonely.",
+                "importance": 8,
+                "tags": [
+                    "rl-training",
+                    "policy",
+                    "behavior policy",
+                    "rl",
+                    "training",
+                    "learning"
+                ]
+            },
+            {
+                "memory_id": "MEM-000293",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0001-12-26T18:33:49",
+                "event_type": "learning",
+                "location": "library",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.54): eat when hungry, sleep when tired, eat when lonely.",
+                "importance": 8,
+                "tags": [
+                    "learning",
+                    "policy",
+                    "rl",
+                    "behavior policy",
+                    "rl-training",
+                    "training"
+                ]
+            },
+            {
+                "memory_id": "MEM-000303",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0001-12-26T18:34:54",
+                "event_type": "learning",
+                "location": "library",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 40 epochs (avg reward +0.55): eat when hungry, sleep when tired, eat when lonely.",
+                "importance": 8,
+                "tags": [
+                    "policy",
+                    "rl",
+                    "learning",
+                    "rl-training",
+                    "training",
+                    "behavior policy"
+                ]
+            }
+        ],
+        "CIT-0005": [
             {
                 "memory_id": "MEM-001112",
                 "citizen_id": "CIT-0005",
@@ -1311,44 +1186,28 @@
                     "walk",
                     "construction_site"
                 ]
-            }
-        ],
-        "CIT-0006": [
+            },
             {
-                "memory_id": "MEM-001307",
-                "citizen_id": "CIT-0006",
-                "timestamp": "0001-12-25T02:00:00",
+                "memory_id": "MEM-000268",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0001-12-26T02:00:00",
                 "event_type": "social",
                 "location": "plaza",
-                "description": "Socialized with Kiran, Elena at plaza (1.5h).",
+                "description": "Talked with Elena at plaza about life around the plaza.",
                 "importance": 6,
                 "tags": [
-                    "social",
-                    "plaza",
-                    "Kiran",
-                    "Elena"
+                    "conversation",
+                    "elena",
+                    "plaza"
                 ]
             },
             {
-                "memory_id": "MEM-001308",
-                "citizen_id": "CIT-0006",
-                "timestamp": "0001-12-25T02:30:00",
-                "event_type": "activity",
-                "location": "clinic",
-                "description": "Completed walk at clinic (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "clinic"
-                ]
-            },
-            {
-                "memory_id": "MEM-001309",
-                "citizen_id": "CIT-0006",
-                "timestamp": "0001-12-25T03:00:00",
+                "memory_id": "MEM-000273",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0001-12-26T02:30:00",
                 "event_type": "activity",
                 "location": "dining_hall",
-                "description": "Completed eat at dining_hall (0.5h).",
+                "description": "Completed eat at dining_hall (0.1h).",
                 "importance": 4,
                 "tags": [
                     "eat",
@@ -1356,12 +1215,38 @@
                 ]
             },
             {
-                "memory_id": "MEM-001310",
-                "citizen_id": "CIT-0006",
-                "timestamp": "0001-12-25T03:30:00",
+                "memory_id": "MEM-000282",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0001-12-26T03:00:00",
+                "event_type": "activity",
+                "location": "construction_site",
+                "description": "Completed walk at construction_site (0.1h).",
+                "importance": 4,
+                "tags": [
+                    "walk",
+                    "construction_site"
+                ]
+            },
+            {
+                "memory_id": "MEM-000287",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0001-12-26T03:30:00",
+                "event_type": "activity",
+                "location": "market",
+                "description": "Completed walk at market (0.1h).",
+                "importance": 4,
+                "tags": [
+                    "walk",
+                    "market"
+                ]
+            },
+            {
+                "memory_id": "MEM-000291",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0001-12-26T04:00:00",
                 "event_type": "activity",
                 "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
+                "description": "Completed walk at plaza (0.1h).",
                 "importance": 4,
                 "tags": [
                     "walk",
@@ -1369,64 +1254,38 @@
                 ]
             },
             {
-                "memory_id": "MEM-001311",
-                "citizen_id": "CIT-0006",
-                "timestamp": "0001-12-25T04:00:00",
+                "memory_id": "MEM-000296",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0001-12-26T04:30:00",
                 "event_type": "activity",
-                "location": "clinic",
-                "description": "Completed walk at clinic (0.5h).",
+                "location": "construction_site",
+                "description": "Completed walk at construction_site (0.0h).",
                 "importance": 4,
                 "tags": [
                     "walk",
-                    "clinic"
+                    "construction_site"
                 ]
             },
             {
-                "memory_id": "MEM-001312",
-                "citizen_id": "CIT-0006",
-                "timestamp": "0001-12-25T04:30:00",
+                "memory_id": "MEM-000300",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0001-12-26T05:00:00",
                 "event_type": "activity",
-                "location": "dining_hall",
-                "description": "Completed walk at dining_hall (0.5h).",
+                "location": "market",
+                "description": "Completed walk at market (0.0h).",
                 "importance": 4,
                 "tags": [
                     "walk",
-                    "dining_hall"
+                    "market"
                 ]
             },
             {
-                "memory_id": "MEM-001313",
-                "citizen_id": "CIT-0006",
-                "timestamp": "0001-12-25T05:00:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-001314",
-                "citizen_id": "CIT-0006",
-                "timestamp": "0001-12-25T05:30:00",
-                "event_type": "activity",
-                "location": "clinic",
-                "description": "Completed walk at clinic (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "clinic"
-                ]
-            },
-            {
-                "memory_id": "MEM-001315",
-                "citizen_id": "CIT-0006",
-                "timestamp": "0001-12-25T13:30:00",
+                "memory_id": "MEM-000361",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0001-12-26T13:00:00",
                 "event_type": "activity",
                 "location": "home",
-                "description": "Completed sleep at home (8.0h).",
+                "description": "Completed sleep at home (2.4h).",
                 "importance": 4,
                 "tags": [
                     "sleep",
@@ -1434,22 +1293,22 @@
                 ]
             },
             {
-                "memory_id": "MEM-001316",
-                "citizen_id": "CIT-0006",
-                "timestamp": "0001-12-25T17:00:00",
+                "memory_id": "MEM-000362",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0001-12-26T17:00:00",
                 "event_type": "activity",
-                "location": "clinic",
-                "description": "Completed work at clinic (3.5h).",
+                "location": "construction_site",
+                "description": "Completed work at construction_site (4.0h).",
                 "importance": 5,
                 "tags": [
                     "work",
-                    "clinic"
+                    "construction_site"
                 ]
             },
             {
-                "memory_id": "MEM-001317",
-                "citizen_id": "CIT-0006",
-                "timestamp": "0001-12-25T17:30:00",
+                "memory_id": "MEM-000363",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0001-12-26T17:30:00",
                 "event_type": "activity",
                 "location": "plaza",
                 "description": "Completed walk at plaza (0.5h).",
@@ -1460,22 +1319,9 @@
                 ]
             },
             {
-                "memory_id": "MEM-001318",
-                "citizen_id": "CIT-0006",
-                "timestamp": "0001-12-25T18:00:00",
-                "event_type": "activity",
-                "location": "dining_hall",
-                "description": "Completed walk at dining_hall (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "dining_hall"
-                ]
-            },
-            {
-                "memory_id": "MEM-001319",
-                "citizen_id": "CIT-0006",
-                "timestamp": "0001-12-25T18:30:00",
+                "memory_id": "MEM-000364",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0001-12-26T18:00:00",
                 "event_type": "activity",
                 "location": "dining_hall",
                 "description": "Completed eat at dining_hall (0.5h).",
@@ -1486,31 +1332,75 @@
                 ]
             },
             {
-                "memory_id": "MEM-001320",
-                "citizen_id": "CIT-0006",
-                "timestamp": "0001-12-25T19:00:00",
-                "event_type": "activity",
-                "location": "clinic",
-                "description": "Completed walk at clinic (0.5h).",
-                "importance": 4,
+                "memory_id": "MEM-000273",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0001-12-26T18:32:41",
+                "event_type": "learning",
+                "location": "construction_site",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 50 epochs (avg reward +0.37): eat when hungry, eat when tired, eat when lonely.",
+                "importance": 8,
                 "tags": [
-                    "walk",
-                    "clinic"
+                    "learning",
+                    "policy",
+                    "training",
+                    "rl-training",
+                    "behavior policy",
+                    "rl"
                 ]
             },
             {
-                "memory_id": "MEM-001321",
-                "citizen_id": "CIT-0006",
-                "timestamp": "0001-12-25T19:30:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
+                "memory_id": "MEM-000283",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0001-12-26T18:33:14",
+                "event_type": "learning",
+                "location": "construction_site",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.48): eat when hungry, eat when tired, eat when lonely.",
+                "importance": 8,
                 "tags": [
-                    "walk",
-                    "plaza"
+                    "rl-training",
+                    "policy",
+                    "behavior policy",
+                    "rl",
+                    "training",
+                    "learning"
                 ]
             },
+            {
+                "memory_id": "MEM-000294",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0001-12-26T18:33:49",
+                "event_type": "learning",
+                "location": "construction_site",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.55): eat when hungry, sleep when tired, eat when lonely.",
+                "importance": 8,
+                "tags": [
+                    "learning",
+                    "policy",
+                    "rl",
+                    "behavior policy",
+                    "rl-training",
+                    "training"
+                ]
+            },
+            {
+                "memory_id": "MEM-000304",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0001-12-26T18:34:54",
+                "event_type": "learning",
+                "location": "construction_site",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 40 epochs (avg reward +0.55): eat when hungry, sleep when tired, eat when lonely.",
+                "importance": 8,
+                "tags": [
+                    "policy",
+                    "rl",
+                    "learning",
+                    "rl-training",
+                    "training",
+                    "behavior policy"
+                ]
+            }
+        ],
+        "CIT-0006": [
             {
                 "memory_id": "MEM-001322",
                 "citizen_id": "CIT-0006",
@@ -1575,68 +1465,14 @@
                     "walk",
                     "clinic"
                 ]
-            }
-        ],
-        "CIT-0007": [
-            {
-                "memory_id": "MEM-001552",
-                "citizen_id": "CIT-0007",
-                "timestamp": "0001-12-25T02:30:00",
-                "event_type": "activity",
-                "location": "studio",
-                "description": "Completed walk at studio (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "studio"
-                ]
             },
             {
-                "memory_id": "MEM-001553",
-                "citizen_id": "CIT-0007",
-                "timestamp": "0001-12-25T03:00:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-001554",
-                "citizen_id": "CIT-0007",
-                "timestamp": "0001-12-25T03:30:00",
-                "event_type": "activity",
-                "location": "library",
-                "description": "Completed walk at library (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "library"
-                ]
-            },
-            {
-                "memory_id": "MEM-001555",
-                "citizen_id": "CIT-0007",
-                "timestamp": "0001-12-25T04:00:00",
-                "event_type": "activity",
-                "location": "studio",
-                "description": "Completed walk at studio (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "studio"
-                ]
-            },
-            {
-                "memory_id": "MEM-001556",
-                "citizen_id": "CIT-0007",
-                "timestamp": "0001-12-25T12:00:00",
+                "memory_id": "MEM-000307",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0001-12-26T06:00:00",
                 "event_type": "activity",
                 "location": "home",
-                "description": "Completed sleep at home (8.0h).",
+                "description": "Completed sleep at home (0.0h).",
                 "importance": 4,
                 "tags": [
                     "sleep",
@@ -1644,25 +1480,38 @@
                 ]
             },
             {
-                "memory_id": "MEM-001557",
-                "citizen_id": "CIT-0007",
-                "timestamp": "0001-12-25T15:00:00",
+                "memory_id": "MEM-000314",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0001-12-26T06:30:00",
                 "event_type": "activity",
-                "location": "studio",
-                "description": "Completed work at studio (3.0h).",
-                "importance": 5,
+                "location": "dining_hall",
+                "description": "Completed walk at dining_hall (0.0h).",
+                "importance": 4,
                 "tags": [
-                    "work",
-                    "studio"
+                    "walk",
+                    "dining_hall"
                 ]
             },
             {
-                "memory_id": "MEM-001558",
-                "citizen_id": "CIT-0007",
-                "timestamp": "0001-12-25T15:30:00",
+                "memory_id": "MEM-000321",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0001-12-26T07:00:00",
+                "event_type": "activity",
+                "location": "clinic",
+                "description": "Completed walk at clinic (0.0h).",
+                "importance": 4,
+                "tags": [
+                    "walk",
+                    "clinic"
+                ]
+            },
+            {
+                "memory_id": "MEM-000328",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0001-12-26T07:30:00",
                 "event_type": "activity",
                 "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
+                "description": "Completed walk at plaza (0.1h).",
                 "importance": 4,
                 "tags": [
                     "walk",
@@ -1670,9 +1519,35 @@
                 ]
             },
             {
-                "memory_id": "MEM-001559",
-                "citizen_id": "CIT-0007",
-                "timestamp": "0001-12-25T16:00:00",
+                "memory_id": "MEM-000335",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0001-12-26T08:00:00",
+                "event_type": "activity",
+                "location": "dining_hall",
+                "description": "Completed walk at dining_hall (0.5h).",
+                "importance": 4,
+                "tags": [
+                    "walk",
+                    "dining_hall"
+                ]
+            },
+            {
+                "memory_id": "MEM-000365",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0001-12-26T12:00:00",
+                "event_type": "activity",
+                "location": "clinic",
+                "description": "Completed work at clinic (1.4h).",
+                "importance": 5,
+                "tags": [
+                    "work",
+                    "clinic"
+                ]
+            },
+            {
+                "memory_id": "MEM-000366",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0001-12-26T12:30:00",
                 "event_type": "activity",
                 "location": "dining_hall",
                 "description": "Completed eat at dining_hall (0.5h).",
@@ -1683,96 +1558,128 @@
                 ]
             },
             {
-                "memory_id": "MEM-001560",
-                "citizen_id": "CIT-0007",
-                "timestamp": "0001-12-25T16:30:00",
+                "memory_id": "MEM-000367",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0001-12-26T16:30:00",
                 "event_type": "activity",
-                "location": "library",
-                "description": "Completed walk at library (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "library"
-                ]
-            },
-            {
-                "memory_id": "MEM-001561",
-                "citizen_id": "CIT-0007",
-                "timestamp": "0001-12-25T17:00:00",
-                "event_type": "activity",
-                "location": "studio",
-                "description": "Completed work at studio (0.5h).",
+                "location": "clinic",
+                "description": "Completed work at clinic (4.0h).",
                 "importance": 5,
                 "tags": [
                     "work",
-                    "studio"
+                    "clinic"
                 ]
             },
             {
-                "memory_id": "MEM-001562",
-                "citizen_id": "CIT-0007",
-                "timestamp": "0001-12-25T17:30:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
+                "memory_id": "MEM-000368",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0001-12-26T16:30:00",
+                "event_type": "life_state",
+                "location": "clinic",
+                "description": "Started feeling strained while at clinic.",
+                "importance": 7,
                 "tags": [
-                    "walk",
+                    "life_state",
+                    "strained"
+                ]
+            },
+            {
+                "memory_id": "MEM-000369",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0001-12-26T18:15:00",
+                "event_type": "life_state",
+                "location": "home",
+                "description": "Recovered to a healthy state at home.",
+                "importance": 6,
+                "tags": [
+                    "life_state",
+                    "healthy"
+                ]
+            },
+            {
+                "memory_id": "MEM-000269",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0001-12-26T18:22:43",
+                "event_type": "social",
+                "location": "plaza",
+                "description": "Talked with Omar at plaza about life around the plaza.",
+                "importance": 6,
+                "tags": [
+                    "conversation",
+                    "omar",
                     "plaza"
                 ]
             },
             {
-                "memory_id": "MEM-001563",
-                "citizen_id": "CIT-0007",
-                "timestamp": "0001-12-25T18:00:00",
-                "event_type": "activity",
-                "location": "library",
-                "description": "Completed walk at library (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "library"
-                ]
-            },
-            {
-                "memory_id": "MEM-001564",
-                "citizen_id": "CIT-0007",
-                "timestamp": "0001-12-25T18:30:00",
-                "event_type": "activity",
-                "location": "studio",
-                "description": "Completed walk at studio (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "studio"
-                ]
-            },
-            {
-                "memory_id": "MEM-001565",
-                "citizen_id": "CIT-0007",
-                "timestamp": "0001-12-25T19:00:00",
-                "event_type": "activity",
+                "memory_id": "MEM-000274",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0001-12-26T18:32:41",
+                "event_type": "learning",
                 "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 50 epochs (avg reward +0.69): socialize when hungry, socialize when tired, socialize when lonely.",
+                "importance": 8,
                 "tags": [
-                    "walk",
-                    "plaza"
+                    "learning",
+                    "policy",
+                    "training",
+                    "rl-training",
+                    "behavior policy",
+                    "rl"
                 ]
             },
             {
-                "memory_id": "MEM-001566",
-                "citizen_id": "CIT-0007",
-                "timestamp": "0001-12-25T19:30:00",
-                "event_type": "activity",
-                "location": "library",
-                "description": "Completed walk at library (0.5h).",
-                "importance": 4,
+                "memory_id": "MEM-000284",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0001-12-26T18:33:14",
+                "event_type": "learning",
+                "location": "plaza",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.71): eat when hungry, sleep when tired, socialize when lonely.",
+                "importance": 8,
                 "tags": [
-                    "walk",
-                    "library"
+                    "rl-training",
+                    "policy",
+                    "behavior policy",
+                    "rl",
+                    "training",
+                    "learning"
                 ]
             },
+            {
+                "memory_id": "MEM-000295",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0001-12-26T18:33:49",
+                "event_type": "learning",
+                "location": "plaza",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.75): eat when hungry, sleep when tired, socialize when lonely.",
+                "importance": 8,
+                "tags": [
+                    "learning",
+                    "policy",
+                    "rl",
+                    "behavior policy",
+                    "rl-training",
+                    "training"
+                ]
+            },
+            {
+                "memory_id": "MEM-000305",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0001-12-26T18:34:54",
+                "event_type": "learning",
+                "location": "plaza",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 40 epochs (avg reward +0.69): eat when hungry, eat when tired, socialize when lonely.",
+                "importance": 8,
+                "tags": [
+                    "policy",
+                    "rl",
+                    "learning",
+                    "rl-training",
+                    "training",
+                    "behavior policy"
+                ]
+            }
+        ],
+        "CIT-0007": [
             {
                 "memory_id": "MEM-001567",
                 "citizen_id": "CIT-0007",
@@ -1837,122 +1744,14 @@
                     "walk",
                     "plaza"
                 ]
-            }
-        ],
-        "CIT-0008": [
-            {
-                "memory_id": "MEM-001769",
-                "citizen_id": "CIT-0008",
-                "timestamp": "0001-12-25T01:00:00",
-                "event_type": "activity",
-                "location": "observatory",
-                "description": "Completed walk at observatory (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "observatory"
-                ]
             },
             {
-                "memory_id": "MEM-001770",
-                "citizen_id": "CIT-0008",
-                "timestamp": "0001-12-25T02:00:00",
-                "event_type": "social",
-                "location": "plaza",
-                "description": "Socialized with Kiran, Elena at plaza (1.0h).",
-                "importance": 6,
-                "tags": [
-                    "social",
-                    "plaza",
-                    "Kiran",
-                    "Elena"
-                ]
-            },
-            {
-                "memory_id": "MEM-001771",
-                "citizen_id": "CIT-0008",
-                "timestamp": "0001-12-25T02:30:00",
-                "event_type": "activity",
-                "location": "dining_hall",
-                "description": "Completed eat at dining_hall (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "eat",
-                    "dining_hall"
-                ]
-            },
-            {
-                "memory_id": "MEM-001772",
-                "citizen_id": "CIT-0008",
-                "timestamp": "0001-12-25T03:00:00",
-                "event_type": "activity",
-                "location": "library",
-                "description": "Completed walk at library (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "library"
-                ]
-            },
-            {
-                "memory_id": "MEM-001773",
-                "citizen_id": "CIT-0008",
-                "timestamp": "0001-12-25T03:30:00",
-                "event_type": "activity",
-                "location": "observatory",
-                "description": "Completed walk at observatory (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "observatory"
-                ]
-            },
-            {
-                "memory_id": "MEM-001774",
-                "citizen_id": "CIT-0008",
-                "timestamp": "0001-12-25T04:00:00",
-                "event_type": "activity",
-                "location": "research_lab",
-                "description": "Completed walk at research_lab (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "research_lab"
-                ]
-            },
-            {
-                "memory_id": "MEM-001775",
-                "citizen_id": "CIT-0008",
-                "timestamp": "0001-12-25T04:30:00",
-                "event_type": "activity",
-                "location": "library",
-                "description": "Completed walk at library (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "library"
-                ]
-            },
-            {
-                "memory_id": "MEM-001776",
-                "citizen_id": "CIT-0008",
-                "timestamp": "0001-12-25T05:00:00",
-                "event_type": "activity",
-                "location": "observatory",
-                "description": "Completed walk at observatory (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "observatory"
-                ]
-            },
-            {
-                "memory_id": "MEM-001777",
-                "citizen_id": "CIT-0008",
-                "timestamp": "0001-12-25T13:00:00",
+                "memory_id": "MEM-000308",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0001-12-26T06:00:00",
                 "event_type": "activity",
                 "location": "home",
-                "description": "Completed sleep at home (8.0h).",
+                "description": "Completed sleep at home (0.0h).",
                 "importance": 4,
                 "tags": [
                     "sleep",
@@ -1960,22 +1759,48 @@
                 ]
             },
             {
-                "memory_id": "MEM-001778",
-                "citizen_id": "CIT-0008",
-                "timestamp": "0001-12-25T17:00:00",
+                "memory_id": "MEM-000315",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0001-12-26T06:30:00",
                 "event_type": "activity",
-                "location": "observatory",
-                "description": "Completed work at observatory (4.0h).",
-                "importance": 5,
+                "location": "studio",
+                "description": "Completed walk at studio (0.0h).",
+                "importance": 4,
                 "tags": [
-                    "work",
-                    "observatory"
+                    "walk",
+                    "studio"
                 ]
             },
             {
-                "memory_id": "MEM-001779",
-                "citizen_id": "CIT-0008",
-                "timestamp": "0001-12-25T17:30:00",
+                "memory_id": "MEM-000322",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0001-12-26T07:00:00",
+                "event_type": "activity",
+                "location": "dining_hall",
+                "description": "Completed eat at dining_hall (0.0h).",
+                "importance": 4,
+                "tags": [
+                    "eat",
+                    "dining_hall"
+                ]
+            },
+            {
+                "memory_id": "MEM-000329",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0001-12-26T07:30:00",
+                "event_type": "activity",
+                "location": "plaza",
+                "description": "Completed walk at plaza (0.1h).",
+                "importance": 4,
+                "tags": [
+                    "walk",
+                    "plaza"
+                ]
+            },
+            {
+                "memory_id": "MEM-000336",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0001-12-26T08:00:00",
                 "event_type": "activity",
                 "location": "library",
                 "description": "Completed walk at library (0.5h).",
@@ -1986,22 +1811,35 @@
                 ]
             },
             {
-                "memory_id": "MEM-001780",
-                "citizen_id": "CIT-0008",
-                "timestamp": "0001-12-25T18:00:00",
+                "memory_id": "MEM-000370",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0001-12-26T11:00:00",
                 "event_type": "activity",
-                "location": "research_lab",
-                "description": "Completed walk at research_lab (0.5h).",
-                "importance": 4,
+                "location": "studio",
+                "description": "Completed work at studio (0.4h).",
+                "importance": 5,
                 "tags": [
-                    "walk",
-                    "research_lab"
+                    "work",
+                    "studio"
                 ]
             },
             {
-                "memory_id": "MEM-001781",
-                "citizen_id": "CIT-0008",
-                "timestamp": "0001-12-25T18:30:00",
+                "memory_id": "MEM-000371",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0001-12-26T11:30:00",
+                "event_type": "activity",
+                "location": "plaza",
+                "description": "Completed walk at plaza (0.5h).",
+                "importance": 4,
+                "tags": [
+                    "walk",
+                    "plaza"
+                ]
+            },
+            {
+                "memory_id": "MEM-000372",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0001-12-26T12:00:00",
                 "event_type": "activity",
                 "location": "dining_hall",
                 "description": "Completed eat at dining_hall (0.5h).",
@@ -2012,18 +1850,114 @@
                 ]
             },
             {
-                "memory_id": "MEM-001782",
-                "citizen_id": "CIT-0008",
-                "timestamp": "0001-12-25T19:00:00",
+                "memory_id": "MEM-000373",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0001-12-26T12:30:00",
                 "event_type": "activity",
-                "location": "observatory",
-                "description": "Completed walk at observatory (0.5h).",
+                "location": "studio",
+                "description": "Completed walk at studio (0.5h).",
                 "importance": 4,
                 "tags": [
                     "walk",
-                    "observatory"
+                    "studio"
                 ]
             },
+            {
+                "memory_id": "MEM-000374",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0001-12-26T15:30:00",
+                "event_type": "activity",
+                "location": "studio",
+                "description": "Completed work at studio (3.0h).",
+                "importance": 5,
+                "tags": [
+                    "work",
+                    "studio"
+                ]
+            },
+            {
+                "memory_id": "MEM-000375",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0001-12-26T16:00:00",
+                "event_type": "activity",
+                "location": "plaza",
+                "description": "Completed walk at plaza (0.5h).",
+                "importance": 4,
+                "tags": [
+                    "walk",
+                    "plaza"
+                ]
+            },
+            {
+                "memory_id": "MEM-000275",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0001-12-26T18:32:41",
+                "event_type": "learning",
+                "location": "dining_hall",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 50 epochs (avg reward +0.63): eat when hungry, socialize when tired, socialize when lonely.",
+                "importance": 8,
+                "tags": [
+                    "learning",
+                    "policy",
+                    "training",
+                    "rl-training",
+                    "behavior policy",
+                    "rl"
+                ]
+            },
+            {
+                "memory_id": "MEM-000285",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0001-12-26T18:33:14",
+                "event_type": "learning",
+                "location": "dining_hall",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.68): eat when hungry, sleep when tired, sleep when lonely.",
+                "importance": 8,
+                "tags": [
+                    "rl-training",
+                    "policy",
+                    "behavior policy",
+                    "rl",
+                    "training",
+                    "learning"
+                ]
+            },
+            {
+                "memory_id": "MEM-000296",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0001-12-26T18:33:49",
+                "event_type": "learning",
+                "location": "dining_hall",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.73): eat when hungry, sleep when tired, sleep when lonely.",
+                "importance": 8,
+                "tags": [
+                    "learning",
+                    "policy",
+                    "rl",
+                    "behavior policy",
+                    "rl-training",
+                    "training"
+                ]
+            },
+            {
+                "memory_id": "MEM-000306",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0001-12-26T18:34:54",
+                "event_type": "learning",
+                "location": "dining_hall",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 40 epochs (avg reward +0.65): eat when hungry, sleep when tired, sleep when lonely.",
+                "importance": 8,
+                "tags": [
+                    "policy",
+                    "rl",
+                    "learning",
+                    "rl-training",
+                    "training",
+                    "behavior policy"
+                ]
+            }
+        ],
+        "CIT-0008": [
             {
                 "memory_id": "MEM-001783",
                 "citizen_id": "CIT-0008",
@@ -2101,16 +2035,14 @@
                     "walk",
                     "observatory"
                 ]
-            }
-        ],
-        "CIT-0009": [
+            },
             {
-                "memory_id": "MEM-002014",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0001-12-25T01:00:00",
+                "memory_id": "MEM-000309",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0001-12-26T06:00:00",
                 "event_type": "activity",
                 "location": "home",
-                "description": "Completed sleep at home (8.0h).",
+                "description": "Completed sleep at home (0.0h).",
                 "importance": 4,
                 "tags": [
                     "sleep",
@@ -2118,180 +2050,74 @@
                 ]
             },
             {
-                "memory_id": "MEM-002015",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0001-12-25T02:30:00",
-                "event_type": "social",
-                "location": "plaza",
-                "description": "Socialized with Kiran, Elena at plaza (1.5h).",
-                "importance": 6,
-                "tags": [
-                    "social",
-                    "plaza",
-                    "Kiran",
-                    "Elena"
-                ]
-            },
-            {
-                "memory_id": "MEM-002016",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0001-12-25T03:00:00",
+                "memory_id": "MEM-000316",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0001-12-26T06:30:00",
                 "event_type": "activity",
-                "location": "dining_hall",
-                "description": "Completed walk at dining_hall (0.5h).",
+                "location": "research_lab",
+                "description": "Completed walk at research_lab (0.0h).",
                 "importance": 4,
                 "tags": [
                     "walk",
-                    "dining_hall"
+                    "research_lab"
                 ]
             },
             {
-                "memory_id": "MEM-002017",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0001-12-25T03:30:00",
+                "memory_id": "MEM-000323",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0001-12-26T07:00:00",
                 "event_type": "activity",
-                "location": "dining_hall",
-                "description": "Completed eat at dining_hall (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "eat",
-                    "dining_hall"
-                ]
-            },
-            {
-                "memory_id": "MEM-002018",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0001-12-25T04:00:00",
-                "event_type": "activity",
-                "location": "market",
-                "description": "Completed walk at market (0.5h).",
+                "location": "observatory",
+                "description": "Completed walk at observatory (0.0h).",
                 "importance": 4,
                 "tags": [
                     "walk",
-                    "market"
+                    "observatory"
                 ]
             },
             {
-                "memory_id": "MEM-002019",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0001-12-25T04:30:00",
+                "memory_id": "MEM-000330",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0001-12-26T07:30:00",
                 "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
+                "location": "library",
+                "description": "Completed walk at library (0.1h).",
                 "importance": 4,
                 "tags": [
                     "walk",
-                    "plaza"
+                    "library"
                 ]
             },
             {
-                "memory_id": "MEM-002020",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0001-12-25T05:00:00",
+                "memory_id": "MEM-000337",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0001-12-26T08:00:00",
                 "event_type": "activity",
-                "location": "dining_hall",
-                "description": "Completed walk at dining_hall (0.5h).",
+                "location": "research_lab",
+                "description": "Completed walk at research_lab (0.5h).",
                 "importance": 4,
                 "tags": [
                     "walk",
-                    "dining_hall"
+                    "research_lab"
                 ]
             },
             {
-                "memory_id": "MEM-002021",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0001-12-25T05:30:00",
+                "memory_id": "MEM-000376",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0001-12-26T12:00:00",
                 "event_type": "activity",
-                "location": "market",
-                "description": "Completed walk at market (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "market"
-                ]
-            },
-            {
-                "memory_id": "MEM-002022",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0001-12-25T06:00:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-002023",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0001-12-25T06:30:00",
-                "event_type": "activity",
-                "location": "dining_hall",
-                "description": "Completed walk at dining_hall (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "dining_hall"
-                ]
-            },
-            {
-                "memory_id": "MEM-002024",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0001-12-25T07:00:00",
-                "event_type": "activity",
-                "location": "market",
-                "description": "Completed walk at market (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "market"
-                ]
-            },
-            {
-                "memory_id": "MEM-002025",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0001-12-25T07:30:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-002026",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0001-12-25T08:00:00",
-                "event_type": "activity",
-                "location": "dining_hall",
-                "description": "Completed walk at dining_hall (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "dining_hall"
-                ]
-            },
-            {
-                "memory_id": "MEM-002027",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0001-12-25T12:00:00",
-                "event_type": "activity",
-                "location": "market",
-                "description": "Completed work at market (4.0h).",
+                "location": "observatory",
+                "description": "Completed work at observatory (1.4h).",
                 "importance": 5,
                 "tags": [
                     "work",
-                    "market"
+                    "observatory"
                 ]
             },
             {
-                "memory_id": "MEM-002028",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0001-12-25T12:30:00",
+                "memory_id": "MEM-000377",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0001-12-26T12:30:00",
                 "event_type": "activity",
                 "location": "dining_hall",
                 "description": "Completed eat at dining_hall (0.5h).",
@@ -2302,48 +2128,35 @@
                 ]
             },
             {
-                "memory_id": "MEM-002029",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0001-12-25T13:00:00",
+                "memory_id": "MEM-000378",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0001-12-26T16:30:00",
                 "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
+                "location": "observatory",
+                "description": "Completed work at observatory (4.0h).",
+                "importance": 5,
                 "tags": [
-                    "walk",
-                    "plaza"
+                    "work",
+                    "observatory"
                 ]
             },
             {
-                "memory_id": "MEM-002030",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0001-12-25T17:00:00",
+                "memory_id": "MEM-000379",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0001-12-26T16:30:00",
                 "event_type": "life_state",
-                "location": "market",
-                "description": "Entered critical condition at market (health 30, hunger 13, energy 2).",
-                "importance": 9,
+                "location": "observatory",
+                "description": "Started feeling strained while at observatory.",
+                "importance": 7,
                 "tags": [
                     "life_state",
-                    "critical"
+                    "strained"
                 ]
             },
             {
-                "memory_id": "MEM-002031",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0001-12-25T17:00:00",
-                "event_type": "activity",
-                "location": "market",
-                "description": "Completed work at market (4.0h).",
-                "importance": 5,
-                "tags": [
-                    "work",
-                    "market"
-                ]
-            },
-            {
-                "memory_id": "MEM-002032",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0001-12-26T01:00:00",
+                "memory_id": "MEM-000380",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0001-12-26T18:15:00",
                 "event_type": "life_state",
                 "location": "home",
                 "description": "Recovered to a healthy state at home.",
@@ -2354,24 +2167,196 @@
                 ]
             },
             {
-                "memory_id": "MEM-002033",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0001-12-26T01:00:00",
-                "event_type": "activity",
-                "location": "home",
-                "description": "Completed sleep at home (8.0h).",
-                "importance": 4,
+                "memory_id": "MEM-000276",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0001-12-26T18:32:41",
+                "event_type": "learning",
+                "location": "research_lab",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 50 epochs (avg reward +0.68): socialize when hungry, socialize when tired, socialize when lonely.",
+                "importance": 8,
                 "tags": [
-                    "sleep",
-                    "home"
+                    "learning",
+                    "policy",
+                    "training",
+                    "rl-training",
+                    "behavior policy",
+                    "rl"
+                ]
+            },
+            {
+                "memory_id": "MEM-000286",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0001-12-26T18:33:14",
+                "event_type": "learning",
+                "location": "research_lab",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.76): eat when hungry, socialize when tired, socialize when lonely.",
+                "importance": 8,
+                "tags": [
+                    "rl-training",
+                    "policy",
+                    "behavior policy",
+                    "rl",
+                    "training",
+                    "learning"
+                ]
+            },
+            {
+                "memory_id": "MEM-000297",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0001-12-26T18:33:49",
+                "event_type": "learning",
+                "location": "research_lab",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.80): eat when hungry, sleep when tired, sleep when lonely.",
+                "importance": 8,
+                "tags": [
+                    "learning",
+                    "policy",
+                    "rl",
+                    "behavior policy",
+                    "rl-training",
+                    "training"
+                ]
+            },
+            {
+                "memory_id": "MEM-000307",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0001-12-26T18:34:54",
+                "event_type": "learning",
+                "location": "research_lab",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 40 epochs (avg reward +0.78): eat when hungry, sleep when tired, sleep when lonely.",
+                "importance": 8,
+                "tags": [
+                    "policy",
+                    "rl",
+                    "learning",
+                    "rl-training",
+                    "training",
+                    "behavior policy"
                 ]
             }
         ],
-        "CIT-0010": [
+        "CIT-0009": [
             {
-                "memory_id": "MEM-002243",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0001-12-24T19:30:00",
+                "memory_id": "MEM-000288",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0001-12-26T03:30:00",
+                "event_type": "activity",
+                "location": "dining_hall",
+                "description": "Completed eat at dining_hall (0.1h).",
+                "importance": 4,
+                "tags": [
+                    "eat",
+                    "dining_hall"
+                ]
+            },
+            {
+                "memory_id": "MEM-000292",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0001-12-26T04:00:00",
+                "event_type": "activity",
+                "location": "market",
+                "description": "Completed walk at market (0.1h).",
+                "importance": 4,
+                "tags": [
+                    "walk",
+                    "market"
+                ]
+            },
+            {
+                "memory_id": "MEM-000297",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0001-12-26T04:30:00",
+                "event_type": "activity",
+                "location": "plaza",
+                "description": "Completed walk at plaza (0.0h).",
+                "importance": 4,
+                "tags": [
+                    "walk",
+                    "plaza"
+                ]
+            },
+            {
+                "memory_id": "MEM-000301",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0001-12-26T05:00:00",
+                "event_type": "activity",
+                "location": "dining_hall",
+                "description": "Completed walk at dining_hall (0.0h).",
+                "importance": 4,
+                "tags": [
+                    "walk",
+                    "dining_hall"
+                ]
+            },
+            {
+                "memory_id": "MEM-000303",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0001-12-26T05:30:00",
+                "event_type": "activity",
+                "location": "market",
+                "description": "Completed walk at market (0.0h).",
+                "importance": 4,
+                "tags": [
+                    "walk",
+                    "market"
+                ]
+            },
+            {
+                "memory_id": "MEM-000310",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0001-12-26T06:00:00",
+                "event_type": "activity",
+                "location": "plaza",
+                "description": "Completed walk at plaza (0.0h).",
+                "importance": 4,
+                "tags": [
+                    "walk",
+                    "plaza"
+                ]
+            },
+            {
+                "memory_id": "MEM-000317",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0001-12-26T06:30:00",
+                "event_type": "activity",
+                "location": "dining_hall",
+                "description": "Completed walk at dining_hall (0.0h).",
+                "importance": 4,
+                "tags": [
+                    "walk",
+                    "dining_hall"
+                ]
+            },
+            {
+                "memory_id": "MEM-000324",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0001-12-26T07:00:00",
+                "event_type": "activity",
+                "location": "market",
+                "description": "Completed walk at market (0.0h).",
+                "importance": 4,
+                "tags": [
+                    "walk",
+                    "market"
+                ]
+            },
+            {
+                "memory_id": "MEM-000331",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0001-12-26T07:30:00",
+                "event_type": "activity",
+                "location": "plaza",
+                "description": "Completed walk at plaza (0.1h).",
+                "importance": 4,
+                "tags": [
+                    "walk",
+                    "plaza"
+                ]
+            },
+            {
+                "memory_id": "MEM-000338",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0001-12-26T08:00:00",
                 "event_type": "activity",
                 "location": "dining_hall",
                 "description": "Completed walk at dining_hall (0.5h).",
@@ -2382,152 +2367,22 @@
                 ]
             },
             {
-                "memory_id": "MEM-002244",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0001-12-24T20:00:00",
+                "memory_id": "MEM-000381",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0001-12-26T12:00:00",
                 "event_type": "activity",
-                "location": "library",
-                "description": "Completed walk at library (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "library"
-                ]
-            },
-            {
-                "memory_id": "MEM-002245",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0001-12-24T20:30:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-002246",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0001-12-24T21:00:00",
-                "event_type": "activity",
-                "location": "dining_hall",
-                "description": "Completed walk at dining_hall (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "dining_hall"
-                ]
-            },
-            {
-                "memory_id": "MEM-002247",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0001-12-24T21:30:00",
-                "event_type": "activity",
-                "location": "library",
-                "description": "Completed walk at library (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "library"
-                ]
-            },
-            {
-                "memory_id": "MEM-002248",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0001-12-24T22:00:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-002249",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0001-12-25T06:00:00",
-                "event_type": "activity",
-                "location": "home",
-                "description": "Completed sleep at home (8.0h).",
-                "importance": 4,
-                "tags": [
-                    "sleep",
-                    "home"
-                ]
-            },
-            {
-                "memory_id": "MEM-002250",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0001-12-25T06:30:00",
-                "event_type": "activity",
-                "location": "library",
-                "description": "Completed walk at library (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "library"
-                ]
-            },
-            {
-                "memory_id": "MEM-002251",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0001-12-25T07:00:00",
-                "event_type": "activity",
-                "location": "dining_hall",
-                "description": "Completed walk at dining_hall (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "dining_hall"
-                ]
-            },
-            {
-                "memory_id": "MEM-002252",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0001-12-25T07:30:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-002253",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0001-12-25T08:00:00",
-                "event_type": "activity",
-                "location": "library",
-                "description": "Completed walk at library (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "library"
-                ]
-            },
-            {
-                "memory_id": "MEM-002254",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0001-12-25T11:00:00",
-                "event_type": "activity",
-                "location": "library",
-                "description": "Completed work at library (3.0h).",
+                "location": "market",
+                "description": "Completed work at market (1.4h).",
                 "importance": 5,
                 "tags": [
                     "work",
-                    "library"
+                    "market"
                 ]
             },
             {
-                "memory_id": "MEM-002255",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0001-12-25T11:30:00",
+                "memory_id": "MEM-000382",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0001-12-26T12:30:00",
                 "event_type": "activity",
                 "location": "dining_hall",
                 "description": "Completed eat at dining_hall (0.5h).",
@@ -2538,72 +2393,128 @@
                 ]
             },
             {
-                "memory_id": "MEM-002256",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0001-12-25T12:00:00",
+                "memory_id": "MEM-000383",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0001-12-26T16:30:00",
                 "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
+                "location": "market",
+                "description": "Completed work at market (4.0h).",
+                "importance": 5,
                 "tags": [
-                    "walk",
+                    "work",
+                    "market"
+                ]
+            },
+            {
+                "memory_id": "MEM-000384",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0001-12-26T16:30:00",
+                "event_type": "life_state",
+                "location": "market",
+                "description": "Entered critical condition at market (health 25, hunger 12, energy 3).",
+                "importance": 9,
+                "tags": [
+                    "life_state",
+                    "critical"
+                ]
+            },
+            {
+                "memory_id": "MEM-000385",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0001-12-26T18:15:00",
+                "event_type": "life_state",
+                "location": "home",
+                "description": "Recovered to a healthy state at home.",
+                "importance": 6,
+                "tags": [
+                    "life_state",
+                    "healthy"
+                ]
+            },
+            {
+                "memory_id": "MEM-000270",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0001-12-26T18:22:43",
+                "event_type": "social",
+                "location": "plaza",
+                "description": "Talked with Sara at plaza about life around the plaza.",
+                "importance": 6,
+                "tags": [
+                    "conversation",
+                    "sara",
                     "plaza"
                 ]
             },
             {
-                "memory_id": "MEM-002257",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0001-12-25T15:00:00",
-                "event_type": "activity",
-                "location": "library",
-                "description": "Completed work at library (3.0h).",
-                "importance": 5,
-                "tags": [
-                    "work",
-                    "library"
-                ]
-            },
-            {
-                "memory_id": "MEM-002258",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0001-12-25T16:00:00",
-                "event_type": "social",
+                "memory_id": "MEM-000277",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0001-12-26T18:32:41",
+                "event_type": "learning",
                 "location": "plaza",
-                "description": "Socialized with Kiran, Elena at plaza (1.0h).",
-                "importance": 6,
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 50 epochs (avg reward +0.69): socialize when hungry, socialize when tired, socialize when lonely.",
+                "importance": 8,
                 "tags": [
-                    "social",
-                    "plaza",
-                    "Kiran",
-                    "Elena"
+                    "learning",
+                    "policy",
+                    "training",
+                    "rl-training",
+                    "behavior policy",
+                    "rl"
                 ]
             },
             {
-                "memory_id": "MEM-002259",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0001-12-25T16:30:00",
-                "event_type": "activity",
-                "location": "dining_hall",
-                "description": "Completed walk at dining_hall (0.5h).",
-                "importance": 4,
+                "memory_id": "MEM-000287",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0001-12-26T18:33:14",
+                "event_type": "learning",
+                "location": "plaza",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.72): eat when hungry, eat when tired, socialize when lonely.",
+                "importance": 8,
                 "tags": [
-                    "walk",
-                    "dining_hall"
+                    "rl-training",
+                    "policy",
+                    "behavior policy",
+                    "rl",
+                    "training",
+                    "learning"
                 ]
             },
             {
-                "memory_id": "MEM-002260",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0001-12-26T00:30:00",
-                "event_type": "activity",
-                "location": "home",
-                "description": "Completed sleep at home (8.0h).",
-                "importance": 4,
+                "memory_id": "MEM-000298",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0001-12-26T18:33:49",
+                "event_type": "learning",
+                "location": "plaza",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.74): eat when hungry, socialize when tired, socialize when lonely.",
+                "importance": 8,
                 "tags": [
-                    "sleep",
-                    "home"
+                    "learning",
+                    "policy",
+                    "rl",
+                    "behavior policy",
+                    "rl-training",
+                    "training"
                 ]
             },
+            {
+                "memory_id": "MEM-000308",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0001-12-26T18:34:54",
+                "event_type": "learning",
+                "location": "plaza",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 40 epochs (avg reward +0.72): eat when hungry, eat when tired, eat when lonely.",
+                "importance": 8,
+                "tags": [
+                    "policy",
+                    "rl",
+                    "learning",
+                    "rl-training",
+                    "training",
+                    "behavior policy"
+                ]
+            }
+        ],
+        "CIT-0010": [
             {
                 "memory_id": "MEM-002261",
                 "citizen_id": "CIT-0010",
@@ -2629,6 +2540,257 @@
                     "walk",
                     "plaza"
                 ]
+            },
+            {
+                "memory_id": "MEM-000270",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0001-12-26T02:00:00",
+                "event_type": "activity",
+                "location": "library",
+                "description": "Completed walk at library (0.0h).",
+                "importance": 4,
+                "tags": [
+                    "walk",
+                    "library"
+                ]
+            },
+            {
+                "memory_id": "MEM-000276",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0001-12-26T02:30:00",
+                "event_type": "activity",
+                "location": "dining_hall",
+                "description": "Completed walk at dining_hall (0.1h).",
+                "importance": 4,
+                "tags": [
+                    "walk",
+                    "dining_hall"
+                ]
+            },
+            {
+                "memory_id": "MEM-000281",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0001-12-26T03:00:00",
+                "event_type": "social",
+                "location": "plaza",
+                "description": "Talked with Elena at plaza about life around the plaza.",
+                "importance": 6,
+                "tags": [
+                    "conversation",
+                    "elena",
+                    "plaza"
+                ]
+            },
+            {
+                "memory_id": "MEM-000284",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0001-12-26T03:00:00",
+                "event_type": "activity",
+                "location": "plaza",
+                "description": "Completed walk at plaza (0.1h).",
+                "importance": 4,
+                "tags": [
+                    "walk",
+                    "plaza"
+                ]
+            },
+            {
+                "memory_id": "MEM-000289",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0001-12-26T03:30:00",
+                "event_type": "activity",
+                "location": "library",
+                "description": "Completed walk at library (0.1h).",
+                "importance": 4,
+                "tags": [
+                    "walk",
+                    "library"
+                ]
+            },
+            {
+                "memory_id": "MEM-000293",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0001-12-26T04:00:00",
+                "event_type": "activity",
+                "location": "dining_hall",
+                "description": "Completed walk at dining_hall (0.1h).",
+                "importance": 4,
+                "tags": [
+                    "walk",
+                    "dining_hall"
+                ]
+            },
+            {
+                "memory_id": "MEM-000298",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0001-12-26T04:30:00",
+                "event_type": "activity",
+                "location": "plaza",
+                "description": "Completed walk at plaza (0.0h).",
+                "importance": 4,
+                "tags": [
+                    "walk",
+                    "plaza"
+                ]
+            },
+            {
+                "memory_id": "MEM-000386",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0001-12-26T12:30:00",
+                "event_type": "activity",
+                "location": "home",
+                "description": "Completed sleep at home (1.9h).",
+                "importance": 4,
+                "tags": [
+                    "sleep",
+                    "home"
+                ]
+            },
+            {
+                "memory_id": "MEM-000387",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0001-12-26T15:30:00",
+                "event_type": "activity",
+                "location": "library",
+                "description": "Completed work at library (3.0h).",
+                "importance": 5,
+                "tags": [
+                    "work",
+                    "library"
+                ]
+            },
+            {
+                "memory_id": "MEM-000388",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0001-12-26T16:00:00",
+                "event_type": "activity",
+                "location": "dining_hall",
+                "description": "Completed walk at dining_hall (0.5h).",
+                "importance": 4,
+                "tags": [
+                    "walk",
+                    "dining_hall"
+                ]
+            },
+            {
+                "memory_id": "MEM-000389",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0001-12-26T16:30:00",
+                "event_type": "activity",
+                "location": "dining_hall",
+                "description": "Completed eat at dining_hall (0.5h).",
+                "importance": 4,
+                "tags": [
+                    "eat",
+                    "dining_hall"
+                ]
+            },
+            {
+                "memory_id": "MEM-000390",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0001-12-26T17:00:00",
+                "event_type": "activity",
+                "location": "library",
+                "description": "Completed work at library (0.5h).",
+                "importance": 5,
+                "tags": [
+                    "work",
+                    "library"
+                ]
+            },
+            {
+                "memory_id": "MEM-000391",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0001-12-26T17:30:00",
+                "event_type": "activity",
+                "location": "plaza",
+                "description": "Completed walk at plaza (0.5h).",
+                "importance": 4,
+                "tags": [
+                    "walk",
+                    "plaza"
+                ]
+            },
+            {
+                "memory_id": "MEM-000392",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0001-12-26T18:00:00",
+                "event_type": "activity",
+                "location": "dining_hall",
+                "description": "Completed walk at dining_hall (0.5h).",
+                "importance": 4,
+                "tags": [
+                    "walk",
+                    "dining_hall"
+                ]
+            },
+            {
+                "memory_id": "MEM-000278",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0001-12-26T18:32:41",
+                "event_type": "learning",
+                "location": "library",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 50 epochs (avg reward +0.55): socialize when hungry, socialize when tired, socialize when lonely.",
+                "importance": 8,
+                "tags": [
+                    "learning",
+                    "policy",
+                    "training",
+                    "rl-training",
+                    "behavior policy",
+                    "rl"
+                ]
+            },
+            {
+                "memory_id": "MEM-000288",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0001-12-26T18:33:14",
+                "event_type": "learning",
+                "location": "library",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.54): eat when hungry, eat when tired, eat when lonely.",
+                "importance": 8,
+                "tags": [
+                    "rl-training",
+                    "policy",
+                    "behavior policy",
+                    "rl",
+                    "training",
+                    "learning"
+                ]
+            },
+            {
+                "memory_id": "MEM-000299",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0001-12-26T18:33:49",
+                "event_type": "learning",
+                "location": "library",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.59): eat when hungry, sleep when tired, eat when lonely.",
+                "importance": 8,
+                "tags": [
+                    "learning",
+                    "policy",
+                    "rl",
+                    "behavior policy",
+                    "rl-training",
+                    "training"
+                ]
+            },
+            {
+                "memory_id": "MEM-000309",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0001-12-26T18:34:54",
+                "event_type": "learning",
+                "location": "library",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 40 epochs (avg reward +0.58): eat when hungry, eat when tired, eat when lonely.",
+                "importance": 8,
+                "tags": [
+                    "policy",
+                    "rl",
+                    "learning",
+                    "rl-training",
+                    "training",
+                    "behavior policy"
+                ]
             }
         ]
     },
@@ -2645,6 +2807,74 @@
                 "tags": [
                     "origin",
                     "researcher"
+                ]
+            },
+            {
+                "memory_id": "MEM-000269",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0001-12-26T18:32:41",
+                "event_type": "learning",
+                "location": "observatory",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 50 epochs (avg reward +0.73): socialize when hungry, socialize when tired, socialize when lonely.",
+                "importance": 8,
+                "tags": [
+                    "learning",
+                    "policy",
+                    "training",
+                    "rl-training",
+                    "behavior policy",
+                    "rl"
+                ]
+            },
+            {
+                "memory_id": "MEM-000279",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0001-12-26T18:33:14",
+                "event_type": "learning",
+                "location": "observatory",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.73): eat when hungry, eat when tired, eat when lonely.",
+                "importance": 8,
+                "tags": [
+                    "rl-training",
+                    "policy",
+                    "behavior policy",
+                    "rl",
+                    "training",
+                    "learning"
+                ]
+            },
+            {
+                "memory_id": "MEM-000290",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0001-12-26T18:33:49",
+                "event_type": "learning",
+                "location": "observatory",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.76): eat when hungry, sleep when tired, eat when lonely.",
+                "importance": 8,
+                "tags": [
+                    "learning",
+                    "policy",
+                    "rl",
+                    "behavior policy",
+                    "rl-training",
+                    "training"
+                ]
+            },
+            {
+                "memory_id": "MEM-000300",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0001-12-26T18:34:54",
+                "event_type": "learning",
+                "location": "observatory",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 40 epochs (avg reward +0.75): eat when hungry, sleep when tired, eat when lonely.",
+                "importance": 8,
+                "tags": [
+                    "policy",
+                    "rl",
+                    "learning",
+                    "rl-training",
+                    "training",
+                    "behavior policy"
                 ]
             }
         ],
@@ -2752,6 +2982,74 @@
                     "life_state",
                     "strained"
                 ]
+            },
+            {
+                "memory_id": "MEM-000270",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0001-12-26T18:32:41",
+                "event_type": "learning",
+                "location": "dining_hall",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 50 epochs (avg reward +0.60): socialize when hungry, socialize when tired, socialize when lonely.",
+                "importance": 8,
+                "tags": [
+                    "learning",
+                    "policy",
+                    "training",
+                    "rl-training",
+                    "behavior policy",
+                    "rl"
+                ]
+            },
+            {
+                "memory_id": "MEM-000280",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0001-12-26T18:33:14",
+                "event_type": "learning",
+                "location": "dining_hall",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.66): eat when hungry, sleep when tired, eat when lonely.",
+                "importance": 8,
+                "tags": [
+                    "rl-training",
+                    "policy",
+                    "behavior policy",
+                    "rl",
+                    "training",
+                    "learning"
+                ]
+            },
+            {
+                "memory_id": "MEM-000291",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0001-12-26T18:33:49",
+                "event_type": "learning",
+                "location": "dining_hall",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.70): eat when hungry, sleep when tired, sleep when lonely.",
+                "importance": 8,
+                "tags": [
+                    "learning",
+                    "policy",
+                    "rl",
+                    "behavior policy",
+                    "rl-training",
+                    "training"
+                ]
+            },
+            {
+                "memory_id": "MEM-000301",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0001-12-26T18:34:54",
+                "event_type": "learning",
+                "location": "dining_hall",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 40 epochs (avg reward +0.63): eat when hungry, sleep when tired, sleep when lonely.",
+                "importance": 8,
+                "tags": [
+                    "policy",
+                    "rl",
+                    "learning",
+                    "rl-training",
+                    "training",
+                    "behavior policy"
+                ]
             }
         ],
         "CIT-0003": [
@@ -2831,6 +3129,87 @@
                 "tags": [
                     "life_state",
                     "strained"
+                ]
+            },
+            {
+                "memory_id": "MEM-000271",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0001-12-26T18:32:41",
+                "event_type": "learning",
+                "location": "market",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 50 epochs (avg reward +0.79): socialize when hungry, socialize when tired, socialize when lonely.",
+                "importance": 8,
+                "tags": [
+                    "learning",
+                    "policy",
+                    "training",
+                    "rl-training",
+                    "behavior policy",
+                    "rl"
+                ]
+            },
+            {
+                "memory_id": "MEM-000661",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0001-12-25T16:00:00",
+                "event_type": "life_state",
+                "location": "farm",
+                "description": "Started feeling strained while at farm.",
+                "importance": 7,
+                "tags": [
+                    "life_state",
+                    "strained"
+                ]
+            },
+            {
+                "memory_id": "MEM-000281",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0001-12-26T18:33:14",
+                "event_type": "learning",
+                "location": "market",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.83): eat when hungry, eat when tired, eat when lonely.",
+                "importance": 8,
+                "tags": [
+                    "rl-training",
+                    "policy",
+                    "behavior policy",
+                    "rl",
+                    "training",
+                    "learning"
+                ]
+            },
+            {
+                "memory_id": "MEM-000292",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0001-12-26T18:33:49",
+                "event_type": "learning",
+                "location": "market",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.85): eat when hungry, sleep when tired, eat when lonely.",
+                "importance": 8,
+                "tags": [
+                    "learning",
+                    "policy",
+                    "rl",
+                    "behavior policy",
+                    "rl-training",
+                    "training"
+                ]
+            },
+            {
+                "memory_id": "MEM-000302",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0001-12-26T18:34:54",
+                "event_type": "learning",
+                "location": "market",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 40 epochs (avg reward +0.83): eat when hungry, sleep when tired, eat when lonely.",
+                "importance": 8,
+                "tags": [
+                    "policy",
+                    "rl",
+                    "learning",
+                    "rl-training",
+                    "training",
+                    "behavior policy"
                 ]
             }
         ],
@@ -2990,6 +3369,87 @@
                     "life_state",
                     "critical"
                 ]
+            },
+            {
+                "memory_id": "MEM-000905",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0001-12-25T17:00:00",
+                "event_type": "life_state",
+                "location": "school",
+                "description": "Entered critical condition at school (health 41, hunger 13, energy 2).",
+                "importance": 9,
+                "tags": [
+                    "life_state",
+                    "critical"
+                ]
+            },
+            {
+                "memory_id": "MEM-000272",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0001-12-26T18:32:41",
+                "event_type": "learning",
+                "location": "library",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 50 epochs (avg reward +0.35): eat when hungry, eat when tired, eat when lonely.",
+                "importance": 8,
+                "tags": [
+                    "learning",
+                    "policy",
+                    "training",
+                    "rl-training",
+                    "behavior policy",
+                    "rl"
+                ]
+            },
+            {
+                "memory_id": "MEM-000282",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0001-12-26T18:33:14",
+                "event_type": "learning",
+                "location": "library",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.46): eat when hungry, sleep when tired, eat when lonely.",
+                "importance": 8,
+                "tags": [
+                    "rl-training",
+                    "policy",
+                    "behavior policy",
+                    "rl",
+                    "training",
+                    "learning"
+                ]
+            },
+            {
+                "memory_id": "MEM-000293",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0001-12-26T18:33:49",
+                "event_type": "learning",
+                "location": "library",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.54): eat when hungry, sleep when tired, eat when lonely.",
+                "importance": 8,
+                "tags": [
+                    "learning",
+                    "policy",
+                    "rl",
+                    "behavior policy",
+                    "rl-training",
+                    "training"
+                ]
+            },
+            {
+                "memory_id": "MEM-000303",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0001-12-26T18:34:54",
+                "event_type": "learning",
+                "location": "library",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 40 epochs (avg reward +0.55): eat when hungry, sleep when tired, eat when lonely.",
+                "importance": 8,
+                "tags": [
+                    "policy",
+                    "rl",
+                    "learning",
+                    "rl-training",
+                    "training",
+                    "behavior policy"
+                ]
             }
         ],
         "CIT-0005": [
@@ -3095,6 +3555,74 @@
                 "tags": [
                     "life_state",
                     "strained"
+                ]
+            },
+            {
+                "memory_id": "MEM-000273",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0001-12-26T18:32:41",
+                "event_type": "learning",
+                "location": "construction_site",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 50 epochs (avg reward +0.37): eat when hungry, eat when tired, eat when lonely.",
+                "importance": 8,
+                "tags": [
+                    "learning",
+                    "policy",
+                    "training",
+                    "rl-training",
+                    "behavior policy",
+                    "rl"
+                ]
+            },
+            {
+                "memory_id": "MEM-000283",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0001-12-26T18:33:14",
+                "event_type": "learning",
+                "location": "construction_site",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.48): eat when hungry, eat when tired, eat when lonely.",
+                "importance": 8,
+                "tags": [
+                    "rl-training",
+                    "policy",
+                    "behavior policy",
+                    "rl",
+                    "training",
+                    "learning"
+                ]
+            },
+            {
+                "memory_id": "MEM-000294",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0001-12-26T18:33:49",
+                "event_type": "learning",
+                "location": "construction_site",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.55): eat when hungry, sleep when tired, eat when lonely.",
+                "importance": 8,
+                "tags": [
+                    "learning",
+                    "policy",
+                    "rl",
+                    "behavior policy",
+                    "rl-training",
+                    "training"
+                ]
+            },
+            {
+                "memory_id": "MEM-000304",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0001-12-26T18:34:54",
+                "event_type": "learning",
+                "location": "construction_site",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 40 epochs (avg reward +0.55): eat when hungry, sleep when tired, eat when lonely.",
+                "importance": 8,
+                "tags": [
+                    "policy",
+                    "rl",
+                    "learning",
+                    "rl-training",
+                    "training",
+                    "behavior policy"
                 ]
             }
         ],
@@ -3215,6 +3743,74 @@
                     "life_state",
                     "strained"
                 ]
+            },
+            {
+                "memory_id": "MEM-000274",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0001-12-26T18:32:41",
+                "event_type": "learning",
+                "location": "plaza",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 50 epochs (avg reward +0.69): socialize when hungry, socialize when tired, socialize when lonely.",
+                "importance": 8,
+                "tags": [
+                    "learning",
+                    "policy",
+                    "training",
+                    "rl-training",
+                    "behavior policy",
+                    "rl"
+                ]
+            },
+            {
+                "memory_id": "MEM-000284",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0001-12-26T18:33:14",
+                "event_type": "learning",
+                "location": "plaza",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.71): eat when hungry, sleep when tired, socialize when lonely.",
+                "importance": 8,
+                "tags": [
+                    "rl-training",
+                    "policy",
+                    "behavior policy",
+                    "rl",
+                    "training",
+                    "learning"
+                ]
+            },
+            {
+                "memory_id": "MEM-000295",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0001-12-26T18:33:49",
+                "event_type": "learning",
+                "location": "plaza",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.75): eat when hungry, sleep when tired, socialize when lonely.",
+                "importance": 8,
+                "tags": [
+                    "learning",
+                    "policy",
+                    "rl",
+                    "behavior policy",
+                    "rl-training",
+                    "training"
+                ]
+            },
+            {
+                "memory_id": "MEM-000305",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0001-12-26T18:34:54",
+                "event_type": "learning",
+                "location": "plaza",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 40 epochs (avg reward +0.69): eat when hungry, eat when tired, socialize when lonely.",
+                "importance": 8,
+                "tags": [
+                    "policy",
+                    "rl",
+                    "learning",
+                    "rl-training",
+                    "training",
+                    "behavior policy"
+                ]
             }
         ],
         "CIT-0007": [
@@ -3229,6 +3825,74 @@
                 "tags": [
                     "origin",
                     "artist"
+                ]
+            },
+            {
+                "memory_id": "MEM-000275",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0001-12-26T18:32:41",
+                "event_type": "learning",
+                "location": "dining_hall",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 50 epochs (avg reward +0.63): eat when hungry, socialize when tired, socialize when lonely.",
+                "importance": 8,
+                "tags": [
+                    "learning",
+                    "policy",
+                    "training",
+                    "rl-training",
+                    "behavior policy",
+                    "rl"
+                ]
+            },
+            {
+                "memory_id": "MEM-000285",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0001-12-26T18:33:14",
+                "event_type": "learning",
+                "location": "dining_hall",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.68): eat when hungry, sleep when tired, sleep when lonely.",
+                "importance": 8,
+                "tags": [
+                    "rl-training",
+                    "policy",
+                    "behavior policy",
+                    "rl",
+                    "training",
+                    "learning"
+                ]
+            },
+            {
+                "memory_id": "MEM-000296",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0001-12-26T18:33:49",
+                "event_type": "learning",
+                "location": "dining_hall",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.73): eat when hungry, sleep when tired, sleep when lonely.",
+                "importance": 8,
+                "tags": [
+                    "learning",
+                    "policy",
+                    "rl",
+                    "behavior policy",
+                    "rl-training",
+                    "training"
+                ]
+            },
+            {
+                "memory_id": "MEM-000306",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0001-12-26T18:34:54",
+                "event_type": "learning",
+                "location": "dining_hall",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 40 epochs (avg reward +0.65): eat when hungry, sleep when tired, sleep when lonely.",
+                "importance": 8,
+                "tags": [
+                    "policy",
+                    "rl",
+                    "learning",
+                    "rl-training",
+                    "training",
+                    "behavior policy"
                 ]
             }
         ],
@@ -3335,6 +3999,74 @@
                 "tags": [
                     "life_state",
                     "strained"
+                ]
+            },
+            {
+                "memory_id": "MEM-000276",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0001-12-26T18:32:41",
+                "event_type": "learning",
+                "location": "research_lab",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 50 epochs (avg reward +0.68): socialize when hungry, socialize when tired, socialize when lonely.",
+                "importance": 8,
+                "tags": [
+                    "learning",
+                    "policy",
+                    "training",
+                    "rl-training",
+                    "behavior policy",
+                    "rl"
+                ]
+            },
+            {
+                "memory_id": "MEM-000286",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0001-12-26T18:33:14",
+                "event_type": "learning",
+                "location": "research_lab",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.76): eat when hungry, socialize when tired, socialize when lonely.",
+                "importance": 8,
+                "tags": [
+                    "rl-training",
+                    "policy",
+                    "behavior policy",
+                    "rl",
+                    "training",
+                    "learning"
+                ]
+            },
+            {
+                "memory_id": "MEM-000297",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0001-12-26T18:33:49",
+                "event_type": "learning",
+                "location": "research_lab",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.80): eat when hungry, sleep when tired, sleep when lonely.",
+                "importance": 8,
+                "tags": [
+                    "learning",
+                    "policy",
+                    "rl",
+                    "behavior policy",
+                    "rl-training",
+                    "training"
+                ]
+            },
+            {
+                "memory_id": "MEM-000307",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0001-12-26T18:34:54",
+                "event_type": "learning",
+                "location": "research_lab",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 40 epochs (avg reward +0.78): eat when hungry, sleep when tired, sleep when lonely.",
+                "importance": 8,
+                "tags": [
+                    "policy",
+                    "rl",
+                    "learning",
+                    "rl-training",
+                    "training",
+                    "behavior policy"
                 ]
             }
         ],
@@ -3494,6 +4226,87 @@
                     "life_state",
                     "critical"
                 ]
+            },
+            {
+                "memory_id": "MEM-002030",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0001-12-25T17:00:00",
+                "event_type": "life_state",
+                "location": "market",
+                "description": "Entered critical condition at market (health 30, hunger 13, energy 2).",
+                "importance": 9,
+                "tags": [
+                    "life_state",
+                    "critical"
+                ]
+            },
+            {
+                "memory_id": "MEM-000277",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0001-12-26T18:32:41",
+                "event_type": "learning",
+                "location": "plaza",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 50 epochs (avg reward +0.69): socialize when hungry, socialize when tired, socialize when lonely.",
+                "importance": 8,
+                "tags": [
+                    "learning",
+                    "policy",
+                    "training",
+                    "rl-training",
+                    "behavior policy",
+                    "rl"
+                ]
+            },
+            {
+                "memory_id": "MEM-000287",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0001-12-26T18:33:14",
+                "event_type": "learning",
+                "location": "plaza",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.72): eat when hungry, eat when tired, socialize when lonely.",
+                "importance": 8,
+                "tags": [
+                    "rl-training",
+                    "policy",
+                    "behavior policy",
+                    "rl",
+                    "training",
+                    "learning"
+                ]
+            },
+            {
+                "memory_id": "MEM-000298",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0001-12-26T18:33:49",
+                "event_type": "learning",
+                "location": "plaza",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.74): eat when hungry, socialize when tired, socialize when lonely.",
+                "importance": 8,
+                "tags": [
+                    "learning",
+                    "policy",
+                    "rl",
+                    "behavior policy",
+                    "rl-training",
+                    "training"
+                ]
+            },
+            {
+                "memory_id": "MEM-000308",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0001-12-26T18:34:54",
+                "event_type": "learning",
+                "location": "plaza",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 40 epochs (avg reward +0.72): eat when hungry, eat when tired, eat when lonely.",
+                "importance": 8,
+                "tags": [
+                    "policy",
+                    "rl",
+                    "learning",
+                    "rl-training",
+                    "training",
+                    "behavior policy"
+                ]
             }
         ],
         "CIT-0010": [
@@ -3508,6 +4321,74 @@
                 "tags": [
                     "origin",
                     "writer"
+                ]
+            },
+            {
+                "memory_id": "MEM-000278",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0001-12-26T18:32:41",
+                "event_type": "learning",
+                "location": "library",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 50 epochs (avg reward +0.55): socialize when hungry, socialize when tired, socialize when lonely.",
+                "importance": 8,
+                "tags": [
+                    "learning",
+                    "policy",
+                    "training",
+                    "rl-training",
+                    "behavior policy",
+                    "rl"
+                ]
+            },
+            {
+                "memory_id": "MEM-000288",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0001-12-26T18:33:14",
+                "event_type": "learning",
+                "location": "library",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.54): eat when hungry, eat when tired, eat when lonely.",
+                "importance": 8,
+                "tags": [
+                    "rl-training",
+                    "policy",
+                    "behavior policy",
+                    "rl",
+                    "training",
+                    "learning"
+                ]
+            },
+            {
+                "memory_id": "MEM-000299",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0001-12-26T18:33:49",
+                "event_type": "learning",
+                "location": "library",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 80 epochs (avg reward +0.59): eat when hungry, sleep when tired, eat when lonely.",
+                "importance": 8,
+                "tags": [
+                    "learning",
+                    "policy",
+                    "rl",
+                    "behavior policy",
+                    "rl-training",
+                    "training"
+                ]
+            },
+            {
+                "memory_id": "MEM-000309",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0001-12-26T18:34:54",
+                "event_type": "learning",
+                "location": "library",
+                "description": "Learned (rl-training) [Behavior Policy]: Trained 40 epochs (avg reward +0.58): eat when hungry, eat when tired, eat when lonely.",
+                "importance": 8,
+                "tags": [
+                    "policy",
+                    "rl",
+                    "learning",
+                    "rl-training",
+                    "training",
+                    "behavior policy"
                 ]
             }
         ]

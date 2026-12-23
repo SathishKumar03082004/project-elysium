@@ -15,7 +15,8 @@ from elysium.agents.citizen_registry import CitizenRegistry
 from elysium.simulation.needs_system import NeedsSystem
 from elysium.simulation.activity_system import ActivitySystem
 from elysium.memory.memory_system import MemorySystem
-from elysium.intelligence import DecisionEngine, LLMClient
+from elysium.intelligence import DecisionEngine, LLMClient, LearningSystem
+from elysium.social import SocialSystem
 
 
 console = Console()
@@ -25,6 +26,8 @@ WORLD_CLOCK_PATH = ROOT_DIR / "data" / "world_clock.json"
 CITIZEN_PATH = ROOT_DIR / "data" / "citizens.json"
 NEEDS_STATE_PATH = ROOT_DIR / "data" / "needs_state.json"
 MEMORY_PATH = ROOT_DIR / "data" / "memories.json"
+RELATIONSHIP_PATH = ROOT_DIR / "data" / "relationships.json"
+LEARNING_STATE_PATH = ROOT_DIR / "data" / "learning_state.json"
 
 
 # ---------------------------------------------------------
@@ -139,7 +142,59 @@ def display_memories(citizen, memory_system, limit=10):
     console.print(table)
 
 
-def display_citizen(citizen, memory_system=None, memory_limit=5):
+def display_relationships(citizen, social_system, registry):
+    rels = social_system.get_relationships_for(citizen.citizen_id, registry=registry, limit=6)
+    table = Table(title=f"{citizen.name} - Relationships ({len(rels)})")
+    table.add_column("Citizen", style="cyan")
+    table.add_column("Bond", style="green")
+    table.add_column("Affinity", justify="right")
+    table.add_column("Chats", justify="right")
+    table.add_column("Last Topic")
+
+    if not rels:
+        table.add_row("-", "-", "-", "-", "No social conversations yet.")
+    else:
+        for rel in rels:
+            table.add_row(
+                f"{rel['name']} ({rel['occupation']})",
+                rel["label"],
+                f"{rel['affinity']:.1f}",
+                str(rel["interactions"]),
+                rel["last_topic"] or "-"
+            )
+    console.print(table)
+
+
+def display_training_summary(report):
+    table = Table(title=f"AI Model Training Summary ({report['epochs']} epochs)")
+    table.add_column("ID", style="cyan")
+    table.add_column("Name")
+    table.add_column("Episodes", justify="right")
+    table.add_column("Avg Reward", justify="right", style="green")
+    table.add_column("Epsilon", justify="right")
+    table.add_column("Top Day Action", style="yellow")
+
+    for cid, stats in report["results"].items():
+        table.add_row(
+            cid,
+            stats["name"],
+            str(stats["episodes"]),
+            f"{stats['avg_reward']:+.3f}",
+            f"{stats['epsilon']:.3f}",
+            stats["top_day_action"].capitalize(),
+        )
+    console.print(table)
+
+
+def display_citizen(
+    citizen,
+    memory_system=None,
+    memory_limit=5,
+    social_system=None,
+    registry=None,
+    learning_system=None
+):
+    planned = ", ".join(citizen.planned_next) if citizen.planned_next else "None"
     console.print(
         Panel(
             f"""
@@ -165,12 +220,34 @@ def display_citizen(citizen, memory_system=None, memory_limit=5):
 
 [cyan]Thought:[/cyan]
 "{citizen.current_thought}"
+
+[cyan]Planned Next:[/cyan]
+{planned}
             """,
             title="Citizen Information"
         )
     )
 
     display_needs(citizen)
+
+    if social_system is not None and registry is not None:
+        display_relationships(citizen, social_system, registry)
+
+    if learning_system is not None:
+        model_info = learning_system.get_model(citizen.citizen_id).summary()
+        k_lines = "\n".join(
+            f"- {k['topic']}: {k['summary']}" for k in model_info["knowledge"][:3]
+        ) or "No web knowledge learned yet."
+        console.print(
+            Panel(
+                f"[cyan]Episodes:[/cyan] {model_info['episodes']}  "
+                f"[cyan]Avg Reward:[/cyan] {model_info['avg_reward']:+.3f}  "
+                f"[cyan]Epsilon:[/cyan] {model_info['epsilon']:.3f}\n"
+                f"[cyan]Skills:[/cyan] {model_info['skills'] or 'None'}\n\n"
+                f"[cyan]Web Knowledge:[/cyan]\n{k_lines}",
+                title=f"{citizen.name} - AI Learning Model"
+            )
+        )
 
     if memory_system is not None:
         display_memories(citizen, memory_system, limit=memory_limit)
@@ -250,7 +327,9 @@ def advance_world(
     activity_system,
     memory_system=None,
     decision_engine=None,
-    allow_llm=False
+    allow_llm=False,
+    social_system=None,
+    learning_system=None
 ):
     """
     Advance the world clock and update all citizen activities.
@@ -281,7 +360,9 @@ def advance_world(
             previous_time,
             memory_system=memory_system,
             decision_engine=decision_engine,
-            allow_llm=allow_llm
+            allow_llm=allow_llm,
+            social_system=social_system,
+            learning_system=learning_system
         )
 
     needs_system.last_update_simulation_time = (
@@ -300,7 +381,9 @@ def save_world(
     activity_system,
     memory_system=None,
     decision_engine=None,
-    allow_llm=False
+    allow_llm=False,
+    social_system=None,
+    learning_system=None
 ):
     """Update and persist all world systems."""
 
@@ -311,7 +394,9 @@ def save_world(
         activity_system,
         memory_system=memory_system,
         decision_engine=decision_engine,
-        allow_llm=allow_llm
+        allow_llm=allow_llm,
+        social_system=social_system,
+        learning_system=learning_system
     )
 
     registry.save(CITIZEN_PATH)
@@ -326,6 +411,12 @@ def save_world(
 
     if memory_system is not None:
         memory_system.save(MEMORY_PATH)
+
+    if social_system is not None:
+        social_system.save(RELATIONSHIP_PATH)
+
+    if learning_system is not None:
+        learning_system.save(LEARNING_STATE_PATH)
 
     console.print(
         "[dim]World state saved.[/dim]"
@@ -349,6 +440,7 @@ def initialize_elysium():
         config.get("citizens", {}).get("autonomous", True)
         and autonomy_cfg.get("enabled", True)
     )
+    social_enabled = config.get("citizens", {}).get("social_interaction", True)
 
     clock = WorldClock.from_config(
         config,
@@ -368,6 +460,11 @@ def initialize_elysium():
         short_term_limit=int(memory_cfg.get("short_term_limit", 20)),
         reflection_enabled=bool(memory_cfg.get("reflection_enabled", False)),
     )
+    social_system = SocialSystem.load(
+        RELATIONSHIP_PATH,
+        enabled=social_enabled,
+    )
+    learning_system = LearningSystem.load(LEARNING_STATE_PATH)
     llm_client = LLMClient(
         api_key=settings.OPENAI_API_KEY,
         model=settings.OPENAI_MODEL,
@@ -403,7 +500,9 @@ def initialize_elysium():
                 previous_time,
                 memory_system=memory_system,
                 decision_engine=decision_engine,
-                allow_llm=False
+                allow_llm=False,
+                social_system=social_system,
+                learning_system=learning_system
             )
 
     needs_system.last_update_simulation_time = (
@@ -414,7 +513,7 @@ def initialize_elysium():
         Panel(
             "[bold green]PROJECT ELYSIUM[/bold green]\n"
             "Autonomous AI Civilization\n"
-            "Day 7 - Autonomous Citizen Intelligence",
+            "Day 8 - RL Learning & Internet Knowledge",
             title="Initialization"
         )
     )
@@ -429,7 +528,9 @@ def initialize_elysium():
         needs_system,
         activity_system,
         memory_system,
-        decision_engine
+        decision_engine,
+        social_system,
+        learning_system
     )
 
 
@@ -530,6 +631,33 @@ def run_simulation():
         help="Have a citizen autonomously decide their next action (uses OpenAI if configured)"
     )
 
+    # Learning & Internet Knowledge
+    parser.add_argument(
+        "--train",
+        action="store_true",
+        help="Train all citizen AI reinforcement-learning models"
+    )
+
+    parser.add_argument(
+        "--train-epochs",
+        type=int,
+        default=40,
+        help="Number of training epochs per citizen (default: 40)"
+    )
+
+    parser.add_argument(
+        "--learn",
+        nargs="+",
+        metavar=("CITIZEN_ID", "TOPIC"),
+        help="Teach a citizen a topic from the internet (e.g. --learn CIT-0001 'Quantum computing')"
+    )
+
+    parser.add_argument(
+        "--learn-all",
+        action="store_true",
+        help="Have every citizen learn a topic matching their occupation from the internet"
+    )
+
     args = parser.parse_args()
 
     if args.pause and args.resume:
@@ -546,7 +674,10 @@ def run_simulation():
     if args.memory_limit <= 0:
         parser.error("--memory-limit must be greater than zero.")
 
-    # Initialize all seven components.
+    if args.train_epochs <= 0:
+        parser.error("--train-epochs must be greater than zero.")
+
+    # Initialize all nine components.
     (
         config,
         clock,
@@ -554,7 +685,9 @@ def run_simulation():
         needs_system,
         activity_system,
         memory_system,
-        decision_engine
+        decision_engine,
+        social_system,
+        learning_system
     ) = initialize_elysium()
 
     # -----------------------------------------------------
@@ -620,6 +753,99 @@ def run_simulation():
         )
 
     # -----------------------------------------------------
+    # TRAIN ALL AI MODELS
+    # -----------------------------------------------------
+
+    if args.train:
+        report = learning_system.train_all(
+            registry=registry,
+            needs_system=needs_system,
+            activity_system=activity_system,
+            epochs=args.train_epochs,
+            memory_system=memory_system,
+            world_time=clock.simulation_time,
+        )
+        save_world(
+            clock,
+            registry,
+            needs_system,
+            activity_system,
+            memory_system,
+            decision_engine,
+            social_system=social_system,
+            learning_system=learning_system
+        )
+        display_training_summary(report)
+        return
+
+    # -----------------------------------------------------
+    # INTERNET LEARNING
+    # -----------------------------------------------------
+
+    if args.learn:
+        citizen_id = args.learn[0]
+        topic = " ".join(args.learn[1:]) if len(args.learn) > 1 else None
+        citizen = registry.get(citizen_id)
+        if citizen is None:
+            console.print(f"[red]Citizen {citizen_id} not found.[/red]")
+            return
+        try:
+            item = learning_system.learn_from_internet(
+                citizen=citizen,
+                topic=topic,
+                world_time=clock.simulation_time,
+                memory_system=memory_system,
+                llm_client=decision_engine.llm_client,
+            )
+            save_world(
+                clock,
+                registry,
+                needs_system,
+                activity_system,
+                memory_system,
+                decision_engine,
+                social_system=social_system,
+                learning_system=learning_system
+            )
+            console.print(
+                f"[green]{citizen.name} learned '{item['topic']}' "
+                f"from {item['source']}:[/green] {item['summary']}"
+            )
+            display_citizen(citizen, memory_system, args.memory_limit, social_system, registry, learning_system)
+        except ConnectionError as err:
+            console.print(f"[red]{err}[/red]")
+        return
+
+    if args.learn_all:
+        for citizen in registry.get_all():
+            if citizen.status != "alive":
+                continue
+            try:
+                item = learning_system.learn_from_internet(
+                    citizen=citizen,
+                    world_time=clock.simulation_time,
+                    memory_system=memory_system,
+                    llm_client=decision_engine.llm_client,
+                )
+                console.print(
+                    f"[green]{citizen.name}[/green] learned "
+                    f"[cyan]{item['topic']}[/cyan]: {item['summary']}"
+                )
+            except ConnectionError as err:
+                console.print(f"[yellow]{citizen.name}: {err}[/yellow]")
+        save_world(
+            clock,
+            registry,
+            needs_system,
+            activity_system,
+            memory_system,
+            decision_engine,
+            social_system=social_system,
+            learning_system=learning_system
+        )
+        return
+
+    # -----------------------------------------------------
     # AUTONOMOUS THINK TRIGGER
     # -----------------------------------------------------
 
@@ -639,6 +865,8 @@ def run_simulation():
             memory_system=memory_system,
             allow_llm=True,
             world_context=activity_system.build_world_context(registry),
+            social_system=social_system,
+            learning_system=learning_system,
         )
         duration = activity_system.get_activity_duration(
             decision.activity,
@@ -652,7 +880,8 @@ def run_simulation():
             location=decision.location,
             thought=decision.thought,
             goal=decision.goal,
-            decision_source=decision.source
+            decision_source=decision.source,
+            planned_next=decision.planned_next,
         )
         memory_system.record_event(
             citizen=citizen,
@@ -668,9 +897,11 @@ def run_simulation():
             needs_system,
             activity_system,
             memory_system,
-            decision_engine
+            decision_engine,
+            social_system=social_system,
+            learning_system=learning_system
         )
-        display_citizen(citizen, memory_system, args.memory_limit)
+        display_citizen(citizen, memory_system, args.memory_limit, social_system, registry, learning_system)
         return
 
     # -----------------------------------------------------
@@ -753,7 +984,7 @@ def run_simulation():
             )
             return
 
-        display_citizen(citizen, memory_system, args.memory_limit)
+        display_citizen(citizen, memory_system, args.memory_limit, social_system, registry, learning_system)
         return
 
     # -----------------------------------------------------
@@ -791,7 +1022,9 @@ def run_simulation():
             needs_system,
             activity_system,
             memory_system,
-            decision_engine
+            decision_engine,
+            social_system=social_system,
+            learning_system=learning_system
         )
         return
 
@@ -830,7 +1063,9 @@ def run_simulation():
                 activity_system,
                 memory_system,
                 decision_engine,
-                allow_llm=True
+                allow_llm=True,
+                social_system=social_system,
+                learning_system=learning_system
             )
 
             # Periodic autosave.
@@ -846,7 +1081,9 @@ def run_simulation():
                     needs_system,
                     activity_system,
                     memory_system,
-                    decision_engine
+                    decision_engine,
+                    social_system=social_system,
+                    learning_system=learning_system
                 )
 
                 last_autosave = time.monotonic()
@@ -865,7 +1102,9 @@ def run_simulation():
             needs_system,
             activity_system,
             memory_system,
-            decision_engine
+            decision_engine,
+            social_system=social_system,
+            learning_system=learning_system
         )
 
         console.print(

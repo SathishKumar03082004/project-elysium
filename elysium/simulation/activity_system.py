@@ -91,7 +91,8 @@ class ActivitySystem:
         check_requirements=False,
         thought=None,
         goal=None,
-        decision_source="manual"
+        decision_source="manual",
+        planned_next=None
     ):
         """Start or manually assign an activity and update citizen location."""
 
@@ -146,6 +147,8 @@ class ActivitySystem:
         elif decision_source == "manual":
             citizen.current_goal = f"{activity.capitalize()} ({duration:.1f}h)"
         citizen.decision_source = decision_source
+        if planned_next is not None:
+            citizen.planned_next = list(planned_next)
 
     def choose_next_activity(self, citizen, world_time):
         """
@@ -216,10 +219,15 @@ class ActivitySystem:
     def build_world_context(registry):
         """Build a snapshot of where alive citizens are currently located."""
         citizens_by_location = {}
+        citizen_names = {}
         for c in registry.get_all():
+            citizen_names[c.citizen_id] = c.name
             if c.status == "alive":
                 citizens_by_location.setdefault(c.location, []).append(c.name)
-        return {"citizens_by_location": citizens_by_location}
+        return {
+            "citizens_by_location": citizens_by_location,
+            "citizen_names": citizen_names,
+        }
 
     def advance(
         self,
@@ -230,7 +238,9 @@ class ActivitySystem:
         memory_system=None,
         decision_engine=None,
         allow_llm=False,
-        max_llm_calls=3
+        max_llm_calls=3,
+        social_system=None,
+        learning_system=None
     ):
         """
         Advance every citizen's activity by elapsed simulation time.
@@ -284,6 +294,8 @@ class ActivitySystem:
                             memory_system=memory_system,
                             allow_llm=can_call_llm,
                             world_context=world_context,
+                            social_system=social_system,
+                            learning_system=learning_system,
                         )
                         if decision.source == "llm":
                             llm_calls_used += 1
@@ -303,6 +315,7 @@ class ActivitySystem:
                             thought=decision.thought,
                             goal=decision.goal,
                             decision_source=decision.source,
+                            planned_next=decision.planned_next,
                         )
                     else:
                         next_activity = self.choose_next_activity(
@@ -333,6 +346,14 @@ class ActivitySystem:
                 )
                 active_activity = citizen.current_activity
                 active_location = citizen.location
+                pre_time = world_time
+                pre_needs = {
+                    "hunger": citizen.needs.hunger,
+                    "energy": citizen.needs.energy,
+                    "social": citizen.needs.social,
+                    "happiness": citizen.needs.happiness,
+                    "health": citizen.needs.health,
+                }
 
                 # Apply Day 4 needs effects.
                 needs_system.apply_activity(
@@ -347,42 +368,60 @@ class ActivitySystem:
                 remaining -= segment_hours
                 world_time += timedelta(hours=segment_hours)
 
-                if memory_system is not None:
-                    memory_system.record_state_transitions(citizen, world_time)
-                    if (
-                        citizen.status == "alive"
-                        and had_active_task
-                        and citizen.activity_remaining_hours <= 1e-9
-                    ):
-                        if active_activity == "socialize":
-                            peers = [
-                                other.name
-                                for other in registry.get_all()
-                                if other.status == "alive"
-                                and other.citizen_id != citizen.citizen_id
-                                and other.location == active_location
-                            ]
-                            if peers:
-                                memory_system.record_event(
-                                    citizen=citizen,
-                                    event_type="social",
-                                    description=(
-                                        f"Socialized with {', '.join(peers[:2])} "
-                                        f"at {active_location} ({activity_total_hours:.1f}h)."
-                                    ),
-                                    world_time=world_time,
-                                    importance=6,
-                                    location=active_location,
-                                    tags=["social", active_location, *peers[:2]],
-                                )
-                            else:
-                                memory_system.record_activity_completed(
-                                    citizen,
-                                    active_activity,
-                                    active_location,
-                                    activity_total_hours,
-                                    world_time,
-                                )
+                peer_citizens = [
+                    other
+                    for other in registry.get_all()
+                    if other.status == "alive"
+                    and other.citizen_id != citizen.citizen_id
+                    and other.location == active_location
+                ]
+
+                if learning_system is not None:
+                    valid_next = [
+                        act for act in self.ACTIVITIES if self.can_perform(citizen, act)
+                    ] or ["idle"]
+                    learning_system.observe_transition(
+                        citizen=citizen,
+                        pre_needs=pre_needs,
+                        activity=active_activity,
+                        pre_time=pre_time,
+                        post_time=world_time,
+                        crowd_density=min(1.0, len(peer_citizens) / 4.0),
+                        valid_next_actions=valid_next,
+                    )
+
+                if citizen.status == "alive" and had_active_task and citizen.activity_remaining_hours <= 1e-9:
+                    if active_activity == "socialize" and social_system is not None and peer_citizens:
+                        companion = social_system.best_companion_for(citizen, peer_citizens)
+                        if companion is not None:
+                            can_chat_llm = allow_llm and llm_calls_used < max_llm_calls
+                            convo = social_system.interact(
+                                citizen,
+                                companion,
+                                active_location,
+                                world_time,
+                                memory_system=memory_system,
+                                llm_client=getattr(decision_engine, "llm_client", None),
+                                allow_llm=can_chat_llm,
+                                learning_system=learning_system,
+                            )
+                            if convo and convo.get("source") == "llm":
+                                llm_calls_used += 1
+                    elif memory_system is not None:
+                        if active_activity == "socialize" and peer_citizens:
+                            peer_names = [p.name for p in peer_citizens[:2]]
+                            memory_system.record_event(
+                                citizen=citizen,
+                                event_type="social",
+                                description=(
+                                    f"Socialized with {', '.join(peer_names)} "
+                                    f"at {active_location} ({activity_total_hours:.1f}h)."
+                                ),
+                                world_time=world_time,
+                                importance=6,
+                                location=active_location,
+                                tags=["social", active_location, *peer_names],
+                            )
                         else:
                             memory_system.record_activity_completed(
                                 citizen,
@@ -391,7 +430,10 @@ class ActivitySystem:
                                 activity_total_hours,
                                 world_time,
                             )
-                        had_active_task = False
+                    had_active_task = False
+
+                if memory_system is not None:
+                    memory_system.record_state_transitions(citizen, world_time)
 
     def get_activity_report(self, registry):
         """Return current activity and state information for all citizens."""

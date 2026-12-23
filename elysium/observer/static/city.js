@@ -946,6 +946,33 @@ function renderHUD(state) {
   const mindFeedEl = document.getElementById("mind-feed");
   if (mindFeedEl) {
     mindFeedEl.innerHTML = "";
+    const convos = state.social_feed || [];
+    if (convos.length > 0) {
+      const hdr = document.createElement("div");
+      hdr.className = "section-title";
+      hdr.textContent = "Recent Conversations";
+      mindFeedEl.appendChild(hdr);
+      convos.slice(0, 4).forEach((cv) => {
+        const cCard = document.createElement("div");
+        cCard.className = "mind-card";
+        cCard.innerHTML = `
+          <div class="mind-card-top">
+            <span>${cv.speaker_a} ↔ ${cv.speaker_b}</span>
+            <span class="pill">${cv.location}</span>
+          </div>
+          <div class="mind-card-thought">"${cv.line_a}"</div>
+          <div class="mind-card-thought">"${cv.line_b}"</div>
+          ${cv.shared_knowledge ? `<div class="thought-plan">Shared knowledge: ${cv.shared_knowledge}</div>` : ""}
+        `;
+        mindFeedEl.appendChild(cCard);
+      });
+    }
+
+    const thHdr = document.createElement("div");
+    thHdr.className = "section-title";
+    thHdr.textContent = "Citizen Minds";
+    mindFeedEl.appendChild(thHdr);
+
     citizens.forEach((c) => {
       const mCard = document.createElement("div");
       mCard.className = "mind-card";
@@ -988,6 +1015,11 @@ function renderInspector(citizen) {
   document.getElementById("insp-source").textContent = (citizen.decision_source || "heuristic").toUpperCase();
   document.getElementById("insp-goal").textContent = citizen.current_goal || "Maintain daily balance";
   document.getElementById("insp-thought").textContent = `"${citizen.current_thought || "Taking in the day in Project Elysium."}"`;
+  const planSteps = citizen.planned_next || [];
+  const planEl = document.getElementById("insp-plan");
+  if (planEl) {
+    planEl.textContent = planSteps.length > 0 ? `Next Plan: ${planSteps.join(" → ")}` : "Next Plan: Adaptive";
+  }
 
   const needsEl = document.getElementById("insp-needs");
   needsEl.innerHTML = "";
@@ -1013,6 +1045,69 @@ function renderInspector(citizen) {
     `;
     persEl.appendChild(row);
   });
+
+  const learning = citizen.learning || {};
+  const rlStatsEl = document.getElementById("insp-rl-stats");
+  const rlEpsEl = document.getElementById("insp-rl-eps");
+  if (rlStatsEl && rlEpsEl) {
+    const avg = typeof learning.avg_reward === "number" ? learning.avg_reward.toFixed(3) : "0.000";
+    rlStatsEl.textContent = `EPISODES: ${learning.episodes || 0} • REWARD: ${avg}`;
+    rlEpsEl.textContent = `ε ${(learning.epsilon ?? 0.25).toFixed(2)}`;
+  }
+
+  const knowEl = document.getElementById("insp-knowledge");
+  if (knowEl) {
+    knowEl.innerHTML = "";
+    const insights = learning.insights || [];
+    if (insights.length > 0 && (learning.episodes || 0) > 0) {
+      const insCard = document.createElement("div");
+      insCard.className = "memory-item";
+      insCard.innerHTML = `
+        <div class="memory-meta"><span>Learned RL Policy</span><span>${learning.episodes} eps</span></div>
+        <div class="memory-desc">${insights.join(" • ")}</div>
+      `;
+      knowEl.appendChild(insCard);
+    }
+    const items = learning.knowledge || [];
+    if (items.length === 0 && knowEl.children.length === 0) {
+      knowEl.innerHTML = `<div class="muted">No web knowledge learned yet.</div>`;
+    } else {
+      items.forEach((k) => {
+        const card = document.createElement("div");
+        card.className = "memory-item";
+        card.innerHTML = `
+          <div class="memory-meta">
+            <span>${k.topic}</span>
+            <span>${k.source || "web"}</span>
+          </div>
+          <div class="memory-desc">${k.summary}</div>
+        `;
+        knowEl.appendChild(card);
+      });
+    }
+  }
+
+  const relEl = document.getElementById("insp-relationships");
+  if (relEl) {
+    relEl.innerHTML = "";
+    const rels = citizen.relationships || [];
+    if (rels.length === 0) {
+      relEl.innerHTML = `<div class="muted">No social bonds formed yet.</div>`;
+    } else {
+      rels.forEach((r) => {
+        const item = document.createElement("div");
+        item.className = "memory-item";
+        item.innerHTML = `
+          <div class="memory-meta">
+            <span>${r.name} • ${r.label}</span>
+            <span>affinity ${r.affinity}</span>
+          </div>
+          <div class="memory-desc">${r.last_topic || `${r.interactions} conversations`}</div>
+        `;
+        relEl.appendChild(item);
+      });
+    }
+  }
 
   const memEl = document.getElementById("insp-memories");
   if (memEl) {
@@ -1204,6 +1299,59 @@ function initUI() {
 
   document.getElementById("btn-sunrise").addEventListener("click", () => jumpToSolarHour(6.25, "Sunrise (06:15)"));
   document.getElementById("btn-sunset").addEventListener("click", () => jumpToSolarHour(18.25, "Sunset (18:15)"));
+
+  const btnTrainAll = document.getElementById("btn-train-all");
+  if (btnTrainAll) {
+    btnTrainAll.addEventListener("click", async () => {
+      if (!isLiveConnected) return showToast("Start observer server to train AI models.");
+      btnTrainAll.textContent = "Training...";
+      btnTrainAll.disabled = true;
+      try {
+        worldState = await apiFetch("/api/train", {
+          method: "POST",
+          body: JSON.stringify({ epochs: 40 }),
+        });
+        syncCitizens3D(worldState.citizens);
+        renderHUD(worldState);
+        showToast("Trained all 10 citizen RL Q-learning models (40 epochs)!");
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        btnTrainAll.textContent = "Train AIs";
+        btnTrainAll.disabled = false;
+      }
+    });
+  }
+
+  const learnForm = document.getElementById("learn-form");
+  if (learnForm) {
+    learnForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!selectedCitizenId) return;
+      if (!isLiveConnected) return showToast("Start observer server to fetch live web knowledge.");
+      const topicInput = document.getElementById("learn-topic");
+      const btnLearn = document.getElementById("btn-learn-web");
+      const topic = topicInput.value.trim();
+      btnLearn.textContent = "...";
+      btnLearn.disabled = true;
+      try {
+        worldState = await apiFetch("/api/learn", {
+          method: "POST",
+          body: JSON.stringify({ citizen_id: selectedCitizenId, topic: topic || null }),
+        });
+        topicInput.value = "";
+        syncCitizens3D(worldState.citizens);
+        renderHUD(worldState);
+        const item = worldState.learned_items?.[0];
+        showToast(item ? `${item.citizen} learned about ${item.topic}!` : "Learned from web!");
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        btnLearn.textContent = "Learn";
+        btnLearn.disabled = false;
+      }
+    });
+  }
 
   document.getElementById("btn-reset-cam").addEventListener("click", () => {
     followSelected = false;

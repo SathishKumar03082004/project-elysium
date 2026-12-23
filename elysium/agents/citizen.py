@@ -64,6 +64,7 @@ class Citizen:
     current_thought: str = "Taking in the day in Project Elysium."
     current_goal: str = "Maintain daily balance"
     decision_source: str = "heuristic"
+    planned_next: list[str] = field(default_factory=list)
 
     def __post_init__(self):
 
@@ -127,7 +128,8 @@ class Citizen:
             "location": self.location,
             "current_thought": self.current_thought,
             "current_goal": self.current_goal,
-            "decision_source": self.decision_source
+            "decision_source": self.decision_source,
+            "planned_next": list(self.planned_next)
         }
 
     @classmethod
@@ -163,5 +165,6 @@ class Citizen:
                 "Taking in the day in Project Elysium."
             ),
             current_goal=data.get("current_goal", "Maintain daily balance"),
-            decision_source=data.get("decision_source", "heuristic")
+            decision_source=data.get("decision_source", "heuristic"),
+            planned_next=list(data.get("planned_next", []))
         )

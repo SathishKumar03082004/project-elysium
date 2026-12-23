@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Any
 
+from elysium.intelligence.learning import extract_state_features
 from elysium.intelligence.llm_client import LLMClient
 
 
@@ -18,6 +19,7 @@ class CitizenDecision:
     source: str = "heuristic"
     duration_hours: float | None = None
     social_target: str | None = None
+    planned_next: list[str] | None = None
 
 
 class DecisionEngine:
@@ -70,8 +72,10 @@ class DecisionEngine:
         memory_system: Any | None = None,
         allow_llm: bool = False,
         world_context: dict[str, Any] | None = None,
+        social_system: Any | None = None,
+        learning_system: Any | None = None,
     ) -> CitizenDecision:
-        """Choose the next validated activity, location, duration, goal, and thought."""
+        """Choose the next validated activity, location, duration, goal, thought, and plan."""
         if not self.autonomous:
             return CitizenDecision(
                 activity="idle",
@@ -80,21 +84,42 @@ class DecisionEngine:
                 thought="Waiting quietly for the next instruction.",
                 source="heuristic",
                 duration_hours=1.0,
+                planned_next=[],
             )
 
         short_memories: list[str] = []
         long_memories: list[str] = []
         if memory_system is not None:
-            short_memories = [
-                m.description
-                for m in memory_system.get_recent_memories(citizen.citizen_id, limit=6)
-            ]
+            recalled = (
+                memory_system.recall_relevant(
+                    citizen.citizen_id,
+                    context_tags=[citizen.location, citizen.occupation.lower(), "learning"],
+                    limit=6,
+                )
+                if hasattr(memory_system, "recall_relevant")
+                else memory_system.get_recent_memories(citizen.citizen_id, limit=6)
+            )
+            short_memories = [m.description for m in recalled]
             long_memories = [
                 m.description
-                for m in memory_system.store.get_long_term(citizen.citizen_id, limit=3)
+                for m in memory_system.store.get_long_term(citizen.citizen_id, limit=4)
             ]
 
         context = world_context or {}
+        relationships = (
+            social_system.get_relationships_for(
+                citizen.citizen_id,
+                limit=4,
+                citizen_names=context.get("citizen_names"),
+            )
+            if social_system is not None
+            else []
+        )
+        learned_model = (
+            learning_system.get_model(citizen.citizen_id)
+            if learning_system is not None
+            else None
+        )
 
         if (
             allow_llm
@@ -109,6 +134,8 @@ class DecisionEngine:
                 short_memories,
                 long_memories,
                 context,
+                relationships,
+                learned_model,
             )
             if llm_decision is not None:
                 return llm_decision
@@ -119,6 +146,8 @@ class DecisionEngine:
             activity_system,
             short_memories,
             context,
+            relationships,
+            learned_model,
         )
 
     def _try_llm_decide(
@@ -129,6 +158,8 @@ class DecisionEngine:
         recent_memories: list[str],
         long_term_memories: list[str],
         world_context: dict[str, Any],
+        relationships: list[dict[str, Any]],
+        learned_model: Any | None = None,
     ) -> CitizenDecision | None:
         allowed_activities = [
             act
@@ -158,6 +189,7 @@ class DecisionEngine:
             "current_location": citizen.location,
             "previous_activity": citizen.current_activity,
             "life_state": citizen.life_state,
+            "planned_next": list(getattr(citizen, "planned_next", [])),
             "personality": {
                 "curiosity": citizen.personality.curiosity,
                 "creativity": citizen.personality.creativity,
@@ -174,6 +206,16 @@ class DecisionEngine:
                 "social": round(citizen.needs.social, 1),
                 "comfort": round(citizen.needs.comfort, 1),
             },
+            "relationships": relationships,
+            "learned_knowledge": (
+                [
+                    f"{k['topic']}: {k['summary']}"
+                    for k in learned_model.knowledge[:3]
+                ]
+                if learned_model is not None
+                else []
+            ),
+            "skills": learned_model.skills if learned_model is not None else {},
             "nearby_citizens": nearby_citizens,
             "city_hotspots": city_hotspots,
             "recent_memories": recent_memories,
@@ -207,6 +249,13 @@ class DecisionEngine:
         if social_target is not None:
             social_target = str(social_target).strip() or None
 
+        raw_plan = raw.get("planned_next")
+        planned_next = (
+            [str(step).strip()[:48] for step in raw_plan if str(step).strip()][:2]
+            if isinstance(raw_plan, list)
+            else None
+        )
+
         goal = str(raw.get("goal", "")).strip() or f"Do {activity}"
         thought = str(raw.get("thought", "")).strip() or f"Time to {activity} at {location}."
 
@@ -218,6 +267,7 @@ class DecisionEngine:
             source="llm",
             duration_hours=duration_hours,
             social_target=social_target,
+            planned_next=planned_next,
         )
 
     def _utility_decide(
@@ -227,8 +277,10 @@ class DecisionEngine:
         activity_system: Any,
         recent_memories: list[str],
         world_context: dict[str, Any],
+        relationships: list[dict[str, Any]],
+        learned_model: Any | None = None,
     ) -> CitizenDecision:
-        """Score candidate actions across needs, personality, memories, time, and social context."""
+        """Score candidate actions across needs, personality, memories, time, relationships, and plan."""
         needs = citizen.needs
         pers = citizen.personality
         hour = world_time.hour
@@ -241,6 +293,7 @@ class DecisionEngine:
                 goal="Urgent meal",
                 thought="I'm starving—heading straight to the Dining Hall right now.",
                 duration_hours=0.5,
+                planned_next=["sleep at home" if needs.energy < 45 else "walk at plaza"],
             )
 
         if needs.energy <= 15 and activity_system.can_perform(citizen, "sleep"):
@@ -250,6 +303,7 @@ class DecisionEngine:
                 goal="Deep recovery sleep",
                 thought="I'm completely exhausted. I need to get home and sleep.",
                 duration_hours=8.0,
+                planned_next=["eat at dining_hall"],
             )
 
         citizens_by_loc: dict[str, list[str]] = world_context.get("citizens_by_location", {})
@@ -299,9 +353,9 @@ class DecisionEngine:
                 ),
             ))
 
-        # 3. Socialize candidate (aware of where other citizens currently are)
+        # 3. Socialize candidate (aware of friends & populated city spots)
         if activity_system.can_perform(citizen, "socialize"):
-            best_spot, best_peers = self._best_social_spot(citizen, citizens_by_loc)
+            best_spot, best_peers = self._best_social_spot(citizen, citizens_by_loc, relationships)
             extroversion = 0.75 + (pers.sociability / 100.0) * 0.65
             personality_social = (pers.sociability / 100.0) * 32.0
             evening_bonus = 26.0 if (17 <= hour <= 21 and pers.sociability >= 65) else (10.0 if 17 <= hour <= 21 else 0.0)
@@ -332,13 +386,23 @@ class DecisionEngine:
             burnout_penalty = recent_work_count * (26.0 if pers.discipline < 85 else 12.0)
             work_score = (62.0 if workday else 14.0) * discipline_factor - burnout_penalty
             work_dur = 4.0 if pers.discipline >= 80 else 3.0
+            learned_topic = (
+                learned_model.knowledge[0]["topic"]
+                if learned_model is not None and learned_model.knowledge
+                else None
+            )
+            work_thought = (
+                f"Applying my {learned_topic} knowledge at the {workplace.replace('_', ' ')}."
+                if learned_topic
+                else f"Focused on my {citizen.occupation.lower()} work at the {workplace.replace('_', ' ')}."
+            )
             candidates.append((
                 work_score,
                 CitizenDecision(
                     activity="work",
                     location=workplace,
                     goal=f"{citizen.occupation} duties",
-                    thought=f"Focused on my {citizen.occupation.lower()} work at the {workplace.replace('_', ' ')}."[:140],
+                    thought=work_thought[:140],
                     duration_hours=work_dur,
                 ),
             ))
@@ -381,23 +445,62 @@ class DecisionEngine:
             ),
         ))
 
+        # Boost candidate matching citizen's multi-step plan (if still valid)
+        planned = list(getattr(citizen, "planned_next", []))
+        if planned:
+            first_step = planned[0].lower()
+            for idx, (score, cand) in enumerate(candidates):
+                if cand.activity in first_step:
+                    candidates[idx] = (score + 12.0, cand)
+                    break
+
+        # Blend trained contextual Q-learning preferences into candidate scores
+        if learned_model is not None and learned_model.episodes > 0:
+            crowd_here = max(0, len(citizens_by_loc.get(citizen.location, [])) - 1) / 4.0
+            features = extract_state_features(citizen, world_time, crowd_density=crowd_here)
+            q_scores = learned_model.predict_scores(features)
+            q_weight = min(18.0, learned_model.episodes * 0.45)
+            for idx, (score, cand) in enumerate(candidates):
+                q_val = max(-2.0, min(2.0, q_scores.get(cand.activity, 0.0)))
+                candidates[idx] = (score + q_val * q_weight, cand)
+
         candidates.sort(key=lambda item: item[0], reverse=True)
-        return candidates[0][1]
+        chosen = candidates[0][1]
+        # Attach next 1-2 lookahead intentions from remaining top candidates
+        next_steps = [
+            f"{cand.activity} at {cand.location}"
+            for _, cand in candidates[1:3]
+            if cand.activity != chosen.activity
+        ]
+        chosen.planned_next = next_steps
+        return chosen
 
     def _best_social_spot(
         self,
         citizen: Any,
         citizens_by_loc: dict[str, list[str]],
+        relationships: list[dict[str, Any]] | None = None,
     ) -> tuple[str, list[str]]:
         preferred = ["plaza", "market", "dining_hall"]
         if citizen.occupation in {"Writer", "Teacher", "Researcher"}:
             preferred = ["plaza", "library", "dining_hall"]
 
+        friend_names = {
+            rel["name"]: rel["affinity"]
+            for rel in (relationships or [])
+            if rel.get("name")
+        }
+
         best_spot = preferred[0]
         best_peers: list[str] = []
+        best_spot_score = -1.0
         for spot in preferred:
             peers = [n for n in citizens_by_loc.get(spot, []) if n != citizen.name]
-            if len(peers) > len(best_peers):
+            # Sort peers so highest-affinity friends come first
+            peers.sort(key=lambda name: friend_names.get(name, 0.0), reverse=True)
+            spot_score = len(peers) * 10.0 + sum(max(0.0, friend_names.get(n, 0.0)) for n in peers) * 0.25
+            if spot_score > best_spot_score:
+                best_spot_score = spot_score
                 best_spot = spot
                 best_peers = peers
         return best_spot, best_peers

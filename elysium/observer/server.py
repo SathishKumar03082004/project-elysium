@@ -15,10 +15,11 @@ from config.settings import ROOT_DIR, load_yaml, settings
 from elysium.agents.citizen_factory import CitizenFactory
 from elysium.agents.citizen_registry import CitizenRegistry
 from elysium.core.world_clock import WorldClock
-from elysium.intelligence import DecisionEngine, LLMClient
+from elysium.intelligence import DecisionEngine, LLMClient, LearningSystem
 from elysium.memory.memory_system import MemorySystem
 from elysium.simulation.activity_system import ActivitySystem
 from elysium.simulation.needs_system import NeedsSystem
+from elysium.social import SocialSystem
 
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
@@ -26,6 +27,8 @@ WORLD_CLOCK_PATH = ROOT_DIR / "data" / "world_clock.json"
 CITIZEN_PATH = ROOT_DIR / "data" / "citizens.json"
 NEEDS_STATE_PATH = ROOT_DIR / "data" / "needs_state.json"
 MEMORY_PATH = ROOT_DIR / "data" / "memories.json"
+RELATIONSHIP_PATH = ROOT_DIR / "data" / "relationships.json"
+LEARNING_STATE_PATH = ROOT_DIR / "data" / "learning_state.json"
 
 
 class ElysiumSimulationService:
@@ -37,13 +40,18 @@ class ElysiumSimulationService:
         citizen_path: Path = CITIZEN_PATH,
         needs_state_path: Path = NEEDS_STATE_PATH,
         memory_path: Path = MEMORY_PATH,
+        relationship_path: Path = RELATIONSHIP_PATH,
+        learning_path: Path = LEARNING_STATE_PATH,
         enable_llm: bool = False,
+        web_fetcher: Any | None = None,
     ):
         self.lock = threading.RLock()
         self.world_clock_path = world_clock_path
         self.citizen_path = citizen_path
         self.needs_state_path = needs_state_path
         self.memory_path = memory_path
+        self.relationship_path = relationship_path
+        self.learning_path = learning_path
         self.enable_llm = enable_llm
 
         self.config = load_yaml("simulation.yaml")
@@ -58,6 +66,7 @@ class ElysiumSimulationService:
             self.config.get("citizens", {}).get("autonomous", True)
             and autonomy_cfg.get("enabled", True)
         )
+        social_enabled = self.config.get("citizens", {}).get("social_interaction", True)
 
         self.clock = WorldClock.from_config(self.config, self.world_clock_path)
         self.registry = self._load_or_init_citizens()
@@ -68,6 +77,14 @@ class ElysiumSimulationService:
             enabled=memory_enabled,
             short_term_limit=int(memory_cfg.get("short_term_limit", 20)),
             reflection_enabled=bool(memory_cfg.get("reflection_enabled", False)),
+        )
+        self.social_system = SocialSystem.load(
+            self.relationship_path,
+            enabled=social_enabled,
+        )
+        self.learning_system = LearningSystem.load(
+            self.learning_path,
+            web_fetcher=web_fetcher,
         )
         self.llm_client = LLMClient(
             api_key=settings.OPENAI_API_KEY,
@@ -130,6 +147,8 @@ class ElysiumSimulationService:
                     memory_system=self.memory_system,
                     decision_engine=self.decision_engine,
                     allow_llm=False,
+                    social_system=self.social_system,
+                    learning_system=self.learning_system,
                 )
         self.needs_system.last_update_simulation_time = self.clock.simulation_time
 
@@ -174,6 +193,8 @@ class ElysiumSimulationService:
                     decision_engine=self.decision_engine,
                     allow_llm=allow_llm,
                     max_llm_calls=1,
+                    social_system=self.social_system,
+                    learning_system=self.learning_system,
                 )
             self.needs_system.last_update_simulation_time = (
                 self.clock.simulation_time
@@ -199,6 +220,8 @@ class ElysiumSimulationService:
             self.needs_system.save_state(self.needs_state_path)
             self.clock.save(self.world_clock_path)
             self.memory_system.save(self.memory_path)
+            self.social_system.save(self.relationship_path)
+            self.learning_system.save(self.learning_path)
             self._last_autosave = time.monotonic()
 
     def get_state(self) -> dict[str, Any]:
@@ -218,6 +241,14 @@ class ElysiumSimulationService:
             for citizen in self.registry.get_all():
                 data = citizen.to_dict()
                 data["life_state"] = citizen.life_state
+                data["relationships"] = self.social_system.get_relationships_for(
+                    citizen.citizen_id,
+                    registry=self.registry,
+                    limit=4,
+                )
+                data["learning"] = self.learning_system.get_model(
+                    citizen.citizen_id
+                ).summary()
                 data["memories"] = [
                     m.to_dict()
                     for m in self.memory_system.get_recent_memories(
@@ -243,6 +274,7 @@ class ElysiumSimulationService:
                     "activities": ActivitySystem.ACTIVITY_LOCATIONS,
                     "workplaces": ActivitySystem.OCCUPATION_WORKPLACES,
                 },
+                "social_feed": self.social_system.recent_conversations[:10],
                 "citizens": citizens_payload,
             }
 
@@ -286,6 +318,8 @@ class ElysiumSimulationService:
                 memory_system=self.memory_system,
                 decision_engine=self.decision_engine,
                 allow_llm=False,
+                social_system=self.social_system,
+                learning_system=self.learning_system,
             )
             self.needs_system.last_update_simulation_time = (
                 self.clock.simulation_time
@@ -324,6 +358,8 @@ class ElysiumSimulationService:
                 memory_system=self.memory_system,
                 allow_llm=self.enable_llm,
                 world_context=self.activity_system.build_world_context(self.registry),
+                social_system=self.social_system,
+                learning_system=self.learning_system,
             )
             duration = self.activity_system.get_activity_duration(
                 decision.activity,
@@ -338,7 +374,28 @@ class ElysiumSimulationService:
                 thought=decision.thought,
                 goal=decision.goal,
                 decision_source=decision.source,
+                planned_next=decision.planned_next,
             )
+            if decision.activity == "socialize":
+                peers = [
+                    other
+                    for other in self.registry.get_all()
+                    if other.status == "alive"
+                    and other.citizen_id != citizen.citizen_id
+                    and other.location == decision.location
+                ]
+                companion = self.social_system.best_companion_for(citizen, peers)
+                if companion is not None:
+                    self.social_system.interact(
+                        citizen,
+                        companion,
+                        decision.location,
+                        self.clock.simulation_time,
+                        memory_system=self.memory_system,
+                        llm_client=self.llm_client,
+                        allow_llm=self.enable_llm,
+                        learning_system=self.learning_system,
+                    )
             self.memory_system.record_event(
                 citizen=citizen,
                 event_type="thought",
@@ -401,6 +458,8 @@ class ElysiumSimulationService:
                     memory_system=self.memory_system,
                     allow_llm=llm_budget > 0,
                     world_context=world_context,
+                    social_system=self.social_system,
+                    learning_system=self.learning_system,
                 )
                 if decision.source == "llm":
                     llm_budget -= 1
@@ -417,9 +476,79 @@ class ElysiumSimulationService:
                     thought=decision.thought,
                     goal=decision.goal,
                     decision_source=decision.source,
+                    planned_next=decision.planned_next,
                 )
+            # Trigger a live conversation if multiple citizens share a social location
+            for loc in ("plaza", "dining_hall", "market"):
+                at_loc = [
+                    c for c in self.registry.get_all()
+                    if c.status == "alive" and c.location == loc
+                ]
+                if len(at_loc) >= 2:
+                    self.social_system.interact(
+                        at_loc[0],
+                        at_loc[1],
+                        loc,
+                        self.clock.simulation_time,
+                        memory_system=self.memory_system,
+                        llm_client=self.llm_client,
+                        allow_llm=llm_budget > 0,
+                        learning_system=self.learning_system,
+                    )
+                    break
             self.save()
             return self.get_state()
+
+    def train_models(self, epochs: int = 40) -> dict[str, Any]:
+        """Run RL Q-learning training across all citizen models and store insights in memory."""
+        if epochs <= 0:
+            raise ValueError("epochs must be greater than zero.")
+        with self.lock:
+            report = self.learning_system.train_all(
+                registry=self.registry,
+                needs_system=self.needs_system,
+                activity_system=self.activity_system,
+                epochs=epochs,
+                memory_system=self.memory_system,
+                world_time=self.clock.simulation_time,
+            )
+            self.save()
+            state = self.get_state()
+            state["training_report"] = report
+            return state
+
+    def learn_from_web(
+        self,
+        citizen_id: str | None = None,
+        topic: str | None = None,
+    ) -> dict[str, Any]:
+        """Fetch live internet knowledge for one citizen or the entire city."""
+        with self.lock:
+            targets = (
+                [self.registry.get(citizen_id)]
+                if citizen_id
+                else self.registry.get_all()
+            )
+            if citizen_id and targets[0] is None:
+                raise KeyError(f"Citizen {citizen_id} not found.")
+
+            learned_items = []
+            for citizen in targets:
+                if citizen is None or citizen.status != "alive":
+                    continue
+                item = self.learning_system.learn_from_internet(
+                    citizen=citizen,
+                    topic=topic if citizen_id else None,
+                    world_time=self.clock.simulation_time,
+                    memory_system=self.memory_system,
+                    llm_client=self.llm_client if self.enable_llm else None,
+                )
+                learned_items.append({"citizen": citizen.name, **item})
+
+            self.save()
+            state = self.get_state()
+            state["learned_items"] = learned_items
+            return state
 
 
 def make_handler(service: ElysiumSimulationService):
@@ -493,6 +622,13 @@ def make_handler(service: ElysiumSimulationService):
                     self._send_json(service.think_citizen(citizen_id))
                 elif parsed.path == "/api/think_all":
                     self._send_json(service.think_city())
+                elif parsed.path == "/api/train":
+                    epochs = int(body.get("epochs", 40))
+                    self._send_json(service.train_models(epochs=epochs))
+                elif parsed.path == "/api/learn":
+                    citizen_id = body.get("citizen_id")
+                    topic = body.get("topic")
+                    self._send_json(service.learn_from_web(citizen_id=citizen_id, topic=topic))
                 elif parsed.path == "/api/save":
                     service.save()
                     self._send_json({"ok": True})
@@ -506,7 +642,7 @@ def make_handler(service: ElysiumSimulationService):
                     {"error": str(exc)},
                     status=HTTPStatus.NOT_FOUND,
                 )
-            except (ValueError, TypeError, json.JSONDecodeError) as exc:
+            except (ValueError, TypeError, json.JSONDecodeError, ConnectionError) as exc:
                 self._send_json(
                     {"error": str(exc)},
                     status=HTTPStatus.BAD_REQUEST,

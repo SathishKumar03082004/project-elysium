@@ -17,21 +17,25 @@
                 "empathy": 65
             },
             "needs": {
-                "energy": 93.5941164058354,
-                "hunger": 2.004902995137512,
+                "energy": 49.226968391668294,
+                "hunger": 8.477526340276423,
                 "happiness": 100.0,
                 "health": 100.0,
-                "social": 12.698038801944461,
-                "comfort": 100.0
+                "social": 6.408989463889424,
+                "comfort": 99.79550526805494
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "walk",
-            "activity_remaining_hours": 0.19803880194499654,
-            "location": "observatory",
-            "current_thought": "Taking a refreshing walk toward the observatory.",
-            "current_goal": "Explore observatory",
-            "decision_source": "heuristic"
+            "activity_remaining_hours": 0.4911847222222222,
+            "location": "library",
+            "current_thought": "Enjoying the sunset glow on a stroll to the library.",
+            "current_goal": "Explore library",
+            "decision_source": "heuristic",
+            "planned_next": [
+                "sleep at home",
+                "idle at home"
+            ]
         },
         {
             "citizen_id": "CIT-0002",
@@ -48,21 +52,25 @@
                 "empathy": 55
             },
             "needs": {
-                "energy": 100.0,
-                "hunger": 13.802059845556117,
-                "happiness": 100.0,
+                "energy": 52.250490577502276,
+                "hunger": 6.682992939444953,
+                "happiness": 94.67028065847191,
                 "health": 100.0,
-                "social": 5.401029922778059,
-                "comfort": 100.0
+                "social": 14.43051741972248,
+                "comfort": 99.2903300555556
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "sleep",
-            "activity_remaining_hours": 4.1979401544443355,
-            "location": "home",
-            "current_thought": "It's late in Elysium—time to rest up for tomorrow.",
-            "current_goal": "Nighttime rest",
-            "decision_source": "heuristic"
+            "current_activity": "walk",
+            "activity_remaining_hours": 0.4911847222222222,
+            "location": "workshop",
+            "current_thought": "Enjoying the sunset glow on a stroll to the workshop.",
+            "current_goal": "Explore workshop",
+            "decision_source": "heuristic",
+            "planned_next": [
+                "socialize at plaza",
+                "sleep at home"
+            ]
         },
         {
             "citizen_id": "CIT-0003",
@@ -79,21 +87,25 @@
                 "empathy": 80
             },
             "needs": {
-                "energy": 96.89559364222492,
-                "hunger": 4.854406357777796,
-                "happiness": 100.0,
-                "health": 100.0,
-                "social": 0.0,
-                "comfort": 100.0
+                "energy": 40.43884320083522,
+                "hunger": 15.40991819986121,
+                "happiness": 93.94442742858313,
+                "health": 92.0,
+                "social": 8.726960575555497,
+                "comfort": 98.9850306226386
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "socialize",
-            "activity_remaining_hours": 0.6977968211111555,
-            "location": "plaza",
-            "current_thought": "Going to the plaza to socialize.",
-            "current_goal": "Meet at plaza",
-            "decision_source": "heuristic"
+            "current_activity": "walk",
+            "activity_remaining_hours": 0.4911847222222222,
+            "location": "farm",
+            "current_thought": "Enjoying the sunset glow on a stroll to the farm.",
+            "current_goal": "Explore farm",
+            "decision_source": "heuristic",
+            "planned_next": [
+                "eat at dining_hall",
+                "sleep at home"
+            ]
         },
         {
             "citizen_id": "CIT-0004",
@@ -110,21 +122,25 @@
                 "empathy": 95
             },
             "needs": {
-                "energy": 97.89593119278044,
-                "hunger": 23.104068807223346,
-                "happiness": 99.62057889878247,
-                "health": 42.380203440362294,
-                "social": 0.0,
-                "comfort": 100.0
+                "energy": 39.93546769528122,
+                "hunger": 14.40974942458338,
+                "happiness": 93.94439367352759,
+                "health": 35.261124148667804,
+                "social": 8.726876187916647,
+                "comfort": 98.9848618473609
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "socialize",
-            "activity_remaining_hours": 1.1979655963888571,
-            "location": "plaza",
-            "current_thought": "Going to the plaza to socialize and catch up with Kiran.",
-            "current_goal": "Meet at plaza",
-            "decision_source": "heuristic"
+            "current_activity": "walk",
+            "activity_remaining_hours": 0.4911847222222222,
+            "location": "library",
+            "current_thought": "Enjoying the sunset glow on a stroll to the library.",
+            "current_goal": "Explore library",
+            "decision_source": "heuristic",
+            "planned_next": [
+                "eat at dining_hall",
+                "sleep at home"
+            ]
         },
         {
             "citizen_id": "CIT-0005",
@@ -141,21 +157,25 @@
                 "empathy": 60
             },
             "needs": {
-                "energy": 96.89607760389077,
-                "hunger": 27.85392239611301,
+                "energy": 57.226968391665395,
+                "hunger": 1.4775263402788235,
                 "happiness": 100.0,
                 "health": 100.0,
-                "social": 0.0,
-                "comfort": 100.0
+                "social": 6.908989463888463,
+                "comfort": 99.54550526805542
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "socialize",
-            "activity_remaining_hours": 0.1980388019440302,
-            "location": "plaza",
-            "current_thought": "Going to the plaza to socialize and catch up with Kiran.",
-            "current_goal": "Meet at plaza",
-            "decision_source": "heuristic"
+            "current_activity": "walk",
+            "activity_remaining_hours": 0.4911847222222222,
+            "location": "construction_site",
+            "current_thought": "Enjoying the sunset glow on a stroll to the construction site.",
+            "current_goal": "Explore construction site",
+            "decision_source": "heuristic",
+            "planned_next": [
+                "sleep at home",
+                "idle at home"
+            ]
         },
         {
             "citizen_id": "CIT-0006",
@@ -172,21 +192,25 @@
                 "empathy": 95
             },
             "needs": {
-                "energy": 100.0,
-                "hunger": 12.551961198056505,
-                "happiness": 100.0,
+                "energy": 51.63763209501022,
+                "hunger": 18.05786196361206,
+                "happiness": 97.1793124765557,
                 "health": 100.0,
-                "social": 4.9009805990282524,
-                "comfort": 100.0
+                "social": 0.0,
+                "comfort": 99.0866028972229
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "sleep",
-            "activity_remaining_hours": 4.198038801943948,
-            "location": "home",
-            "current_thought": "It's late in Elysium—time to rest up for tomorrow.",
-            "current_goal": "Nighttime rest",
-            "decision_source": "heuristic"
+            "current_activity": "walk",
+            "activity_remaining_hours": 0.4911847222222222,
+            "location": "clinic",
+            "current_thought": "Enjoying the sunset glow on a stroll to the clinic.",
+            "current_goal": "Explore clinic",
+            "decision_source": "heuristic",
+            "planned_next": [
+                "eat at dining_hall",
+                "sleep at home"
+            ]
         },
         {
             "citizen_id": "CIT-0007",
@@ -203,21 +227,25 @@
                 "empathy": 80
             },
             "needs": {
-                "energy": 100.0,
-                "hunger": 19.05196119805581,
+                "energy": 79.74851762751018,
+                "hunger": 1.682894291944994,
                 "happiness": 100.0,
                 "health": 100.0,
-                "social": 3.400980599028026,
+                "social": 9.680468095972447,
                 "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "sleep",
-            "activity_remaining_hours": 4.198038801943948,
-            "location": "home",
-            "current_thought": "It's late in Elysium—time to rest up for tomorrow.",
-            "current_goal": "Nighttime rest",
-            "decision_source": "heuristic"
+            "current_activity": "walk",
+            "activity_remaining_hours": 0.4911847222222222,
+            "location": "studio",
+            "current_thought": "Enjoying the sunset glow on a stroll to the studio.",
+            "current_goal": "Explore studio",
+            "decision_source": "heuristic",
+            "planned_next": [
+                "idle at home",
+                "sleep at home"
+            ]
         },
         {
             "citizen_id": "CIT-0008",
@@ -234,21 +262,25 @@
                 "empathy": 70
             },
             "needs": {
-                "energy": 100.0,
-                "hunger": 12.551961198056505,
-                "happiness": 100.0,
+                "energy": 51.43400358417672,
+                "hunger": 18.15967621902867,
+                "happiness": 94.46661268863888,
                 "health": 100.0,
-                "social": 5.4009805990282524,
-                "comfort": 100.0
+                "social": 14.226839585139325,
+                "comfort": 98.9847886418058
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "sleep",
-            "activity_remaining_hours": 4.198038801943948,
-            "location": "home",
-            "current_thought": "It's late in Elysium—time to rest up for tomorrow.",
-            "current_goal": "Nighttime rest",
-            "decision_source": "heuristic"
+            "current_activity": "walk",
+            "activity_remaining_hours": 0.4911847222222222,
+            "location": "observatory",
+            "current_thought": "Enjoying the sunset glow on a stroll to the observatory.",
+            "current_goal": "Explore observatory",
+            "decision_source": "heuristic",
+            "planned_next": [
+                "eat at dining_hall",
+                "socialize at plaza"
+            ]
         },
         {
             "citizen_id": "CIT-0009",
@@ -265,21 +297,25 @@
                 "empathy": 75
             },
             "needs": {
-                "energy": 98.39607760389259,
-                "hunger": 22.85392239611119,
-                "happiness": 100.0,
-                "health": 31.98019611980445,
-                "social": 0.0,
-                "comfort": 100.0
+                "energy": 39.9340035841585,
+                "hunger": 14.409676219027247,
+                "happiness": 95.94437903241635,
+                "health": 24.86111682811,
+                "social": 0.7268395851385949,
+                "comfort": 98.98478864180477
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "socialize",
-            "activity_remaining_hours": 0.69803880194499,
-            "location": "plaza",
-            "current_thought": "Going to the plaza to socialize and catch up with Kiran.",
-            "current_goal": "Meet at plaza",
-            "decision_source": "heuristic"
+            "current_activity": "walk",
+            "activity_remaining_hours": 0.4911847222222222,
+            "location": "market",
+            "current_thought": "Enjoying the sunset glow on a stroll to the market.",
+            "current_goal": "Explore market",
+            "decision_source": "heuristic",
+            "planned_next": [
+                "eat at dining_hall",
+                "sleep at home"
+            ]
         },
         {
             "citizen_id": "CIT-0010",
@@ -296,21 +332,25 @@
                 "empathy": 85
             },
             "needs": {
-                "energy": 97.5941164058325,
-                "hunger": 2.0049029951399278,
+                "energy": 59.226968391665395,
+                "hunger": 5.4775263402788354,
                 "happiness": 100.0,
                 "health": 100.0,
-                "social": 3.198038801944027,
+                "social": 5.408989463888463,
                 "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "walk",
-            "activity_remaining_hours": 0.1980388019440302,
+            "activity_remaining_hours": 0.4911847222222222,
             "location": "library",
-            "current_thought": "Taking a refreshing walk toward the library.",
+            "current_thought": "Enjoying the sunset glow on a stroll to the library.",
             "current_goal": "Explore library",
-            "decision_source": "heuristic"
+            "decision_source": "heuristic",
+            "planned_next": [
+                "sleep at home",
+                "idle at home"
+            ]
         }
     ]
 }

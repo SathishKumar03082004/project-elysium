@@ -46,15 +46,16 @@ class LLMClient:
             "1. Physiological & emotional needs (0-100: hunger & social are higher=worse; "
             "energy, happiness, health, comfort are higher=better).\n"
             "2. Personality traits (0-100: curiosity, creativity, sociability, discipline, confidence, empathy).\n"
-            "3. Time of day and recent short-term + long-term memories (avoid repetitive loops unless urgent).\n"
-            "4. Social context: nearby citizens at your location and active hotspots across the city.\n\n"
+            "3. Time of day, your current multi-step plan (planned_next), and recent short/long-term memories.\n"
+            "4. Relationships & social context: friends/acquaintances, nearby citizens, and city hotspots.\n\n"
             "Respond ONLY with valid JSON containing keys:\n"
             '- "activity": one of allowed_activities\n'
             '- "location": one of allowed_locations\n'
             '- "duration_hours": number between 0.5 and 8.0\n'
             '- "goal": concise 2-6 word intention\n'
             '- "thought": vivid, personality-true first-person inner thought (<= 130 chars)\n'
-            '- "social_target": name of a citizen to interact with if socializing, else null'
+            '- "social_target": name of a citizen to interact with if socializing, else null\n'
+            '- "planned_next": array of 1-2 short next steps (e.g. ["eat at dining_hall", "sleep at home"])'
         )
 
         try:

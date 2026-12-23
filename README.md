@@ -29,11 +29,11 @@ through their experiences.
 
 ## Current Version
 
-0.7.0
+0.8.0
 
 ## Development Status
 
-Day 7 - Autonomous Citizen Intelligence & 3D Street Animations
+Day 8 - RL Q-Learning & Internet Knowledge Acquisition
 
 ## Run Commands (PowerShell)
 
@@ -102,6 +102,15 @@ python -m elysium.main --memories CIT-0001 --memory-limit 15
 
 # Trigger autonomous AI decision-making for a citizen (uses OpenAI if .env key is set)
 python -m elysium.main --think CIT-0001
+
+# Train all 10 citizen RL Q-learning models
+python -m elysium.main --train --train-epochs 50
+
+# Teach a citizen a live topic from the internet (Wikipedia / DuckDuckGo)
+python -m elysium.main --learn CIT-0001 "Quantum computing"
+
+# Have all citizens learn occupation-relevant topics from the internet
+python -m elysium.main --learn-all
 ```
 
 ### 6. Manually Assign Activities
@@ -129,6 +138,6 @@ python -m elysium.main --activity CIT-0001 socialize --hours 2 --location plaza
 ### 8. Reset Saved World State
 
 ```powershell
-Remove-Item data\world_clock.json, data\citizens.json, data\needs_state.json, data\memories.json -ErrorAction SilentlyContinue
+Remove-Item data\world_clock.json, data\citizens.json, data\needs_state.json, data\memories.json, data\relationships.json, data\learning_state.json -ErrorAction SilentlyContinue
 python -m elysium.main --once
 ```

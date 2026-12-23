@@ -3,15 +3,43 @@ import threading
 from http.server import ThreadingHTTPServer
 from urllib.request import Request, urlopen
 
+from elysium.intelligence import WebKnowledgeFetcher
 from elysium.observer.server import ElysiumSimulationService, STATIC_DIR, make_handler
 
 
+class _MockWebOpener:
+    def __init__(self, payload):
+        self.payload = payload
+
+    def __call__(self, req, timeout=6.0):
+        return self
+
+    def read(self):
+        return json.dumps(self.payload).encode("utf-8")
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        return False
+
+
 def _start_test_server(tmp_path):
+    fetcher = WebKnowledgeFetcher(
+        opener=_MockWebOpener({
+            "title": "Solar energy",
+            "extract": "Solar energy is radiant light and heat from the Sun.",
+            "content_urls": {"desktop": {"page": "https://en.wikipedia.org/wiki/Solar_energy"}},
+        })
+    )
     service = ElysiumSimulationService(
         world_clock_path=tmp_path / "world_clock.json",
         citizen_path=tmp_path / "citizens.json",
         needs_state_path=tmp_path / "needs_state.json",
         memory_path=tmp_path / "memories.json",
+        relationship_path=tmp_path / "relationships.json",
+        learning_path=tmp_path / "learning_state.json",
+        web_fetcher=fetcher,
     )
     server = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(service))
     thread = threading.Thread(target=server.serve_forever, daemon=True)
@@ -83,6 +111,34 @@ def test_observer_api_state_and_controls(tmp_path):
             city_state = json.loads(resp.read().decode("utf-8"))
             assert len(city_state["citizens"]) == 10
             assert all(c["current_thought"] for c in city_state["citizens"])
+            assert "social_feed" in city_state
+            assert "relationships" in city_state["citizens"][0]
+            assert "planned_next" in city_state["citizens"][0]
+            assert "learning" in city_state["citizens"][0]
+
+        # 4d. Trains all 10 citizen RL Q-learning models
+        train_req = Request(
+            f"{base}/api/train",
+            data=json.dumps({"epochs": 15}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(train_req) as resp:
+            trained_state = json.loads(resp.read().decode("utf-8"))
+            assert trained_state["training_report"]["citizens_trained"] == 10
+            assert trained_state["citizens"][0]["learning"]["episodes"] >= 15
+
+        # 4e. Teaches a citizen a topic via web learner endpoint
+        learn_req = Request(
+            f"{base}/api/learn",
+            data=json.dumps({"citizen_id": "CIT-0001", "topic": "Solar energy"}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(learn_req) as resp:
+            learned_state = json.loads(resp.read().decode("utf-8"))
+            arin = next(c for c in learned_state["citizens"] if c["citizen_id"] == "CIT-0001")
+            assert arin["learning"]["knowledge"][0]["topic"] == "Solar energy"
 
         # 4c. Advances forward to target solar hour (sunset 18:15)
         sunset_req = Request(

@@ -64,6 +64,7 @@
       <button id="btn-sunrise" class="btn" title="Advance to Sunrise (06:15)">Sunrise</button>
       <button id="btn-sunset" class="btn" title="Advance to Sunset (18:15)">Sunset</button>
       <button id="btn-think-all" class="btn btn-primary" title="Trigger AI thinking across the city">City Think</button>
+      <button id="btn-train-all" class="btn btn-primary" title="Train all citizen RL Q-learning models">Train AIs</button>
       <button id="btn-reset-cam" class="btn" title="Reset 3D Camera">Reset Cam</button>
     </div>
   </header>
@@ -107,6 +108,7 @@
         </div>
         <div id="insp-goal" class="thought-goal">Maintain daily balance</div>
         <div id="insp-thought" class="thought-text">"Taking in the day in Project Elysium."</div>
+        <div id="insp-plan" class="thought-plan">Next: —</div>
       </div>
 
       <div class="section-title">Needs</div>
@@ -114,6 +116,22 @@
 
       <div class="section-title">Personality</div>
       <div id="insp-personality" class="bars compact"></div>
+
+      <div class="section-title">AI Model &amp; Web Learning</div>
+      <div class="thought-box">
+        <div class="thought-head">
+          <span id="insp-rl-stats" class="label">EPISODES: 0 • AVG REWARD: 0.00</span>
+          <span id="insp-rl-eps" class="pill">ε 0.25</span>
+        </div>
+        <form id="learn-form" class="assign-form">
+          <input id="learn-topic" type="text" placeholder="Topic (e.g. Quantum computing)" class="input learn-input" />
+          <button type="submit" id="btn-learn-web" class="btn btn-primary">Learn</button>
+        </form>
+      </div>
+      <div id="insp-knowledge" class="memories-list"></div>
+
+      <div class="section-title">Relationships</div>
+      <div id="insp-relationships" class="memories-list"></div>
 
       <div class="section-title">Recent Memories</div>
       <div id="insp-memories" class="memories-list"></div>
