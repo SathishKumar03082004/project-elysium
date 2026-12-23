@@ -253,11 +253,13 @@ class ElysiumSimulationService:
             self.save()
             return self.get_state()
 
+
     def resume(self) -> dict[str, Any]:
         with self.lock:
             self.clock.resume()
             self.save()
             return self.get_state()
+
 
     def set_speed(self, speed: float) -> dict[str, Any]:
         with self.lock:
@@ -265,6 +267,7 @@ class ElysiumSimulationService:
             self.clock.set_speed(speed)
             self.save()
             return self.get_state()
+
 
     def advance_hours(self, hours: float) -> dict[str, Any]:
         if hours <= 0:
@@ -290,6 +293,20 @@ class ElysiumSimulationService:
             self.save()
             return self.get_state()
 
+    def advance_to_hour(self, target_hour: float) -> dict[str, Any]:
+        """Advance simulation forward to the next occurrence of target_hour (0-24)."""
+        if not 0 <= target_hour < 24:
+            raise ValueError("target_hour must be between 0 and 24.")
+        with self.lock:
+            self.tick()
+            now = self.clock.simulation_time
+            current_hour = now.hour + now.minute / 60.0 + now.second / 3600.0
+            delta_hours = target_hour - current_hour
+            if delta_hours <= 0.05:
+                delta_hours += 24.0
+            return self.advance_hours(delta_hours)
+
+
     def think_citizen(self, citizen_id: str) -> dict[str, Any]:
         """Trigger immediate autonomous decision-making for a citizen."""
         with self.lock:
@@ -306,10 +323,12 @@ class ElysiumSimulationService:
                 activity_system=self.activity_system,
                 memory_system=self.memory_system,
                 allow_llm=self.enable_llm,
+                world_context=self.activity_system.build_world_context(self.registry),
             )
             duration = self.activity_system.get_activity_duration(
                 decision.activity,
                 self.clock.simulation_time,
+                preferred_hours=decision.duration_hours,
             )
             self.activity_system.start_activity(
                 citizen,
@@ -330,6 +349,7 @@ class ElysiumSimulationService:
             )
             self.save()
             return self.get_state()
+
 
     def assign_activity(
         self,
@@ -360,6 +380,44 @@ class ElysiumSimulationService:
                 importance=6,
                 tags=["manual", activity, citizen.location],
             )
+            self.save()
+            return self.get_state()
+
+
+
+    def think_city(self) -> dict[str, Any]:
+        """Have all alive citizens re-evaluate their goals and thoughts."""
+        with self.lock:
+            self.tick(allow_llm=False)
+            world_context = self.activity_system.build_world_context(self.registry)
+            llm_budget = 3 if self.enable_llm else 0
+            for citizen in self.registry.get_all():
+                if citizen.status != "alive":
+                    continue
+                decision = self.decision_engine.decide(
+                    citizen=citizen,
+                    world_time=self.clock.simulation_time,
+                    activity_system=self.activity_system,
+                    memory_system=self.memory_system,
+                    allow_llm=llm_budget > 0,
+                    world_context=world_context,
+                )
+                if decision.source == "llm":
+                    llm_budget -= 1
+                duration = self.activity_system.get_activity_duration(
+                    decision.activity,
+                    self.clock.simulation_time,
+                    preferred_hours=decision.duration_hours,
+                )
+                self.activity_system.start_activity(
+                    citizen,
+                    decision.activity,
+                    duration_hours=duration,
+                    location=decision.location,
+                    thought=decision.thought,
+                    goal=decision.goal,
+                    decision_source=decision.source,
+                )
             self.save()
             return self.get_state()
 
@@ -414,6 +472,9 @@ def make_handler(service: ElysiumSimulationService):
                 elif parsed.path == "/api/advance":
                     hours = float(body.get("hours", 1.0))
                     self._send_json(service.advance_hours(hours))
+                elif parsed.path == "/api/advance_to":
+                    target_hour = float(body["hour"])
+                    self._send_json(service.advance_to_hour(target_hour))
                 elif parsed.path == "/api/activity":
                     citizen_id = str(body["citizen_id"])
                     activity = str(body["activity"])
@@ -430,6 +491,8 @@ def make_handler(service: ElysiumSimulationService):
                 elif parsed.path == "/api/think":
                     citizen_id = str(body["citizen_id"])
                     self._send_json(service.think_citizen(citizen_id))
+                elif parsed.path == "/api/think_all":
+                    self._send_json(service.think_city())
                 elif parsed.path == "/api/save":
                     service.save()
                     self._send_json({"ok": True})

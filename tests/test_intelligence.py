@@ -154,3 +154,104 @@ def test_activity_system_advance_updates_citizen_goal_and_thought():
     assert citizen.location == "research_lab"
     assert "duties" in citizen.current_goal.lower()
     assert citizen.current_thought != ""
+
+
+def test_social_awareness_picks_populated_spot_and_records_companion():
+    activity_system = ActivitySystem()
+    needs_system = NeedsSystem()
+    memory_system = MemorySystem()
+    engine = DecisionEngine(use_llm=False)
+
+    registry = CitizenRegistry(maximum_population=10)
+    arin = create_citizen(
+        personality=Personality(sociability=85)
+    )
+    arin.needs.social = 75
+    mira = create_citizen(citizen_id="CIT-0002", name="Mira", occupation="Engineer")
+    mira.location = "plaza"
+    mira.current_activity = "socialize"
+    mira.activity_remaining_hours = 2.0
+
+    registry.register(arin)
+    registry.register(mira)
+
+    activity_system.advance(
+        registry,
+        5400,  # 1.5h — enough to finish 1.5h socialize for sociability >= 75
+        needs_system,
+        datetime(1, 1, 1, 18, 0),
+        memory_system=memory_system,
+        decision_engine=engine,
+        allow_llm=False,
+    )
+
+    social_memories = memory_system.store.search("CIT-0001", event_type="social")
+    assert len(social_memories) >= 1
+    assert any("Mira" in m.description for m in social_memories)
+
+
+def test_memory_anti_repetition_encourages_walk_after_repeated_work():
+    activity_system = ActivitySystem()
+    memory_system = MemorySystem()
+    engine = DecisionEngine(use_llm=False)
+
+    citizen = create_citizen(
+        personality=Personality(curiosity=90, discipline=60)
+    )
+    for i in range(2):
+        memory_system.record_activity_completed(
+            citizen=citizen,
+            activity="work",
+            location="research_lab",
+            duration_hours=3.0,
+            world_time=datetime(1, 1, 1, 10 + i, 0),
+        )
+
+    decision = engine.decide(
+        citizen,
+        datetime(1, 1, 1, 15, 0),
+        activity_system,
+        memory_system=memory_system,
+        allow_llm=False,
+    )
+    assert decision.activity == "walk"
+
+
+def test_llm_duration_and_social_target_parsed():
+    fake_response = SimpleNamespace(
+        choices=[
+            SimpleNamespace(
+                message=SimpleNamespace(
+                    content=(
+                        '{"activity": "socialize", "location": "plaza", '
+                        '"duration_hours": 1.5, '
+                        '"goal": "Debate science with Lina", '
+                        '"thought": "Seeing Lina at the plaza is the break I need.", '
+                        '"social_target": "Lina"}'
+                    )
+                )
+            )
+        ]
+    )
+    fake_client = SimpleNamespace(
+        chat=SimpleNamespace(
+            completions=SimpleNamespace(create=lambda **kwargs: fake_response)
+        )
+    )
+
+    llm = LLMClient(api_key="test-key", client=fake_client)
+    engine = DecisionEngine(llm_client=llm, use_llm=True)
+    activity_system = ActivitySystem()
+    citizen = create_citizen()
+    citizen.needs.social = 40
+
+    decision = engine.decide(
+        citizen,
+        datetime(1, 1, 1, 18, 0),
+        activity_system,
+        allow_llm=True,
+        world_context={"citizens_by_location": {"plaza": ["Lina"]}},
+    )
+    assert decision.source == "llm"
+    assert decision.duration_hours == 1.5
+    assert decision.social_target == "Lina"

@@ -187,13 +187,17 @@ class ActivitySystem:
 
         return "idle"
 
-    def get_activity_duration(self, activity, world_time):
-        """Get the duration of an activity."""
+    def get_activity_duration(self, activity, world_time, preferred_hours=None):
+        """Get the duration of an activity, honoring optional agent preference."""
 
-        duration = self.ACTIVITIES[activity]
+        duration = (
+            float(preferred_hours)
+            if preferred_hours is not None and preferred_hours > 0
+            else self.ACTIVITIES[activity]
+        )
 
         # Don't schedule work beyond the normal workday.
-        if activity == "work":
+        if activity == "work" and 8 <= world_time.hour < 17:
             remaining_workday = 17.0 - (
                 world_time.hour
                 + world_time.minute / 60.0
@@ -207,6 +211,15 @@ class ActivitySystem:
             return 1.0
 
         return duration
+
+    @staticmethod
+    def build_world_context(registry):
+        """Build a snapshot of where alive citizens are currently located."""
+        citizens_by_location = {}
+        for c in registry.get_all():
+            if c.status == "alive":
+                citizens_by_location.setdefault(c.location, []).append(c.name)
+        return {"citizens_by_location": citizens_by_location}
 
     def advance(
         self,
@@ -263,19 +276,22 @@ class ActivitySystem:
 
                     if decision_engine is not None:
                         can_call_llm = allow_llm and llm_calls_used < max_llm_calls
+                        world_context = self.build_world_context(registry)
                         decision = decision_engine.decide(
                             citizen=citizen,
                             world_time=world_time,
                             activity_system=self,
                             memory_system=memory_system,
                             allow_llm=can_call_llm,
+                            world_context=world_context,
                         )
                         if decision.source == "llm":
                             llm_calls_used += 1
 
                         duration = self.get_activity_duration(
                             decision.activity,
-                            world_time
+                            world_time,
+                            preferred_hours=decision.duration_hours,
                         )
 
                         self.start_activity(
@@ -338,13 +354,43 @@ class ActivitySystem:
                         and had_active_task
                         and citizen.activity_remaining_hours <= 1e-9
                     ):
-                        memory_system.record_activity_completed(
-                            citizen,
-                            active_activity,
-                            active_location,
-                            activity_total_hours,
-                            world_time,
-                        )
+                        if active_activity == "socialize":
+                            peers = [
+                                other.name
+                                for other in registry.get_all()
+                                if other.status == "alive"
+                                and other.citizen_id != citizen.citizen_id
+                                and other.location == active_location
+                            ]
+                            if peers:
+                                memory_system.record_event(
+                                    citizen=citizen,
+                                    event_type="social",
+                                    description=(
+                                        f"Socialized with {', '.join(peers[:2])} "
+                                        f"at {active_location} ({activity_total_hours:.1f}h)."
+                                    ),
+                                    world_time=world_time,
+                                    importance=6,
+                                    location=active_location,
+                                    tags=["social", active_location, *peers[:2]],
+                                )
+                            else:
+                                memory_system.record_activity_completed(
+                                    citizen,
+                                    active_activity,
+                                    active_location,
+                                    activity_total_hours,
+                                    world_time,
+                                )
+                        else:
+                            memory_system.record_activity_completed(
+                                citizen,
+                                active_activity,
+                                active_location,
+                                activity_total_hours,
+                                world_time,
+                            )
                         had_active_task = False
 
     def get_activity_report(self, registry):

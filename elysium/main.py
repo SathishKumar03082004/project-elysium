@@ -637,11 +637,13 @@ def run_simulation():
             world_time=clock.simulation_time,
             activity_system=activity_system,
             memory_system=memory_system,
-            allow_llm=True
+            allow_llm=True,
+            world_context=activity_system.build_world_context(registry),
         )
         duration = activity_system.get_activity_duration(
             decision.activity,
-            clock.simulation_time
+            clock.simulation_time,
+            preferred_hours=decision.duration_hours,
         )
         activity_system.start_activity(
             citizen,

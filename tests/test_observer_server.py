@@ -72,6 +72,29 @@ def test_observer_api_state_and_controls(tmp_path):
             assert arin["current_thought"]
             assert arin["current_goal"]
 
+        # 4b. Triggers city-wide thinking endpoint
+        think_all_req = Request(
+            f"{base}/api/think_all",
+            data=b"{}",
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(think_all_req) as resp:
+            city_state = json.loads(resp.read().decode("utf-8"))
+            assert len(city_state["citizens"]) == 10
+            assert all(c["current_thought"] for c in city_state["citizens"])
+
+        # 4c. Advances forward to target solar hour (sunset 18:15)
+        sunset_req = Request(
+            f"{base}/api/advance_to",
+            data=json.dumps({"hour": 18.25}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(sunset_req) as resp:
+            sunset_state = json.loads(resp.read().decode("utf-8"))
+            assert sunset_state["world"]["calendar"]["hour"] == 18
+
         # 5. Pauses simulation
         pause_req = Request(f"{base}/api/pause", data=b"{}", method="POST")
         with urlopen(pause_req) as resp:

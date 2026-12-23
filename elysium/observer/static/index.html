@@ -33,6 +33,10 @@
         <span id="world-time" class="value mono">Year 01 | Month 01 | Day 01 | 08:00:00</span>
       </div>
       <div class="metric">
+        <span class="label">SOLAR PHASE</span>
+        <span id="solar-phase" class="badge badge-day">DAYLIGHT</span>
+      </div>
+      <div class="metric">
         <span class="label">POPULATION</span>
         <span id="population" class="value">10 / 100</span>
       </div>
@@ -57,17 +61,23 @@
       </select>
       <button id="btn-advance-1h" class="btn" title="Advance 1 simulation hour">+1h</button>
       <button id="btn-advance-4h" class="btn" title="Advance 4 simulation hours">+4h</button>
+      <button id="btn-sunrise" class="btn" title="Advance to Sunrise (06:15)">Sunrise</button>
+      <button id="btn-sunset" class="btn" title="Advance to Sunset (18:15)">Sunset</button>
+      <button id="btn-think-all" class="btn btn-primary" title="Trigger AI thinking across the city">City Think</button>
       <button id="btn-reset-cam" class="btn" title="Reset 3D Camera">Reset Cam</button>
     </div>
   </header>
 
-  <!-- Left Panel: Citizen Roster -->
+  <!-- Left Panel: Citizen Roster & City Mind Feed -->
   <aside class="hud-left glass">
     <div class="panel-header">
-      <h2>Citizens</h2>
-      <span id="roster-count" class="pill">10</span>
+      <div class="tab-group">
+        <button id="tab-roster" class="tab-btn active">Citizens <span id="roster-count" class="pill">10</span></button>
+        <button id="tab-mind" class="tab-btn">Mind Feed</button>
+      </div>
     </div>
     <div id="citizen-list" class="citizen-list"></div>
+    <div id="mind-feed" class="citizen-list hidden"></div>
   </aside>
 
   <!-- Right Panel: Selected Citizen Inspector -->

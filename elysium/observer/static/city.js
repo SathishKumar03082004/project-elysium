@@ -102,12 +102,27 @@ sunLight.shadow.camera.top = 65;
 sunLight.shadow.camera.bottom = -65;
 scene.add(sunLight);
 
+const moonLight = new THREE.DirectionalLight(0x93c5fd, 0.3);
+moonLight.position.set(-45, 50, -30);
+scene.add(moonLight);
+
 // Dynamic visual groups
 const streetLampBulbs = [];
 const buildingWindows = [];
 const clickableMeshes = [];
 const citizenEntities = new Map();
 let plazaCrystal = null;
+
+// Celestial sky system (Sky Dome, Sun, Halo, Moon, Stars)
+let skyUniforms = null;
+let sunGroup = null;
+let sunDiscMat = null;
+let sunHaloMat = null;
+let moonMesh = null;
+let starFieldMat = null;
+let targetHourFloat = 10.5;
+let displayHourFloat = 10.5;
+let hasInitializedSolar = false;
 
 // ---------------------------------------------------------------------------
 // Sprite Label Helper (crisp floating labels without external CSS2DRenderer)
@@ -628,33 +643,249 @@ function syncCitizens3D(citizens) {
 }
 
 // ---------------------------------------------------------------------------
-// Day/Night Lighting Sync
+// Celestial System: Gradient Sky Dome, Sun, Moon & Twinkling Starfield
+// ---------------------------------------------------------------------------
+function buildCelestialSystem() {
+  skyUniforms = {
+    topColor: { value: new THREE.Color(0x0b1528) },
+    horizonColor: { value: new THREE.Color(0x1e3a5f) },
+    sunDir: { value: new THREE.Vector3(0.4, 0.7, 0.3).normalize() },
+    sunGlowColor: { value: new THREE.Color(0xfb923c) },
+    sunGlowStrength: { value: 0.35 },
+  };
+
+  const skyGeo = new THREE.SphereGeometry(240, 32, 24);
+  const skyMat = new THREE.ShaderMaterial({
+    uniforms: skyUniforms,
+    side: THREE.BackSide,
+    depthWrite: false,
+    vertexShader: `
+      varying vec3 vWorldPosition;
+      void main() {
+        vec4 worldPosition = modelMatrix * vec4(position, 1.0);
+        vWorldPosition = worldPosition.xyz;
+        gl_Position = projectionMatrix * viewMatrix * worldPosition;
+      }
+    `,
+    fragmentShader: `
+      uniform vec3 topColor;
+      uniform vec3 horizonColor;
+      uniform vec3 sunDir;
+      uniform vec3 sunGlowColor;
+      uniform float sunGlowStrength;
+      varying vec3 vWorldPosition;
+      void main() {
+        vec3 dir = normalize(vWorldPosition);
+        float h = clamp(dir.y, 0.0, 1.0);
+        vec3 sky = mix(horizonColor, topColor, pow(h, 0.55));
+        float sunAlignment = max(dot(dir, normalize(sunDir)), 0.0);
+        float glow = pow(sunAlignment, 10.0) * sunGlowStrength;
+        sky += sunGlowColor * glow;
+        gl_FragColor = vec4(sky, 1.0);
+      }
+    `,
+  });
+  const skyDome = new THREE.Mesh(skyGeo, skyMat);
+  scene.add(skyDome);
+
+  // Starfield inside sky dome
+  const starCount = 700;
+  const starPos = new Float32Array(starCount * 3);
+  for (let i = 0; i < starCount; i++) {
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos(0.15 + Math.random() * 0.85); // upper hemisphere
+    const r = 215;
+    starPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+    starPos[i * 3 + 1] = r * Math.cos(phi);
+    starPos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+  }
+  const starGeo = new THREE.BufferGeometry();
+  starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
+  starFieldMat = new THREE.PointsMaterial({
+    color: 0xe2e8f0,
+    size: 1.15,
+    transparent: true,
+    opacity: 0.0,
+    depthWrite: false,
+  });
+  scene.add(new THREE.Points(starGeo, starFieldMat));
+
+  // Visible Sun disc & soft atmospheric halo
+  sunGroup = new THREE.Group();
+  sunDiscMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+  const sunDisc = new THREE.Mesh(new THREE.SphereGeometry(6.2, 24, 24), sunDiscMat);
+  sunGroup.add(sunDisc);
+
+  sunHaloMat = new THREE.MeshBasicMaterial({
+    color: 0xfb923c,
+    transparent: true,
+    opacity: 0.32,
+    depthWrite: false,
+  });
+  const sunHalo = new THREE.Mesh(new THREE.SphereGeometry(10.5, 24, 24), sunHaloMat);
+  sunGroup.add(sunHalo);
+  scene.add(sunGroup);
+
+  // Visible Moon disc
+  moonMesh = new THREE.Mesh(
+    new THREE.SphereGeometry(4.4, 20, 20),
+    new THREE.MeshBasicMaterial({ color: 0xe2e8f0 })
+  );
+  scene.add(moonMesh);
+}
+
+function getSolarPhase(hourFloat) {
+  if (hourFloat >= 5.5 && hourFloat < 7.75) {
+    return { label: "SUNRISE", cls: "badge-sunrise" };
+  }
+  if (hourFloat >= 7.75 && hourFloat < 17.0) {
+    return { label: "DAYLIGHT", cls: "badge-day" };
+  }
+  if (hourFloat >= 17.0 && hourFloat < 19.5) {
+    return { label: "SUNSET", cls: "badge-sunset" };
+  }
+  return { label: "NIGHT", cls: "badge-night" };
+}
+
+// ---------------------------------------------------------------------------
+// Day/Night & Sunrise/Sunset Atmosphere System
 // ---------------------------------------------------------------------------
 function updateAtmosphere(calendar) {
   if (!calendar) return;
-  const hourFloat = calendar.hour + calendar.minute / 60;
-  const isDay = hourFloat >= 6 && hourFloat < 19;
+  targetHourFloat = calendar.hour + calendar.minute / 60 + (calendar.second || 0) / 3600;
+  if (!hasInitializedSolar) {
+    displayHourFloat = targetHourFloat;
+    hasInitializedSolar = true;
+    applySolarAtmosphere(displayHourFloat);
+  }
+}
 
-  // Compute daylight intensity curve (0 at midnight, 1 at noon)
-  const daylight = Math.max(0, Math.sin(((hourFloat - 6) / 13) * Math.PI));
-  const nightMix = isDay ? daylight : 0;
+function applySolarAtmosphere(hourFloat) {
+  // Sun rises in the East (+X) around 06:00, peaks at ~12:00, sets in the West (-X) around 18:00
+  const sunAngle = ((hourFloat - 6.0) / 24.0) * Math.PI * 2;
+  const sunElev = Math.sin(sunAngle); // +1 noon, 0 at 06:00 & 18:00, -1 midnight
+  const sunCos = Math.cos(sunAngle);
 
-  const nightColor = new THREE.Color(0x070d1d);
-  const dayColor = new THREE.Color(0x1e3a5f);
-  const sky = nightColor.clone().lerp(dayColor, nightMix * 0.85);
-  scene.background.copy(sky);
-  scene.fog.color.copy(sky);
+  const orbitR = 165;
+  const sunX = sunCos * orbitR;
+  const sunY = sunElev * orbitR;
+  const sunZ = 42;
 
-  sunLight.intensity = 0.35 + nightMix * 1.45;
-  hemiLight.intensity = 0.45 + nightMix * 0.65;
+  if (sunGroup) {
+    sunGroup.position.set(sunX, sunY, sunZ);
+    sunGroup.visible = sunY > -16;
+  }
 
-  const sunAngle = ((hourFloat - 6) / 24) * Math.PI * 2;
-  sunLight.position.set(Math.cos(sunAngle) * 55, Math.max(12, Math.sin(sunAngle) * 65 + 20), 30);
+  // Moon sits 180 degrees opposite the Sun
+  const moonX = -sunX;
+  const moonY = -sunY;
+  const moonZ = -sunZ;
+  if (moonMesh) {
+    moonMesh.position.set(moonX, moonY, moonZ);
+    moonMesh.visible = moonY > -14;
+  }
 
-  const lampIntensity = isDay ? 0.15 : 1.5;
+  // Palette keyframes based on solar elevation
+  const cNightTop = new THREE.Color(0x040814);
+  const cNightHoriz = new THREE.Color(0x0f172a);
+
+  const cDawnTop = new THREE.Color(0x1e2959);
+  const cDawnHoriz = new THREE.Color(0xf97316); // warm sunrise orange
+
+  const cDayTop = new THREE.Color(0x1d4ed8);
+  const cDayHoriz = new THREE.Color(0x7dd3fc);
+
+  const cDuskTop = new THREE.Color(0x311042);
+  const cDuskHoriz = new THREE.Color(0xe11d48); // dramatic sunset crimson-amber
+
+  const isMorningHalf = hourFloat < 12.0;
+  const goldenHoriz = isMorningHalf ? cDawnHoriz : cDuskHoriz;
+  const goldenTop = isMorningHalf ? cDawnTop : cDuskTop;
+
+  const topColor = new THREE.Color();
+  const horizonColor = new THREE.Color();
+  let sunGlowStrength = 0.0;
+
+  if (sunElev < -0.18) {
+    topColor.copy(cNightTop);
+    horizonColor.copy(cNightHoriz);
+  } else if (sunElev < 0.12) {
+    // Twilight / Sunrise / Sunset horizon band (-0.18 .. +0.12)
+    const t = (sunElev + 0.18) / 0.30;
+    topColor.copy(cNightTop).lerp(goldenTop, t);
+    horizonColor.copy(cNightHoriz).lerp(goldenHoriz, t);
+    sunGlowStrength = 0.55 * t + 0.15;
+  } else if (sunElev < 0.45) {
+    // Golden hour transitioning into full daylight (+0.12 .. +0.45)
+    const t = (sunElev - 0.12) / 0.33;
+    topColor.copy(goldenTop).lerp(cDayTop, t);
+    horizonColor.copy(goldenHoriz).lerp(cDayHoriz, t);
+    sunGlowStrength = 0.7 - 0.5 * t;
+  } else {
+    topColor.copy(cDayTop);
+    horizonColor.copy(cDayHoriz);
+    sunGlowStrength = 0.18;
+  }
+
+  if (skyUniforms) {
+    skyUniforms.topColor.value.copy(topColor);
+    skyUniforms.horizonColor.value.copy(horizonColor);
+    skyUniforms.sunDir.value.set(sunX, sunY, sunZ).normalize();
+    skyUniforms.sunGlowColor.value.copy(isMorningHalf ? new THREE.Color(0xfdba74) : new THREE.Color(0xf97316));
+    skyUniforms.sunGlowStrength.value = sunGlowStrength;
+  }
+
+  scene.background.copy(horizonColor);
+  scene.fog.color.copy(horizonColor.clone().lerp(topColor, 0.35));
+
+  // Sun disc color & directional light
+  const horizonWarmth = Math.max(0, 1 - Math.abs(sunElev) / 0.4);
+  const sunWarmColor = new THREE.Color(isMorningHalf ? 0xfdba74 : 0xfb7185);
+  const sunNoonColor = new THREE.Color(0xfffbeb);
+  const activeSunColor = sunNoonColor.clone().lerp(sunWarmColor, horizonWarmth);
+
+  if (sunDiscMat && sunHaloMat) {
+    sunDiscMat.color.copy(activeSunColor);
+    sunHaloMat.color.copy(isMorningHalf ? new THREE.Color(0xf59e0b) : new THREE.Color(0xf43f5e));
+    sunHaloMat.opacity = 0.2 + horizonWarmth * 0.35;
+  }
+
+  const dayFactor = Math.max(0, Math.min(1, (sunElev + 0.1) / 0.65));
+  sunLight.color.copy(activeSunColor);
+  sunLight.intensity = dayFactor * 1.65;
+  sunLight.position.set(
+    sunCos * 65,
+    Math.max(8, sunElev * 75),
+    26
+  );
+  sunLight.castShadow = sunElev > -0.05;
+
+  // Moonlight takes over smoothly at night
+  const nightFactor = Math.max(0, Math.min(1, (-sunElev + 0.05) / 0.45));
+  moonLight.intensity = nightFactor * 0.45;
+  moonLight.position.set(-sunCos * 55, Math.max(12, -sunElev * 60), -26);
+
+  hemiLight.intensity = 0.35 + dayFactor * 0.7;
+  hemiLight.color.copy(new THREE.Color(0x334155).lerp(new THREE.Color(0x93c5fd), dayFactor));
+
+  // Stars & city lights
+  if (starFieldMat) {
+    starFieldMat.opacity = nightFactor * 0.9;
+  }
+
+  const cityLightsOn = sunElev < 0.08 ? 1.0 : Math.max(0, 1 - (sunElev - 0.08) / 0.15);
+  const lampIntensity = 0.12 + cityLightsOn * 1.45;
   streetLampBulbs.forEach((m) => (m.emissiveIntensity = lampIntensity));
-  const winIntensity = isDay ? 0.18 : 0.85;
+  const winIntensity = 0.14 + cityLightsOn * 0.75;
   buildingWindows.forEach((m) => (m.emissiveIntensity = winIntensity));
+
+  // Keep HUD Solar Phase badge synced to displayed hour
+  const phase = getSolarPhase(hourFloat);
+  const badge = document.getElementById("solar-phase");
+  if (badge) {
+    badge.textContent = phase.label;
+    badge.className = `badge ${phase.cls}`;
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -711,6 +942,25 @@ function renderHUD(state) {
   if (!selectedCitizenId && citizens.length > 0) {
     selectedCitizenId = citizens[0].citizen_id;
   }
+
+  const mindFeedEl = document.getElementById("mind-feed");
+  if (mindFeedEl) {
+    mindFeedEl.innerHTML = "";
+    citizens.forEach((c) => {
+      const mCard = document.createElement("div");
+      mCard.className = "mind-card";
+      mCard.innerHTML = `
+        <div class="mind-card-top">
+          <span>${c.name} • ${c.current_activity}</span>
+          <span class="pill">${(c.decision_source || "heuristic").toUpperCase()}</span>
+        </div>
+        <div class="mind-card-thought">"${c.current_thought || "Thinking..."}"</div>
+      `;
+      mCard.addEventListener("click", () => selectCitizen(c.citizen_id, true));
+      mindFeedEl.appendChild(mCard);
+    });
+  }
+
   const selected = citizens.find((c) => c.citizen_id === selectedCitizenId);
   renderInspector(selected);
   updateAtmosphere(world.calendar);
@@ -857,11 +1107,50 @@ function initUI() {
     btn.textContent = b.name;
     btn.addEventListener("click", () => {
       followSelected = false;
-      document.getElementById("btn-follow").textContent = "Follow Citizen in 3D";
+      document.getElementById("btn-follow").textContent = "Follow in 3D";
       controls.target.set(b.x, 1.5, b.z);
     });
     districtBar.appendChild(btn);
   });
+
+  const tabRoster = document.getElementById("tab-roster");
+  const tabMind = document.getElementById("tab-mind");
+  const rosterList = document.getElementById("citizen-list");
+  const mindFeed = document.getElementById("mind-feed");
+  if (tabRoster && tabMind && rosterList && mindFeed) {
+    tabRoster.addEventListener("click", () => {
+      tabRoster.classList.add("active");
+      tabMind.classList.remove("active");
+      rosterList.classList.remove("hidden");
+      mindFeed.classList.add("hidden");
+    });
+    tabMind.addEventListener("click", () => {
+      tabMind.classList.add("active");
+      tabRoster.classList.remove("active");
+      mindFeed.classList.remove("hidden");
+      rosterList.classList.add("hidden");
+    });
+  }
+
+  const btnThinkAll = document.getElementById("btn-think-all");
+  if (btnThinkAll) {
+    btnThinkAll.addEventListener("click", async () => {
+      if (!isLiveConnected) return showToast("Start observer server to trigger city-wide AI thinking.");
+      btnThinkAll.textContent = "Thinking...";
+      btnThinkAll.disabled = true;
+      try {
+        worldState = await apiFetch("/api/think_all", { method: "POST", body: "{}" });
+        syncCitizens3D(worldState.citizens);
+        renderHUD(worldState);
+        showToast("All citizens re-evaluated their plans!");
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        btnThinkAll.textContent = "City Think";
+        btnThinkAll.disabled = false;
+      }
+    });
+  }
 
   document.getElementById("btn-toggle-pause").addEventListener("click", async () => {
     if (!isLiveConnected) return showToast("Start observer server (`python -m elysium.observer.server`) for live control.");
@@ -894,9 +1183,31 @@ function initUI() {
     renderHUD(worldState);
   });
 
+  async function jumpToSolarHour(hour, label) {
+    if (!isLiveConnected) {
+      targetHourFloat = hour;
+      if (worldState?.world?.calendar) {
+        worldState.world.calendar.hour = Math.floor(hour);
+        worldState.world.calendar.minute = Math.round((hour % 1) * 60);
+      }
+      showToast(`Previewed ${label}`);
+      return;
+    }
+    worldState = await apiFetch("/api/advance_to", {
+      method: "POST",
+      body: JSON.stringify({ hour }),
+    });
+    syncCitizens3D(worldState.citizens);
+    renderHUD(worldState);
+    showToast(`World advanced to ${label}`);
+  }
+
+  document.getElementById("btn-sunrise").addEventListener("click", () => jumpToSolarHour(6.25, "Sunrise (06:15)"));
+  document.getElementById("btn-sunset").addEventListener("click", () => jumpToSolarHour(18.25, "Sunset (18:15)"));
+
   document.getElementById("btn-reset-cam").addEventListener("click", () => {
     followSelected = false;
-    document.getElementById("btn-follow").textContent = "Follow Citizen in 3D";
+    document.getElementById("btn-follow").textContent = "Follow in 3D";
     camera.position.set(42, 36, 48);
     controls.target.set(0, 1, 0);
   });
@@ -991,6 +1302,18 @@ function animate() {
   requestAnimationFrame(animate);
   const dt = Math.min(clock3D.getDelta(), 0.1);
   const elapsed = clock3D.elapsedTime;
+
+  // Smoothly sweep sun/moon across sky toward current world clock hour
+  let hourDiff = targetHourFloat - displayHourFloat;
+  if (hourDiff < -12) hourDiff += 24;
+  if (hourDiff > 12) hourDiff -= 24;
+  if (Math.abs(hourDiff) > 0.001) {
+    const step = Math.sign(hourDiff) * Math.min(Math.abs(hourDiff), dt * 4.5);
+    displayHourFloat = (displayHourFloat + step + 24) % 24;
+  } else {
+    displayHourFloat = targetHourFloat;
+  }
+  applySolarAtmosphere(displayHourFloat);
 
   if (plazaCrystal) {
     plazaCrystal.rotation.y += dt * 0.9;
@@ -1088,6 +1411,7 @@ window.addEventListener("resize", () => {
 });
 
 // Boot
+buildCelestialSystem();
 buildCityEnvironment();
 buildBuildings();
 initUI();

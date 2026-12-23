@@ -17,20 +17,20 @@
                 "empathy": 65
             },
             "needs": {
-                "energy": 98.19913531416717,
-                "hunger": 56.270588043887734,
-                "happiness": 2.0999999999999828,
+                "energy": 93.5941164058354,
+                "hunger": 2.004902995137512,
+                "happiness": 100.0,
                 "health": 100.0,
-                "social": 39.667516244166364,
+                "social": 12.698038801944461,
                 "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "idle",
-            "activity_remaining_hours": 0.199135314167212,
-            "location": "home",
-            "current_thought": "Taking a quiet moment to unwind at home.",
-            "current_goal": "Relax at home",
+            "current_activity": "walk",
+            "activity_remaining_hours": 0.19803880194499654,
+            "location": "observatory",
+            "current_thought": "Taking a refreshing walk toward the observatory.",
+            "current_goal": "Explore observatory",
             "decision_source": "heuristic"
         },
         {
@@ -48,20 +48,20 @@
                 "empathy": 55
             },
             "needs": {
-                "energy": 98.19913531416626,
-                "hunger": 55.27058804388957,
-                "happiness": 2.0999999999999828,
+                "energy": 100.0,
+                "hunger": 13.802059845556117,
+                "happiness": 100.0,
                 "health": 100.0,
-                "social": 37.667516244167274,
+                "social": 5.401029922778059,
                 "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "idle",
-            "activity_remaining_hours": 0.9857033333333333,
+            "current_activity": "sleep",
+            "activity_remaining_hours": 4.1979401544443355,
             "location": "home",
-            "current_thought": "Taking a quiet moment to unwind at home.",
-            "current_goal": "Relax at home",
+            "current_thought": "It's late in Elysium—time to rest up for tomorrow.",
+            "current_goal": "Nighttime rest",
             "decision_source": "heuristic"
         },
         {
@@ -79,20 +79,20 @@
                 "empathy": 80
             },
             "needs": {
-                "energy": 99.56461321138885,
-                "hunger": 53.905110146666985,
-                "happiness": 2.3730955794445,
+                "energy": 96.89559364222492,
+                "hunger": 4.854406357777796,
+                "happiness": 100.0,
                 "health": 100.0,
-                "social": 36.98477729555599,
+                "social": 0.0,
                 "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "idle",
-            "activity_remaining_hours": 0.9916711111111111,
-            "location": "home",
-            "current_thought": "Taking a quiet moment to unwind at home.",
-            "current_goal": "Relax at home",
+            "current_activity": "socialize",
+            "activity_remaining_hours": 0.6977968211111555,
+            "location": "plaza",
+            "current_thought": "Going to the plaza to socialize.",
+            "current_goal": "Meet at plaza",
             "decision_source": "heuristic"
         },
         {
@@ -110,20 +110,20 @@
                 "empathy": 95
             },
             "needs": {
-                "energy": 96.32489544194424,
-                "hunger": 57.14482791611007,
-                "happiness": 1.7251520255554298,
-                "health": 100.0,
-                "social": 38.60463618027765,
+                "energy": 97.89593119278044,
+                "hunger": 23.104068807223346,
+                "happiness": 99.62057889878247,
+                "health": 42.380203440362294,
+                "social": 0.0,
                 "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "idle",
-            "activity_remaining_hours": 0.3248954419444441,
-            "location": "home",
-            "current_thought": "Taking a quiet moment to unwind at home.",
-            "current_goal": "Relax at home",
+            "current_activity": "socialize",
+            "activity_remaining_hours": 1.1979655963888571,
+            "location": "plaza",
+            "current_thought": "Going to the plaza to socialize and catch up with Kiran.",
+            "current_goal": "Meet at plaza",
             "decision_source": "heuristic"
         },
         {
@@ -141,20 +141,20 @@
                 "empathy": 60
             },
             "needs": {
-                "energy": 99.19913531416623,
-                "hunger": 46.27058804388914,
-                "happiness": 2.099999999999977,
+                "energy": 96.89607760389077,
+                "hunger": 27.85392239611301,
+                "happiness": 100.0,
                 "health": 100.0,
-                "social": 33.66751624416697,
+                "social": 0.0,
                 "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "idle",
-            "activity_remaining_hours": 0.19913531416627364,
-            "location": "home",
-            "current_thought": "Taking a quiet moment to unwind at home.",
-            "current_goal": "Relax at home",
+            "current_activity": "socialize",
+            "activity_remaining_hours": 0.1980388019440302,
+            "location": "plaza",
+            "current_thought": "Going to the plaza to socialize and catch up with Kiran.",
+            "current_goal": "Meet at plaza",
             "decision_source": "heuristic"
         },
         {
@@ -172,20 +172,20 @@
                 "empathy": 95
             },
             "needs": {
-                "energy": 99.19913531416623,
-                "hunger": 46.27058804388913,
-                "happiness": 2.099999999999977,
+                "energy": 100.0,
+                "hunger": 12.551961198056505,
+                "happiness": 100.0,
                 "health": 100.0,
-                "social": 33.667516244166954,
+                "social": 4.9009805990282524,
                 "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "idle",
-            "activity_remaining_hours": 0.19913531416627364,
+            "current_activity": "sleep",
+            "activity_remaining_hours": 4.198038801943948,
             "location": "home",
-            "current_thought": "Taking a quiet moment to unwind at home.",
-            "current_goal": "Relax at home",
+            "current_thought": "It's late in Elysium—time to rest up for tomorrow.",
+            "current_goal": "Nighttime rest",
             "decision_source": "heuristic"
         },
         {
@@ -203,20 +203,20 @@
                 "empathy": 80
             },
             "needs": {
-                "energy": 99.19913531416623,
-                "hunger": 46.27058804388914,
-                "happiness": 2.099999999999977,
+                "energy": 100.0,
+                "hunger": 19.05196119805581,
+                "happiness": 100.0,
                 "health": 100.0,
-                "social": 33.66751624416697,
+                "social": 3.400980599028026,
                 "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "idle",
-            "activity_remaining_hours": 0.19913531416627364,
+            "current_activity": "sleep",
+            "activity_remaining_hours": 4.198038801943948,
             "location": "home",
-            "current_thought": "Taking a quiet moment to unwind at home.",
-            "current_goal": "Relax at home",
+            "current_thought": "It's late in Elysium—time to rest up for tomorrow.",
+            "current_goal": "Nighttime rest",
             "decision_source": "heuristic"
         },
         {
@@ -234,20 +234,20 @@
                 "empathy": 70
             },
             "needs": {
-                "energy": 99.19913531416623,
-                "hunger": 46.27058804388913,
-                "happiness": 2.099999999999977,
+                "energy": 100.0,
+                "hunger": 12.551961198056505,
+                "happiness": 100.0,
                 "health": 100.0,
-                "social": 33.667516244166954,
+                "social": 5.4009805990282524,
                 "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "idle",
-            "activity_remaining_hours": 0.19913531416627364,
+            "current_activity": "sleep",
+            "activity_remaining_hours": 4.198038801943948,
             "location": "home",
-            "current_thought": "Taking a quiet moment to unwind at home.",
-            "current_goal": "Relax at home",
+            "current_thought": "It's late in Elysium—time to rest up for tomorrow.",
+            "current_goal": "Nighttime rest",
             "decision_source": "heuristic"
         },
         {
@@ -265,20 +265,20 @@
                 "empathy": 75
             },
             "needs": {
-                "energy": 99.19913531416714,
-                "hunger": 46.270588043887095,
-                "happiness": 2.099999999999977,
-                "health": 100.0,
-                "social": 33.66751624416644,
+                "energy": 98.39607760389259,
+                "hunger": 22.85392239611119,
+                "happiness": 100.0,
+                "health": 31.98019611980445,
+                "social": 0.0,
                 "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "idle",
-            "activity_remaining_hours": 0.19913531416718314,
-            "location": "home",
-            "current_thought": "Taking a quiet moment to unwind at home.",
-            "current_goal": "Relax at home",
+            "current_activity": "socialize",
+            "activity_remaining_hours": 0.69803880194499,
+            "location": "plaza",
+            "current_thought": "Going to the plaza to socialize and catch up with Kiran.",
+            "current_goal": "Meet at plaza",
             "decision_source": "heuristic"
         },
         {
@@ -296,20 +296,20 @@
                 "empathy": 85
             },
             "needs": {
-                "energy": 99.19913531416623,
-                "hunger": 46.270588043888914,
-                "happiness": 2.099999999999977,
+                "energy": 97.5941164058325,
+                "hunger": 2.0049029951399278,
+                "happiness": 100.0,
                 "health": 100.0,
-                "social": 33.667516244167366,
+                "social": 3.198038801944027,
                 "comfort": 100.0
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "idle",
-            "activity_remaining_hours": 0.19913531416627364,
-            "location": "home",
-            "current_thought": "Taking a quiet moment to unwind at home.",
-            "current_goal": "Relax at home",
+            "current_activity": "walk",
+            "activity_remaining_hours": 0.1980388019440302,
+            "location": "library",
+            "current_thought": "Taking a refreshing walk toward the library.",
+            "current_goal": "Explore library",
             "decision_source": "heuristic"
         }
     ]

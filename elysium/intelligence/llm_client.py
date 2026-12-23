@@ -36,21 +36,25 @@ class LLMClient:
         return self._client
 
     def choose_action(self, prompt_payload: dict[str, Any]) -> dict[str, Any] | None:
-        """Query the LLM for a citizen's next activity, location, goal, and thought."""
+        """Query the LLM for a citizen's next activity, location, duration, goal, and thought."""
         if not self.is_configured:
             return None
 
         system_prompt = (
-            "You are the inner mind of an autonomous AI citizen in Project Elysium. "
-            "Given the citizen's identity, personality (0-100), needs (0-100 where "
-            "hunger and social are higher=worse, while energy/happiness/health/comfort "
-            "are higher=better), current time, location, recent memories, and valid "
-            "activities, choose the most natural next action.\n"
-            "Respond ONLY with valid JSON containing keys: "
-            '"activity" (one of the allowed activities), '
-            '"location" (one of the allowed locations), '
-            '"goal" (2-5 words), and '
-            '"thought" (short first-person sentence under 120 chars).'
+            "You are the conscious mind of an autonomous AI citizen living in Project Elysium. "
+            "Reason holistically about:\n"
+            "1. Physiological & emotional needs (0-100: hunger & social are higher=worse; "
+            "energy, happiness, health, comfort are higher=better).\n"
+            "2. Personality traits (0-100: curiosity, creativity, sociability, discipline, confidence, empathy).\n"
+            "3. Time of day and recent short-term + long-term memories (avoid repetitive loops unless urgent).\n"
+            "4. Social context: nearby citizens at your location and active hotspots across the city.\n\n"
+            "Respond ONLY with valid JSON containing keys:\n"
+            '- "activity": one of allowed_activities\n'
+            '- "location": one of allowed_locations\n'
+            '- "duration_hours": number between 0.5 and 8.0\n'
+            '- "goal": concise 2-6 word intention\n'
+            '- "thought": vivid, personality-true first-person inner thought (<= 130 chars)\n'
+            '- "social_target": name of a citizen to interact with if socializing, else null'
         )
 
         try:
@@ -62,8 +66,8 @@ class LLMClient:
                     {"role": "user", "content": json.dumps(prompt_payload)},
                 ],
                 response_format={"type": "json_object"},
-                temperature=0.7,
-                max_tokens=160,
+                temperature=0.75,
+                max_tokens=220,
             )
             content = response.choices[0].message.content
             if not content:
