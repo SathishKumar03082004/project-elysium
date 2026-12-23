@@ -240,7 +240,8 @@ class ActivitySystem:
         allow_llm=False,
         max_llm_calls=3,
         social_system=None,
-        learning_system=None
+        learning_system=None,
+        auto_study=False
     ):
         """
         Advance every citizen's activity by elapsed simulation time.
@@ -430,6 +431,19 @@ class ActivitySystem:
                                 activity_total_hours,
                                 world_time,
                             )
+                    if (
+                        auto_study
+                        and learning_system is not None
+                        and active_activity in {"work", "walk"}
+                    ):
+                        learning_system.auto_study_step(
+                            citizen=citizen,
+                            location=active_location,
+                            world_time=world_time,
+                            memory_system=memory_system,
+                            llm_client=getattr(decision_engine, "llm_client", None) if allow_llm else None,
+                            allow_web=False,
+                        )
                     had_active_task = False
 
                 if memory_system is not None:

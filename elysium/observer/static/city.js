@@ -1055,6 +1055,34 @@ function renderInspector(citizen) {
     rlEpsEl.textContent = `ε ${(learning.epsilon ?? 0.25).toFixed(2)}`;
   }
 
+  const dp = learning.domain_progress || {};
+  const domLabelEl = document.getElementById("insp-domain-label");
+  const domPctEl = document.getElementById("insp-domain-pct");
+  const domFillEl = document.getElementById("insp-domain-fill");
+  const domNextEl = document.getElementById("insp-domain-next");
+  const domListEl = document.getElementById("domain-topics-list");
+  if (domLabelEl && domPctEl && domFillEl && domNextEl) {
+    const learnedCount = dp.learned_count ?? 0;
+    const totalTopics = dp.total_topics ?? 0;
+    const masteryPct = dp.mastery_pct ?? 0;
+    domLabelEl.textContent = dp.domain || citizen.occupation;
+    domPctEl.textContent = `${learnedCount}/${totalTopics} (${Math.round(masteryPct)}%)`;
+    domFillEl.style.width = `${Math.min(100, Math.max(0, masteryPct))}%`;
+    domNextEl.textContent = dp.next_topic
+      ? `Next topic: ${dp.next_topic}`
+      : totalTopics > 0
+      ? "All domain topics mastered!"
+      : "Next topic: —";
+  }
+  if (domListEl) {
+    domListEl.innerHTML = "";
+    (dp.unlearned_topics || dp.all_topics || []).forEach((t) => {
+      const opt = document.createElement("option");
+      opt.value = t;
+      domListEl.appendChild(opt);
+    });
+  }
+
   const knowEl = document.getElementById("insp-knowledge");
   if (knowEl) {
     knowEl.innerHTML = "";
@@ -1075,9 +1103,12 @@ function renderInspector(citizen) {
       items.forEach((k) => {
         const card = document.createElement("div");
         card.className = "memory-item";
+        const badge = k.in_domain
+          ? `<span class="domain-badge">[DOMAIN]</span> ${k.topic}`
+          : k.topic;
         card.innerHTML = `
           <div class="memory-meta">
-            <span>${k.topic}</span>
+            <span>${badge}</span>
             <span>${k.source || "web"}</span>
           </div>
           <div class="memory-desc">${k.summary}</div>
@@ -1349,6 +1380,55 @@ function initUI() {
       } finally {
         btnLearn.textContent = "Learn";
         btnLearn.disabled = false;
+      }
+    });
+  }
+
+  const btnLearnDomain = document.getElementById("btn-learn-domain");
+  if (btnLearnDomain) {
+    btnLearnDomain.addEventListener("click", async () => {
+      if (!selectedCitizenId) return;
+      if (!isLiveConnected) return showToast("Start observer server to teach full domain curriculum.");
+      btnLearnDomain.textContent = "Learning Domain...";
+      btnLearnDomain.disabled = true;
+      try {
+        worldState = await apiFetch("/api/learn_domain", {
+          method: "POST",
+          body: JSON.stringify({ citizen_id: selectedCitizenId }),
+        });
+        syncCitizens3D(worldState.citizens);
+        renderHUD(worldState);
+        const count = worldState.domain_report?.topics_learned ?? 0;
+        showToast(`Learned ${count} domain topic(s) into long-term memory!`);
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        btnLearnDomain.textContent = "Learn Full Domain Curriculum";
+        btnLearnDomain.disabled = false;
+      }
+    });
+  }
+
+  const btnLearnDomains = document.getElementById("btn-learn-domains");
+  if (btnLearnDomains) {
+    btnLearnDomains.addEventListener("click", async () => {
+      if (!isLiveConnected) return showToast("Start observer server to teach all citizen domains.");
+      btnLearnDomains.textContent = "Learning...";
+      btnLearnDomains.disabled = true;
+      try {
+        worldState = await apiFetch("/api/learn_domain", {
+          method: "POST",
+          body: JSON.stringify({}),
+        });
+        syncCitizens3D(worldState.citizens);
+        renderHUD(worldState);
+        const count = worldState.domain_report?.topics_learned ?? 0;
+        showToast(`All citizens mastered ${count} new domain topic(s)!`);
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        btnLearnDomains.textContent = "Learn Domains";
+        btnLearnDomains.disabled = false;
       }
     });
   }

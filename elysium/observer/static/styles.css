@@ -516,6 +516,15 @@ body {
   color: #a5f3fc;
 }
 
+.domain-progress-wrap {
+  margin: 6px 0 8px;
+}
+
+.domain-badge {
+  color: #c4b5fd;
+  font-weight: 700;
+}
+
 .memories-list {
   display: flex;
   flex-direction: column;

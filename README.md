@@ -29,11 +29,11 @@ through their experiences.
 
 ## Current Version
 
-0.8.0
+0.9.0
 
 ## Development Status
 
-Day 8 - RL Q-Learning & Internet Knowledge Acquisition
+Day 9 - Domain-Specific AI Knowledge Curricula
 
 ## Run Commands (PowerShell)
 
@@ -111,6 +111,15 @@ python -m elysium.main --learn CIT-0001 "Quantum computing"
 
 # Have all citizens learn occupation-relevant topics from the internet
 python -m elysium.main --learn-all
+
+# Teach one citizen their complete domain curriculum (e.g. all Engineering topics for Mira)
+python -m elysium.main --learn-domain CIT-0002
+
+# Teach all 10 citizens their full domain curricula (add --learn-count 3 to limit per run)
+python -m elysium.main --learn-domains
+
+# Show domain knowledge mastery status across all citizens
+python -m elysium.main --domain-status
 ```
 
 ### 6. Manually Assign Activities

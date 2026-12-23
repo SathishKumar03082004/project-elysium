@@ -10,12 +10,21 @@ from elysium.observer.server import ElysiumSimulationService, STATIC_DIR, make_h
 class _MockWebOpener:
     def __init__(self, payload):
         self.payload = payload
+        self._last_bytes = b""
 
     def __call__(self, req, timeout=6.0):
+        from urllib.parse import unquote
+
+        slug = unquote(req.full_url.rsplit("/", 1)[-1]).replace("_", " ")
+        data = dict(self.payload)
+        if "wikipedia.org" in req.full_url:
+            data["title"] = slug
+            data["extract"] = f"{slug} mock summary."
+        self._last_bytes = json.dumps(data).encode("utf-8")
         return self
 
     def read(self):
-        return json.dumps(self.payload).encode("utf-8")
+        return self._last_bytes
 
     def __enter__(self):
         return self
@@ -139,6 +148,22 @@ def test_observer_api_state_and_controls(tmp_path):
             learned_state = json.loads(resp.read().decode("utf-8"))
             arin = next(c for c in learned_state["citizens"] if c["citizen_id"] == "CIT-0001")
             assert arin["learning"]["knowledge"][0]["topic"] == "Solar energy"
+            assert "domain_progress" in arin["learning"]
+
+        # 4f. Teaches Mira (Engineer) her Engineering domain curriculum
+        dom_req = Request(
+            f"{base}/api/learn_domain",
+            data=json.dumps({"citizen_id": "CIT-0002", "count": 3}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(dom_req) as resp:
+            dom_state = json.loads(resp.read().decode("utf-8"))
+            assert dom_state["domain_report"]["topics_learned"] == 3
+            mira = next(c for c in dom_state["citizens"] if c["citizen_id"] == "CIT-0002")
+            assert mira["learning"]["domain_progress"]["domain"] == "Engineering"
+            assert mira["learning"]["domain_progress"]["learned_count"] == 3
+            assert mira["learning"]["domain_progress"]["total_topics"] == 10
 
         # 4c. Advances forward to target solar hour (sunset 18:15)
         sunset_req = Request(

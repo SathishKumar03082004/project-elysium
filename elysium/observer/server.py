@@ -195,6 +195,7 @@ class ElysiumSimulationService:
                     max_llm_calls=1,
                     social_system=self.social_system,
                     learning_system=self.learning_system,
+                    auto_study=allow_llm,
                 )
             self.needs_system.last_update_simulation_time = (
                 self.clock.simulation_time
@@ -248,7 +249,7 @@ class ElysiumSimulationService:
                 )
                 data["learning"] = self.learning_system.get_model(
                     citizen.citizen_id
-                ).summary()
+                ).summary(occupation=citizen.occupation)
                 data["memories"] = [
                     m.to_dict()
                     for m in self.memory_system.get_recent_memories(
@@ -542,12 +543,56 @@ class ElysiumSimulationService:
                     world_time=self.clock.simulation_time,
                     memory_system=self.memory_system,
                     llm_client=self.llm_client if self.enable_llm else None,
+                    allow_curriculum_fallback=True,
                 )
                 learned_items.append({"citizen": citizen.name, **item})
 
             self.save()
             state = self.get_state()
             state["learned_items"] = learned_items
+            return state
+
+    def learn_domains(
+        self,
+        citizen_id: str | None = None,
+        count: int | None = None,
+    ) -> dict[str, Any]:
+        """Teach one citizen or all citizens their occupation-domain curricula."""
+        if count is not None and count <= 0:
+            raise ValueError("count must be greater than zero.")
+        with self.lock:
+            if citizen_id:
+                citizen = self.registry.get(citizen_id)
+                if citizen is None:
+                    raise KeyError(f"Citizen {citizen_id} not found.")
+                if citizen.status != "alive":
+                    raise ValueError("Non-living citizens cannot study.")
+                items = self.learning_system.learn_domain_curriculum(
+                    citizen=citizen,
+                    count=count,
+                    world_time=self.clock.simulation_time,
+                    memory_system=self.memory_system,
+                    llm_client=None,
+                    allow_curriculum_fallback=True,
+                )
+                report = {
+                    "citizens_processed": 1,
+                    "topics_learned": len(items),
+                    "by_citizen": {citizen.citizen_id: items},
+                }
+            else:
+                report = self.learning_system.learn_all_domains(
+                    registry=self.registry,
+                    count_per_citizen=count,
+                    world_time=self.clock.simulation_time,
+                    memory_system=self.memory_system,
+                    llm_client=None,
+                    allow_curriculum_fallback=True,
+                )
+
+            self.save()
+            state = self.get_state()
+            state["domain_report"] = report
             return state
 
 
@@ -629,6 +674,11 @@ def make_handler(service: ElysiumSimulationService):
                     citizen_id = body.get("citizen_id")
                     topic = body.get("topic")
                     self._send_json(service.learn_from_web(citizen_id=citizen_id, topic=topic))
+                elif parsed.path == "/api/learn_domain":
+                    citizen_id = body.get("citizen_id")
+                    raw_count = body.get("count")
+                    count = int(raw_count) if raw_count is not None else None
+                    self._send_json(service.learn_domains(citizen_id=citizen_id, count=count))
                 elif parsed.path == "/api/save":
                     service.save()
                     self._send_json({"ok": True})

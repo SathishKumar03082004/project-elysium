@@ -10,6 +10,17 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+from elysium.intelligence.domain_knowledge import (
+    DOMAIN_CURRICULA,
+    build_default_first_topics,
+    classify_domain_for_topic,
+    get_curriculum_summary,
+    get_domain_profile,
+    get_domain_topics,
+    get_next_unlearned_topic,
+    is_topic_in_domain,
+)
+
 
 ACTIONS = ("idle", "sleep", "eat", "work", "socialize", "walk")
 FEATURE_NAMES = (
@@ -190,7 +201,12 @@ class CitizenLearningModel:
         ]
         return [f"{self.top_action(vec)} {label}" for label, vec in probes]
 
-    def add_knowledge(self, item: dict[str, Any], max_items: int = 15) -> None:
+    def add_knowledge(
+        self,
+        item: dict[str, Any],
+        max_items: int = 50,
+        skill_gain: float = 5.0,
+    ) -> None:
         topic = item.get("topic", "").strip().lower()
         self.knowledge = [k for k in self.knowledge if k.get("topic", "").strip().lower() != topic]
         self.knowledge.insert(0, item)
@@ -198,14 +214,48 @@ class CitizenLearningModel:
 
         skill = item.get("skill")
         if skill:
-            self.skills[skill] = round(min(100.0, self.skills.get(skill, 0.0) + 5.0), 1)
+            self.skills[skill] = round(min(100.0, self.skills.get(skill, 0.0) + skill_gain), 1)
+
+    def learned_topic_names(self) -> set[str]:
+        names: set[str] = set()
+        for k in self.knowledge:
+            if k.get("topic"):
+                names.add(k["topic"].strip().lower())
+            if k.get("curriculum_topic"):
+                names.add(k["curriculum_topic"].strip().lower())
+        return names
+
+    def domain_progress(self, occupation: str) -> dict[str, Any]:
+        """Compute domain mastery metrics and remaining curriculum topics for an occupation."""
+        profile = get_domain_profile(occupation)
+        all_topics = get_domain_topics(occupation)
+        known = self.learned_topic_names()
+
+        learned_domain = [t for t in all_topics if t.lower() in known]
+        unlearned_domain = [t for t in all_topics if t.lower() not in known]
+        total = len(all_topics)
+        pct = round((len(learned_domain) / total) * 100.0, 1) if total > 0 else 100.0
+
+        return {
+            "domain": profile["domain"],
+            "skill": profile["skill"],
+            "skill_level": self.skills.get(profile["skill"], 0.0),
+            "study_locations": list(profile.get("study_locations", [])),
+            "learned_count": len(learned_domain),
+            "total_topics": total,
+            "mastery_pct": pct,
+            "next_topic": unlearned_domain[0] if unlearned_domain else None,
+            "learned_topics": learned_domain,
+            "unlearned_topics": unlearned_domain,
+            "all_topics": all_topics,
+        }
 
     def top_action(self, features: list[float]) -> str:
         scores = self.predict_scores(features)
         return max(scores.items(), key=lambda pair: pair[1])[0]
 
-    def summary(self) -> dict[str, Any]:
-        return {
+    def summary(self, occupation: str | None = None) -> dict[str, Any]:
+        data: dict[str, Any] = {
             "episodes": self.episodes,
             "avg_reward": self.avg_reward,
             "epsilon": round(self.epsilon, 3),
@@ -213,8 +263,11 @@ class CitizenLearningModel:
             "insights": self.learned_insights(),
             "action_counts": dict(self.action_counts),
             "knowledge_count": len(self.knowledge),
-            "knowledge": self.knowledge[:5],
+            "knowledge": self.knowledge[:12],
         }
+        if occupation:
+            data["domain_progress"] = self.domain_progress(occupation)
+        return data
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -247,25 +300,16 @@ class CitizenLearningModel:
 
 
 class LearningSystem:
-    """Coordinates online Q-learning, batch replay training, and internet knowledge acquisition."""
+    """Coordinates online Q-learning, batch replay training, domain curricula, and web learning."""
 
-    OCCUPATION_TOPICS = {
-        "Researcher": ("Artificial intelligence", "research"),
-        "Engineer": ("Renewable energy", "engineering"),
-        "Farmer": ("Hydroponics", "agriculture"),
-        "Teacher": ("Cognitive science", "education"),
-        "Builder": ("Sustainable architecture", "construction"),
-        "Doctor": ("Preventive healthcare", "medicine"),
-        "Artist": ("Generative art", "creativity"),
-        "Scientist": ("Exoplanet", "science"),
-        "Merchant": ("Supply chain", "commerce"),
-        "Writer": ("World literature", "writing"),
-    }
+    OCCUPATION_TOPICS = build_default_first_topics()
+    DOMAIN_CURRICULA = DOMAIN_CURRICULA
 
     def __init__(self, web_fetcher: Any | None = None) -> None:
         self.models: dict[str, CitizenLearningModel] = {}
         self.replay_buffer: list[dict[str, Any]] = []
         self.web_fetcher = web_fetcher
+        self._last_auto_study: dict[str, datetime] = {}
 
     def get_model(self, citizen_id: str) -> CitizenLearningModel:
         if citizen_id not in self.models:
@@ -426,7 +470,20 @@ class LearningSystem:
         }
 
     def default_topic_for(self, citizen: Any) -> tuple[str, str]:
-        return self.OCCUPATION_TOPICS.get(citizen.occupation, ("Urban planning", "general"))
+        """Return the next unlearned domain topic and skill key for a citizen."""
+        model = self.get_model(citizen.citizen_id)
+        profile = get_domain_profile(citizen.occupation)
+        next_topic = get_next_unlearned_topic(
+            citizen.occupation,
+            model.learned_topic_names(),
+        )
+        if next_topic is None:
+            next_topic = profile["topics"][0][0]
+        return next_topic, profile["skill"]
+
+    def get_domain_curriculum(self, citizen: Any) -> dict[str, Any]:
+        """Return full domain mastery status and remaining topics for a citizen."""
+        return self.get_model(citizen.citizen_id).domain_progress(citizen.occupation)
 
     def learn_from_internet(
         self,
@@ -435,17 +492,49 @@ class LearningSystem:
         world_time: datetime | str | None = None,
         memory_system: Any | None = None,
         llm_client: Any | None = None,
+        allow_curriculum_fallback: bool = False,
+        allow_web: bool = True,
     ) -> dict[str, Any]:
-        """Fetch live knowledge from the internet and teach it to a citizen."""
-        if self.web_fetcher is None:
-            from elysium.intelligence.web_learner import WebKnowledgeFetcher
-
-            self.web_fetcher = WebKnowledgeFetcher()
-
-        default_topic, skill = self.default_topic_for(citizen)
+        """Fetch live knowledge (or domain curriculum fallback) and store it permanently in AI memory."""
+        default_topic, _ = self.default_topic_for(citizen)
         chosen_topic = (topic or "").strip() or default_topic
 
-        article = self.web_fetcher.fetch_topic(chosen_topic)
+        domain_name, skill, in_domain = classify_domain_for_topic(
+            chosen_topic,
+            preferred_occupation=citizen.occupation,
+        )
+
+        article: dict[str, Any] | None = None
+        if allow_web:
+            if self.web_fetcher is None:
+                from elysium.intelligence.web_learner import WebKnowledgeFetcher
+
+                self.web_fetcher = WebKnowledgeFetcher()
+            try:
+                article = self.web_fetcher.fetch_topic(chosen_topic)
+            except ConnectionError:
+                if not allow_curriculum_fallback:
+                    raise
+
+        if article is None:
+            fallback = get_curriculum_summary(citizen.occupation, chosen_topic)
+            if fallback is None:
+                raise ConnectionError(
+                    f"Could not fetch internet knowledge for '{chosen_topic}' "
+                    "and no built-in curriculum summary exists for it."
+                )
+            article = {
+                "title": chosen_topic,
+                "summary": fallback,
+                "url": "",
+                "source": "domain-curriculum",
+            }
+
+        # Re-classify on the resolved canonical article title
+        domain_name, skill, in_domain = classify_domain_for_topic(
+            article["title"],
+            preferred_occupation=citizen.occupation,
+        )
         insight = self._distill_insight(citizen, article, llm_client=llm_client)
 
         ts = (
@@ -456,33 +545,149 @@ class LearningSystem:
 
         knowledge_item = {
             "topic": article["title"],
+            "curriculum_topic": chosen_topic if is_topic_in_domain(chosen_topic, citizen.occupation) else None,
             "summary": insight,
             "source_url": article.get("url", ""),
             "source": article.get("source", "web"),
+            "domain": domain_name,
             "skill": skill,
+            "in_domain": in_domain,
             "learned_at": ts,
         }
 
         model = self.get_model(citizen.citizen_id)
-        model.add_knowledge(knowledge_item)
+        skill_gain = 5.0 if in_domain else 2.5
+        model.add_knowledge(knowledge_item, skill_gain=skill_gain)
 
-        # Small positive reward + happiness boost for satisfying curiosity
-        citizen.needs.happiness = min(100.0, citizen.needs.happiness + 3.0)
-        citizen.current_thought = f"Learned about {article['title']}: {insight[:90]}"[:140]
+        # Bigger happiness boost & memory importance for domain mastery
+        citizen.needs.happiness = min(100.0, citizen.needs.happiness + (4.0 if in_domain else 2.5))
+        citizen.current_thought = f"Learned {article['title']} ({domain_name}): {insight[:78]}"[:140]
         citizen.current_goal = f"Apply {article['title'][:28]} knowledge"
 
         if memory_system is not None:
+            tags = [skill, domain_name.lower()]
+            if in_domain:
+                tags.append("domain")
             memory_system.record_learned_memory(
                 citizen=citizen,
                 topic=article["title"],
                 summary=insight,
                 world_time=world_time or ts,
                 source=article.get("source", "internet"),
-                importance=8,
-                tags=[skill],
+                importance=9 if in_domain else 8,
+                tags=tags,
             )
 
         return knowledge_item
+
+    def learn_domain_curriculum(
+        self,
+        citizen: Any,
+        count: int | None = None,
+        world_time: datetime | str | None = None,
+        memory_system: Any | None = None,
+        llm_client: Any | None = None,
+        allow_curriculum_fallback: bool = True,
+        allow_web: bool = True,
+    ) -> list[dict[str, Any]]:
+        """Teach a citizen the next `count` (or all remaining) unlearned topics in their domain."""
+        model = self.get_model(citizen.citizen_id)
+        progress = model.domain_progress(citizen.occupation)
+        targets = progress["unlearned_topics"]
+        if count is not None:
+            if count <= 0:
+                return []
+            targets = targets[:count]
+
+        learned: list[dict[str, Any]] = []
+        for topic in targets:
+            try:
+                item = self.learn_from_internet(
+                    citizen=citizen,
+                    topic=topic,
+                    world_time=world_time,
+                    memory_system=memory_system,
+                    llm_client=llm_client,
+                    allow_curriculum_fallback=allow_curriculum_fallback,
+                    allow_web=allow_web,
+                )
+                learned.append(item)
+            except ConnectionError:
+                continue
+        return learned
+
+    def learn_all_domains(
+        self,
+        registry: Any,
+        count_per_citizen: int | None = None,
+        world_time: datetime | str | None = None,
+        memory_system: Any | None = None,
+        llm_client: Any | None = None,
+        allow_curriculum_fallback: bool = True,
+        allow_web: bool = True,
+    ) -> dict[str, Any]:
+        """Teach every alive citizen their domain-specific curriculum topics."""
+        by_citizen: dict[str, list[dict[str, Any]]] = {}
+        total_learned = 0
+        for citizen in registry.get_all():
+            if citizen.status != "alive":
+                continue
+            items = self.learn_domain_curriculum(
+                citizen=citizen,
+                count=count_per_citizen,
+                world_time=world_time,
+                memory_system=memory_system,
+                llm_client=llm_client,
+                allow_curriculum_fallback=allow_curriculum_fallback,
+                allow_web=allow_web,
+            )
+            by_citizen[citizen.citizen_id] = items
+            total_learned += len(items)
+        return {
+            "citizens_processed": len(by_citizen),
+            "topics_learned": total_learned,
+            "by_citizen": by_citizen,
+        }
+
+    def auto_study_step(
+        self,
+        citizen: Any,
+        location: str,
+        world_time: datetime,
+        memory_system: Any | None = None,
+        llm_client: Any | None = None,
+        allow_web: bool = False,
+        cooldown_hours: float = 6.0,
+    ) -> dict[str, Any] | None:
+        """Autonomously learn the next domain topic when studying at a domain location."""
+        profile = get_domain_profile(citizen.occupation)
+        if location not in profile.get("study_locations", []):
+            return None
+
+        last_time = self._last_auto_study.get(citizen.citizen_id)
+        if last_time is not None:
+            elapsed_h = (world_time - last_time).total_seconds() / 3600.0
+            if elapsed_h < cooldown_hours:
+                return None
+
+        model = self.get_model(citizen.citizen_id)
+        next_topic = get_next_unlearned_topic(
+            citizen.occupation,
+            model.learned_topic_names(),
+        )
+        if next_topic is None:
+            return None
+
+        self._last_auto_study[citizen.citizen_id] = world_time
+        return self.learn_from_internet(
+            citizen=citizen,
+            topic=next_topic,
+            world_time=world_time,
+            memory_system=memory_system,
+            llm_client=llm_client,
+            allow_curriculum_fallback=True,
+            allow_web=allow_web,
+        )
 
     def share_knowledge(
         self,
@@ -491,21 +696,30 @@ class LearningSystem:
         world_time: datetime | str,
         memory_system: Any | None = None,
     ) -> dict[str, Any] | None:
-        """Transfer one learned fact from teacher to student and store it in student's memory."""
+        """Transfer a learned fact (preferring the student's domain) and store it in memory."""
         teacher_model = self.get_model(teacher.citizen_id)
         if not teacher_model.knowledge:
             return None
 
         student_model = self.get_model(student.citizen_id)
-        known_topics = {k.get("topic", "").strip().lower() for k in student_model.knowledge}
-
-        novel = next(
-            (k for k in teacher_model.knowledge if k.get("topic", "").strip().lower() not in known_topics),
-            None,
-        )
-        if novel is None:
+        known_topics = student_model.learned_topic_names()
+        novel_candidates = [
+            k for k in teacher_model.knowledge
+            if k.get("topic", "").strip().lower() not in known_topics
+        ]
+        if not novel_candidates:
             return None
 
+        # Prefer sharing knowledge inside the student's own occupation domain
+        novel = next(
+            (k for k in novel_candidates if is_topic_in_domain(k.get("topic", ""), student.occupation)),
+            novel_candidates[0],
+        )
+
+        domain_name, skill, in_domain = classify_domain_for_topic(
+            novel["topic"],
+            preferred_occupation=student.occupation,
+        )
         ts = (
             world_time.isoformat(timespec="seconds")
             if isinstance(world_time, datetime)
@@ -513,24 +727,30 @@ class LearningSystem:
         )
         shared_item = {
             "topic": novel["topic"],
+            "curriculum_topic": novel["topic"] if is_topic_in_domain(novel["topic"], student.occupation) else None,
             "summary": novel["summary"],
             "source_url": novel.get("source_url", ""),
             "source": f"peer:{teacher.name}",
-            "skill": novel.get("skill", "general"),
+            "domain": domain_name,
+            "skill": skill,
+            "in_domain": in_domain,
             "learned_at": ts,
         }
-        student_model.add_knowledge(shared_item)
+        student_model.add_knowledge(shared_item, skill_gain=5.0 if in_domain else 2.5)
         student.current_thought = f"Learned about {novel['topic']} from {teacher.name}!"[:140]
 
         if memory_system is not None:
+            tags = [teacher.name.lower(), skill, domain_name.lower()]
+            if in_domain:
+                tags.append("domain")
             memory_system.record_learned_memory(
                 citizen=student,
                 topic=novel["topic"],
                 summary=f"{novel['summary']} (taught by {teacher.name})",
                 world_time=world_time,
                 source=f"peer:{teacher.name}",
-                importance=8,
-                tags=[teacher.name.lower(), novel.get("skill", "general")],
+                importance=9 if in_domain else 8,
+                tags=tags,
             )
         return shared_item
 

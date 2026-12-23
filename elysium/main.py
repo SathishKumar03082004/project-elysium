@@ -186,6 +186,30 @@ def display_training_summary(report):
     console.print(table)
 
 
+def display_domain_status(registry, learning_system):
+    table = Table(title="AI Domain Knowledge Mastery")
+    table.add_column("ID", style="cyan")
+    table.add_column("Name")
+    table.add_column("Occupation")
+    table.add_column("Domain", style="magenta")
+    table.add_column("Mastery", justify="right", style="green")
+    table.add_column("Skill", justify="right")
+    table.add_column("Next Topic", style="yellow")
+
+    for citizen in registry.get_all():
+        prog = learning_system.get_domain_curriculum(citizen)
+        table.add_row(
+            citizen.citizen_id,
+            citizen.name,
+            citizen.occupation,
+            prog["domain"],
+            f"{prog['learned_count']}/{prog['total_topics']} ({prog['mastery_pct']:.0f}%)",
+            f"{prog['skill_level']:.1f}",
+            prog["next_topic"] or "Mastered",
+        )
+    console.print(table)
+
+
 def display_citizen(
     citizen,
     memory_system=None,
@@ -234,17 +258,24 @@ def display_citizen(
         display_relationships(citizen, social_system, registry)
 
     if learning_system is not None:
-        model_info = learning_system.get_model(citizen.citizen_id).summary()
+        model_info = learning_system.get_model(citizen.citizen_id).summary(
+            occupation=citizen.occupation
+        )
+        dp = model_info["domain_progress"]
         k_lines = "\n".join(
-            f"- {k['topic']}: {k['summary']}" for k in model_info["knowledge"][:3]
-        ) or "No web knowledge learned yet."
+            f"- [{'DOMAIN' if k.get('in_domain') else 'CROSS'}] {k['topic']} ({k.get('source', 'web')}): {k['summary']}"
+            for k in model_info["knowledge"][:6]
+        ) or "No domain knowledge learned yet."
         console.print(
             Panel(
+                f"[cyan]Domain:[/cyan] {dp['domain']}  "
+                f"[cyan]Mastery:[/cyan] {dp['learned_count']}/{dp['total_topics']} ({dp['mastery_pct']:.0f}%)  "
+                f"[cyan]Next Topic:[/cyan] {dp['next_topic'] or 'All mastered!'}\n"
                 f"[cyan]Episodes:[/cyan] {model_info['episodes']}  "
                 f"[cyan]Avg Reward:[/cyan] {model_info['avg_reward']:+.3f}  "
                 f"[cyan]Epsilon:[/cyan] {model_info['epsilon']:.3f}\n"
                 f"[cyan]Skills:[/cyan] {model_info['skills'] or 'None'}\n\n"
-                f"[cyan]Web Knowledge:[/cyan]\n{k_lines}",
+                f"[cyan]Learned Knowledge:[/cyan]\n{k_lines}",
                 title=f"{citizen.name} - AI Learning Model"
             )
         )
@@ -329,7 +360,8 @@ def advance_world(
     decision_engine=None,
     allow_llm=False,
     social_system=None,
-    learning_system=None
+    learning_system=None,
+    auto_study=False
 ):
     """
     Advance the world clock and update all citizen activities.
@@ -362,7 +394,8 @@ def advance_world(
             decision_engine=decision_engine,
             allow_llm=allow_llm,
             social_system=social_system,
-            learning_system=learning_system
+            learning_system=learning_system,
+            auto_study=auto_study
         )
 
     needs_system.last_update_simulation_time = (
@@ -655,10 +688,39 @@ def run_simulation():
     parser.add_argument(
         "--learn-all",
         action="store_true",
-        help="Have every citizen learn a topic matching their occupation from the internet"
+        help="Have every citizen learn their next occupation-domain topic (web with curriculum fallback)"
+    )
+
+    parser.add_argument(
+        "--learn-domain",
+        type=str,
+        metavar="CITIZEN_ID",
+        help="Teach a citizen all remaining (or --learn-count) topics in their occupation domain"
+    )
+
+    parser.add_argument(
+        "--learn-domains",
+        action="store_true",
+        help="Teach all citizens their occupation-domain curricula (web with curriculum fallback)"
+    )
+
+    parser.add_argument(
+        "--learn-count",
+        type=int,
+        default=None,
+        help="Optional maximum number of domain topics to learn per citizen"
+    )
+
+    parser.add_argument(
+        "--domain-status",
+        action="store_true",
+        help="Display domain knowledge mastery status for all citizens"
     )
 
     args = parser.parse_args()
+
+    if args.learn_count is not None and args.learn_count <= 0:
+        parser.error("--learn-count must be greater than zero.")
 
     if args.pause and args.resume:
         parser.error(
@@ -782,6 +844,75 @@ def run_simulation():
     # INTERNET LEARNING
     # -----------------------------------------------------
 
+    if args.domain_status:
+        display_domain_status(registry, learning_system)
+        return
+
+    if args.learn_domain:
+        citizen = registry.get(args.learn_domain)
+        if citizen is None:
+            console.print(f"[red]Citizen {args.learn_domain} not found.[/red]")
+            return
+        items = learning_system.learn_domain_curriculum(
+            citizen=citizen,
+            count=args.learn_count,
+            world_time=clock.simulation_time,
+            memory_system=memory_system,
+            llm_client=None,
+            allow_curriculum_fallback=True,
+        )
+        save_world(
+            clock,
+            registry,
+            needs_system,
+            activity_system,
+            memory_system,
+            decision_engine,
+            social_system=social_system,
+            learning_system=learning_system
+        )
+        console.print(
+            f"[green]{citizen.name} learned {len(items)} domain topic(s).[/green]"
+        )
+        display_citizen(citizen, memory_system, args.memory_limit, social_system, registry, learning_system)
+        return
+
+    if args.learn_domains:
+        total_learned = 0
+        for citizen in registry.get_all():
+            if citizen.status != "alive":
+                continue
+            items = learning_system.learn_domain_curriculum(
+                citizen=citizen,
+                count=args.learn_count,
+                world_time=clock.simulation_time,
+                memory_system=memory_system,
+                llm_client=None,
+                allow_curriculum_fallback=True,
+            )
+            total_learned += len(items)
+            prog = learning_system.get_domain_curriculum(citizen)
+            console.print(
+                f"[green]{citizen.name}[/green] ({prog['domain']}): "
+                f"+{len(items)} topic(s) -> {prog['learned_count']}/{prog['total_topics']} ({prog['mastery_pct']:.0f}%)"
+            )
+        save_world(
+            clock,
+            registry,
+            needs_system,
+            activity_system,
+            memory_system,
+            decision_engine,
+            social_system=social_system,
+            learning_system=learning_system
+        )
+        console.print(
+            f"[green]Domain study complete:[/green] "
+            f"{total_learned} topic(s) learned across {registry.population} citizen(s)."
+        )
+        display_domain_status(registry, learning_system)
+        return
+
     if args.learn:
         citizen_id = args.learn[0]
         topic = " ".join(args.learn[1:]) if len(args.learn) > 1 else None
@@ -796,6 +927,7 @@ def run_simulation():
                 world_time=clock.simulation_time,
                 memory_system=memory_system,
                 llm_client=decision_engine.llm_client,
+                allow_curriculum_fallback=True,
             )
             save_world(
                 clock,
@@ -809,7 +941,7 @@ def run_simulation():
             )
             console.print(
                 f"[green]{citizen.name} learned '{item['topic']}' "
-                f"from {item['source']}:[/green] {item['summary']}"
+                f"({item['domain']}, {item['source']}):[/green] {item['summary']}"
             )
             display_citizen(citizen, memory_system, args.memory_limit, social_system, registry, learning_system)
         except ConnectionError as err:
@@ -826,10 +958,11 @@ def run_simulation():
                     world_time=clock.simulation_time,
                     memory_system=memory_system,
                     llm_client=decision_engine.llm_client,
+                    allow_curriculum_fallback=True,
                 )
                 console.print(
                     f"[green]{citizen.name}[/green] learned "
-                    f"[cyan]{item['topic']}[/cyan]: {item['summary']}"
+                    f"[cyan]{item['topic']}[/cyan] ({item['source']}): {item['summary']}"
                 )
             except ConnectionError as err:
                 console.print(f"[yellow]{citizen.name}: {err}[/yellow]")
@@ -843,6 +976,7 @@ def run_simulation():
             social_system=social_system,
             learning_system=learning_system
         )
+        display_domain_status(registry, learning_system)
         return
 
     # -----------------------------------------------------
@@ -1065,7 +1199,8 @@ def run_simulation():
                 decision_engine,
                 allow_llm=True,
                 social_system=social_system,
-                learning_system=learning_system
+                learning_system=learning_system,
+                auto_study=True
             )
 
             # Periodic autosave.

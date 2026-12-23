@@ -216,6 +216,11 @@ class DecisionEngine:
                 else []
             ),
             "skills": learned_model.skills if learned_model is not None else {},
+            "domain_progress": (
+                learned_model.domain_progress(citizen.occupation)
+                if learned_model is not None
+                else None
+            ),
             "nearby_citizens": nearby_citizens,
             "city_hotspots": city_hotspots,
             "recent_memories": recent_memories,
@@ -386,10 +391,19 @@ class DecisionEngine:
             burnout_penalty = recent_work_count * (26.0 if pers.discipline < 85 else 12.0)
             work_score = (62.0 if workday else 14.0) * discipline_factor - burnout_penalty
             work_dur = 4.0 if pers.discipline >= 80 else 3.0
+            domain_learned = (
+                [k["topic"] for k in learned_model.knowledge if k.get("in_domain")]
+                if learned_model is not None
+                else []
+            )
             learned_topic = (
-                learned_model.knowledge[0]["topic"]
-                if learned_model is not None and learned_model.knowledge
-                else None
+                domain_learned[0]
+                if domain_learned
+                else (
+                    learned_model.knowledge[0]["topic"]
+                    if learned_model is not None and learned_model.knowledge
+                    else None
+                )
             )
             work_thought = (
                 f"Applying my {learned_topic} knowledge at the {workplace.replace('_', ' ')}."
