@@ -165,6 +165,12 @@ function renderMessages(citizen) {
     const actionHtml = msg.action_taken
       ? `<div class="chat-action-pill">→ Started ${escapeHtml(msg.action_taken.activity)} at ${escapeHtml(msg.action_taken.location)} (${escapeHtml(msg.action_taken.duration_hours)}h)</div>`
       : "";
+    const lw = msg.learned_web;
+    const webHtml = lw
+      ? lw.url
+        ? `<a class="chat-web-pill" href="${escapeHtml(lw.url)}" target="_blank" rel="noopener noreferrer">🌐 ${lw.newly_learned ? "Learned & saved" : "From memory"}: ${escapeHtml(lw.topic)} (${escapeHtml(lw.source || "web")}) ↗</a>`
+        : `<div class="chat-web-pill">🌐 ${lw.newly_learned ? "Learned & saved" : "From memory"}: ${escapeHtml(lw.topic)}</div>`
+      : "";
 
     if (isUser) {
       row.innerHTML = `
@@ -183,6 +189,7 @@ function renderMessages(citizen) {
             <span>${escapeHtml(timeStr)}</span>
           </div>
           <div class="cw-bubble-text">${escapeHtml(msg.text)}</div>
+          ${webHtml}
           ${actionHtml}
         </div>
       `;
@@ -339,6 +346,7 @@ async function sendMessage(rawText) {
 
   const senderInput = document.getElementById("cw-sender-name");
   const sender = (senderInput?.value || "You").trim() || "You";
+  const allowWeb = document.getElementById("cw-allow-web")?.checked ?? true;
   const inputEl = document.getElementById("cw-input");
   const sendBtn = document.getElementById("cw-send");
 
@@ -374,6 +382,7 @@ async function sendMessage(rawText) {
         citizen_id: citizen.citizen_id,
         message: text,
         sender,
+        allow_web: allowWeb,
       }),
     });
     if (inputEl) {
@@ -381,7 +390,9 @@ async function sendMessage(rawText) {
       inputEl.style.height = "auto";
     }
     const resp = worldState.chat_response;
-    if (resp?.action_taken) {
+    if (resp?.learned_web?.newly_learned) {
+      showToast(`${resp.citizen_name} learned "${resp.learned_web.topic}" from ${resp.learned_web.source}!`);
+    } else if (resp?.action_taken) {
       showToast(`${resp.citizen_name} started ${resp.action_taken.activity} at ${resp.action_taken.location}!`);
     }
     lastMessagesSig = "";

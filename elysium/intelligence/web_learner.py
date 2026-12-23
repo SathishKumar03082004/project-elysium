@@ -30,17 +30,16 @@ class WebKnowledgeFetcher:
         with urllib.request.urlopen(req, timeout=self.timeout) as resp:
             return json.loads(resp.read().decode("utf-8"))
 
-    def fetch_topic(self, topic: str) -> dict[str, Any]:
-        """Fetch a summary for `topic` from Wikipedia REST API or DuckDuckGo Instant Answer."""
-        clean_topic = topic.strip()
-        if not clean_topic:
-            raise ValueError("Topic cannot be empty.")
-
-        wiki_slug = urllib.parse.quote(clean_topic.replace(" ", "_"))
+    def _fetch_wiki_summary(self, title: str) -> dict[str, Any] | None:
+        clean = title.strip()
+        if clean:
+            clean = clean[0].upper() + clean[1:]
+        wiki_slug = urllib.parse.quote(clean.replace(" ", "_"))
         wiki_url = f"https://en.wikipedia.org/api/rest_v1/page/summary/{wiki_slug}"
-
         try:
             data = self._get_json(wiki_url)
+            if str(data.get("type", "")).lower() == "disambiguation":
+                return None
             extract = str(data.get("extract", "")).strip()
             if extract:
                 page_url = (
@@ -49,14 +48,48 @@ class WebKnowledgeFetcher:
                     .get("page", wiki_url)
                 )
                 return {
-                    "title": str(data.get("title", clean_topic)),
+                    "title": str(data.get("title", title)),
                     "summary": extract,
                     "url": page_url,
                     "source": "wikipedia",
                 }
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, ValueError):
-            pass
+            return None
+        return None
 
+    def _search_wiki_titles(self, query: str, limit: int = 3) -> list[str]:
+        encoded = urllib.parse.quote_plus(query.strip())
+        search_url = (
+            f"https://en.wikipedia.org/w/api.php?action=query&list=search"
+            f"&srsearch={encoded}&format=json&srlimit={limit}"
+        )
+        try:
+            data = self._get_json(search_url)
+            hits = data.get("query", {}).get("search", [])
+            return [str(h.get("title", "")).strip() for h in hits if h.get("title")]
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, ValueError):
+            return []
+
+    def fetch_topic(self, topic: str) -> dict[str, Any]:
+        """Fetch a summary for `topic` via Wikipedia REST, Wikipedia Search, or DuckDuckGo."""
+        clean_topic = topic.strip()
+        if not clean_topic:
+            raise ValueError("Topic cannot be empty.")
+
+        # 1. Exact Wikipedia article summary
+        direct = self._fetch_wiki_summary(clean_topic)
+        if direct is not None:
+            return direct
+
+        # 2. Wikipedia full-text search fallback (handles natural-language queries & disambiguation)
+        for candidate_title in self._search_wiki_titles(clean_topic, limit=3):
+            if candidate_title.lower() == clean_topic.lower():
+                continue
+            found = self._fetch_wiki_summary(candidate_title)
+            if found is not None:
+                return found
+
+        # 3. DuckDuckGo Instant Answer API fallback
         ddg_q = urllib.parse.quote_plus(clean_topic)
         ddg_url = f"https://api.duckduckgo.com/?q={ddg_q}&format=json&no_html=1&skip_disambig=1"
         try:

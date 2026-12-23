@@ -198,6 +198,28 @@ def test_observer_api_state_and_controls(tmp_path):
             assert len(mira["chat_history"]) == 2
             assert any("Talked with Architect" in m["description"] for m in mira["memories"])
 
+        # 4h. Live internet learning via chat question
+        web_chat_req = Request(
+            f"{base}/api/chat",
+            data=json.dumps({
+                "citizen_id": "CIT-0001",
+                "message": "What is Photosynthesis?",
+                "sender": "Architect",
+                "allow_web": True,
+            }).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(web_chat_req) as resp:
+            web_chat_state = json.loads(resp.read().decode("utf-8"))
+            lw = web_chat_state["chat_response"]["learned_web"]
+            assert lw is not None
+            assert lw["newly_learned"] is True
+            assert lw["topic"] == "Photosynthesis"
+            assert "Photosynthesis" in web_chat_state["chat_response"]["reply"]
+            arin = next(c for c in web_chat_state["citizens"] if c["citizen_id"] == "CIT-0001")
+            assert any(k["topic"] == "Photosynthesis" for k in arin["learning"]["knowledge"])
+
         # 4c. Advances forward to target solar hour (sunset 18:15)
         sunset_req = Request(
             f"{base}/api/advance_to",

@@ -4,40 +4,6 @@
     "short_term": {
         "CIT-0001": [
             {
-                "memory_id": "MEM-000310",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0001-12-26T18:36:04",
-                "event_type": "learning",
-                "location": "library",
-                "description": "Learned (rl-training) [Behavior Policy]: Trained 40 epochs (avg reward +0.76): eat when hungry, sleep when tired, eat when lonely.",
-                "importance": 8,
-                "tags": [
-                    "policy",
-                    "rl-training",
-                    "rl",
-                    "training",
-                    "learning",
-                    "behavior policy"
-                ]
-            },
-            {
-                "memory_id": "MEM-000323",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0001-12-26T18:49:30",
-                "event_type": "learning",
-                "location": "library",
-                "description": "Learned (wikipedia) [Machine learning]: Machine learning (ML) is a process in the field of artificial intelligence where a computer system uses statistical algorithms, often neural networks, to encode underlying patterns...",
-                "importance": 9,
-                "tags": [
-                    "research",
-                    "scientific research",
-                    "wikipedia",
-                    "machine learning",
-                    "domain",
-                    "learning"
-                ]
-            },
-            {
                 "memory_id": "MEM-000324",
                 "citizen_id": "CIT-0001",
                 "timestamp": "0001-12-26T18:49:30",
@@ -346,41 +312,43 @@
                     "about",
                     "your"
                 ]
+            },
+            {
+                "memory_id": "MEM-000500",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0001-12-26T19:24:01",
+                "event_type": "learning",
+                "location": "dining_hall",
+                "description": "Learned (wikipedia) [Quantum entanglement]: Quantum entanglement is the phenomenon in which the quantum state of each particle in a group cannot be described independently of the state of the others, even when the particles ...",
+                "importance": 9,
+                "tags": [
+                    "learning",
+                    "quantum entanglement",
+                    "scientific research",
+                    "research",
+                    "wikipedia",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-000501",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0001-12-26T19:24:01",
+                "event_type": "social",
+                "location": "dining_hall",
+                "description": "Talked with You at dining_hall: \"What is quantum entanglement?\" -> replied \"I just searched the internet (wikipedia) and learned about Quantum entanglement, saving it to my memory! Quant\"",
+                "importance": 7,
+                "tags": [
+                    "chat",
+                    "conversation",
+                    "visitor",
+                    "dining_hall",
+                    "quantum",
+                    "entanglement"
+                ]
             }
         ],
         "CIT-0002": [
-            {
-                "memory_id": "MEM-000332",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0001-12-26T18:49:30",
-                "event_type": "learning",
-                "location": "workshop",
-                "description": "Learned (wikipedia) [Renewable energy]: Renewable energy is energy made from renewable natural resources that are replenished on a human timescale. The most widely used renewable energy types are solar energy, wind power...",
-                "importance": 9,
-                "tags": [
-                    "engineering",
-                    "renewable energy",
-                    "wikipedia",
-                    "domain",
-                    "learning"
-                ]
-            },
-            {
-                "memory_id": "MEM-000333",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0001-12-26T18:49:30",
-                "event_type": "learning",
-                "location": "workshop",
-                "description": "Learned (wikipedia) [Mechanical engineering]: Mechanical engineering is an engineering discipline concerned with the design, analysis, manufacture, and operation of mechanical systems. It combines engineering physics and mathe...",
-                "importance": 9,
-                "tags": [
-                    "engineering",
-                    "wikipedia",
-                    "domain",
-                    "mechanical engineering",
-                    "learning"
-                ]
-            },
             {
                 "memory_id": "MEM-000334",
                 "citizen_id": "CIT-0002",
@@ -678,6 +646,39 @@
                     "learn",
                     "about",
                     "control"
+                ]
+            },
+            {
+                "memory_id": "MEM-000501",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0001-12-26T19:25:58",
+                "event_type": "learning",
+                "location": "construction_site",
+                "description": "Learned (wikipedia) [Solution stack]: In computing, a solution stack, also called software stack, technology stack or simply tech stack, is a set of software subsystems or components needed to create a complete platfor...",
+                "importance": 8,
+                "tags": [
+                    "learning",
+                    "solution stack",
+                    "engineering",
+                    "wikipedia"
+                ]
+            },
+            {
+                "memory_id": "MEM-000502",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0001-12-26T19:25:58",
+                "event_type": "social",
+                "location": "construction_site",
+                "description": "Talked with You at construction_site: \"what is full stack development\" -> replied \"I just searched the internet (wikipedia) and learned about Solution stack, saving it to my memory! In computin\"",
+                "importance": 7,
+                "tags": [
+                    "chat",
+                    "conversation",
+                    "visitor",
+                    "construction_site",
+                    "full",
+                    "stack",
+                    "development"
                 ]
             }
         ],
@@ -3816,6 +3817,23 @@
                     "rl",
                     "learning"
                 ]
+            },
+            {
+                "memory_id": "MEM-000500",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0001-12-26T19:24:01",
+                "event_type": "learning",
+                "location": "dining_hall",
+                "description": "Learned (wikipedia) [Quantum entanglement]: Quantum entanglement is the phenomenon in which the quantum state of each particle in a group cannot be described independently of the state of the others, even when the particles ...",
+                "importance": 9,
+                "tags": [
+                    "learning",
+                    "quantum entanglement",
+                    "scientific research",
+                    "research",
+                    "wikipedia",
+                    "domain"
+                ]
             }
         ],
         "CIT-0002": [
@@ -4326,6 +4344,21 @@
                 "tags": [
                     "reflection",
                     "workshop"
+                ]
+            },
+            {
+                "memory_id": "MEM-000501",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0001-12-26T19:25:58",
+                "event_type": "learning",
+                "location": "construction_site",
+                "description": "Learned (wikipedia) [Solution stack]: In computing, a solution stack, also called software stack, technology stack or simply tech stack, is a set of software subsystems or components needed to create a complete platfor...",
+                "importance": 8,
+                "tags": [
+                    "learning",
+                    "solution stack",
+                    "engineering",
+                    "wikipedia"
                 ]
             }
         ],

@@ -136,3 +136,142 @@ def test_chat_engine_llm_mode_fallback_persistence_and_deceased_guard(tmp_path):
     citizen.status = "deceased"
     with pytest.raises(ValueError):
         reloaded.talk(citizen, "Hello?", now, activities)
+
+
+class _MockWebOpener:
+    def __init__(self, handler):
+        self.handler = handler
+        self._last_bytes = b""
+
+    def __call__(self, req, timeout=6.0):
+        import json
+
+        data = self.handler(req.full_url)
+        self._last_bytes = json.dumps(data).encode("utf-8")
+        return self
+
+    def read(self):
+        return self._last_bytes
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        return False
+
+
+def test_chat_engine_learns_from_internet_and_answers_questions():
+    from urllib.parse import unquote
+
+    from elysium.intelligence import WebKnowledgeFetcher
+
+    calls = []
+
+    def _mock_route(url):
+        calls.append(url)
+        low_url = url.lower()
+        if "summary/full_stack" in low_url:
+            return {"type": "disambiguation", "title": "Full stack", "extract": "May refer to..."}
+        if "list=search" in low_url and "full" in low_url:
+            return {"query": {"search": [{"title": "Full-stack developer"}]}}
+        if "summary/full-stack_developer" in low_url:
+            return {
+                "title": "Full-stack developer",
+                "extract": "A full-stack developer works on both front-end and back-end software.",
+                "content_urls": {"desktop": {"page": "https://en.wikipedia.org/wiki/Full-stack_developer"}},
+            }
+        if "summary/quantum_entanglement" in low_url:
+            return {
+                "title": "Quantum entanglement",
+                "extract": "Quantum entanglement is the phenomenon where interacting particles share correlated quantum states.",
+                "content_urls": {"desktop": {"page": "https://en.wikipedia.org/wiki/Quantum_entanglement"}},
+            }
+        if "summary/" in url:
+            slug = unquote(url.rsplit("/", 1)[-1]).replace("_", " ")
+            return {"title": slug, "extract": ""}
+        return {"query": {"search": []}, "AbstractText": ""}
+
+    fetcher = WebKnowledgeFetcher(opener=_MockWebOpener(_mock_route))
+
+    # 1. Disambiguation page triggers Wikipedia search fallback cleanly
+    disambig_res = fetcher.fetch_topic("Full stack")
+    assert disambig_res["title"] == "Full-stack developer"
+    assert "front-end and back-end" in disambig_res["summary"]
+
+    # 2. ChatEngine extracts topic from question, searches web, saves to memory, answers user
+    citizen = CitizenFactory.create_initial_population(count=1, world_time="Day 1")[0]
+    activities = ActivitySystem()
+    memories = MemorySystem(enabled=True)
+    learning = LearningSystem(web_fetcher=fetcher)
+    chat = ChatEngine()
+    now = datetime(1, 1, 1, 12, 0, 0)
+
+    # Self-referential questions do NOT trigger web search
+    before_calls = len(calls)
+    chat.talk(citizen, "What have you learned in your domain?", now, activities, memories, learning_system=learning, allow_llm=False)
+    chat.talk(citizen, "Tell me about your PPO policy.", now, activities, memories, learning_system=learning, allow_llm=False)
+    assert len(calls) == before_calls
+
+    # Unknown topic question triggers live web learning & stores in memory
+    first = chat.talk(
+        citizen,
+        "What is quantum entanglement?",
+        now,
+        activities,
+        memories,
+        learning_system=learning,
+        allow_llm=False,
+        allow_web=True,
+    )
+    assert first["learned_web"] is not None
+    assert first["learned_web"]["newly_learned"] is True
+    assert first["learned_web"]["topic"] == "Quantum entanglement"
+    assert "correlated quantum states" in first["reply"]
+    assert first["learned_web"]["url"].startswith("https://en.wikipedia.org/wiki/Quantum_entanglement")
+    assert any("Quantum entanglement" in m.description for m in memories.store.get_long_term(citizen.citizen_id))
+
+    # Asking a second time answers from memory without fetching again
+    calls_after_first = len(calls)
+    second = chat.talk(
+        citizen,
+        "Explain quantum entanglement please?",
+        now,
+        activities,
+        memories,
+        learning_system=learning,
+        allow_llm=False,
+        allow_web=True,
+    )
+    assert len(calls) == calls_after_first
+    assert second["learned_web"]["newly_learned"] is False
+    assert "already know about Quantum entanglement" in second["reply"]
+
+    # allow_web=False disables internet lookups
+    calls_before_disabled = len(calls)
+    third = chat.talk(
+        citizen,
+        "What is missing mystery topic xyz?",
+        now,
+        activities,
+        memories,
+        learning_system=learning,
+        allow_llm=False,
+        allow_web=False,
+    )
+    assert len(calls) == calls_before_disabled
+    assert third["learned_web"] is None
+
+    # Failed web lookup replies honestly without crashing
+    fourth = chat.talk(
+        citizen,
+        "Learn about nonexistent_xyzz_topic_12345",
+        now,
+        activities,
+        memories,
+        learning_system=learning,
+        allow_llm=False,
+        allow_web=True,
+    )
+    assert fourth["learned_web"] is None
+    assert "couldn't find" in fourth["reply"].lower()
+

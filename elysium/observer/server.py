@@ -624,6 +624,7 @@ class ElysiumSimulationService:
         citizen_id: str,
         message: str,
         sender: str = "You",
+        allow_web: bool = True,
     ) -> dict[str, Any]:
         """Conduct an interactive conversation turn with a citizen."""
         with self.lock:
@@ -641,6 +642,7 @@ class ElysiumSimulationService:
                 learning_system=self.learning_system,
                 world_context=self.activity_system.build_world_context(self.registry),
                 allow_llm=self.enable_llm and settings.LLM_ENABLED,
+                allow_web=allow_web,
                 sender_name=str(sender).strip() or "You",
             )
             self.save()
@@ -726,11 +728,13 @@ def make_handler(service: ElysiumSimulationService):
                     citizen_id = str(body["citizen_id"])
                     message = str(body.get("message", ""))
                     sender = str(body.get("sender", "You"))
+                    allow_web = bool(body.get("allow_web", True))
                     self._send_json(
                         service.talk_to_citizen(
                             citizen_id=citizen_id,
                             message=message,
                             sender=sender,
+                            allow_web=allow_web,
                         )
                     )
                 elif parsed.path == "/api/train":

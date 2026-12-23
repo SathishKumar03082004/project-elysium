@@ -1083,11 +1083,17 @@ def run_simulation():
                 if res["action_taken"]
                 else ""
             )
+            web_note = ""
+            if res.get("learned_web"):
+                lw = res["learned_web"]
+                status_lbl = "Learned from web & saved" if lw.get("newly_learned") else "Recalled from memory"
+                url_part = f" — {lw['url']}" if lw.get("url") else ""
+                web_note = f"\n[magenta]{status_lbl} ({lw.get('source', 'web')}):[/magenta] {lw['topic']}{url_part}"
             console.print(
                 Panel(
                     f"[cyan]You:[/cyan] {res['message']}\n\n"
                     f"[green]{citizen.name}[/green] [dim]({res['mood']} • {res['source']})[/dim]: "
-                    f"{res['reply']}{action_note}",
+                    f"{res['reply']}{web_note}{action_note}",
                     title=f"Conversation with {citizen.name} ({citizen.occupation})"
                 )
             )
@@ -1143,6 +1149,12 @@ def run_simulation():
                 console.print(
                     f"[green]{citizen.name}[/green] [dim]({res['mood']} • {res['source']})[/dim] > {res['reply']}"
                 )
+                if res.get("learned_web"):
+                    lw = res["learned_web"]
+                    tag = "Learned & saved" if lw.get("newly_learned") else "From memory"
+                    console.print(
+                        f"[magenta]  [{tag} · {lw.get('source', 'web')}][/magenta] {lw['topic']} {lw.get('url', '')}"
+                    )
                 if res["action_taken"]:
                     console.print(
                         f"[yellow]  → Started {res['action_taken']['activity']} at {res['action_taken']['location']}[/yellow]"

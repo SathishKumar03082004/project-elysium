@@ -1251,9 +1251,16 @@ function renderChatLog(citizen) {
     const actionHtml = msg.action_taken
       ? `<div class="chat-action-pill">→ ${escapeHtml(msg.action_taken.activity)} @ ${escapeHtml(msg.action_taken.location)}</div>`
       : "";
+    const lw = msg.learned_web;
+    const webHtml = lw
+      ? lw.url
+        ? `<a class="chat-web-pill" href="${escapeHtml(lw.url)}" target="_blank" rel="noopener noreferrer">🌐 ${escapeHtml(lw.topic)} ↗</a>`
+        : `<div class="chat-web-pill">🌐 ${escapeHtml(lw.topic)}</div>`
+      : "";
     row.innerHTML = `
       <div class="chat-meta"><span>${escapeHtml(metaLabel)}</span><span>${escapeHtml((msg.timestamp || "").slice(11, 16))}</span></div>
       <div>${escapeHtml(msg.text)}</div>
+      ${webHtml}
       ${actionHtml}
     `;
     logEl.appendChild(row);

@@ -76,6 +76,7 @@ class ChatEngine:
         learning_system: Any | None = None,
         world_context: dict[str, Any] | None = None,
         allow_llm: bool = True,
+        allow_web: bool = True,
         sender_name: str = "You",
     ) -> dict[str, Any]:
         """Send a message to a citizen, update their needs/memory/state, and return their reply."""
@@ -129,6 +130,48 @@ class ChatEngine:
 
         history = self.get_history(citizen.citizen_id, limit=8)
 
+        # Live internet learning when the user asks a question or asks the AI to look up/learn a topic
+        learned_web: dict[str, Any] | None = None
+        web_lookup_failed: str | None = None
+        if allow_web and learning_system is not None:
+            query_topic, force_web = self._extract_query_topic(clean_message)
+            if query_topic:
+                existing = self._find_known_topic(model, query_topic)
+                if existing is not None and not force_web:
+                    learned_web = {
+                        "topic": existing.get("topic", query_topic),
+                        "summary": existing.get("summary", ""),
+                        "url": existing.get("source_url", ""),
+                        "source": existing.get("source", "memory"),
+                        "domain": existing.get("domain", ""),
+                        "in_domain": bool(existing.get("in_domain")),
+                        "newly_learned": False,
+                    }
+                else:
+                    try:
+                        fetched = learning_system.learn_from_internet(
+                            citizen=citizen,
+                            topic=query_topic,
+                            world_time=world_time,
+                            memory_system=memory_system,
+                            llm_client=None,
+                            allow_curriculum_fallback=False,
+                            allow_web=True,
+                        )
+                        learned_web = {
+                            "topic": fetched["topic"],
+                            "summary": fetched["summary"],
+                            "url": fetched.get("source_url", ""),
+                            "source": fetched.get("source", "web"),
+                            "domain": fetched.get("domain", ""),
+                            "in_domain": bool(fetched.get("in_domain")),
+                            "newly_learned": True,
+                        }
+                        # Refresh domain progress after storing the newly learned topic
+                        dp = model.domain_progress(citizen.occupation) if model is not None else dp
+                    except (ConnectionError, ValueError):
+                        web_lookup_failed = query_topic
+
         result: dict[str, Any] | None = None
         source = "heuristic"
         if (
@@ -148,6 +191,7 @@ class ChatEngine:
                 recent_history=history,
                 allowed_activities=allowed_activities,
                 allowed_locations=allowed_locations,
+                learned_web=learned_web,
             )
             llm_raw = self.llm_client.chat_with_citizen(payload)
             result = self._parse_llm_response(llm_raw, allowed_activities, allowed_locations)
@@ -164,6 +208,8 @@ class ChatEngine:
                 domain_progress=dp,
                 allowed_activities=allowed_activities,
                 allowed_locations=allowed_locations,
+                learned_web=learned_web,
+                web_lookup_failed=web_lookup_failed,
             )
 
         reply = result["reply"][:320]
@@ -249,6 +295,7 @@ class ChatEngine:
             "source": source,
             "timestamp": ts,
             "action_taken": action_taken,
+            "learned_web": learned_web,
         }
         thread = self.history.setdefault(citizen.citizen_id, [])
         thread.extend([user_entry, ai_entry])
@@ -267,6 +314,7 @@ class ChatEngine:
             "source": source,
             "timestamp": ts,
             "action_taken": action_taken,
+            "learned_web": learned_web,
         }
         self.recent_exchanges.insert(0, exchange)
         self.recent_exchanges = self.recent_exchanges[: self.MAX_FEED_ITEMS]
@@ -285,6 +333,7 @@ class ChatEngine:
         recent_history: list[dict[str, Any]],
         allowed_activities: list[str],
         allowed_locations: list[str],
+        learned_web: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         return {
             "visitor_name": sender_name,
@@ -337,6 +386,7 @@ class ChatEngine:
                 if model is not None
                 else []
             ),
+            "just_learned_from_internet": learned_web,
             "ppo_metrics": (
                 {
                     "updates": model.ppo.updates,
@@ -422,6 +472,106 @@ class ChatEngine:
             return "focused"
         return "curious" if citizen.personality.curiosity >= 70 else "calm"
 
+    _SELF_QUERY_TERMS = (
+        "your domain",
+        "your ppo",
+        "ppo policy",
+        "your policy",
+        "your friend",
+        "closest friend",
+        "your memory",
+        "a memory",
+        "recent memory",
+        "remember well",
+        "yourself",
+        "your life",
+        "your day",
+        "your work",
+        "your skill",
+        "your goal",
+        "your thought",
+        "your name",
+        "my name",
+        "you feeling",
+        "you doing",
+        "you learned",
+        "have you learned",
+        "did you learn",
+        "you know here",
+        "who are you",
+        "where are you",
+        "what are you doing",
+        "how are you",
+    )
+
+    _FORCE_WEB_RE = re.compile(
+        r"\b(?:learn about|study about|study|research|search for|search about|search|look up|google|find out about|read about|browse)\s+(.+)",
+        re.IGNORECASE,
+    )
+
+    _QUESTION_TOPIC_RE = re.compile(
+        r"\b(?:what is|what are|what was|what were|who is|who was|who invented|who discovered|explain|tell me about|define|how does|how do|why is|why do|do you know about|have you heard of|teach me about|what do you know about|describe)\s+(.+)",
+        re.IGNORECASE,
+    )
+
+    @classmethod
+    def _clean_extracted_topic(cls, raw: str) -> str | None:
+        topic = raw.strip()
+        topic = re.sub(r"[?!.]+$", "", topic).strip()
+        topic = re.sub(r"^(?:the|a|an)\s+", "", topic, flags=re.IGNORECASE).strip()
+        topic = re.sub(
+            r"\s+(?:please|for me|right now|today|online|on the internet|from the web|from internet|in simple terms|simply|briefly|works?|work)$",
+            "",
+            topic,
+            flags=re.IGNORECASE,
+        ).strip()
+        topic = re.sub(r"[\"']", "", topic).strip()
+        if len(topic) < 2 or len(topic) > 80:
+            return None
+        lower = topic.lower()
+        if any(term in lower for term in cls._SELF_QUERY_TERMS):
+            return None
+        if lower in {"it", "this", "that", "something", "anything", "everything", "nothing", "me", "you"}:
+            return None
+        return topic
+
+    @classmethod
+    def _extract_query_topic(cls, message: str) -> tuple[str | None, bool]:
+        lower = message.lower().strip()
+        if any(term in lower for term in cls._SELF_QUERY_TERMS):
+            return None, False
+
+        m_force = cls._FORCE_WEB_RE.search(message)
+        if m_force:
+            topic = cls._clean_extracted_topic(m_force.group(1))
+            if topic:
+                return topic, True
+
+        # Skip generic activity commands that aren't knowledge questions
+        for _, phrases in cls.ACTION_PATTERNS:
+            if any(p in lower for p in phrases):
+                return None, False
+
+        m_q = cls._QUESTION_TOPIC_RE.search(message)
+        if m_q:
+            topic = cls._clean_extracted_topic(m_q.group(1))
+            if topic:
+                return topic, False
+
+        return None, False
+
+    @staticmethod
+    def _find_known_topic(model: Any | None, query_topic: str) -> dict[str, Any] | None:
+        if model is None or not model.knowledge:
+            return None
+        q = query_topic.strip().lower()
+        for item in model.knowledge:
+            title = str(item.get("topic", "")).strip().lower()
+            curr = str(item.get("curriculum_topic") or "").strip().lower()
+            if title == q or (curr and curr == q):
+                return item
+        return None
+
     def _heuristic_reply(
         self,
         citizen: Any,
@@ -432,10 +582,51 @@ class ChatEngine:
         domain_progress: dict[str, Any] | None,
         allowed_activities: list[str],
         allowed_locations: list[str],
+        learned_web: dict[str, Any] | None = None,
+        web_lookup_failed: str | None = None,
     ) -> dict[str, Any]:
         lower = message.lower()
         mood = self._current_mood(citizen)
         loc_pretty = citizen.location.replace("_", " ")
+
+        # 0. Freshly learned (or matched) internet knowledge answering the user's question
+        if learned_web is not None:
+            summary = learned_web.get("summary", "").strip()
+            snippet = summary[:250].rstrip() + ("..." if len(summary) > 250 else "")
+            if learned_web.get("newly_learned"):
+                src = learned_web.get("source", "web")
+                reply = (
+                    f"I just searched the internet ({src}) and learned about {learned_web['topic']}, "
+                    f"saving it to my memory! {snippet}"
+                )
+                return {
+                    "reply": reply,
+                    "mood": "enlightened",
+                    "action_intent": None,
+                    "location_intent": None,
+                    "thought": f"Learned {learned_web['topic']} from {src} while chatting!"[:135],
+                }
+            reply = f"I already know about {learned_web['topic']}! {snippet}"
+            return {
+                "reply": reply,
+                "mood": "inspired",
+                "action_intent": None,
+                "location_intent": None,
+                "thought": f"Answered question about {learned_web['topic']} from memory."[:135],
+            }
+
+        if web_lookup_failed:
+            return {
+                "reply": (
+                    f"I tried looking up '{web_lookup_failed}' on the internet, "
+                    "but couldn't find a clear summary right now. Try phrasing it as a shorter topic!"
+                ),
+                "mood": "curious",
+                "action_intent": None,
+                "location_intent": None,
+                "thought": f"Couldn't reach web results for {web_lookup_failed}."[:135],
+            }
+
         action_intent, location_intent = self._detect_intents(lower, allowed_activities)
 
         # 1. Explicit action / movement request
