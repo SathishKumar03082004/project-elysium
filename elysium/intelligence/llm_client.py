@@ -22,7 +22,7 @@ PROVIDER_PRESETS: dict[str, dict[str, str]] = {
     "gemini": {
         "label": "Google Gemini",
         "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
-        "default_model": "gemini-2.0-flash",
+        "default_model": "gemini-3.5-flash-lite",
     },
     "groq": {
         "label": "Groq",
@@ -60,23 +60,40 @@ def _extract_json_object(raw: str) -> dict[str, Any] | None:
     text = (raw or "").strip()
     if not text:
         return None
-    # Strip optional markdown code fences
-    fence = re.search(r"```(?:json)?\s*([\s\S]*?)```", text, flags=re.IGNORECASE)
-    if fence:
-        text = fence.group(1).strip()
-    try:
-        parsed = json.loads(text)
-        return parsed if isinstance(parsed, dict) else None
-    except json.JSONDecodeError:
-        pass
+    # 1. Try direct parse FIRST so inner markdown code blocks inside JSON string values aren't stripped!
+    for strict in (True, False):
+        try:
+            parsed = json.loads(text, strict=strict)
+            if isinstance(parsed, dict):
+                return parsed
+        except json.JSONDecodeError:
+            continue
+
+    # 2. Only strip an OUTER markdown code fence (never re.search on inner ```csharp blocks!)
+    if text.startswith("```"):
+        outer = re.match(r"^```(?:json)?\s*([\s\S]*?)\s*```$", text, flags=re.IGNORECASE)
+        if outer:
+            inner = outer.group(1).strip()
+            for strict in (True, False):
+                try:
+                    parsed = json.loads(inner, strict=strict)
+                    if isinstance(parsed, dict):
+                        return parsed
+                except json.JSONDecodeError:
+                    continue
+
+    # 3. Last resort: slice outermost { ... } span
     start = text.find("{")
     end = text.rfind("}")
     if start != -1 and end > start:
-        try:
-            parsed = json.loads(text[start : end + 1])
-            return parsed if isinstance(parsed, dict) else None
-        except json.JSONDecodeError:
-            return None
+        candidate = text[start : end + 1]
+        for strict in (True, False):
+            try:
+                parsed = json.loads(candidate, strict=strict)
+                if isinstance(parsed, dict):
+                    return parsed
+            except json.JSONDecodeError:
+                continue
     return None
 
 
@@ -98,7 +115,7 @@ class LLMClient:
         self,
         api_key: str = "",
         model: str = "gpt-4o-mini",
-        timeout: float = 18.0,
+        timeout: float = 35.0,
         client: Any | None = None,
         provider: str = "auto",
         base_url: str = "",
@@ -361,12 +378,12 @@ class LLMClient:
             "temperature": temperature,
             "max_tokens": max_tokens,
         }
-        if json_mode and cfg["name"] in {"openai", "groq"}:
+        if json_mode and cfg["name"] in {"openai", "groq", "gemini"}:
             payload["response_format"] = {"type": "json_object"}
 
         headers = {
             "Content-Type": "application/json",
-            "User-Agent": "ProjectElysium-NEXUS/0.19",
+            "User-Agent": "ProjectElysium/0.19",
         }
         if cfg["api_key"] and cfg["name"] != "ollama":
             headers["Authorization"] = f"Bearer {cfg['api_key']}"

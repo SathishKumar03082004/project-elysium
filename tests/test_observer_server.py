@@ -63,32 +63,28 @@ def _start_test_server(tmp_path):
 
 
 def test_static_frontend_files_exist():
-    assert (STATIC_DIR / "index.html").exists()
+    # 3D world removed; Studio lives in chat.html / chat.js / styles.css
+    assert not (STATIC_DIR / "index.html").exists()
+    assert not (STATIC_DIR / "city.js").exists()
     assert (STATIC_DIR / "chat.html").exists()
     assert (STATIC_DIR / "chat.js").exists()
     assert (STATIC_DIR / "styles.css").exists()
-    assert (STATIC_DIR / "city.js").exists()
 
 
 def test_observer_api_state_and_controls(tmp_path):
     server, port = _start_test_server(tmp_path)
     base = f"http://127.0.0.1:{port}"
     try:
-        # 1. Serves HTML at root and standalone chat window at /chat and /chat.html
-        with urlopen(f"{base}/") as resp:
-            assert resp.status == 200
-            html = resp.read().decode("utf-8")
-            assert "PROJECT ELYSIUM" in html
-
-        for chat_route in ("/chat", "/chat.html"):
-            with urlopen(f"{base}{chat_route}") as resp:
+        # 1. Serves Claude-style Elysium Studio at root /, /chat, and /chat.html (3D world removed)
+        for route in ("/", "/chat", "/chat.html"):
+            with urlopen(f"{base}{route}") as resp:
                 assert resp.status == 200
                 assert "no-store" in resp.headers.get("Cache-Control", "")
-                chat_html = resp.read().decode("utf-8")
-                assert "cw-allow-agent" in chat_html
-                assert "cw-control-strip" in chat_html
-                assert "nx-pipeline-track" in chat_html
-                assert "NEXUS" in chat_html
+                studio_html = resp.read().decode("utf-8")
+                assert "Elysium Studio" in studio_html
+                assert "st-preview-frame" in studio_html
+                assert "st-btn-new-project" in studio_html
+                assert "three.module.js" not in studio_html
 
         # 2. Returns full state JSON including memories
         with urlopen(f"{base}/api/state") as resp:
@@ -214,7 +210,7 @@ def test_observer_api_state_and_controls(tmp_path):
             assert all(c["locked"] is True for c in lock_state["citizens"])
             assert lock_state["master_agent"]["profile"]["exclusive_control"] is True
 
-        # 4k. NEXUS Master Orchestrator builds a real multi-file project using all agents
+        # 4k. Elysium Master Orchestrator builds a real multi-file project using all agents
         master_req = Request(
             f"{base}/api/master/build",
             data=json.dumps({
@@ -236,10 +232,10 @@ def test_observer_api_state_and_controls(tmp_path):
 
         with urlopen(f"{base}/api/master/status") as resp:
             mstat = json.loads(resp.read().decode("utf-8"))
-            assert mstat["profile"]["name"] == "NEXUS"
+            assert mstat["profile"]["name"] == "Elysium"
             assert len(mstat["runs"]) == 1
 
-        # 4l. Exclusive NEXUS routing (/api/master/task): dev -> ALL 10, non-dev -> Master Direct
+        # 4l. Exclusive Elysium routing (/api/master/task): dev -> ALL 10, non-dev -> Master Direct
         team_req = Request(
             f"{base}/api/master/task",
             data=json.dumps({"prompt": "team status"}).encode("utf-8"),
@@ -362,6 +358,78 @@ def test_observer_api_state_and_controls(tmp_path):
             st_raw = resp.read().decode("utf-8")
             assert "AIza-test-hidden-secret-1234" not in st_raw
 
+        # 4n. Claude-style Project Workspace CRUD, build into Project, file edit, live preview & path guard
+        prj_req = Request(
+            f"{base}/api/projects/create",
+            data=json.dumps({
+                "name": "Habit Tracker Studio",
+                "description": "Track daily habits",
+                "instructions": "Clean minimalist UI",
+                "tech_stack": "Python + HTML/JS",
+            }).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(prj_req) as resp:
+            pstate = json.loads(resp.read().decode("utf-8"))
+            pid = pstate["project"]["project_id"]
+            assert pstate["master_agent"]["active_project_id"] == pid
+
+        # Build an app straight into the active Project
+        pbuild_req = Request(
+            f"{base}/api/master/task",
+            data=json.dumps({
+                "prompt": "Build a complete habit tracker web app",
+                "allow_pc": True,
+                "project_id": pid,
+            }).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(pbuild_req) as resp:
+            pb = json.loads(resp.read().decode("utf-8"))
+            assert pb["master_result"]["project_id"] == pid
+            assert pb["master_result"]["master_run"]["status"] == "built"
+
+        # Read & serve live HTML preview inside sandboxed iframe route
+        with urlopen(f"{base}/api/projects/preview?project_id={pid}&file=web/index.html") as resp:
+            assert resp.status == 200
+            preview_html = resp.read().decode("utf-8")
+            assert "<html" in preview_html.lower()
+            assert "Content-Security-Policy" in resp.headers
+
+        # Save an edit to README.md
+        wf_req = Request(
+            f"{base}/api/projects/file",
+            data=json.dumps({
+                "project_id": pid,
+                "path": "README.md",
+                "content": "# Habit Tracker Custom README\n",
+            }).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(wf_req) as resp:
+            assert json.loads(resp.read().decode("utf-8"))["file_saved"]["syntax_ok"] is True
+
+        # Path traversal blocked
+        try:
+            urlopen(f"{base}/api/projects/file?project_id={pid}&path=../../.env")
+            assert False, "Expected path traversal rejection"
+        except HTTPError as err:
+            assert err.code == 400
+
+        # Run real pytest inside generated project
+        rt_req = Request(
+            f"{base}/api/projects/run_tests",
+            data=json.dumps({"project_id": pid}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(rt_req) as resp:
+            rt = json.loads(resp.read().decode("utf-8"))
+            assert rt["ok"] is True
+
         nexus_pc_req = Request(
             f"{base}/api/master/task",
             data=json.dumps({
@@ -394,7 +462,7 @@ def test_observer_api_state_and_controls(tmp_path):
             ]
             assert len(synced) == 1
             assert synced[0]["agent_action"]["status"] == "executed"
-            assert "NEXUS approved & executed" in synced[0]["text"]
+            assert "Elysium approved & executed" in synced[0]["text"]
 
         # 4c. Advances forward to target solar hour (sunset 18:15)
         sunset_req = Request(

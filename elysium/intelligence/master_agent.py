@@ -1,4 +1,4 @@
-"""Master AI Orchestrator (NEXUS) that coordinates all specialist AI agents to build real projects on your PC."""
+"""Master AI Orchestrator (Elysium) that coordinates all specialist AI agents to build real projects on your PC."""
 
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ from typing import Any
 
 from config.settings import ROOT_DIR
 from elysium.intelligence.nexus_memory import NexusMemoryStore
+from elysium.intelligence.project_workspace import ProjectWorkspaceManager
 from elysium.intelligence.role_agent import (
     TEAM_DIRECTORY,
     extract_feature_name,
@@ -96,10 +97,10 @@ def _extract_target_dir(prompt: str, slug: str, explicit_dir: str | None = None)
 
 
 class MasterOrchestrator:
-    """Top-level Master AI Agent (NEXUS) delegating real software builds across all 10 specialists."""
+    """Top-level Master AI Agent (Elysium) delegating real software builds across all 10 specialists."""
 
     AGENT_ID = "MASTER"
-    NAME = "NEXUS"
+    NAME = "Elysium"
     ROLE = "Master Orchestrator"
     MAX_RUNS = 30
     MAX_HISTORY = 40
@@ -111,6 +112,7 @@ class MasterOrchestrator:
         state_path: Path | None = None,
         projects_root: Path | None = None,
         nexus_memory: NexusMemoryStore | None = None,
+        project_manager: ProjectWorkspaceManager | None = None,
     ) -> None:
         self.state_path = state_path
         self.projects_root = projects_root or (ROOT_DIR / "data" / "projects")
@@ -120,6 +122,20 @@ class MasterOrchestrator:
             self.nexus_memory = NexusMemoryStore(path=state_path.parent / "nexus_memory.json")
         else:
             self.nexus_memory = NexusMemoryStore(path=None)
+        if project_manager is not None:
+            self.project_manager = project_manager
+        elif state_path is not None:
+            self.project_manager = ProjectWorkspaceManager(
+                registry_path=state_path.parent / "projects_registry.json",
+                projects_root=self.projects_root,
+                auto_discover=True,
+            )
+        else:
+            self.project_manager = ProjectWorkspaceManager(
+                registry_path=None,
+                projects_root=self.projects_root,
+                auto_discover=False,
+            )
         self.runs: list[dict[str, Any]] = []
         self.sessions: list[dict[str, Any]] = []
         self.active_session_id: str = ""
@@ -385,7 +401,8 @@ class MasterOrchestrator:
     _NON_DEV_QUESTION_PREFIXES: tuple[str, ...] = (
         "what is ", "what are ", "who is ", "who was ", "when was ", "when is ",
         "where is ", "why is ", "why does ", "how does ", "tell me about ",
-        "search ", "look up ", "latest news", "summarize ",
+        "search ", "look up ", "latest news", "summarize ", "compare ", "explain ",
+        "difference between ",
     )
 
     def pick_specialist(self, prompt: str) -> str:
@@ -427,7 +444,7 @@ class MasterOrchestrator:
             return False
         if re.match(r"^(?:hi|hello|hey|greetings|help|what can you do|start|thanks|thank you)[\s!.?]*$", clean.lower()):
             return False
-        # Pure factual / search questions should be handled directly by NEXUS Master Controller
+        # Pure factual / search questions should be handled directly by Elysium Master Controller
         is_question_lead = any(clean.lower().startswith(p) for p in self._NON_DEV_QUESTION_PREFIXES)
         strong_dev_verbs = ("build ", "create ", "implement ", "design ", "write ", "code ", "develop ", "refactor ", "fix ", "debug ", "deploy ", "test ", "audit ", "architect ", "scaffold ", "generate ", "threat model")
         if is_question_lead and not any(v in low for v in strong_dev_verbs):
@@ -487,8 +504,9 @@ class MasterOrchestrator:
         llm_client: Any | None = None,
         allow_web: bool = True,
         allow_llm: bool = True,
+        project_id: str | None = None,
     ) -> dict[str, Any]:
-        """Handle any non-development task directly as NEXUS using LLM + Memory + Chat Context + Web."""
+        """Handle any non-development task directly as Elysium using LLM + Memory + Chat Context + Web."""
         low = clean_prompt.lower()
         sess = self._ensure_session()
         learned_web: dict[str, Any] | None = None
@@ -546,15 +564,19 @@ class MasterOrchestrator:
                 except Exception:
                     web_info = None
 
-        # 2. Primary Brain: Real Multi-Turn LLM with Memory + Chat Context + Web Grounding!
+        # 2. Primary Brain: Real Multi-Turn LLM with Memory + Chat Context + Web Grounding + Structured Follow-ups!
+        suggested_next: list[str] = []
         recalled_mem_text = self.nexus_memory.format_for_prompt(clean_prompt, limit=6)
         if allow_llm and llm_client is not None and getattr(llm_client, "is_configured", False):
             sys_parts = [
-                "You are NEXUS, the intelligent Master AI Agent & sole interactive controller of Project Elysium.",
-                "Answer naturally, clearly, accurately, and concisely like a modern AI assistant (ChatGPT/Claude/Gemini).",
-                "Use Markdown formatting (**bold**, bullets, code blocks) when helpful.",
-                "Remember the conversation history and saved user memories below. Never claim to have executed PC actions you didn't run.",
+                "You are Elysium, a highly intelligent, calm, thoughtful generative AI workspace assistant inspired by Claude — the sole interactive Master Controller of Project Elysium.",
+                "Think carefully before answering: verify logic, give concrete examples, call out edge cases, and keep formatting crisp using Markdown (**bold**, bullets, fenced code blocks).",
+                "Remember the active project instructions, saved user memories, and conversation history below.",
+                "If helpful, end your reply with a separate line starting with `NEXT:` followed by 2-3 very short clickable follow-up prompts separated by ` | ` (max 5 words each).",
             ]
+            proj_ctx_text = self.project_manager.format_for_prompt(project_id)
+            if proj_ctx_text:
+                sys_parts.append(f"\nActive Project Workspace:\n{proj_ctx_text}")
             if recalled_mem_text:
                 sys_parts.append(f"\nLong-Term Memories About User & Projects:\n{recalled_mem_text}")
             if sess.get("summary"):
@@ -566,9 +588,18 @@ class MasterOrchestrator:
                 sys_parts.append(f"\nLive Web Search Context (synthesize naturally, don't dump raw text):\n{web_context_text}")
 
             llm_messages = self._build_context_messages(sess, "\n".join(sys_parts), clean_prompt)
-            llm_res = llm_client.generate_text(messages=llm_messages, temperature=0.65, max_tokens=1100)
+            llm_res = llm_client.generate_text(messages=llm_messages, temperature=0.6, max_tokens=1600)
             if llm_res and llm_res.get("text"):
-                reply = llm_res["text"].strip()
+                raw_reply = llm_res["text"].strip()
+                m_next = re.search(r"\n?NEXT:\s*(.+)$", raw_reply, flags=re.IGNORECASE)
+                if m_next:
+                    suggested_next = [
+                        s.strip().strip("`\"'")[:48]
+                        for s in m_next.group(1).split("|")
+                        if s.strip()
+                    ][:3]
+                    raw_reply = raw_reply[: m_next.start()].strip()
+                reply = raw_reply
                 source = f"llm:{llm_res['provider']}"
                 mood = "focused"
                 llm_meta = {
@@ -597,13 +628,13 @@ class MasterOrchestrator:
         if not reply and web_info is not None:
             summary = (web_info.get("summary") or "").strip()
             key_points = [str(p).strip() for p in web_info.get("key_points", []) if str(p).strip()][:5]
-            lines = [f"**NEXUS Master Controller — Direct Answer:**", "", f"**{web_info.get('title', clean_prompt)}**"]
+            lines = [f"**Elysium Master Controller — Direct Answer:**", "", f"**{web_info.get('title', clean_prompt)}**"]
             if summary:
                 lines.extend(["", summary])
             if key_points:
                 lines.extend(["", "**Key Takeaways**"])
                 lines.extend(f"- {kp}" for kp in key_points)
-            lines.extend(["", "**NEXUS Take:** Synthesized from live web search while LLM is in fallback mode."])
+            lines.extend(["", "**Elysium Take:** Synthesized from live web search while LLM is in fallback mode."])
             reply = "\n".join(lines)[:3200]
             source = "master-web"
             mood = "curious"
@@ -628,7 +659,7 @@ class MasterOrchestrator:
                     ctx_hint = f"\n\n*(Active context: working on **{sess['context']['last_project']}**)*"
                 reason = f"\n\n> **LLM Status:** `{llm_meta.get('state')}` — {llm_meta.get('error') or 'Click **⚙️ LLM** in the header to connect Gemini, Groq, OpenRouter, OpenAI, or Ollama.'}"
                 reply = (
-                    f"**NEXUS Master Controller (Fallback Mode):**\n\n"
+                    f"**Elysium Master Controller (Fallback Mode):**\n\n"
                     f"I noted *\"{clean_prompt}\"* in this chat's context."
                     f"{ctx_hint}{reason}"
                 )
@@ -645,6 +676,7 @@ class MasterOrchestrator:
                 "learned_web": learned_web,
                 "delegation": delegation,
                 "llm_meta": llm_meta,
+                "suggested_next": suggested_next,
             },
         )
         return {
@@ -654,6 +686,7 @@ class MasterOrchestrator:
             "delegated": [],
             "learned_web": learned_web,
             "llm_meta": llm_meta,
+            "suggested_next": suggested_next,
         }
 
     def run_team_sprint(
@@ -685,7 +718,7 @@ class MasterOrchestrator:
             recalled = self.nexus_memory.format_for_prompt(clean_prompt, limit=6)
             roles_list = ", ".join(self.ALL_TEAM_ROLES)
             sys_prompt = (
-                "You are NEXUS orchestrating ALL 10 specialist software engineering agents together. "
+                "You are Elysium orchestrating ALL 10 specialist software engineering agents together. "
                 "Generate tailored, concrete, prompt-specific deliverables (actual code, SQL, tests, architecture, UI, security, DevOps) "
                 "for the user's EXACT request—do NOT write generic boilerplate.\n"
                 f"Respond ONLY with valid JSON mapping each exact role name ({roles_list}) to a concise Markdown string deliverable (<= 700 chars each; lead role '{lead_role}' up to 1400 chars)."
@@ -695,7 +728,7 @@ class MasterOrchestrator:
             if sess.get("summary"):
                 sys_prompt += f"\n\nEarlier Chat Context:\n{sess['summary']}"
             msgs = self._build_context_messages(sess, sys_prompt, clean_prompt)
-            parsed, meta = llm_client.generate_json(messages=msgs, temperature=0.45, max_tokens=3000)
+            parsed, meta = llm_client.generate_json(messages=msgs, temperature=0.35, max_tokens=4500)
             if isinstance(parsed, dict) and meta:
                 for role in self.ALL_TEAM_ROLES:
                     val = parsed.get(role)
@@ -709,9 +742,29 @@ class MasterOrchestrator:
                         "state": "live",
                         "error": "",
                     }
-            if llm_meta["mode"] != "live" and hasattr(llm_client, "get_status"):
-                st = llm_client.get_status()
-                llm_meta = {"mode": "fallback", "state": st.get("state", "error"), "error": st.get("last_error", "")}
+            # Safety net: if JSON parsing ever fails while LLM is live, answer accurately with plain Markdown for the lead role!
+            if llm_meta["mode"] != "live":
+                fallback_res = llm_client.generate_text(
+                    messages=self._build_context_messages(
+                        sess,
+                        f"You are {self.NAME} ({lead_role} lead). Answer the user's coding/development question accurately with exact requested language & working code in Markdown.",
+                        clean_prompt,
+                    ),
+                    temperature=0.3,
+                    max_tokens=1600,
+                )
+                if fallback_res and fallback_res.get("text"):
+                    llm_role_outputs[lead_role] = fallback_res["text"].strip()[:2400]
+                    llm_meta = {
+                        "mode": "live",
+                        "provider": fallback_res["provider"],
+                        "model": fallback_res["model"],
+                        "state": "live",
+                        "error": "",
+                    }
+                elif hasattr(llm_client, "get_status"):
+                    st = llm_client.get_status()
+                    llm_meta = {"mode": "fallback", "state": st.get("state", "error"), "error": st.get("last_error", "")}
 
         steps: list[dict[str, Any]] = []
         team_outputs: list[dict[str, Any]] = []
@@ -732,7 +785,7 @@ class MasterOrchestrator:
             short_tag = self.ROLE_SHORT_TAGS.get(role, role[:3].upper())
             content_text = llm_role_outputs.get(role) or deliv["reply"][:2400]
 
-            citizen.current_goal = f"NEXUS Sprint: {rd['deliverable_type']}"[:48]
+            citizen.current_goal = f"Elysium Sprint: {rd['deliverable_type']}"[:48]
             citizen.current_thought = f"Delivered {rd['deliverable_type']} for {feature_label}."[:140]
             citizen.needs.social = max(0.0, citizen.needs.social - 4.0)
             citizen.needs.happiness = min(100.0, citizen.needs.happiness + 2.0)
@@ -741,11 +794,11 @@ class MasterOrchestrator:
                 memory_system.record_event(
                     citizen=citizen,
                     event_type="task",
-                    description=f"All-10 Dev Sprint via NEXUS on '{feature_label}': {rd['deliverable_type']} ({'LEAD' if is_lead else 'SUPPORT'}).",
+                    description=f"All-10 Dev Sprint via Elysium on '{feature_label}': {rd['deliverable_type']} ({'LEAD' if is_lead else 'SUPPORT'}).",
                     world_time=world_time,
                     importance=8 if is_lead else 6,
                     location=citizen.location,
-                    tags=["nexus", "dev-sprint", "all-agents", role.lower(), slug],
+                    tags=["elysium", "dev-sprint", "all-agents", role.lower(), slug],
                 )
 
             if chat_engine is not None:
@@ -753,7 +806,7 @@ class MasterOrchestrator:
                 thread.extend([
                     {
                         "role": "user",
-                        "sender": f"NEXUS (for {sender_name})",
+                        "sender": f"Elysium (for {sender_name})",
                         "text": f"[Dev Sprint: {feature_label}] {clean_prompt}",
                         "timestamp": ts,
                     },
@@ -807,7 +860,7 @@ class MasterOrchestrator:
         lead_text = lead_output["reply"] if lead_output else ""
         llm_badge = f" (`{llm_meta['provider']}/{llm_meta['model']}`)" if llm_meta["mode"] == "live" else ""
         reply = (
-            f"**NEXUS mobilized ALL {len(team_outputs)} AI agents{llm_badge}** for **{feature_label}** "
+            f"**Elysium mobilized ALL {len(team_outputs)} AI agents{llm_badge}** for **{feature_label}** "
             f"(Lead: **{lead_output['name'] if lead_output else 'Team'} — {lead_output['role'] if lead_output else ''}**)\n\n"
             f"{lead_text}\n\n"
             f"**All {len(team_outputs)} Agent Contributions**\n{roster_lines}"
@@ -860,10 +913,11 @@ class MasterOrchestrator:
         selected_roles: list[str] | None = None,
         sender_name: str = "You",
         session_id: str | None = None,
+        project_id: str | None = None,
     ) -> dict[str, Any]:
-        """Centralized NEXUS controller with multi-chat sessions, persistent memory, chat context & LLM:
+        """Centralized Elysium controller with multi-chat sessions, persistent memory, chat context & LLM:
         - Development task -> mobilize ALL 10 specialist AI agents together.
-        - Non-development task -> handled directly by NEXUS Master Controller.
+        - Non-development task -> handled directly by Elysium Master Controller.
         """
         clean_prompt = str(prompt).strip()
         if not clean_prompt:
@@ -877,7 +931,7 @@ class MasterOrchestrator:
         ts = self._now_iso(world_time)
         low = clean_prompt.lower()
 
-        # Always extract persistent preferences/facts/instructions into NEXUS Memory Vault
+        # Always extract persistent preferences/facts/instructions into Elysium Memory Vault
         memories_saved = self.nexus_memory.extract_and_save(
             clean_prompt,
             session_id=sess["session_id"],
@@ -886,7 +940,7 @@ class MasterOrchestrator:
 
         # 1. Non-Dev: Team Status (Master Controller direct read-only telemetry)
         if any(k in low for k in ("team status", "agent status", "show team", "who is on the team", "list agents", "worker status", "all agents")):
-            lines = ["**NEXUS Master Controller — Managed Workforce Status (10 Locked Agents):**", ""]
+            lines = ["**Elysium Master Controller — Managed Workforce Status (10 Locked Agents):**", ""]
             for role in self.ALL_TEAM_ROLES:
                 cid, _ = TEAM_DIRECTORY[role]
                 c = registry.get(cid)
@@ -896,7 +950,7 @@ class MasterOrchestrator:
                     f"- 🔒 **{c.name} ({c.occupation})** — `{c.current_activity}` @ `{c.location}` "
                     f"| life: `{c.life_state}` | goal: {c.current_goal}"
                 )
-            lines.extend(["", "*All worker agents are read-only and controlled solely by NEXUS. Give a development task to mobilize all 10 agents, or any other task for direct Master execution.*"])
+            lines.extend(["", "*All worker agents are read-only and controlled solely by Elysium. Give a development task to mobilize all 10 agents, or any other task for direct Master execution.*"])
             reply = "\n".join(lines)
             self._record_history(
                 sender_name,
@@ -914,7 +968,7 @@ class MasterOrchestrator:
                 "delegated": [],
             }
 
-        # 2. Non-Dev: Laptop / PC Control (handled directly by NEXUS Master Controller)
+        # 2. Non-Dev: Laptop / PC Control (handled directly by Elysium Master Controller)
         if laptop_agent is not None:
             parsed_pc = laptop_agent.parse_task(clean_prompt)
             if parsed_pc is not None:
@@ -926,20 +980,20 @@ class MasterOrchestrator:
                 status = agent_action["status"]
                 out = (agent_action.get("output") or "").strip()
                 if status == "executed":
-                    reply = f"**NEXUS Master Controller — Direct PC Action:**\n\nDone! **{agent_action['summary']}**"
+                    reply = f"**Elysium Master Controller — Direct PC Action:**\n\nDone! **{agent_action['summary']}**"
                     if out:
                         reply += f"\n\n```\n{out[:1000]}\n```"
                     mood = "focused"
                 elif status == "needs_confirmation":
                     reply = (
-                        f"**NEXUS Master Controller — Safety Gate:**\n\n"
+                        f"**Elysium Master Controller — Safety Gate:**\n\n"
                         f"Approve before executing on your PC:\n"
                         f"- **Action:** {agent_action['summary']}\n"
                         f"- **Risk:** High (explicit approval required)"
                     )
                     mood = "cautious"
                 else:
-                    reply = f"**NEXUS Master Controller ({status}):** {agent_action['summary']}\n\n{out}"
+                    reply = f"**Elysium Master Controller ({status}):** {agent_action['summary']}\n\n{out}"
                     mood = "cautious"
 
                 self._record_history(
@@ -967,7 +1021,7 @@ class MasterOrchestrator:
             reply = (
                 f"I'm **{self.NAME}**, the **only interactive Master Controller** in Project Elysium.\n\n"
                 "- **Development Task → ALL 10 Agents:** Give any coding, app, website, game, API, database, UI, QA, security, DevOps, architecture, or AI task — I mobilize **Elena, Arin, Omar, Mira, Riya, Kiran, Dev, Lina, Sara & Noah** together.\n"
-                "- **Non-Development Task → NEXUS Direct:** Laptop/PC commands, open-web research, URLs, factual questions, and team status are handled **directly by me** while worker agents remain locked on standby.\n\n"
+                "- **Non-Development Task → Elysium Direct:** Laptop/PC commands, open-web research, URLs, factual questions, and team status are handled **directly by me** while worker agents remain locked on standby.\n\n"
                 "What should we do first?"
             )
             self._record_history(
@@ -986,7 +1040,54 @@ class MasterOrchestrator:
                 "delegated": [],
             }
 
-        # 4. Development Task → ALWAYS mobilize ALL 10 AI agents!
+        # 4. Smart Intent Classification (LLM-first when configured, deterministic fallback otherwise)
+        active_proj = self.project_manager.get_project(project_id) or self.project_manager.get_active_project()
+        has_existing_files = bool(
+            active_proj and len(self.project_manager.list_files(active_proj["project_id"], max_files=5)) > 0
+        )
+
+        # Quietly extract implicit durable memories via LLM if live & user didn't already trigger explicit regex memory
+        if not memories_saved and allow_llm and llm_client is not None and getattr(llm_client, "is_configured", False):
+            if (
+                not self.is_development_task(clean_prompt)
+                and not self._is_full_project_build(clean_prompt)
+                and getattr(llm_client, "provider", "") not in {"mock"}
+                and getattr(llm_client, "active_provider", "") == "gemini"
+            ):
+                memories_saved = self.nexus_memory.extract_with_llm(
+                    clean_prompt,
+                    llm_client=llm_client,
+                    session_id=sess["session_id"],
+                    world_time=world_time,
+                )
+
+        is_edit_intent = (
+            has_existing_files
+            and not output_dir
+            and not selected_roles
+            and self._is_project_edit_request(clean_prompt)
+            and allow_llm
+            and llm_client is not None
+            and getattr(llm_client, "is_configured", False)
+        )
+        if is_edit_intent and active_proj is not None:
+            edit_res = self.edit_project_with_agents(
+                prompt=clean_prompt,
+                project_id=active_proj["project_id"],
+                registry=registry,
+                world_time=world_time,
+                memory_system=memory_system,
+                chat_engine=chat_engine,
+                llm_client=llm_client,
+                allow_pc=allow_pc,
+                sender_name=sender_name,
+            )
+            if edit_res is not None:
+                edit_res["session_id"] = sess["session_id"]
+                edit_res["session_title"] = sess.get("title", "New Chat")
+                edit_res["memories_saved"] = memories_saved
+                return edit_res
+
         if output_dir or selected_roles or self._is_full_project_build(clean_prompt):
             run = self.build_project(
                 prompt=clean_prompt,
@@ -995,12 +1096,17 @@ class MasterOrchestrator:
                 memory_system=memory_system,
                 chat_engine=chat_engine,
                 laptop_agent=laptop_agent,
-                output_dir=output_dir,
+                output_dir=output_dir or (active_proj["target_dir"] if active_proj else None),
                 allow_pc=allow_pc,
                 selected_roles=selected_roles,
                 sender_name=sender_name,
+                llm_client=llm_client,
+                allow_llm=allow_llm,
+                project_id=active_proj["project_id"] if active_proj else None,
             )
             sess.setdefault("context", {})["last_project"] = run["project_name"]
+            if active_proj:
+                sess["project_id"] = active_proj["project_id"]
             self.nexus_memory.add(
                 content=f"Built project '{run['project_name']}' ({len(run['files_created'])} files) at {run['target_dir']}",
                 category="project",
@@ -1013,11 +1119,13 @@ class MasterOrchestrator:
                 "controller_mode": "all_agents",
                 "session_id": sess["session_id"],
                 "session_title": sess.get("title", "New Chat"),
+                "project_id": run.get("project_id", ""),
                 "memories_saved": memories_saved,
                 "reply": run["reply"],
                 "master_run": run,
                 "delegated": run["steps"],
                 "team_outputs": run.get("team_outputs", []),
+                "llm_meta": run.get("llm_meta"),
             }
 
         if self.is_development_task(clean_prompt):
@@ -1033,10 +1141,11 @@ class MasterOrchestrator:
             )
             res["session_id"] = sess["session_id"]
             res["session_title"] = sess.get("title", "New Chat")
+            res["project_id"] = active_proj["project_id"] if active_proj else ""
             res["memories_saved"] = memories_saved
             return res
 
-        # 5. Non-Development Task → Handled directly by NEXUS Master Controller!
+        # 5. Non-Development Task → Handled directly by Elysium Master Controller!
         res = self._handle_master_direct_query(
             clean_prompt=clean_prompt,
             world_time=world_time,
@@ -1046,9 +1155,11 @@ class MasterOrchestrator:
             llm_client=llm_client,
             allow_web=allow_web,
             allow_llm=allow_llm,
+            project_id=active_proj["project_id"] if active_proj else None,
         )
         res["session_id"] = sess["session_id"]
         res["session_title"] = sess.get("title", "New Chat")
+        res["project_id"] = active_proj["project_id"] if active_proj else ""
         res["memories_saved"] = memories_saved
         return res
 
@@ -1108,6 +1219,332 @@ class MasterOrchestrator:
         # Always mobilize ALL 10 AI agents for development builds
         return list(self.ALL_TEAM_ROLES)
 
+    def _is_project_edit_request(self, prompt: str) -> bool:
+        low = (prompt or "").strip().lower()
+        edit_verbs = (
+            "add ", "update ", "modify ", "change ", "improve ", "enhance ",
+            "fix ", "rename ", "remove ", "style ", "restyle ", "refactor ",
+            "upgrade ", "make the ", "turn on ", "include ",
+        )
+        if any(low.startswith(v) for v in edit_verbs):
+            return True
+        return any(k in low for k in ("dark mode", "light mode", "search bar", "filter ", "export csv", "this app", "the app", "existing project"))
+
+    def classify_intent_with_llm(
+        self,
+        prompt: str,
+        has_project_files: bool,
+        llm_client: Any | None,
+    ) -> str | None:
+        """Ask the live LLM to classify user intent cleanly."""
+        if llm_client is None or not getattr(llm_client, "is_configured", False):
+            return None
+        parsed, meta = llm_client.generate_json(
+            messages=[
+                {
+                    "role": "system",
+                    "content": (
+                        "Classify the user's request into exactly ONE intent:\n"
+                        "- build_project: create a brand new app, website, or game\n"
+                        "- edit_project: modify, improve, style, extend, or fix an existing active project\n"
+                        "- team_sprint: technical design, SQL, API, QA plan, security review, DevOps, or code snippet\n"
+                        "- direct_chat: general Q&A, explanation, advice, or conversation\n"
+                        f"Active project has existing files: {has_project_files}.\n"
+                        'Respond ONLY with JSON: {"intent": "build_project|edit_project|team_sprint|direct_chat"}'
+                    ),
+                },
+                {"role": "user", "content": prompt[:400]},
+            ],
+            temperature=0.0,
+            max_tokens=40,
+        )
+        if isinstance(parsed, dict) and meta:
+            val = str(parsed.get("intent") or "").strip().lower()
+            if val in {"build_project", "edit_project", "team_sprint", "direct_chat"}:
+                return val
+        return None
+
+    def _verify_and_repair_project(
+        self,
+        target_dir: Path,
+        llm_client: Any | None = None,
+        allow_llm: bool = True,
+    ) -> dict[str, Any]:
+        """Run py_compile + pytest on project; if live LLM fails tests, auto-repair once."""
+        import subprocess
+        import sys
+
+        def _check() -> tuple[bool, list[str], bool, str]:
+            syn_ok = True
+            syn_errs: list[str] = []
+            for py_file in target_dir.rglob("*.py"):
+                if "__pycache__" in py_file.parts:
+                    continue
+                try:
+                    py_compile.compile(str(py_file), doraise=True)
+                except py_compile.PyCompileError as exc:
+                    syn_ok = False
+                    syn_errs.append(f"{py_file.relative_to(target_dir).as_posix()}: {exc.msg}")
+            tests_dir = target_dir / "tests"
+            if not tests_dir.exists() or not syn_ok:
+                return syn_ok, syn_errs, syn_ok and not tests_dir.exists(), "\n".join(syn_errs)
+            proc = subprocess.run(
+                [sys.executable, "-m", "pytest", str(tests_dir), "-q"],
+                cwd=str(target_dir),
+                capture_output=True,
+                text=True,
+                timeout=20,
+            )
+            return syn_ok, syn_errs, proc.returncode == 0, (proc.stdout + "\n" + proc.stderr).strip()[:2000]
+
+        syn_ok, syn_errs, tests_ok, output = _check()
+        repaired = False
+        if (not syn_ok or not tests_ok) and allow_llm and llm_client is not None and getattr(llm_client, "is_configured", False):
+            py_snapshot: dict[str, str] = {}
+            for py_file in sorted(target_dir.rglob("*.py"))[:6]:
+                if "__pycache__" in py_file.parts:
+                    continue
+                rel = py_file.relative_to(target_dir).as_posix()
+                py_snapshot[rel] = py_file.read_text(encoding="utf-8", errors="replace")[:4000]
+            fix_parsed, fix_meta = llm_client.generate_json(
+                messages=[
+                    {
+                        "role": "system",
+                        "content": (
+                            "Fix the Python syntax error or failing pytest test below with minimal surgical edits.\n"
+                            'Respond ONLY with JSON: {"files": {"relative/path.py": "full fixed file content"}}'
+                        ),
+                    },
+                    {
+                        "role": "user",
+                        "content": f"Error output:\n{output}\n\nFiles:\n{json.dumps(py_snapshot)}",
+                    },
+                ],
+                temperature=0.2,
+                max_tokens=3000,
+            )
+            if isinstance(fix_parsed, dict) and fix_meta and isinstance(fix_parsed.get("files"), dict):
+                changed = False
+                for rel, content in fix_parsed["files"].items():
+                    if not isinstance(content, str) or not rel.endswith(".py") or ".." in rel:
+                        continue
+                    dest = (target_dir / rel).resolve()
+                    if target_dir.resolve() not in dest.parents or not is_safe_pc_path(dest):
+                        continue
+                    dest.write_text(content, encoding="utf-8")
+                    changed = True
+                if changed:
+                    syn_ok, syn_errs, tests_ok, output = _check()
+                    repaired = tests_ok and syn_ok
+
+        return {
+            "syntax_ok": syn_ok,
+            "syntax_errors": syn_errs,
+            "tests_ok": tests_ok,
+            "test_output": output,
+            "repaired": repaired,
+        }
+
+    def edit_project_with_agents(
+        self,
+        prompt: str,
+        project_id: str,
+        registry: Any,
+        world_time: datetime | str,
+        memory_system: Any | None = None,
+        chat_engine: Any | None = None,
+        llm_client: Any | None = None,
+        allow_pc: bool = True,
+        sender_name: str = "You",
+    ) -> dict[str, Any] | None:
+        """Iteratively modify an existing Project's real files via live LLM + all 10 agents."""
+        proj = self.project_manager.get_project(project_id)
+        if proj is None or not allow_pc or llm_client is None or not getattr(llm_client, "is_configured", False):
+            return None
+
+        target_dir = Path(proj["target_dir"]).resolve()
+        if not target_dir.exists() or not is_safe_pc_path(target_dir):
+            return None
+
+        # Read key existing files cleanly (compact snapshot)
+        existing_files: dict[str, str] = {}
+        for item in self.project_manager.list_files(project_id, max_files=20):
+            rel = item["path"]
+            if rel.endswith((".html", ".py", ".css", ".js", ".md")) and item["size"] < 28000:
+                if rel in {"web/index.html", "app/service.py", "app/main.py", "tests/test_app.py", "README.md"} or len(existing_files) < 5:
+                    try:
+                        existing_files[rel] = self.project_manager.read_file(project_id, rel)["content"][:10000]
+                    except Exception:
+                        continue
+
+        if not existing_files:
+            return None
+
+        sess = self._ensure_session()
+        ts = self._now_iso(world_time)
+        recalled = self.nexus_memory.format_for_prompt(prompt, limit=5)
+        proj_info = self.project_manager.format_for_prompt(project_id)
+
+        sys_prompt = (
+            "You are Elysium leading all 10 specialist AI agents to ITERATIVELY EDIT an existing software project.\n"
+            "Read the current project files carefully and apply the user's requested changes cleanly WITHOUT breaking existing features.\n"
+            "Respond ONLY with valid JSON:\n"
+            "{\n"
+            '  "summary": "Clear summary of edits made",\n'
+            '  "files": {"web/index.html": "<complete updated file content>", ...},\n'
+            '  "agent_notes": {"Requirements Analyst": "...", "Software Architect": "...", "Backend Engineer": "...", "Software Developer": "...", "Frontend Developer": "...", "Game Developer": "...", "AI/ML Engineer": "...", "QA Tester": "...", "Cybersecurity Engineer": "...", "DevOps Engineer": "..."},\n'
+            '  "suggested_next": ["short next step 1", "short next step 2", "short next step 3"]\n'
+            "}\n"
+            "Only include files inside `files` that actually need changes, and provide COMPLETE file contents for each edited file."
+        )
+        if proj_info:
+            sys_prompt += f"\n\n{proj_info}"
+        if recalled:
+            sys_prompt += f"\n\nSaved User Memories:\n{recalled}"
+
+        user_msg = (
+            f"Requested Edit:\n{prompt}\n\n"
+            f"Current Project Files:\n{json.dumps(existing_files)}"
+        )
+        parsed, meta = llm_client.generate_json(
+            messages=self._build_context_messages(sess, sys_prompt, user_msg),
+            temperature=0.35,
+            max_tokens=5000,
+        )
+        if not isinstance(parsed, dict) or not meta or not isinstance(parsed.get("files"), dict):
+            return None
+
+        edited_files: list[str] = []
+        for rel, content in parsed["files"].items():
+            if not isinstance(content, str) or not rel or ".." in str(rel):
+                continue
+            try:
+                self.project_manager.write_file(project_id, str(rel), content)
+                edited_files.append(str(rel).replace("\\", "/"))
+            except (PermissionError, ValueError):
+                continue
+
+        if not edited_files:
+            return None
+
+        verify = self._verify_and_repair_project(target_dir, llm_client=llm_client, allow_llm=True)
+        run_id = self._next_run_id()
+        agent_notes = parsed.get("agent_notes") if isinstance(parsed.get("agent_notes"), dict) else {}
+        suggested_next = [
+            str(s).strip()[:48]
+            for s in (parsed.get("suggested_next") or [])
+            if str(s).strip()
+        ][:3]
+
+        steps: list[dict[str, Any]] = []
+        team_outputs: list[dict[str, Any]] = []
+        for role in self.ALL_TEAM_ROLES:
+            cid, default_name = TEAM_DIRECTORY[role]
+            citizen = registry.get(cid)
+            if citizen is None:
+                continue
+            note = str(agent_notes.get(role) or f"Reviewed {', '.join(edited_files)} for {proj['name']}.").strip()
+            item = {
+                "citizen_id": citizen.citizen_id,
+                "name": citizen.name or default_name,
+                "role": role,
+                "short_tag": self.ROLE_SHORT_TAGS.get(role, role[:3].upper()),
+                "deliverable": f"Edited {proj['name']}",
+                "is_lead": role == self.pick_specialist(prompt),
+                "status": "completed",
+            }
+            steps.append(item)
+            team_outputs.append({**item, "reply": note})
+            if memory_system is not None:
+                memory_system.record_event(
+                    citizen=citizen,
+                    event_type="task",
+                    description=f"Iterative edit ({run_id}) on '{proj['name']}': {note[:100]}",
+                    world_time=world_time,
+                    importance=7,
+                    location=citizen.location,
+                    tags=["elysium", "edit", proj["slug"]],
+                )
+
+        summary = str(parsed.get("summary") or f"Updated {len(edited_files)} file(s) in {proj['name']}.").strip()
+        status_note = (
+            "🔧 Auto-repaired & all checks passed."
+            if verify["repaired"]
+            else "✅ All syntax & pytest checks passed."
+            if (verify["syntax_ok"] and verify["tests_ok"])
+            else f"⚠️ Check warning: {verify['test_output'][:260]}"
+        )
+        file_list = "\n".join(f"- `{f}`" for f in edited_files)
+        reply = (
+            f"**Updated {proj['name']}** (`{meta['provider']}/{meta['model']}`) — all 10 agents reviewed!\n\n"
+            f"{summary}\n\n"
+            f"**Files Modified ({len(edited_files)})**\n{file_list}\n\n"
+            f"{status_note}"
+        )
+        llm_meta = {"mode": "live", "provider": meta["provider"], "model": meta["model"], "state": "live", "error": ""}
+        run_record = {
+            "run_id": run_id,
+            "project_id": project_id,
+            "timestamp": ts,
+            "prompt": prompt,
+            "project_name": proj["name"],
+            "slug": proj["slug"],
+            "target_dir": str(target_dir),
+            "status": "edited",
+            "allow_pc": True,
+            "syntax_ok": verify["syntax_ok"],
+            "tests_ok": verify["tests_ok"],
+            "repaired": verify["repaired"],
+            "steps": steps,
+            "team_outputs": team_outputs,
+            "files_created": edited_files,
+            "llm_meta": llm_meta,
+            "reply": reply,
+        }
+        self.runs.insert(0, run_record)
+        self.runs = self.runs[: self.MAX_RUNS]
+        sess.setdefault("context", {})["last_project"] = proj["name"]
+        sess["project_id"] = project_id
+
+        self._record_history(
+            sender_name,
+            prompt,
+            reply,
+            ts,
+            mood="orchestrating",
+            source="master-edit",
+            extra={
+                "delegation": {"mode": "edit_project", "controller_mode": "all_agents", "agents": steps},
+                "team_outputs": team_outputs,
+                "llm_meta": llm_meta,
+                "suggested_next": suggested_next,
+                "master_run": {
+                    "run_id": run_id,
+                    "project_id": project_id,
+                    "project_name": proj["name"],
+                    "target_dir": str(target_dir),
+                    "status": "edited",
+                    "syntax_ok": verify["syntax_ok"],
+                    "tests_ok": verify["tests_ok"],
+                    "repaired": verify["repaired"],
+                    "files_count": len(edited_files),
+                    "agents_count": len(steps),
+                    "steps": steps,
+                },
+            },
+        )
+        return {
+            "mode": "edit_project",
+            "controller_mode": "all_agents",
+            "project_id": project_id,
+            "reply": reply,
+            "master_run": run_record,
+            "delegated": steps,
+            "team_outputs": team_outputs,
+            "llm_meta": llm_meta,
+            "suggested_next": suggested_next,
+        }
+
     def build_project(
         self,
         prompt: str,
@@ -1120,6 +1557,9 @@ class MasterOrchestrator:
         allow_pc: bool = True,
         selected_roles: list[str] | None = None,
         sender_name: str = "You",
+        llm_client: Any | None = None,
+        allow_llm: bool = True,
+        project_id: str | None = None,
     ) -> dict[str, Any]:
         """Plan, delegate to specialist AI agents, and generate a runnable multi-file project on disk."""
         clean_prompt = str(prompt).strip()
@@ -1177,8 +1617,8 @@ class MasterOrchestrator:
             artifacts_by_role[role] = deliv
             rd = deliv["role_deliverable"]
 
-            citizen.current_goal = f"NEXUS {run_id}: {rd['deliverable_type']}"[:48]
-            citizen.current_thought = f"Built {rd['deliverable_type']} for {feature_label} (via NEXUS)."[:140]
+            citizen.current_goal = f"Elysium {run_id}: {rd['deliverable_type']}"[:48]
+            citizen.current_thought = f"Built {rd['deliverable_type']} for {feature_label} (via Elysium)."[:140]
             citizen.needs.social = max(0.0, citizen.needs.social - 5.0)
             citizen.needs.happiness = min(100.0, citizen.needs.happiness + 2.5)
 
@@ -1186,11 +1626,11 @@ class MasterOrchestrator:
                 memory_system.record_event(
                     citizen=citizen,
                     event_type="task",
-                    description=f"Collaborated with NEXUS ({run_id}) on '{feature_label}': delivered {rd['deliverable_type']}.",
+                    description=f"Collaborated with Elysium ({run_id}) on '{feature_label}': delivered {rd['deliverable_type']}.",
                     world_time=world_time,
                     importance=8,
                     location=citizen.location,
-                    tags=["nexus", "master", "team", role.lower(), project_slug],
+                    tags=["elysium", "master", "team", role.lower(), project_slug],
                 )
 
             if chat_engine is not None:
@@ -1198,7 +1638,7 @@ class MasterOrchestrator:
                 thread.extend([
                     {
                         "role": "user",
-                        "sender": f"NEXUS (for {sender_name})",
+                        "sender": f"Elysium (for {sender_name})",
                         "text": f"[Project: {feature_label}] {clean_prompt}",
                         "timestamp": ts,
                     },
@@ -1240,7 +1680,11 @@ class MasterOrchestrator:
         files_created: list[str] = []
         syntax_ok = True
         syntax_errors: list[str] = []
+        tests_ok = True
+        repaired = False
         write_status = "planned_only"
+        linked_project_id = project_id or ""
+        llm_meta: dict[str, Any] = {"mode": "fallback", "state": "unconfigured", "error": ""}
 
         if allow_pc:
             files_map = self._assemble_project_files(
@@ -1252,6 +1696,36 @@ class MasterOrchestrator:
                 is_game=is_game,
                 is_ai=is_ai,
             )
+            # When an LLM provider is live, generate custom web/index.html tailored to the prompt & Project instructions!
+            if allow_llm and llm_client is not None and getattr(llm_client, "is_configured", False):
+                proj_info = self.project_manager.format_for_prompt(project_id)
+                recalled = self.nexus_memory.format_for_prompt(clean_prompt, limit=5)
+                gen_sys = (
+                    "You are Elysium + all 10 specialist AI agents building a real, polished, self-contained HTML5/CSS/JS web application.\n"
+                    "Respond ONLY with valid JSON containing key `web_index_html` (complete single-file HTML5 app with embedded CSS & interactive JS, working offline with zero external dependencies) "
+                    "and optional `readme_extra` (short markdown notes on features built).\n"
+                    "Make the UI beautiful, responsive, interactive, and tailored strictly to the user's request."
+                )
+                if proj_info:
+                    gen_sys += f"\n\nProject Workspace:\n{proj_info}"
+                if recalled:
+                    gen_sys += f"\n\nSaved User Memories:\n{recalled}"
+                gen_parsed, gen_meta = llm_client.generate_json(
+                    messages=[
+                        {"role": "system", "content": gen_sys},
+                        {"role": "user", "content": clean_prompt},
+                    ],
+                    temperature=0.45,
+                    max_tokens=5000,
+                )
+                if isinstance(gen_parsed, dict) and gen_meta:
+                    custom_html = gen_parsed.get("web_index_html")
+                    if isinstance(custom_html, str) and "<html" in custom_html.lower() and "</html>" in custom_html.lower():
+                        files_map["web/index.html"] = custom_html
+                        llm_meta = {"mode": "live", "provider": gen_meta["provider"], "model": gen_meta["model"], "state": "live", "error": ""}
+                    extra_md = gen_parsed.get("readme_extra")
+                    if isinstance(extra_md, str) and extra_md.strip():
+                        files_map["README.md"] += f"\n\n## Custom Build Notes\n{extra_md.strip()}\n"
             target_dir.mkdir(parents=True, exist_ok=True)
             for rel_path, content in files_map.items():
                 dest = (target_dir / rel_path).resolve()
@@ -1270,7 +1744,30 @@ class MasterOrchestrator:
                         syntax_ok = False
                         syntax_errors.append(f"{rel_path}: {exc.msg}")
 
-            write_status = "built" if syntax_ok else "built_with_warnings"
+            verify = self._verify_and_repair_project(
+                target_dir,
+                llm_client=llm_client,
+                allow_llm=allow_llm,
+            )
+            syntax_ok = verify["syntax_ok"]
+            syntax_errors = verify["syntax_errors"]
+            tests_ok = verify["tests_ok"]
+            repaired = verify["repaired"]
+            write_status = "built" if (syntax_ok and tests_ok) else "built_with_warnings"
+            # Register folder automatically in the Claude-style Project Workspace sidebar
+            if project_id and self.project_manager.get_project(project_id):
+                proj_obj = self.project_manager.get_project(project_id)
+                assert proj_obj is not None
+                proj_obj["updated_at"] = ts
+                self.project_manager._save()
+                linked_project_id = project_id
+            else:
+                proj_obj = self.project_manager.ensure_project_for_dir(
+                    name=feature_label,
+                    target_dir=str(target_dir),
+                    description=clean_prompt[:300],
+                )
+                linked_project_id = proj_obj["project_id"]
             if laptop_agent is not None:
                 laptop_agent._record({
                     "action_id": laptop_agent._next_id(),
@@ -1297,10 +1794,14 @@ class MasterOrchestrator:
             else f"start \"\" \"{target_dir / 'web' / 'index.html'}\""
         )
         verify_line = (
-            "✅ All generated Python files passed syntax verification (`py_compile`)."
-            if (allow_pc and syntax_ok)
+            "🔧 Auto-repaired and passed all syntax & `pytest` checks!"
+            if (allow_pc and repaired)
+            else "✅ All generated Python files passed syntax (`py_compile`) and `pytest` verification."
+            if (allow_pc and syntax_ok and tests_ok)
             else f"⚠️ Syntax warning: {'; '.join(syntax_errors)}"
             if syntax_errors
+            else "⚠️ Generated with test warnings — open the Project tab to inspect `pytest`."
+            if (allow_pc and not tests_ok)
             else "ℹ️ Plan only — enable **Laptop Agent** to write files directly to your PC."
         )
 
@@ -1317,6 +1818,7 @@ class MasterOrchestrator:
 
         run_record = {
             "run_id": run_id,
+            "project_id": linked_project_id,
             "timestamp": ts,
             "prompt": clean_prompt,
             "project_name": feature_label,
@@ -1325,9 +1827,12 @@ class MasterOrchestrator:
             "status": write_status,
             "allow_pc": allow_pc,
             "syntax_ok": syntax_ok,
+            "tests_ok": tests_ok,
+            "repaired": repaired,
             "steps": steps,
             "team_outputs": team_outputs,
             "files_created": files_created,
+            "llm_meta": llm_meta,
             "reply": reply,
         }
         self.runs.insert(0, run_record)
@@ -1363,10 +1868,13 @@ class MasterOrchestrator:
                 "team_outputs": team_outputs,
                 "master_run": {
                     "run_id": run_id,
+                    "project_id": linked_project_id,
                     "project_name": feature_label,
                     "target_dir": str(target_dir),
                     "status": write_status,
                     "syntax_ok": syntax_ok,
+                    "tests_ok": tests_ok,
+                    "repaired": repaired,
                     "files_count": len(files_created),
                     "agents_count": len(steps),
                     "steps": steps,
@@ -1406,7 +1914,7 @@ class MasterOrchestrator:
         files: dict[str, str] = {
             "README.md": (
                 f"# {project_name}\n\n"
-                f"> Generated autonomously by **NEXUS (Master Orchestrator)** and the Project Elysium AI Dev Team.\n\n"
+                f"> Generated autonomously by **Elysium (Master Orchestrator)** and the Project Elysium AI Dev Team.\n\n"
                 f"## Original Prompt\n{prompt}\n\n"
                 f"## AI Team Credits\n{credits}\n\n"
                 f"## Quick Start\n```powershell\n"
@@ -1617,7 +2125,7 @@ class MasterOrchestrator:
             "  </style>\n</head>\n<body>\n"
             "  <main class='card'>\n"
             f"    <h1>{project_name}</h1>\n"
-            "    <p class='sub'>Built by NEXUS &amp; the Project Elysium AI Dev Team (UI by Riya • API by Omar)</p>\n"
+            "    <p class='sub'>Built by Elysium &amp; the Project Elysium AI Dev Team (UI by Riya • API by Omar)</p>\n"
             "    <form id='add-form'>\n"
             "      <input id='title' type='text' placeholder='Add a new item...' required />\n"
             "      <button type='submit'>Add</button>\n"
@@ -1674,7 +2182,7 @@ class MasterOrchestrator:
             f"  <h2>{project_name}</h2>\n"
             "  <div class='hud'><span>Score: <span id='score'>0</span></span><button id='restart'>Restart</button></div>\n"
             "  <canvas id='game' width='400' height='400'></canvas>\n"
-            "  <small>Use Arrow Keys or WASD to play • Built by Dev (Game Developer) &amp; NEXUS</small>\n"
+            "  <small>Use Arrow Keys or WASD to play • Built by Dev (Game Developer) &amp; Elysium</small>\n"
             "  <script>\n"
             "    const canvas = document.getElementById('game'), ctx = canvas.getContext('2d');\n"
             "    const GRID = 20, CELL = 20;\n"

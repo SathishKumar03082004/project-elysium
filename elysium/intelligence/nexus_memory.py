@@ -1,4 +1,4 @@
-"""Persistent long-term memory vault for NEXUS Master Agent with relevance recall."""
+"""Persistent long-term memory vault for Elysium Master Agent with relevance recall."""
 
 from __future__ import annotations
 
@@ -38,7 +38,7 @@ def _normalize_content(text: str) -> str:
 
 
 class NexusMemoryStore:
-    """Stores, recalls, and persists long-term user/project/preference memories for NEXUS."""
+    """Stores, recalls, and persists long-term user/project/preference memories for Elysium."""
 
     MAX_MEMORIES = 200
 
@@ -180,6 +180,72 @@ class NexusMemoryStore:
                 )
             )
             break
+        return saved
+
+    def extract_with_llm(
+        self,
+        user_text: str,
+        llm_client: Any | None,
+        session_id: str = "",
+        world_time: datetime | str | None = None,
+    ) -> list[dict[str, Any]]:
+        """Use the live LLM to extract subtle, lasting user facts/preferences/rules."""
+        clean = (user_text or "").strip()
+        if (
+            len(clean.split()) < 5
+            or llm_client is None
+            or not getattr(llm_client, "is_configured", False)
+            or not hasattr(llm_client, "generate_json")
+        ):
+            return []
+        # Skip pure command/question boilerplate to avoid noisy memories
+        if clean.lower().startswith(("hi", "hello", "hey", "check ", "open ", "run ", "what is ", "who is ", "search ")):
+            return []
+        parsed, meta = llm_client.generate_json(
+            messages=[
+                {
+                    "role": "system",
+                    "content": (
+                        "Extract up to 2 durable, reusable user facts, preferences, tech-stack choices, or standing rules "
+                        "worth remembering across future chats. Ignore temporary questions or generic requests.\n"
+                        'Respond ONLY with JSON: {"memories": [{"content": "...", "category": "preference|fact|instruction|project", "importance": 6-9}]}. '
+                        'If nothing durable is present, return {"memories": []}.'
+                    ),
+                },
+                {"role": "user", "content": clean[:600]},
+            ],
+            temperature=0.1,
+            max_tokens=180,
+        )
+        if not isinstance(parsed, dict) or not meta:
+            return []
+        raw_items = parsed.get("memories")
+        if not isinstance(raw_items, list):
+            return []
+        saved: list[dict[str, Any]] = []
+        valid_cats = {"preference", "fact", "instruction", "project"}
+        for item in raw_items[:2]:
+            if not isinstance(item, dict):
+                continue
+            content = str(item.get("content") or "").strip()
+            if len(content) < 6 or len(content) > 220:
+                continue
+            cat = str(item.get("category") or "fact").lower().strip()
+            if cat not in valid_cats:
+                cat = "fact"
+            try:
+                imp = int(item.get("importance", 7))
+            except (TypeError, ValueError):
+                imp = 7
+            saved.append(
+                self.add(
+                    content=content,
+                    category=cat,
+                    importance=max(5, min(10, imp)),
+                    session_id=session_id,
+                    world_time=world_time,
+                )
+            )
         return saved
 
     def recall(self, query: str, limit: int = 6) -> list[dict[str, Any]]:

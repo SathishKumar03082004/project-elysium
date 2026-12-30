@@ -103,7 +103,7 @@ def test_master_orchestrator_builds_real_runnable_webapp_and_delegates(tmp_path)
     # Delegated work landed inside individual specialist agents' chat histories and memories
     assert len(chat.get_history("CIT-0002")) == 2  # Mira
     assert len(chat.get_history("CIT-0009")) == 2  # Omar
-    assert any("NEXUS" in m.description for m in memories.get_recent_memories("CIT-0003", 5))
+    assert any("Elysium" in m.description for m in memories.get_recent_memories("CIT-0003", 5))
 
     # Generated pytest suite actually passes!
     proc = subprocess.run(
@@ -179,7 +179,7 @@ def test_master_centralized_dispatch_routes_all_task_types(tmp_path):
     )
     now = datetime(2, 1, 3, 10, 0, 0)
 
-    # 1. Team status -> handled directly by NEXUS Master Controller
+    # 1. Team status -> handled directly by Elysium Master Controller
     status_res = master.dispatch_task(
         prompt="team status",
         registry=reg,
@@ -207,7 +207,7 @@ def test_master_centralized_dispatch_routes_all_task_types(tmp_path):
     )
     assert hi_res["mode"] == "greeting"
     assert hi_res["controller_mode"] == "master_direct"
-    assert "NEXUS" in hi_res["reply"]
+    assert "Elysium" in hi_res["reply"]
 
     # 3. Focused QA dev task -> ALL 10 agents (Kiran leads)
     qa_res = master.dispatch_task(

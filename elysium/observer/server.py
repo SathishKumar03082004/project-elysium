@@ -9,13 +9,13 @@ from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 from config.settings import ROOT_DIR, load_yaml, settings
 from elysium.agents.citizen_factory import CitizenFactory
 from elysium.agents.citizen_registry import CitizenRegistry
 from elysium.core.world_clock import WorldClock
-from elysium.intelligence import ChatEngine, DecisionEngine, LLMClient, LaptopAgent, LearningSystem, MasterOrchestrator, NexusMemoryStore, get_role_profile
+from elysium.intelligence import ChatEngine, DecisionEngine, LLMClient, LaptopAgent, LearningSystem, MasterOrchestrator, NexusMemoryStore, ProjectWorkspaceManager, get_role_profile
 from elysium.memory.memory_system import MemorySystem
 from elysium.simulation.activity_system import ActivitySystem
 from elysium.simulation.needs_system import NeedsSystem
@@ -123,10 +123,17 @@ class ElysiumSimulationService:
             log_path=self.agent_log_path,
             dry_run=agent_dry_run,
         )
+        self.projects_root = projects_root or (ROOT_DIR / "data" / "projects")
+        self.project_manager = ProjectWorkspaceManager(
+            registry_path=master_state_path.parent / "projects_registry.json",
+            projects_root=self.projects_root,
+            auto_discover=(projects_root is None),
+        )
         self.master_agent = MasterOrchestrator(
             state_path=self.master_state_path,
-            projects_root=projects_root,
+            projects_root=self.projects_root,
             nexus_memory=self.nexus_memory,
+            project_manager=self.project_manager,
         )
 
         for citizen in self.registry.get_all():
@@ -335,6 +342,8 @@ class ElysiumSimulationService:
                     "runs": self.master_agent.get_runs(limit=15),
                     "memories": self.nexus_memory.list_all(limit=40),
                     "llm": self.llm_client.get_status(),
+                    "projects": self.project_manager.list_projects(),
+                    "active_project_id": self.project_manager.active_project_id,
                 },
                 "citizens": citizens_payload,
             }
@@ -722,22 +731,22 @@ class ElysiumSimulationService:
                         else:
                             msg["text"] = f"Failed after approval: {result['summary']}"
                             msg["mood"] = "thoughtful"
-            # Sync NEXUS Master Controller confirmation bubble if task originated in NEXUS
+            # Sync Elysium Master Controller confirmation bubble if task originated in Elysium
             for msg in self.master_agent.history:
                 aa = msg.get("agent_action")
                 if isinstance(aa, dict) and aa.get("action_id") == action_id:
                     msg["agent_action"] = result
                     out = (result.get("output") or "").strip()
                     if result["status"] == "executed":
-                        msg["text"] = f"**NEXUS approved & executed:** {result['summary']}" + (
+                        msg["text"] = f"**Elysium approved & executed:** {result['summary']}" + (
                             f"\n\n```\n{out[:1000]}\n```" if out else ""
                         )
                         msg["mood"] = "focused"
                     elif result["status"] == "cancelled":
-                        msg["text"] = f"**NEXUS cancelled:** {result['summary']}"
+                        msg["text"] = f"**Elysium cancelled:** {result['summary']}"
                         msg["mood"] = "calm"
                     else:
-                        msg["text"] = f"**NEXUS failed after approval:** {result['summary']}"
+                        msg["text"] = f"**Elysium failed after approval:** {result['summary']}"
                         msg["mood"] = "thoughtful"
             self.master_agent._save()
             self.save()
@@ -761,8 +770,9 @@ class ElysiumSimulationService:
         selected_roles: list[str] | None = None,
         sender: str = "You",
         session_id: str | None = None,
+        project_id: str | None = None,
     ) -> dict[str, Any]:
-        """Centralized NEXUS controller: route ANY task (build, dev, PC, web, status) with memory & context."""
+        """Centralized Elysium controller: route ANY task (build, dev, PC, web, status) with memory & context."""
         with self.lock:
             self.tick(allow_llm=False)
             result = self.master_agent.dispatch_task(
@@ -783,6 +793,7 @@ class ElysiumSimulationService:
                 selected_roles=selected_roles,
                 sender_name=str(sender).strip() or "You",
                 session_id=session_id,
+                project_id=project_id,
             )
             self.save()
             state = self.get_state()
@@ -882,6 +893,79 @@ class ElysiumSimulationService:
             state["llm_status"] = status
             return state
 
+    # ---------- Project Workspace (Claude-style Projects & Artifacts) ----------
+    def create_project(
+        self,
+        name: str,
+        description: str = "",
+        instructions: str = "",
+        tech_stack: str = "Python + HTML/CSS/JS",
+        target_dir: str | None = None,
+    ) -> dict[str, Any]:
+        with self.lock:
+            proj = self.project_manager.create_project(
+                name=name,
+                description=description,
+                instructions=instructions,
+                tech_stack=tech_stack,
+                target_dir=target_dir,
+            )
+            state = self.get_state()
+            state["project"] = proj
+            return state
+
+    def select_project(self, project_id: str | None) -> dict[str, Any]:
+        with self.lock:
+            proj = self.project_manager.select_project(project_id)
+            state = self.get_state()
+            state["project"] = proj
+            return state
+
+    def update_project(
+        self,
+        project_id: str,
+        name: str | None = None,
+        description: str | None = None,
+        instructions: str | None = None,
+        tech_stack: str | None = None,
+    ) -> dict[str, Any]:
+        with self.lock:
+            proj = self.project_manager.update_project(
+                project_id=project_id,
+                name=name,
+                description=description,
+                instructions=instructions,
+                tech_stack=tech_stack,
+            )
+            state = self.get_state()
+            state["project"] = proj
+            return state
+
+    def delete_project(self, project_id: str, delete_files: bool = False) -> dict[str, Any]:
+        with self.lock:
+            self.project_manager.delete_project(project_id, delete_files=delete_files)
+            return self.get_state()
+
+    def read_project_file(self, project_id: str, rel_path: str) -> dict[str, Any]:
+        with self.lock:
+            return self.project_manager.read_file(project_id, rel_path)
+
+    def write_project_file(self, project_id: str, rel_path: str, content: str) -> dict[str, Any]:
+        with self.lock:
+            res = self.project_manager.write_file(project_id, rel_path, content)
+            state = self.get_state()
+            state["file_saved"] = res
+            return state
+
+    def run_project_tests(self, project_id: str) -> dict[str, Any]:
+        with self.lock:
+            return self.project_manager.run_project_tests(project_id)
+
+    def open_project_folder(self, project_id: str) -> dict[str, Any]:
+        with self.lock:
+            opened = self.project_manager.open_folder(project_id)
+            return {"ok": True, "path": opened}
+
     def run_master_build(
         self,
         prompt: str,
@@ -890,7 +974,7 @@ class ElysiumSimulationService:
         selected_roles: list[str] | None = None,
         sender: str = "You",
     ) -> dict[str, Any]:
-        """Run NEXUS Master Orchestrator across all AI agents and build files on PC."""
+        """Run Elysium Master Orchestrator across all AI agents and build files on PC."""
         with self.lock:
             self.tick(allow_llm=False)
             run = self.master_agent.build_project(
@@ -974,9 +1058,38 @@ def make_handler(service: ElysiumSimulationService):
             if parsed.path == "/api/llm/status":
                 self._send_json(service.get_llm_status())
                 return
-            if parsed.path == "/":
-                self.path = "/index.html"
-            elif parsed.path == "/chat":
+            if parsed.path == "/api/projects":
+                self._send_json({"projects": service.project_manager.list_projects(), "active_project_id": service.project_manager.active_project_id})
+                return
+            if parsed.path == "/api/projects/file":
+                qs = parse_qs(parsed.query)
+                pid = (qs.get("project_id") or [""])[0]
+                rel = (qs.get("path") or [""])[0]
+                try:
+                    self._send_json(service.read_project_file(pid, rel))
+                except (KeyError, FileNotFoundError) as exc:
+                    self._send_json({"error": str(exc)}, status=HTTPStatus.NOT_FOUND)
+                except (ValueError, PermissionError) as exc:
+                    self._send_json({"error": str(exc)}, status=HTTPStatus.BAD_REQUEST)
+                return
+            if parsed.path == "/api/projects/preview":
+                qs = parse_qs(parsed.query)
+                pid = (qs.get("project_id") or [""])[0]
+                rel = (qs.get("file") or ["web/index.html"])[0]
+                try:
+                    data = service.read_project_file(pid, rel)
+                    html_bytes = data["content"].encode("utf-8")
+                    self.send_response(HTTPStatus.OK)
+                    self.send_header("Content-Type", "text/html; charset=utf-8")
+                    self.send_header("Content-Length", str(len(html_bytes)))
+                    self.send_header("Cache-Control", "no-store")
+                    self.send_header("Content-Security-Policy", "default-src 'self' 'unsafe-inline' data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline';")
+                    self.end_headers()
+                    self.wfile.write(html_bytes)
+                except Exception as exc:
+                    self._send_json({"error": str(exc)}, status=HTTPStatus.NOT_FOUND)
+                return
+            if parsed.path in {"/", "/chat", "/index.html"}:
                 self.path = "/chat.html"
             super().do_GET()
 
@@ -1020,7 +1133,7 @@ def make_handler(service: ElysiumSimulationService):
                         {
                             "error": (
                                 "Worker AI agents are locked and non-interactive. "
-                                "Send all requests to NEXUS (Master Controller) via /api/master/task."
+                                "Send all requests to Elysium (Master Controller) via /api/master/task."
                             ),
                             "locked": True,
                             "master_endpoint": "/api/master/task",
@@ -1044,6 +1157,7 @@ def make_handler(service: ElysiumSimulationService):
                     selected_roles = body.get("selected_roles")
                     sender = str(body.get("sender", "You"))
                     session_id = body.get("session_id")
+                    project_id = body.get("project_id")
                     self._send_json(
                         service.run_master_task(
                             prompt=prompt,
@@ -1053,8 +1167,50 @@ def make_handler(service: ElysiumSimulationService):
                             selected_roles=selected_roles if isinstance(selected_roles, list) else None,
                             sender=sender,
                             session_id=str(session_id) if session_id else None,
+                            project_id=str(project_id) if project_id else None,
                         )
                     )
+                elif parsed.path == "/api/projects/create":
+                    self._send_json(
+                        service.create_project(
+                            name=str(body.get("name", "")),
+                            description=str(body.get("description", "")),
+                            instructions=str(body.get("instructions", "")),
+                            tech_stack=str(body.get("tech_stack", "Python + HTML/CSS/JS")),
+                            target_dir=str(body["target_dir"]) if body.get("target_dir") else None,
+                        )
+                    )
+                elif parsed.path == "/api/projects/select":
+                    self._send_json(service.select_project(body.get("project_id")))
+                elif parsed.path == "/api/projects/update":
+                    self._send_json(
+                        service.update_project(
+                            project_id=str(body["project_id"]),
+                            name=body.get("name"),
+                            description=body.get("description"),
+                            instructions=body.get("instructions"),
+                            tech_stack=body.get("tech_stack"),
+                        )
+                    )
+                elif parsed.path == "/api/projects/delete":
+                    self._send_json(
+                        service.delete_project(
+                            project_id=str(body["project_id"]),
+                            delete_files=bool(body.get("delete_files", False)),
+                        )
+                    )
+                elif parsed.path == "/api/projects/file":
+                    self._send_json(
+                        service.write_project_file(
+                            project_id=str(body["project_id"]),
+                            rel_path=str(body["path"]),
+                            content=str(body.get("content", "")),
+                        )
+                    )
+                elif parsed.path == "/api/projects/run_tests":
+                    self._send_json(service.run_project_tests(str(body["project_id"])))
+                elif parsed.path == "/api/projects/open_folder":
+                    self._send_json(service.open_project_folder(str(body["project_id"])))
                 elif parsed.path == "/api/master/sessions/new":
                     self._send_json(service.create_master_session(title=str(body.get("title", "New Chat"))))
                 elif parsed.path == "/api/master/sessions/select":
@@ -1153,9 +1309,10 @@ def run_server(host: str = "127.0.0.1", port: int = 8000) -> None:
     service = ElysiumSimulationService(enable_llm=True)
     service.start_background_loop()
     server = ThreadingHTTPServer((host, port), make_handler(service))
-    llm_mode = "OpenAI LLM + Heuristic" if service.llm_client.is_configured else "Heuristic"
-    print(f"[OBSERVER] Project Elysium 3D City running at http://{host}:{port} ({llm_mode})")
-    print("[OBSERVER] Press Ctrl+C to save and stop.")
+    llm_status = service.llm_client.get_status()
+    llm_mode = f"{llm_status['active_provider']}/{llm_status['active_model']}" if llm_status["configured"] else "Fallback — configure LLM in UI"
+    print(f"[ELYSIUM STUDIO] Running at http://{host}:{port} ({llm_mode})")
+    print("[ELYSIUM STUDIO] Press Ctrl+C to save and stop.")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
@@ -1168,7 +1325,7 @@ def run_server(host: str = "127.0.0.1", port: int = 8000) -> None:
 if __name__ == "__main__":
     import argparse
 
-    parser = argparse.ArgumentParser(description="Project Elysium 3D City Observer Server")
+    parser = argparse.ArgumentParser(description="Elysium Studio — Generative AI & Multi-Agent App Builder")
     parser.add_argument("--host", default="127.0.0.1", help="Bind host (default: 127.0.0.1)")
     parser.add_argument("--port", type=int, default=8000, help="Bind port (default: 8000)")
     args = parser.parse_args()

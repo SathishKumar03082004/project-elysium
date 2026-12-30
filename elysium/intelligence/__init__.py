@@ -22,6 +22,7 @@ from elysium.intelligence.learning import (
 from elysium.intelligence.llm_client import LLMClient
 from elysium.intelligence.master_agent import MasterOrchestrator, is_safe_pc_path
 from elysium.intelligence.nexus_memory import NexusMemoryStore
+from elysium.intelligence.project_workspace import ProjectWorkspaceManager
 from elysium.intelligence.role_agent import (
     ROLE_PLAYBOOKS,
     build_team_roster,
@@ -50,6 +51,7 @@ __all__ = [
     "LearningSystem",
     "MasterOrchestrator",
     "NexusMemoryStore",
+    "ProjectWorkspaceManager",
     "PPOAgent",
     "ROLE_PLAYBOOKS",
     "WebKnowledgeFetcher",

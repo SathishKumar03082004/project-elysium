@@ -4,68 +4,6 @@
     "short_term": {
         "CIT-0001": [
             {
-                "memory_id": "MEM-001562",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0002-01-02T17:48:22",
-                "event_type": "task",
-                "location": "home",
-                "description": "Laptop Agent (blocked): check battery and laptop status -> Laptop Agent is currently turned OFF.",
-                "importance": 7,
-                "tags": [
-                    "agent",
-                    "laptop",
-                    "system_info",
-                    "blocked"
-                ]
-            },
-            {
-                "memory_id": "MEM-001563",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0002-01-02T17:48:35",
-                "event_type": "thought",
-                "location": "home",
-                "description": "Decided (heuristic): Taking a short rest at home to restore my energy.",
-                "importance": 5,
-                "tags": [
-                    "autonomous",
-                    "sleep",
-                    "heuristic"
-                ]
-            },
-            {
-                "memory_id": "MEM-001564",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0002-01-02T17:48:49",
-                "event_type": "task",
-                "location": "home",
-                "description": "Laptop Agent (blocked): check battery and laptop status -> Laptop Agent is currently turned OFF.",
-                "importance": 7,
-                "tags": [
-                    "agent",
-                    "laptop",
-                    "system_info",
-                    "blocked"
-                ]
-            },
-            {
-                "memory_id": "MEM-001561",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0002-01-02T17:52:29",
-                "event_type": "social",
-                "location": "home",
-                "description": "Talked with You at home: \"Hey! How are you feeling right now?\" -> replied \"Hey! I'm Arin, the researcher here in Elysium. I'm at the home right now (sleep)—what's on your mind?\"",
-                "importance": 7,
-                "tags": [
-                    "chat",
-                    "conversation",
-                    "visitor",
-                    "home",
-                    "hey",
-                    "feeling",
-                    "right"
-                ]
-            },
-            {
                 "memory_id": "MEM-001561",
                 "citizen_id": "CIT-0001",
                 "timestamp": "0002-01-02T18:00:00",
@@ -332,70 +270,73 @@
                     "software architect",
                     "complete_todo_web"
                 ]
+            },
+            {
+                "memory_id": "MEM-001662",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0002-01-02T23:25:36",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via Elysium on 'Give Player Movement': System Architecture (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "elysium",
+                    "dev-sprint",
+                    "all-agents",
+                    "software architect",
+                    "give_player_movement"
+                ]
+            },
+            {
+                "memory_id": "MEM-001672",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0002-01-02T23:27:03",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via Elysium on 'Give Unity Print': System Architecture (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "elysium",
+                    "dev-sprint",
+                    "all-agents",
+                    "software architect",
+                    "give_unity_print"
+                ]
+            },
+            {
+                "memory_id": "MEM-001668",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0002-01-02T23:32:09",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via Elysium on 'Give Unity Print': System Architecture (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "elysium",
+                    "dev-sprint",
+                    "all-agents",
+                    "software architect",
+                    "give_unity_print"
+                ]
+            },
+            {
+                "memory_id": "MEM-001671",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0002-01-02T23:35:56",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via Elysium on 'Give Unity Print': System Architecture (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "elysium",
+                    "dev-sprint",
+                    "all-agents",
+                    "software architect",
+                    "give_unity_print"
+                ]
             }
         ],
         "CIT-0002": [
-            {
-                "memory_id": "MEM-000936",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0002-01-02T16:00:00",
-                "event_type": "life_state",
-                "location": "workshop",
-                "description": "Started feeling strained while at workshop.",
-                "importance": 7,
-                "tags": [
-                    "life_state",
-                    "strained"
-                ]
-            },
-            {
-                "memory_id": "MEM-000937",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0002-01-02T16:40:28",
-                "event_type": "life_state",
-                "location": "home",
-                "description": "Recovered to a healthy state at home.",
-                "importance": 6,
-                "tags": [
-                    "life_state",
-                    "healthy"
-                ]
-            },
-            {
-                "memory_id": "MEM-001553",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0002-01-02T17:47:35",
-                "event_type": "learning",
-                "location": "home",
-                "description": "Learned (ppo-training) [PPO Behavior Policy]: PPO trained 40 steps (596 updates, avg reward +0.25, entropy 1.29, clip frac 0.12): eat when hungry, sleep when tired, socialize when lonely.",
-                "importance": 8,
-                "tags": [
-                    "training",
-                    "policy",
-                    "ppo-training",
-                    "ppo",
-                    "rl",
-                    "ppo behavior policy",
-                    "learning"
-                ]
-            },
-            {
-                "memory_id": "MEM-001571",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0002-01-02T18:00:00",
-                "event_type": "learning",
-                "location": "home",
-                "description": "Learned (domain-curriculum) [Computer programming]: Writing, reading, debugging, and maintaining source code to implement reliable software.",
-                "importance": 9,
-                "tags": [
-                    "software engineering & coding",
-                    "coding",
-                    "domain-curriculum",
-                    "learning",
-                    "domain",
-                    "computer programming"
-                ]
-            },
             {
                 "memory_id": "MEM-001572",
                 "citizen_id": "CIT-0002",
@@ -658,81 +599,73 @@
                     "software developer",
                     "complete_todo_web"
                 ]
+            },
+            {
+                "memory_id": "MEM-001664",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0002-01-02T23:25:36",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via Elysium on 'Give Player Movement': Code Implementation (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "elysium",
+                    "dev-sprint",
+                    "all-agents",
+                    "software developer",
+                    "give_player_movement"
+                ]
+            },
+            {
+                "memory_id": "MEM-001674",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0002-01-02T23:27:03",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via Elysium on 'Give Unity Print': Code Implementation (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "elysium",
+                    "dev-sprint",
+                    "all-agents",
+                    "software developer",
+                    "give_unity_print"
+                ]
+            },
+            {
+                "memory_id": "MEM-001670",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0002-01-02T23:32:09",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via Elysium on 'Give Unity Print': Code Implementation (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "elysium",
+                    "dev-sprint",
+                    "all-agents",
+                    "software developer",
+                    "give_unity_print"
+                ]
+            },
+            {
+                "memory_id": "MEM-001673",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0002-01-02T23:35:56",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via Elysium on 'Give Unity Print': Code Implementation (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "elysium",
+                    "dev-sprint",
+                    "all-agents",
+                    "software developer",
+                    "give_unity_print"
+                ]
             }
         ],
         "CIT-0003": [
-            {
-                "memory_id": "MEM-001552",
-                "citizen_id": "CIT-0003",
-                "timestamp": "0002-01-02T17:33:42",
-                "event_type": "social",
-                "location": "home",
-                "description": "Talked with You at home: \"explain about farming\" -> replied \"I searched the internet (4 web source(s): en.wikipedia.org, factretriever.com, vajiramandravi.com), learned ab\"",
-                "importance": 7,
-                "tags": [
-                    "chat",
-                    "conversation",
-                    "visitor",
-                    "home",
-                    "explain",
-                    "about",
-                    "farming"
-                ]
-            },
-            {
-                "memory_id": "MEM-001554",
-                "citizen_id": "CIT-0003",
-                "timestamp": "0002-01-02T17:47:35",
-                "event_type": "learning",
-                "location": "home",
-                "description": "Learned (ppo-training) [PPO Behavior Policy]: PPO trained 40 steps (596 updates, avg reward +0.30, entropy 1.19, clip frac 0.09): work when hungry, sleep when tired, socialize when lonely.",
-                "importance": 8,
-                "tags": [
-                    "training",
-                    "policy",
-                    "ppo-training",
-                    "ppo",
-                    "rl",
-                    "ppo behavior policy",
-                    "learning"
-                ]
-            },
-            {
-                "memory_id": "MEM-001567",
-                "citizen_id": "CIT-0003",
-                "timestamp": "0002-01-02T17:55:06",
-                "event_type": "social",
-                "location": "home",
-                "description": "Talked with You at home: \"open recycle bin\" -> replied \"As a farmer, I've been thinking about that while at the home. Right now I'm mostly Learned & explained about f\"",
-                "importance": 7,
-                "tags": [
-                    "chat",
-                    "conversation",
-                    "visitor",
-                    "home",
-                    "open",
-                    "recycle",
-                    "bin"
-                ]
-            },
-            {
-                "memory_id": "MEM-001568",
-                "citizen_id": "CIT-0003",
-                "timestamp": "0002-01-02T17:55:31",
-                "event_type": "social",
-                "location": "home",
-                "description": "Talked with You at home: \"then tell about farming\" -> replied \"I already know about about farming from my memory! Here's a clear breakdown:\n\n**Overview**\nFarming Simulator i\"",
-                "importance": 7,
-                "tags": [
-                    "chat",
-                    "conversation",
-                    "visitor",
-                    "home",
-                    "then",
-                    "tell",
-                    "about"
-                ]
-            },
             {
                 "memory_id": "MEM-001581",
                 "citizen_id": "CIT-0003",
@@ -997,61 +930,73 @@
                     "qa tester",
                     "complete_todo_web"
                 ]
+            },
+            {
+                "memory_id": "MEM-001668",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0002-01-02T23:25:36",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via Elysium on 'Give Player Movement': QA Test Plan & pytest (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "elysium",
+                    "dev-sprint",
+                    "all-agents",
+                    "qa tester",
+                    "give_player_movement"
+                ]
+            },
+            {
+                "memory_id": "MEM-001678",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0002-01-02T23:27:03",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via Elysium on 'Give Unity Print': QA Test Plan & pytest (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "elysium",
+                    "dev-sprint",
+                    "all-agents",
+                    "qa tester",
+                    "give_unity_print"
+                ]
+            },
+            {
+                "memory_id": "MEM-001674",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0002-01-02T23:32:09",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via Elysium on 'Give Unity Print': QA Test Plan & pytest (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "elysium",
+                    "dev-sprint",
+                    "all-agents",
+                    "qa tester",
+                    "give_unity_print"
+                ]
+            },
+            {
+                "memory_id": "MEM-001677",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0002-01-02T23:35:56",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via Elysium on 'Give Unity Print': QA Test Plan & pytest (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "elysium",
+                    "dev-sprint",
+                    "all-agents",
+                    "qa tester",
+                    "give_unity_print"
+                ]
             }
         ],
         "CIT-0004": [
-            {
-                "memory_id": "MEM-001339",
-                "citizen_id": "CIT-0004",
-                "timestamp": "0002-01-02T12:00:00",
-                "event_type": "activity",
-                "location": "school",
-                "description": "Completed work at school (4.0h).",
-                "importance": 5,
-                "tags": [
-                    "work",
-                    "school"
-                ]
-            },
-            {
-                "memory_id": "MEM-001341",
-                "citizen_id": "CIT-0004",
-                "timestamp": "0002-01-02T16:00:00",
-                "event_type": "activity",
-                "location": "school",
-                "description": "Completed work at school (4.0h).",
-                "importance": 5,
-                "tags": [
-                    "work",
-                    "school"
-                ]
-            },
-            {
-                "memory_id": "MEM-001343",
-                "citizen_id": "CIT-0004",
-                "timestamp": "0002-01-02T16:00:00",
-                "event_type": "life_state",
-                "location": "school",
-                "description": "Started feeling strained while at school.",
-                "importance": 7,
-                "tags": [
-                    "life_state",
-                    "strained"
-                ]
-            },
-            {
-                "memory_id": "MEM-001344",
-                "citizen_id": "CIT-0004",
-                "timestamp": "0002-01-02T16:40:28",
-                "event_type": "life_state",
-                "location": "home",
-                "description": "Recovered to a healthy state at home.",
-                "importance": 6,
-                "tags": [
-                    "life_state",
-                    "healthy"
-                ]
-            },
             {
                 "memory_id": "MEM-001555",
                 "citizen_id": "CIT-0004",
@@ -1319,69 +1264,73 @@
                     "requirements analyst",
                     "complete_todo_web"
                 ]
+            },
+            {
+                "memory_id": "MEM-001661",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0002-01-02T23:25:36",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via Elysium on 'Give Player Movement': PRD & User Stories (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "elysium",
+                    "dev-sprint",
+                    "all-agents",
+                    "requirements analyst",
+                    "give_player_movement"
+                ]
+            },
+            {
+                "memory_id": "MEM-001671",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0002-01-02T23:27:03",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via Elysium on 'Give Unity Print': PRD & User Stories (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "elysium",
+                    "dev-sprint",
+                    "all-agents",
+                    "requirements analyst",
+                    "give_unity_print"
+                ]
+            },
+            {
+                "memory_id": "MEM-001667",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0002-01-02T23:32:09",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via Elysium on 'Give Unity Print': PRD & User Stories (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "elysium",
+                    "dev-sprint",
+                    "all-agents",
+                    "requirements analyst",
+                    "give_unity_print"
+                ]
+            },
+            {
+                "memory_id": "MEM-001670",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0002-01-02T23:35:56",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via Elysium on 'Give Unity Print': PRD & User Stories (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "elysium",
+                    "dev-sprint",
+                    "all-agents",
+                    "requirements analyst",
+                    "give_unity_print"
+                ]
             }
         ],
         "CIT-0005": [
-            {
-                "memory_id": "MEM-001554",
-                "citizen_id": "CIT-0005",
-                "timestamp": "0002-01-02T16:00:00",
-                "event_type": "life_state",
-                "location": "construction_site",
-                "description": "Started feeling strained while at construction_site.",
-                "importance": 7,
-                "tags": [
-                    "life_state",
-                    "strained"
-                ]
-            },
-            {
-                "memory_id": "MEM-001555",
-                "citizen_id": "CIT-0005",
-                "timestamp": "0002-01-02T16:40:28",
-                "event_type": "life_state",
-                "location": "home",
-                "description": "Recovered to a healthy state at home.",
-                "importance": 6,
-                "tags": [
-                    "life_state",
-                    "healthy"
-                ]
-            },
-            {
-                "memory_id": "MEM-001556",
-                "citizen_id": "CIT-0005",
-                "timestamp": "0002-01-02T17:47:35",
-                "event_type": "learning",
-                "location": "home",
-                "description": "Learned (ppo-training) [PPO Behavior Policy]: PPO trained 40 steps (596 updates, avg reward +0.21, entropy 1.14, clip frac 0.00): eat when hungry, sleep when tired, socialize when lonely.",
-                "importance": 8,
-                "tags": [
-                    "training",
-                    "policy",
-                    "ppo-training",
-                    "ppo",
-                    "rl",
-                    "ppo behavior policy",
-                    "learning"
-                ]
-            },
-            {
-                "memory_id": "MEM-001601",
-                "citizen_id": "CIT-0005",
-                "timestamp": "0002-01-02T18:00:00",
-                "event_type": "learning",
-                "location": "home",
-                "description": "Learned (domain-curriculum) [DevOps]: Culture and automation practices unifying software development and infrastructure operations.",
-                "importance": 9,
-                "tags": [
-                    "domain-curriculum",
-                    "devops",
-                    "learning",
-                    "devops, cloud & infrastructure",
-                    "domain"
-                ]
-            },
             {
                 "memory_id": "MEM-001602",
                 "citizen_id": "CIT-0005",
@@ -1644,70 +1593,73 @@
                     "devops engineer",
                     "complete_todo_web"
                 ]
+            },
+            {
+                "memory_id": "MEM-001670",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0002-01-02T23:25:36",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via Elysium on 'Give Player Movement': Dockerfile & CI/CD Pipeline (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "elysium",
+                    "dev-sprint",
+                    "all-agents",
+                    "devops engineer",
+                    "give_player_movement"
+                ]
+            },
+            {
+                "memory_id": "MEM-001680",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0002-01-02T23:27:03",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via Elysium on 'Give Unity Print': Dockerfile & CI/CD Pipeline (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "elysium",
+                    "dev-sprint",
+                    "all-agents",
+                    "devops engineer",
+                    "give_unity_print"
+                ]
+            },
+            {
+                "memory_id": "MEM-001676",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0002-01-02T23:32:09",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via Elysium on 'Give Unity Print': Dockerfile & CI/CD Pipeline (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "elysium",
+                    "dev-sprint",
+                    "all-agents",
+                    "devops engineer",
+                    "give_unity_print"
+                ]
+            },
+            {
+                "memory_id": "MEM-001679",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0002-01-02T23:35:56",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via Elysium on 'Give Unity Print': Dockerfile & CI/CD Pipeline (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "elysium",
+                    "dev-sprint",
+                    "all-agents",
+                    "devops engineer",
+                    "give_unity_print"
+                ]
             }
         ],
         "CIT-0006": [
-            {
-                "memory_id": "MEM-001765",
-                "citizen_id": "CIT-0006",
-                "timestamp": "0002-01-02T16:00:00",
-                "event_type": "life_state",
-                "location": "clinic",
-                "description": "Started feeling strained while at clinic.",
-                "importance": 7,
-                "tags": [
-                    "life_state",
-                    "strained"
-                ]
-            },
-            {
-                "memory_id": "MEM-001766",
-                "citizen_id": "CIT-0006",
-                "timestamp": "0002-01-02T16:40:28",
-                "event_type": "life_state",
-                "location": "home",
-                "description": "Recovered to a healthy state at home.",
-                "importance": 6,
-                "tags": [
-                    "life_state",
-                    "healthy"
-                ]
-            },
-            {
-                "memory_id": "MEM-001557",
-                "citizen_id": "CIT-0006",
-                "timestamp": "0002-01-02T17:47:35",
-                "event_type": "learning",
-                "location": "home",
-                "description": "Learned (ppo-training) [PPO Behavior Policy]: PPO trained 40 steps (596 updates, avg reward +0.22, entropy 0.97, clip frac 0.00): work when hungry, sleep when tired, socialize when lonely.",
-                "importance": 8,
-                "tags": [
-                    "training",
-                    "policy",
-                    "ppo-training",
-                    "ppo",
-                    "rl",
-                    "ppo behavior policy",
-                    "learning"
-                ]
-            },
-            {
-                "memory_id": "MEM-001611",
-                "citizen_id": "CIT-0006",
-                "timestamp": "0002-01-02T18:00:00",
-                "event_type": "learning",
-                "location": "home",
-                "description": "Learned (domain-curriculum) [Computer security]: Protecting software, networks, and data from unauthorized access, abuse, and disruption.",
-                "importance": 9,
-                "tags": [
-                    "security",
-                    "cybersecurity & application security",
-                    "domain-curriculum",
-                    "computer security",
-                    "learning",
-                    "domain"
-                ]
-            },
             {
                 "memory_id": "MEM-001612",
                 "citizen_id": "CIT-0006",
@@ -1970,61 +1922,73 @@
                     "cybersecurity engineer",
                     "complete_todo_web"
                 ]
+            },
+            {
+                "memory_id": "MEM-001669",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0002-01-02T23:25:36",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via Elysium on 'Give Player Movement': Threat Model & Security Checklist (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "elysium",
+                    "dev-sprint",
+                    "all-agents",
+                    "cybersecurity engineer",
+                    "give_player_movement"
+                ]
+            },
+            {
+                "memory_id": "MEM-001679",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0002-01-02T23:27:03",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via Elysium on 'Give Unity Print': Threat Model & Security Checklist (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "elysium",
+                    "dev-sprint",
+                    "all-agents",
+                    "cybersecurity engineer",
+                    "give_unity_print"
+                ]
+            },
+            {
+                "memory_id": "MEM-001675",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0002-01-02T23:32:09",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via Elysium on 'Give Unity Print': Threat Model & Security Checklist (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "elysium",
+                    "dev-sprint",
+                    "all-agents",
+                    "cybersecurity engineer",
+                    "give_unity_print"
+                ]
+            },
+            {
+                "memory_id": "MEM-001678",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0002-01-02T23:35:56",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via Elysium on 'Give Unity Print': Threat Model & Security Checklist (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "elysium",
+                    "dev-sprint",
+                    "all-agents",
+                    "cybersecurity engineer",
+                    "give_unity_print"
+                ]
             }
         ],
         "CIT-0007": [
-            {
-                "memory_id": "MEM-001980",
-                "citizen_id": "CIT-0007",
-                "timestamp": "0002-01-02T07:30:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-001982",
-                "citizen_id": "CIT-0007",
-                "timestamp": "0002-01-02T08:00:00",
-                "event_type": "activity",
-                "location": "library",
-                "description": "Completed walk at library (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "library"
-                ]
-            },
-            {
-                "memory_id": "MEM-001984",
-                "citizen_id": "CIT-0007",
-                "timestamp": "0002-01-02T11:00:00",
-                "event_type": "activity",
-                "location": "studio",
-                "description": "Completed work at studio (3.0h).",
-                "importance": 5,
-                "tags": [
-                    "work",
-                    "studio"
-                ]
-            },
-            {
-                "memory_id": "MEM-001986",
-                "citizen_id": "CIT-0007",
-                "timestamp": "0002-01-02T14:00:00",
-                "event_type": "activity",
-                "location": "studio",
-                "description": "Completed work at studio (3.0h).",
-                "importance": 5,
-                "tags": [
-                    "work",
-                    "studio"
-                ]
-            },
             {
                 "memory_id": "MEM-001988",
                 "citizen_id": "CIT-0007",
@@ -2283,61 +2247,73 @@
                     "game developer",
                     "complete_todo_web"
                 ]
+            },
+            {
+                "memory_id": "MEM-001666",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0002-01-02T23:25:36",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via Elysium on 'Give Player Movement': Gameplay Loop & Starter Code (LEAD).",
+                "importance": 8,
+                "tags": [
+                    "elysium",
+                    "dev-sprint",
+                    "all-agents",
+                    "game developer",
+                    "give_player_movement"
+                ]
+            },
+            {
+                "memory_id": "MEM-001676",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0002-01-02T23:27:03",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via Elysium on 'Give Unity Print': Gameplay Loop & Starter Code (LEAD).",
+                "importance": 8,
+                "tags": [
+                    "elysium",
+                    "dev-sprint",
+                    "all-agents",
+                    "game developer",
+                    "give_unity_print"
+                ]
+            },
+            {
+                "memory_id": "MEM-001672",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0002-01-02T23:32:09",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via Elysium on 'Give Unity Print': Gameplay Loop & Starter Code (LEAD).",
+                "importance": 8,
+                "tags": [
+                    "elysium",
+                    "dev-sprint",
+                    "all-agents",
+                    "game developer",
+                    "give_unity_print"
+                ]
+            },
+            {
+                "memory_id": "MEM-001675",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0002-01-02T23:35:56",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via Elysium on 'Give Unity Print': Gameplay Loop & Starter Code (LEAD).",
+                "importance": 8,
+                "tags": [
+                    "elysium",
+                    "dev-sprint",
+                    "all-agents",
+                    "game developer",
+                    "give_unity_print"
+                ]
             }
         ],
         "CIT-0008": [
-            {
-                "memory_id": "MEM-002190",
-                "citizen_id": "CIT-0008",
-                "timestamp": "0002-01-02T07:00:00",
-                "event_type": "activity",
-                "location": "observatory",
-                "description": "Completed walk at observatory (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "observatory"
-                ]
-            },
-            {
-                "memory_id": "MEM-002192",
-                "citizen_id": "CIT-0008",
-                "timestamp": "0002-01-02T07:30:00",
-                "event_type": "activity",
-                "location": "research_lab",
-                "description": "Completed walk at research_lab (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "research_lab"
-                ]
-            },
-            {
-                "memory_id": "MEM-002194",
-                "citizen_id": "CIT-0008",
-                "timestamp": "0002-01-02T08:00:00",
-                "event_type": "activity",
-                "location": "library",
-                "description": "Completed walk at library (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "library"
-                ]
-            },
-            {
-                "memory_id": "MEM-002196",
-                "citizen_id": "CIT-0008",
-                "timestamp": "0002-01-02T12:00:00",
-                "event_type": "activity",
-                "location": "observatory",
-                "description": "Completed work at observatory (4.0h).",
-                "importance": 5,
-                "tags": [
-                    "work",
-                    "observatory"
-                ]
-            },
             {
                 "memory_id": "MEM-002198",
                 "citizen_id": "CIT-0008",
@@ -2596,66 +2572,73 @@
                     "ai/ml engineer",
                     "complete_todo_web"
                 ]
+            },
+            {
+                "memory_id": "MEM-001667",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0002-01-02T23:25:36",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via Elysium on 'Give Player Movement': ML/AI Pipeline & Code (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "elysium",
+                    "dev-sprint",
+                    "all-agents",
+                    "ai/ml engineer",
+                    "give_player_movement"
+                ]
+            },
+            {
+                "memory_id": "MEM-001677",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0002-01-02T23:27:03",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via Elysium on 'Give Unity Print': ML/AI Pipeline & Code (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "elysium",
+                    "dev-sprint",
+                    "all-agents",
+                    "ai/ml engineer",
+                    "give_unity_print"
+                ]
+            },
+            {
+                "memory_id": "MEM-001673",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0002-01-02T23:32:09",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via Elysium on 'Give Unity Print': ML/AI Pipeline & Code (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "elysium",
+                    "dev-sprint",
+                    "all-agents",
+                    "ai/ml engineer",
+                    "give_unity_print"
+                ]
+            },
+            {
+                "memory_id": "MEM-001676",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0002-01-02T23:35:56",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via Elysium on 'Give Unity Print': ML/AI Pipeline & Code (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "elysium",
+                    "dev-sprint",
+                    "all-agents",
+                    "ai/ml engineer",
+                    "give_unity_print"
+                ]
             }
         ],
         "CIT-0009": [
-            {
-                "memory_id": "MEM-002403",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0002-01-02T16:00:00",
-                "event_type": "activity",
-                "location": "market",
-                "description": "Completed work at market (4.0h).",
-                "importance": 5,
-                "tags": [
-                    "work",
-                    "market"
-                ]
-            },
-            {
-                "memory_id": "MEM-002405",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0002-01-02T16:00:00",
-                "event_type": "life_state",
-                "location": "market",
-                "description": "Started feeling strained while at market.",
-                "importance": 7,
-                "tags": [
-                    "life_state",
-                    "strained"
-                ]
-            },
-            {
-                "memory_id": "MEM-002406",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0002-01-02T16:40:28",
-                "event_type": "life_state",
-                "location": "home",
-                "description": "Recovered to a healthy state at home.",
-                "importance": 6,
-                "tags": [
-                    "life_state",
-                    "healthy"
-                ]
-            },
-            {
-                "memory_id": "MEM-001560",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0002-01-02T17:47:35",
-                "event_type": "learning",
-                "location": "home",
-                "description": "Learned (ppo-training) [PPO Behavior Policy]: PPO trained 40 steps (596 updates, avg reward +0.28, entropy 1.04, clip frac 0.12): work when hungry, sleep when tired, socialize when lonely.",
-                "importance": 8,
-                "tags": [
-                    "training",
-                    "policy",
-                    "ppo-training",
-                    "ppo",
-                    "rl",
-                    "ppo behavior policy",
-                    "learning"
-                ]
-            },
             {
                 "memory_id": "MEM-001641",
                 "citizen_id": "CIT-0009",
@@ -2920,69 +2903,73 @@
                     "backend engineer",
                     "complete_todo_web"
                 ]
+            },
+            {
+                "memory_id": "MEM-001663",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0002-01-02T23:25:36",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via Elysium on 'Give Player Movement': Backend API & SQL Schema (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "elysium",
+                    "dev-sprint",
+                    "all-agents",
+                    "backend engineer",
+                    "give_player_movement"
+                ]
+            },
+            {
+                "memory_id": "MEM-001673",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0002-01-02T23:27:03",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via Elysium on 'Give Unity Print': Backend API & SQL Schema (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "elysium",
+                    "dev-sprint",
+                    "all-agents",
+                    "backend engineer",
+                    "give_unity_print"
+                ]
+            },
+            {
+                "memory_id": "MEM-001669",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0002-01-02T23:32:09",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via Elysium on 'Give Unity Print': Backend API & SQL Schema (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "elysium",
+                    "dev-sprint",
+                    "all-agents",
+                    "backend engineer",
+                    "give_unity_print"
+                ]
+            },
+            {
+                "memory_id": "MEM-001672",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0002-01-02T23:35:56",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via Elysium on 'Give Unity Print': Backend API & SQL Schema (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "elysium",
+                    "dev-sprint",
+                    "all-agents",
+                    "backend engineer",
+                    "give_unity_print"
+                ]
             }
         ],
         "CIT-0010": [
-            {
-                "memory_id": "MEM-001562",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0002-01-02T17:53:16",
-                "event_type": "task",
-                "location": "home",
-                "description": "Laptop Agent (executed): Check battery and laptop status -> Checked your laptop status.",
-                "importance": 7,
-                "tags": [
-                    "agent",
-                    "laptop",
-                    "system_info",
-                    "executed"
-                ]
-            },
-            {
-                "memory_id": "MEM-001563",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0002-01-02T17:53:22",
-                "event_type": "task",
-                "location": "home",
-                "description": "Laptop Agent (executed): Check battery and laptop status -> Checked your laptop status.",
-                "importance": 7,
-                "tags": [
-                    "agent",
-                    "laptop",
-                    "system_info",
-                    "executed"
-                ]
-            },
-            {
-                "memory_id": "MEM-001564",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0002-01-02T17:53:29",
-                "event_type": "task",
-                "location": "home",
-                "description": "Laptop Agent (executed): Open YouTube -> Opened Youtube in your browser.",
-                "importance": 7,
-                "tags": [
-                    "agent",
-                    "laptop",
-                    "open_url",
-                    "executed"
-                ]
-            },
-            {
-                "memory_id": "MEM-001565",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0002-01-02T17:53:58",
-                "event_type": "task",
-                "location": "home",
-                "description": "Laptop Agent (blocked): Open YouTube -> Laptop Agent is currently turned OFF.",
-                "importance": 7,
-                "tags": [
-                    "agent",
-                    "laptop",
-                    "open_url",
-                    "blocked"
-                ]
-            },
             {
                 "memory_id": "MEM-001566",
                 "citizen_id": "CIT-0010",
@@ -3245,6 +3232,70 @@
                     "team",
                     "frontend developer",
                     "complete_todo_web"
+                ]
+            },
+            {
+                "memory_id": "MEM-001665",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0002-01-02T23:25:36",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via Elysium on 'Give Player Movement': UI Component & Accessibility (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "elysium",
+                    "dev-sprint",
+                    "all-agents",
+                    "frontend developer",
+                    "give_player_movement"
+                ]
+            },
+            {
+                "memory_id": "MEM-001675",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0002-01-02T23:27:03",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via Elysium on 'Give Unity Print': UI Component & Accessibility (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "elysium",
+                    "dev-sprint",
+                    "all-agents",
+                    "frontend developer",
+                    "give_unity_print"
+                ]
+            },
+            {
+                "memory_id": "MEM-001671",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0002-01-02T23:32:09",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via Elysium on 'Give Unity Print': UI Component & Accessibility (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "elysium",
+                    "dev-sprint",
+                    "all-agents",
+                    "frontend developer",
+                    "give_unity_print"
+                ]
+            },
+            {
+                "memory_id": "MEM-001674",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0002-01-02T23:35:56",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via Elysium on 'Give Unity Print': UI Component & Accessibility (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "elysium",
+                    "dev-sprint",
+                    "all-agents",
+                    "frontend developer",
+                    "give_unity_print"
                 ]
             }
         ]
@@ -7958,6 +8009,19 @@
                     "concurrency (computer science)",
                     "domain"
                 ]
+            },
+            {
+                "memory_id": "MEM-000936",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0002-01-02T16:00:00",
+                "event_type": "life_state",
+                "location": "workshop",
+                "description": "Started feeling strained while at workshop.",
+                "importance": 7,
+                "tags": [
+                    "life_state",
+                    "strained"
+                ]
             }
         ],
         "CIT-0003": [
@@ -10135,6 +10199,42 @@
                     "tell",
                     "about",
                     "farming"
+                ]
+            },
+            {
+                "memory_id": "MEM-001567",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0002-01-02T17:55:06",
+                "event_type": "social",
+                "location": "home",
+                "description": "Talked with You at home: \"open recycle bin\" -> replied \"As a farmer, I've been thinking about that while at the home. Right now I'm mostly Learned & explained about f\"",
+                "importance": 7,
+                "tags": [
+                    "chat",
+                    "conversation",
+                    "visitor",
+                    "home",
+                    "open",
+                    "recycle",
+                    "bin"
+                ]
+            },
+            {
+                "memory_id": "MEM-001568",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0002-01-02T17:55:31",
+                "event_type": "social",
+                "location": "home",
+                "description": "Talked with You at home: \"then tell about farming\" -> replied \"I already know about about farming from my memory! Here's a clear breakdown:\n\n**Overview**\nFarming Simulator i\"",
+                "importance": 7,
+                "tags": [
+                    "chat",
+                    "conversation",
+                    "visitor",
+                    "home",
+                    "then",
+                    "tell",
+                    "about"
                 ]
             }
         ],
@@ -12339,6 +12439,19 @@
                     "learning",
                     "domain",
                     "product management"
+                ]
+            },
+            {
+                "memory_id": "MEM-001343",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0002-01-02T16:00:00",
+                "event_type": "life_state",
+                "location": "school",
+                "description": "Started feeling strained while at school.",
+                "importance": 7,
+                "tags": [
+                    "life_state",
+                    "strained"
                 ]
             }
         ],
@@ -14552,6 +14665,19 @@
                     "devops, cloud & infrastructure",
                     "domain"
                 ]
+            },
+            {
+                "memory_id": "MEM-001554",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0002-01-02T16:00:00",
+                "event_type": "life_state",
+                "location": "construction_site",
+                "description": "Started feeling strained while at construction_site.",
+                "importance": 7,
+                "tags": [
+                    "life_state",
+                    "strained"
+                ]
             }
         ],
         "CIT-0006": [
@@ -16649,6 +16775,19 @@
                     "domain-curriculum",
                     "learning",
                     "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001765",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0002-01-02T16:00:00",
+                "event_type": "life_state",
+                "location": "clinic",
+                "description": "Started feeling strained while at clinic.",
+                "importance": 7,
+                "tags": [
+                    "life_state",
+                    "strained"
                 ]
             }
         ],
@@ -23706,6 +23845,19 @@
                     "learning",
                     "domain"
                 ]
+            },
+            {
+                "memory_id": "MEM-002405",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0002-01-02T16:00:00",
+                "event_type": "life_state",
+                "location": "market",
+                "description": "Started feeling strained while at market.",
+                "importance": 7,
+                "tags": [
+                    "life_state",
+                    "strained"
+                ]
             }
         ],
         "CIT-0010": [
@@ -25950,6 +26102,66 @@
                 "tags": [
                     "life_state",
                     "strained"
+                ]
+            },
+            {
+                "memory_id": "MEM-001562",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0002-01-02T17:53:16",
+                "event_type": "task",
+                "location": "home",
+                "description": "Laptop Agent (executed): Check battery and laptop status -> Checked your laptop status.",
+                "importance": 7,
+                "tags": [
+                    "agent",
+                    "laptop",
+                    "system_info",
+                    "executed"
+                ]
+            },
+            {
+                "memory_id": "MEM-001563",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0002-01-02T17:53:22",
+                "event_type": "task",
+                "location": "home",
+                "description": "Laptop Agent (executed): Check battery and laptop status -> Checked your laptop status.",
+                "importance": 7,
+                "tags": [
+                    "agent",
+                    "laptop",
+                    "system_info",
+                    "executed"
+                ]
+            },
+            {
+                "memory_id": "MEM-001564",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0002-01-02T17:53:29",
+                "event_type": "task",
+                "location": "home",
+                "description": "Laptop Agent (executed): Open YouTube -> Opened Youtube in your browser.",
+                "importance": 7,
+                "tags": [
+                    "agent",
+                    "laptop",
+                    "open_url",
+                    "executed"
+                ]
+            },
+            {
+                "memory_id": "MEM-001565",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0002-01-02T17:53:58",
+                "event_type": "task",
+                "location": "home",
+                "description": "Laptop Agent (blocked): Open YouTube -> Laptop Agent is currently turned OFF.",
+                "importance": 7,
+                "tags": [
+                    "agent",
+                    "laptop",
+                    "open_url",
+                    "blocked"
                 ]
             }
         ]

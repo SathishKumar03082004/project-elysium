@@ -3,246 +3,278 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEXUS — Modern AI Agent Command Center | Project Elysium</title>
-  <link rel="stylesheet" href="styles.css?v=0.19.0" />
+  <title>Elysium Studio — Generative AI &amp; Multi-Agent App Builder</title>
+  <link rel="stylesheet" href="styles.css?v=0.21.0" />
 </head>
-<body class="nexus-body">
-  <div class="nx-bg-aurora" aria-hidden="true"></div>
-  <div class="nx-bg-grid" aria-hidden="true"></div>
-
-  <!-- Top Command Header -->
-  <header class="nx-header glass">
-    <div class="nx-brand">
-      <div class="nx-orb-wrap" id="nx-header-orb">
-        <span class="nx-orb-ring"></span>
-        <span class="nx-orb-core">★</span>
+<body class="studio-body">
+  <div class="st-shell" id="st-shell">
+    <!-- Left Rail: Projects, Chats & Managed 10-Agent Team -->
+    <aside class="st-sidebar" id="st-sidebar">
+      <div class="st-brand">
+        <span class="st-brand-mark">✦</span>
+        <span class="st-brand-name">Elysium</span>
+        <span class="st-brand-tag">Studio</span>
       </div>
-      <div>
-        <div class="nx-brand-row">
-          <h1>NEXUS</h1>
-          <span class="nx-chip-master">MASTER AI AGENT</span>
-          <span class="nx-chip-exclusive">LLM • MEMORY • MULTI-CHAT</span>
-        </div>
-        <p class="subtitle">Dev Tasks → <strong>All 10 Agents</strong> &nbsp;•&nbsp; Non-Dev Tasks → <strong>NEXUS Direct</strong></p>
-      </div>
-    </div>
 
-    <div class="world-metrics cw-metrics">
-      <button type="button" id="nx-llm-pill" class="nx-llm-pill offline" title="Click to configure LLM providers (Gemini, Groq, OpenRouter, OpenAI, Ollama)">
-        <span class="nx-llm-dot" id="nx-llm-dot"></span>
-        <span id="nx-llm-text">LLM: Checking...</span>
-        <span class="nx-llm-gear">⚙</span>
+      <button type="button" id="st-btn-new-chat" class="st-new-chat-btn">
+        <span>＋</span> New chat
       </button>
-      <div class="metric">
-        <span class="label">LINK</span>
-        <span id="cw-conn-status" class="badge badge-live">CONNECTING</span>
+
+      <!-- Projects Section (Claude Projects style) -->
+      <div class="st-rail-hdr">
+        <span>PROJECTS</span>
+        <button type="button" id="st-btn-new-project" class="st-mini-plus" title="Create a new Project workspace">＋</button>
       </div>
-    </div>
+      <div id="st-projects-list" class="st-rail-list st-projects-list"></div>
 
-    <div class="controls cw-header-controls">
-      <button type="button" id="nx-header-new-chat" class="btn btn-primary nx-new-btn-sm" title="Start a brand new chat session">+ New Chat</button>
-      <label class="cw-sender-wrap" title="Your display name in NEXUS logs">
-        <span class="label">AS</span>
-        <input id="cw-sender-name" type="text" class="input cw-sender-input" value="You" maxlength="24" />
-      </label>
-      <a href="index.html" class="btn" title="Open the 3D City Observer">3D City ↗</a>
-    </div>
-  </header>
-
-  <!-- 3-Column Modern AI Agent Workspace -->
-  <main class="nx-workspace">
-    <!-- Left Rail: Multi-Chat Sessions + Compact Locked Workers -->
-    <aside class="nx-sidebar glass">
-      <button type="button" id="nx-btn-new-chat" class="nx-btn-new-chat">+ New Chat</button>
-
-      <div class="nx-section-hdr nx-mt">
-        <span>CHATS (<span id="nx-session-count">1</span>)</span>
-        <span class="nx-dot-live"></span>
+      <!-- Chats Section -->
+      <div class="st-rail-hdr st-mt">
+        <span>CHATS</span>
+        <span id="st-session-count" class="st-count">1</span>
       </div>
-      <div id="nx-sessions-list" class="nx-sessions-list" aria-label="Chat sessions"></div>
+      <div id="st-sessions-list" class="st-rail-list st-sessions-list"></div>
 
-      <details class="nx-workers-details" open>
-        <summary class="nx-section-hdr nx-workers-summary">
-          <span>LOCKED WORKERS (<span id="nx-worker-count">10</span>)</span>
-          <span class="nx-pill-lock">🔒 READ-ONLY</span>
+      <!-- Compact Read-Only 10-Agent Team Monitor -->
+      <details class="st-team-drawer">
+        <summary class="st-rail-hdr st-team-summary">
+          <span>AI BUILD TEAM (10)</span>
+          <span class="st-lock-label">Managed</span>
         </summary>
-        <input id="cw-search" type="search" class="input cw-search nx-worker-search" placeholder="Filter workers..." autocomplete="off" />
-        <div id="cw-roster" class="nx-worker-list nx-worker-list-compact" aria-label="Read-only worker agent monitor"></div>
+        <p class="st-team-hint">Locked read-only. Elysium mobilizes all 10 agents on every dev build.</p>
+        <div id="st-team-list" class="st-team-list"></div>
       </details>
+
+      <div class="st-rail-footer">
+        <span id="st-conn-dot" class="st-conn-dot"></span>
+        <span id="st-conn-text">Connecting...</span>
+      </div>
     </aside>
 
-    <!-- Center Stage: Active Chat Session Console -->
-    <section class="nx-stage glass">
-      <!-- Live 10-Node Neural Orchestration Pipeline -->
-      <div class="nx-pipeline-wrap" id="nx-pipeline-wrap">
-        <div class="nx-pipeline-head">
-          <span class="nx-pipe-title">
-            <span class="nx-pulse-dot" id="nx-pipe-dot"></span>
-            <span id="nx-pipe-label">ORCHESTRATION MATRIX • STANDBY</span>
-          </span>
-          <div class="nx-pipe-right">
-            <span id="nx-active-chat-badge" class="nx-chat-badge" title="Active chat session">New Chat</span>
-            <span id="nx-pipe-mode" class="nx-mode-badge">READY</span>
+    <!-- Center Stage: Clean Claude-Style Generative Chat -->
+    <main class="st-main">
+      <header class="st-topbar">
+        <div class="st-topbar-left">
+          <div id="st-active-proj-chip" class="st-proj-breadcrumb">
+            <span class="st-bc-icon">💬</span>
+            <span id="st-active-proj-name">All chats</span>
+          </div>
+          <span class="st-sep">/</span>
+          <span id="st-active-chat-title" class="st-chat-title">New chat</span>
+        </div>
+
+        <div class="st-topbar-right">
+          <button type="button" id="st-llm-pill" class="st-llm-pill offline" title="Configure LLM provider (Gemini, Groq, OpenRouter, OpenAI, Ollama)">
+            <span class="st-llm-dot"></span>
+            <span id="st-llm-label">Configure LLM</span>
+          </button>
+          <button type="button" id="st-btn-toggle-artifact" class="st-ghost-btn" title="Show or hide Artifacts &amp; Project Files">
+            ◫ Artifacts
+          </button>
+        </div>
+      </header>
+
+      <!-- Scrollable Reading Stream -->
+      <section id="st-messages" class="st-messages"></section>
+
+      <!-- Floating Claude-Style Composer -->
+      <div class="st-composer-outer">
+        <div class="st-composer-card">
+          <textarea
+            id="st-input"
+            class="st-textarea"
+            rows="1"
+            placeholder="Message Elysium — ask anything, or describe an app for all 10 agents to build..."
+          ></textarea>
+          <div class="st-composer-bar">
+            <div class="st-composer-toggles">
+              <button type="button" id="st-toggle-web" class="st-toggle-chip active" title="Enable live web search grounding">🌐 Web</button>
+              <button type="button" id="st-toggle-pc" class="st-toggle-chip active" title="Allow PC actions &amp; writing project files">💻 PC</button>
+              <span id="st-route-hint" class="st-route-hint">Auto: Dev → 10 agents • Other → Elysium</span>
+            </div>
+            <button type="button" id="st-send" class="st-send-btn" title="Send (Enter)">↑</button>
           </div>
         </div>
-        <div class="nx-pipeline-track" id="nx-pipeline-track"></div>
+        <div class="st-footnote">
+          <span id="st-mem-hint">0 saved memories</span>
+          <span>•</span>
+          <span>Dev tasks run all 10 agents into the active Project</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- Right Split Pane: Claude-Style Artifacts, Code Editor, Project Setup & Memory -->
+    <aside class="st-artifact" id="st-artifact">
+      <div class="st-art-header">
+        <div class="st-art-tabs">
+          <button type="button" class="st-art-tab active" data-pane="preview">Preview</button>
+          <button type="button" class="st-art-tab" data-pane="code">Code</button>
+          <button type="button" class="st-art-tab" data-pane="setup">Project</button>
+          <button type="button" class="st-art-tab" data-pane="memory">Memory</button>
+        </div>
+        <button type="button" id="st-btn-close-artifact" class="st-icon-btn" title="Close pane">✕</button>
       </div>
 
-      <!-- Permission Switches & Build Path -->
-      <div class="cw-control-strip nx-controls">
-        <label class="switch-card switch-agent" title="Allow NEXUS to execute safe PC/laptop actions & write project files. Risky commands always ask approval.">
-          <input id="cw-allow-agent" type="checkbox" checked />
-          <span class="switch-track"><span class="switch-thumb"></span></span>
-          <span class="switch-meta">
-            <strong>PC Access</strong>
-            <span id="cw-agent-state-label" class="switch-state">ON • Safe tasks</span>
-          </span>
-        </label>
-
-        <label class="switch-card switch-web" title="Allow NEXUS to search the live internet and read URLs to ground answers.">
-          <input id="cw-allow-web" type="checkbox" checked />
-          <span class="switch-track"><span class="switch-thumb"></span></span>
-          <span class="switch-meta">
-            <strong>Web Search</strong>
-            <span id="cw-web-state-label" class="switch-state">ON • Grounded</span>
-          </span>
-        </label>
-
-        <label id="cw-master-dir-wrap" class="cw-dir-wrap" title="Optional folder for generated dev builds (e.g. Desktop, Documents, or D:\MyApps\todo)">
-          <span class="label">BUILD DIR</span>
-          <input id="cw-master-dir" type="text" class="input cw-dir-input" placeholder="Default (or Desktop / D:\Apps)" />
-        </label>
-
-        <button id="cw-btn-open-llm" type="button" class="btn btn-xs" title="Configure LLM providers">⚙ LLM</button>
-        <button id="cw-btn-toggle-info" type="button" class="btn btn-xs nx-telemetry-btn" title="Show or hide Memory & Telemetry drawer">Memory &amp; Info</button>
+      <!-- Pane 1: Live Sandboxed App Preview -->
+      <div class="st-art-body" data-body="preview">
+        <div class="st-preview-bar">
+          <span id="st-preview-file-label" class="st-mono-sm">No project preview selected</span>
+          <div class="st-preview-actions">
+            <button type="button" id="st-btn-reload-preview" class="st-xs-btn">↻ Reload</button>
+            <a id="st-btn-open-preview" class="st-xs-btn" target="_blank" rel="noopener noreferrer">↗ Open</a>
+          </div>
+        </div>
+        <div id="st-preview-empty" class="st-pane-empty">
+          <div class="st-empty-icon">✦</div>
+          <h3>Live App Preview</h3>
+          <p>Create a Project or ask Elysium to build an app—your working UI renders right here in real time.</p>
+          <button type="button" id="st-empty-new-proj" class="st-primary-btn">＋ Create a Project</button>
+        </div>
+        <iframe id="st-preview-frame" class="st-preview-frame hidden" sandbox="allow-scripts" title="Project Live Preview"></iframe>
       </div>
 
-      <!-- Conversation Stream -->
-      <div id="cw-messages" class="cw-messages nx-messages"></div>
-
-      <!-- Smart Composer with Live Routing Indicator -->
-      <div class="cw-composer-area nx-composer">
-        <div class="nx-chip-rows">
-          <div class="nx-chip-group">
-            <span class="nx-group-tag dev">DEV → ALL 10</span>
-            <button type="button" class="chat-chip nx-chip-dev" data-msg="Build a complete todo web app with REST API and UI">Todo Web App</button>
-            <button type="button" class="chat-chip nx-chip-dev" data-msg="Build a playable neon snake game in HTML5 Canvas">Snake Game</button>
-            <button type="button" class="chat-chip nx-chip-dev" data-msg="Write a QA test plan and pytest cases for user login">QA Test Plan</button>
-            <button type="button" class="chat-chip nx-chip-dev" data-msg="Design a PostgreSQL schema and REST API for orders">DB &amp; API</button>
-          </div>
-          <div class="nx-chip-group">
-            <span class="nx-group-tag direct">NEXUS DIRECT</span>
-            <button type="button" class="chat-chip nx-chip-direct" data-msg="Remember that I prefer Python and FastAPI for backend">Save Memory</button>
-            <button type="button" class="chat-chip nx-chip-direct" data-msg="What do you remember about me?">Recall Memory</button>
-            <button type="button" class="chat-chip nx-chip-direct" data-msg="Check battery and laptop status">Check Laptop</button>
-            <button type="button" class="chat-chip nx-chip-direct" data-msg="What is quantum entanglement?">Web Research</button>
-          </div>
+      <!-- Pane 2: Project Files & Editable Code Viewer -->
+      <div class="st-art-body hidden" data-body="code">
+        <div class="st-code-toolbar">
+          <select id="st-file-select" class="st-select" title="Select project file"></select>
+          <button type="button" id="st-btn-copy-file" class="st-xs-btn">Copy</button>
+          <button type="button" id="st-btn-save-file" class="st-xs-btn st-xs-primary">Save</button>
         </div>
+        <div id="st-code-status" class="st-code-status hidden"></div>
+        <textarea id="st-code-editor" class="st-code-editor" spellcheck="false" placeholder="Select a project with files to view and edit source code..."></textarea>
+      </div>
 
-        <div class="nx-route-preview" id="nx-route-preview">
-          <span id="nx-route-pill" class="nx-route-pill idle">Auto-Route: Dev task deploys ALL 10 agents • Non-dev runs inside NEXUS</span>
-          <span id="nx-context-pill" class="nx-ctx-chip">🧠 0 memories • 0 turns</span>
+      <!-- Pane 3: Project Settings, Folder & Pytest Runner -->
+      <div class="st-art-body st-pad hidden" data-body="setup">
+        <div id="st-setup-empty" class="st-pane-empty">
+          <div class="st-empty-icon">📁</div>
+          <h3>No Project Selected</h3>
+          <p>Create a Project workspace to store custom instructions, tech stack, and generated application files.</p>
+          <button type="button" id="st-setup-new-proj" class="st-primary-btn">＋ New Project</button>
         </div>
-
-        <form id="cw-form" class="cw-form nx-form">
-          <textarea id="cw-input" class="input cw-textarea nx-textarea" rows="1" placeholder="Ask anything, remember preferences, build a project (all 10 agents), or start a + New Chat..."></textarea>
-          <button id="cw-send" type="submit" class="btn btn-primary cw-send-btn nx-send-btn">Send</button>
+        <form id="st-setup-form" class="st-form-stack hidden">
+          <label class="st-field">
+            <span>Project name</span>
+            <input id="st-proj-name" type="text" class="st-input" />
+          </label>
+          <label class="st-field">
+            <span>Tech stack</span>
+            <input id="st-proj-stack" type="text" class="st-input" placeholder="Python + HTML/CSS/JS" />
+          </label>
+          <label class="st-field">
+            <span>Description</span>
+            <textarea id="st-proj-desc" class="st-input st-ta-sm" rows="2"></textarea>
+          </label>
+          <label class="st-field">
+            <span>Custom instructions (injected into Elysium &amp; all 10 agents)</span>
+            <textarea id="st-proj-inst" class="st-input st-ta-sm" rows="4" placeholder="e.g. Clean minimalist UI, strict validation, include pytest unit tests..."></textarea>
+          </label>
+          <div class="st-path-box">
+            <span class="st-lbl-sm">Folder on PC</span>
+            <code id="st-proj-path" class="st-mono-sm"></code>
+          </div>
+          <div class="st-btn-row">
+            <button type="submit" class="st-primary-btn">Save project</button>
+            <button type="button" id="st-btn-open-folder" class="st-ghost-btn">Open folder ↗</button>
+          </div>
+          <div class="st-divider"></div>
+          <div class="st-btn-row">
+            <button type="button" id="st-btn-run-tests" class="st-ghost-btn">▶ Run pytest</button>
+            <button type="button" id="st-btn-del-proj" class="st-danger-btn">Delete project</button>
+          </div>
+          <pre id="st-test-output" class="st-test-output hidden"></pre>
         </form>
       </div>
-    </section>
 
-    <!-- Right Rail: Memory Vault, Chat Context & Command Telemetry -->
-    <aside id="cw-context" class="nx-telemetry glass">
-      <div class="panel-header">
-        <div>
-          <h2>Memory &amp; Telemetry</h2>
-          <span id="cw-world-time" class="muted mono" style="font-size:0.62rem;">Year 01 | Month 01 | Day 01</span>
+      <!-- Pane 4: Persistent Long-Term Memory Vault -->
+      <div class="st-art-body st-pad hidden" data-body="memory">
+        <div class="st-mem-top">
+          <div>
+            <h3>Memory Vault</h3>
+            <p class="st-muted-sm">Persistent preferences &amp; facts recalled across every project and chat.</p>
+          </div>
+          <button type="button" id="st-btn-clear-mem" class="st-xs-btn">Clear</button>
         </div>
+        <form id="st-mem-form" class="st-mem-form">
+          <input id="st-mem-input" type="text" class="st-input" placeholder="e.g. Prefer FastAPI &amp; Tailwind CSS" autocomplete="off" />
+          <select id="st-mem-cat" class="st-select st-select-sm">
+            <option value="preference">Pref</option>
+            <option value="fact">Fact</option>
+            <option value="instruction">Rule</option>
+            <option value="project">Project</option>
+          </select>
+          <button type="submit" class="st-primary-btn st-btn-sm">Save</button>
+        </form>
+        <div id="st-mem-list" class="st-mem-list"></div>
       </div>
-
-      <div class="nx-kpi-grid">
-        <div class="nx-kpi dev">
-          <span class="nx-kpi-val" id="nx-stat-builds">0</span>
-          <span class="nx-kpi-lbl">BUILDS</span>
-        </div>
-        <div class="nx-kpi sprint">
-          <span class="nx-kpi-val" id="nx-stat-sprints">0</span>
-          <span class="nx-kpi-lbl">ALL-10 SPRINTS</span>
-        </div>
-        <div class="nx-kpi direct">
-          <span class="nx-kpi-val" id="nx-stat-direct">0</span>
-          <span class="nx-kpi-lbl">DIRECT</span>
-        </div>
-        <div class="nx-kpi lock">
-          <span class="nx-kpi-val" id="nx-stat-chats">1</span>
-          <span class="nx-kpi-lbl">CHATS</span>
-        </div>
-      </div>
-
-      <!-- Active Chat Context -->
-      <div class="section-title">Active Chat Context</div>
-      <div class="nx-rule-card">
-        <div class="nx-ctx-line"><span>Title:</span> <strong id="nx-ctx-title">New Chat</strong></div>
-        <div class="nx-ctx-line"><span>Topic:</span> <strong id="nx-ctx-topic">—</strong></div>
-        <div class="nx-ctx-line"><span>Last Build:</span> <strong id="nx-ctx-project">—</strong></div>
-        <div id="nx-ctx-summary" class="nx-ctx-summary">Full rolling context window active (last 12 turns).</div>
-      </div>
-
-      <!-- Persistent Long-Term Memory Vault -->
-      <div class="section-title nx-mem-hdr">
-        <span>Memory Vault (<span id="nx-mem-count">0</span>)</span>
-        <button type="button" id="nx-btn-clear-mem" class="btn btn-xs" title="Clear all saved memories">Clear</button>
-      </div>
-      <form id="nx-mem-form" class="nx-mem-form">
-        <input id="nx-mem-input" type="text" class="input nx-mem-input" placeholder="Add memory (e.g. Prefer TypeScript)..." autocomplete="off" />
-        <select id="nx-mem-cat" class="select nx-mem-cat" title="Memory category">
-          <option value="preference">Pref</option>
-          <option value="fact">Fact</option>
-          <option value="instruction">Rule</option>
-          <option value="project">Proj</option>
-        </select>
-        <button type="submit" class="btn btn-primary btn-xs">Save</button>
-      </form>
-      <div id="nx-mem-list" class="nx-mem-list"></div>
-
-      <div class="section-title">Project Builds</div>
-      <div id="nx-builds-list" class="nx-builds-list"></div>
-
-      <div class="section-title">Workforce Matrix</div>
-      <div id="nx-matrix-list" class="nx-matrix-list"></div>
     </aside>
-  </main>
+  </div>
 
-  <!-- LLM Provider Configuration Modal -->
-  <div id="nx-llm-modal" class="nx-modal hidden" role="dialog" aria-modal="true" aria-labelledby="nx-llm-modal-title">
-    <div class="nx-modal-card glass">
-      <div class="nx-modal-head">
+  <!-- Create Project Modal -->
+  <div id="st-proj-modal" class="st-modal hidden" role="dialog" aria-modal="true">
+    <div class="st-modal-card">
+      <div class="st-modal-head">
         <div>
-          <h2 id="nx-llm-modal-title">⚙ LLM Engine Settings</h2>
-          <p class="muted" style="font-size:0.72rem;">Keys stay local in gitignored <code>data/llm_config.json</code> and are never exposed.</p>
+          <h2>Create a Project</h2>
+          <p class="st-muted-sm">Give your app a dedicated workspace, instructions, and live artifact folder.</p>
         </div>
-        <button type="button" id="nx-llm-close" class="btn btn-xs">✕</button>
+        <button type="button" id="st-proj-modal-close" class="st-icon-btn">✕</button>
       </div>
+      <form id="st-proj-create-form" class="st-form-stack">
+        <label class="st-field">
+          <span>Project name</span>
+          <input id="st-new-proj-name" type="text" class="st-input" placeholder="e.g. Habit Tracker App" required />
+        </label>
+        <label class="st-field">
+          <span>Tech stack</span>
+          <input id="st-new-proj-stack" type="text" class="st-input" value="Python + HTML/CSS/JS" />
+        </label>
+        <label class="st-field">
+          <span>Description</span>
+          <input id="st-new-proj-desc" type="text" class="st-input" placeholder="What should this application do?" />
+        </label>
+        <label class="st-field">
+          <span>Custom instructions (optional)</span>
+          <textarea id="st-new-proj-inst" class="st-input st-ta-sm" rows="3" placeholder="Style preferences, architecture rules, target audience..."></textarea>
+        </label>
+        <label class="st-field">
+          <span>Save location (optional — blank = data/projects/&lt;name&gt;)</span>
+          <input id="st-new-proj-dir" type="text" class="st-input" placeholder="Desktop, Documents, or D:\MyApps\habit_tracker" />
+        </label>
+        <div class="st-modal-actions">
+          <button type="button" id="st-proj-modal-cancel" class="st-ghost-btn">Cancel</button>
+          <button type="submit" class="st-primary-btn">Create project</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
-      <div id="nx-llm-diag" class="nx-llm-diag">Checking status...</div>
-
-      <form id="nx-llm-form" class="nx-llm-form">
-        <label class="nx-field">
-          <span class="label">ACTIVE PROVIDER MODE</span>
-          <select id="nx-llm-provider" class="select">
-            <option value="auto">Auto (Fallback Chain: Gemini → Groq → OpenRouter → OpenAI → Custom → Ollama)</option>
-            <option value="gemini">Google Gemini (Free Tier Available)</option>
-            <option value="groq">Groq (Ultra-Fast Free Tier)</option>
-            <option value="openrouter">OpenRouter (Free &amp; Paid Models)</option>
+  <!-- LLM Engine Settings Modal -->
+  <div id="st-llm-modal" class="st-modal hidden" role="dialog" aria-modal="true">
+    <div class="st-modal-card">
+      <div class="st-modal-head">
+        <div>
+          <h2>LLM Engine Settings</h2>
+          <p class="st-muted-sm">Connect Gemini, Groq, OpenRouter, OpenAI, or Ollama. Keys stay local in gitignored <code>data/llm_config.json</code>.</p>
+        </div>
+        <button type="button" id="st-llm-close" class="st-icon-btn">✕</button>
+      </div>
+      <div id="st-llm-diag" class="st-llm-diag">Checking status...</div>
+      <form id="st-llm-form" class="st-form-stack">
+        <label class="st-field">
+          <span>Active provider mode</span>
+          <select id="st-llm-provider" class="st-select">
+            <option value="auto">Auto (Fallback: Gemini → Groq → OpenRouter → OpenAI → Custom → Ollama)</option>
+            <option value="gemini">Google Gemini (Free tier)</option>
+            <option value="groq">Groq (Fast free tier)</option>
+            <option value="openrouter">OpenRouter</option>
             <option value="openai">OpenAI (GPT-4o / GPT-4o-mini)</option>
-            <option value="ollama">Ollama (100% Free Local on Your PC)</option>
-            <option value="custom">Custom OpenAI-Compatible Endpoint</option>
+            <option value="ollama">Ollama (Local free)</option>
+            <option value="custom">Custom OpenAI-Compatible</option>
           </select>
         </label>
-
-        <label class="nx-field">
-          <span class="label">CONFIGURE PROVIDER SLOT</span>
-          <select id="nx-llm-slot" class="select">
+        <label class="st-field">
+          <span>Configure provider slot</span>
+          <select id="st-llm-slot" class="st-select">
             <option value="gemini">Google Gemini</option>
             <option value="groq">Groq</option>
             <option value="openrouter">OpenRouter</option>
@@ -251,35 +283,31 @@
             <option value="custom">Custom</option>
           </select>
         </label>
-
-        <label class="nx-field" id="nx-llm-key-wrap">
-          <span class="label">API KEY <span id="nx-llm-key-hint" class="muted"></span></span>
-          <input id="nx-llm-key" type="password" class="input" placeholder="Paste API key (leave blank to keep existing)" autocomplete="off" />
+        <label class="st-field" id="st-llm-key-wrap">
+          <span>API key <em id="st-llm-key-hint" class="st-muted-sm"></em></span>
+          <input id="st-llm-key" type="password" class="st-input" placeholder="Paste API key (blank keeps saved key)" autocomplete="off" />
         </label>
-
-        <div class="nx-field-row">
-          <label class="nx-field">
-            <span class="label">MODEL</span>
-            <input id="nx-llm-model" type="text" class="input" placeholder="e.g. gemini-2.0-flash" />
+        <div class="st-two-col">
+          <label class="st-field">
+            <span>Model</span>
+            <input id="st-llm-model" type="text" class="st-input" />
           </label>
-          <label class="nx-field">
-            <span class="label">BASE URL</span>
-            <input id="nx-llm-url" type="text" class="input" placeholder="OpenAI-compatible /v1 URL" />
+          <label class="st-field">
+            <span>Base URL</span>
+            <input id="st-llm-url" type="text" class="st-input" />
           </label>
         </div>
-
-        <div id="nx-llm-providers-grid" class="nx-providers-grid"></div>
-
-        <div class="nx-modal-actions">
-          <button type="button" id="nx-llm-test" class="btn">Test Current</button>
-          <button type="submit" id="nx-llm-save" class="btn btn-primary">Save &amp; Test Connection</button>
+        <div id="st-llm-providers-grid" class="st-providers-grid"></div>
+        <div class="st-modal-actions">
+          <button type="button" id="st-llm-test" class="st-ghost-btn">Test connection</button>
+          <button type="submit" id="st-llm-save" class="st-primary-btn">Save &amp; test</button>
         </div>
       </form>
     </div>
   </div>
 
-  <div id="cw-toast" class="toast hidden"></div>
+  <div id="st-toast" class="st-toast hidden"></div>
 
-  <script type="module" src="chat.js?v=0.19.0"></script>
+  <script type="module" src="chat.js?v=0.21.0"></script>
 </body>
 </html>

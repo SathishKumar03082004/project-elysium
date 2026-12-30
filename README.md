@@ -33,7 +33,7 @@ through their experiences.
 
 ## Development Status
 
-Day 17 - Centralized NEXUS Master Controller
+Day 17 - Centralized Elysium Master Controller
 
 ## AI Agent Roles
 
@@ -130,12 +130,12 @@ python -m elysium.main --agent --talk CIT-0001 "check battery and laptop status"
 # View audit log of laptop agent actions
 python -m elysium.main --agent-log
 
-# Launch NEXUS AI Command Center (multi-provider LLM, Memory Vault, + New Chat, locked workers)
+# Launch Claude-style Elysium Studio (3D world removed — Projects, Live Preview, Code Editor, Memory Vault & Multi-Provider LLM)
 python -m elysium.observer.server
-# Open http://127.0.0.1:8000/chat (click the LLM pill in the header to add Gemini, Groq, OpenRouter, OpenAI, or Ollama)
+# Open http://127.0.0.1:8000/ (or /chat) — click "Configure LLM" to connect Gemini, Groq, OpenRouter, OpenAI, or Ollama
 
-# Assign ANY task to NEXUS (sole interactive Master Controller)
-# Development tasks automatically mobilize ALL 10 AI agents; non-dev tasks run directly inside NEXUS
+# Assign ANY task to Elysium (sole interactive Master Controller)
+# Development tasks automatically mobilize ALL 10 AI agents; non-dev tasks run directly inside Elysium
 python -m elysium.main --master "Write a QA test plan and pytest cases for user login"
 python -m elysium.main --master "Build a complete todo web app with REST API and UI"
 python -m elysium.main --master "Build a playable neon snake game" --master-dir Desktop
@@ -143,7 +143,7 @@ python -m elysium.main --master "Check battery and laptop status"
 python -m elysium.main --master "What is quantum entanglement?"
 python -m elysium.main --master "Team status"
 
-# View NEXUS build history
+# View Elysium build history
 python -m elysium.main --master-runs
 
 # Train all 10 citizen AI models with Proximal Policy Optimization (PPO)

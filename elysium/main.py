@@ -575,7 +575,7 @@ def initialize_elysium():
         Panel(
             "[bold green]PROJECT ELYSIUM[/bold green]\n"
             "Autonomous AI Civilization\n"
-            "Day 19 - NEXUS LLM Agent + Memory + Multi-Chat",
+            "Day 21 - Elysium Studio (Agentic Intelligence)",
             title="Initialization"
         )
     )
@@ -727,7 +727,7 @@ def run_simulation():
         "--master",
         nargs="+",
         metavar="PROMPT",
-        help="Have NEXUS Master Agent orchestrate all 10 AI agents to build a project on your PC"
+        help="Have Elysium Master Agent orchestrate all 10 AI agents to build a project on your PC"
     )
 
     parser.add_argument(
@@ -740,7 +740,7 @@ def run_simulation():
     parser.add_argument(
         "--master-runs",
         action="store_true",
-        help="Display previous NEXUS Master Agent project builds"
+        help="Display previous Elysium Master Agent project builds"
     )
 
     # Learning & Internet Knowledge
@@ -1084,11 +1084,11 @@ def run_simulation():
         return
 
     # -----------------------------------------------------
-    # NEXUS MASTER ORCHESTRATOR (--master / --master-runs)
+    # Elysium MASTER ORCHESTRATOR (--master / --master-runs)
     # -----------------------------------------------------
 
     if args.master_runs:
-        table = Table(title="NEXUS Master Agent Build History")
+        table = Table(title="Elysium Master Agent Build History")
         table.add_column("Run ID", style="cyan")
         table.add_column("Project", style="green")
         table.add_column("Agents", justify="right")
@@ -1138,9 +1138,9 @@ def run_simulation():
                 chat_engine=chat_engine,
             )
             title = (
-                f"NEXUS Master Build — {res['master_run']['run_id']} ({res['master_run']['project_name']})"
+                f"Elysium Master Build — {res['master_run']['run_id']} ({res['master_run']['project_name']})"
                 if res.get("master_run")
-                else f"NEXUS Master Controller ({res['mode']})"
+                else f"Elysium Master Controller ({res['mode']})"
             )
             console.print(Panel(rich_escape(res["reply"]), title=title))
         except (PermissionError, ValueError) as err:
@@ -1176,10 +1176,10 @@ def run_simulation():
     if args.talk:
         console.print(
             Panel(
-                "[yellow]Worker AI agents are locked (read-only) and managed exclusively by NEXUS.[/yellow]\n"
+                "[yellow]Worker AI agents are locked (read-only) and managed exclusively by Elysium.[/yellow]\n"
                 "Send your task directly to the Master Controller:\n"
                 "[cyan].\\.venv\\Scripts\\python.exe -m elysium.main --master \"Your task here\"[/cyan]",
-                title="NEXUS Exclusive Control",
+                title="Elysium Exclusive Control",
             )
         )
         return
@@ -1187,9 +1187,9 @@ def run_simulation():
     if args.chat:
         console.print(
             Panel(
-                "[yellow]Direct worker chat is locked. Only NEXUS (Master Controller) is interactive.[/yellow]\n"
+                "[yellow]Direct worker chat is locked. Only Elysium (Master Controller) is interactive.[/yellow]\n"
                 "Use [cyan]--master \"Your task here\"[/cyan] or open [cyan]http://127.0.0.1:8000/chat[/cyan].",
-                title="NEXUS Exclusive Control",
+                title="Elysium Exclusive Control",
             )
         )
         return
