@@ -167,7 +167,7 @@ def test_observer_api_state_and_controls(tmp_path):
             assert arin["learning"]["knowledge"][0]["topic"] == "Solar energy"
             assert "domain_progress" in arin["learning"]
 
-        # 4f. Teaches Mira (Engineer) her Engineering domain curriculum
+        # 4f. Teaches Mira (Software Developer) her coding domain curriculum
         dom_req = Request(
             f"{base}/api/learn_domain",
             data=json.dumps({"citizen_id": "CIT-0002", "count": 3}).encode("utf-8"),
@@ -178,11 +178,11 @@ def test_observer_api_state_and_controls(tmp_path):
             dom_state = json.loads(resp.read().decode("utf-8"))
             assert dom_state["domain_report"]["topics_learned"] == 3
             mira = next(c for c in dom_state["citizens"] if c["citizen_id"] == "CIT-0002")
-            assert mira["learning"]["domain_progress"]["domain"] == "Engineering"
+            assert mira["learning"]["domain_progress"]["domain"] == "Software Engineering & Coding"
             assert mira["learning"]["domain_progress"]["learned_count"] == 3
             assert mira["learning"]["domain_progress"]["total_topics"] == 10
 
-        # 4g. Interactive chat with Mira about her Engineering domain and action request
+        # 4g. Interactive chat with Mira about her coding domain and action request
         chat_req = Request(
             f"{base}/api/chat",
             data=json.dumps({
@@ -196,7 +196,7 @@ def test_observer_api_state_and_controls(tmp_path):
         with urlopen(chat_req) as resp:
             chat_state = json.loads(resp.read().decode("utf-8"))
             assert chat_state["chat_response"]["citizen_id"] == "CIT-0002"
-            assert "Engineering" in chat_state["chat_response"]["reply"]
+            assert "Software Engineering & Coding" in chat_state["chat_response"]["reply"]
             assert len(chat_state["chat_feed"]) == 1
             mira = next(c for c in chat_state["citizens"] if c["citizen_id"] == "CIT-0002")
             assert len(mira["chat_history"]) == 2

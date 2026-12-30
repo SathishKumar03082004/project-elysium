@@ -621,6 +621,18 @@ class ChatEngine:
     )
 
     _OCCUPATION_LENSES: dict[str, str] = {
+        # Tech AI Agent Roles
+        "Software Architect": "I evaluate scalability, system boundaries, trade-offs, and how cleanly this fits into a larger architecture.",
+        "Software Developer": "I think about clean code, modularity, edge cases, and how to turn this idea into working software fast.",
+        "QA Tester": "I immediately test assumptions, ask what could break at edge cases, and check how we'd verify correctness.",
+        "Requirements Analyst": "I break down who benefits, what the exact requirements are, and how we'd measure success clearly.",
+        "DevOps Engineer": "I focus on automation, deployment reliability, monitoring, and keeping production running smoothly.",
+        "Cybersecurity Engineer": "I look at the attack surface, trust boundaries, data protection, and how to keep the system safe.",
+        "Game Developer": "I imagine how this feels interactively—gameplay loops, real-time visuals, physics, and player immersion.",
+        "AI/ML Engineer": "I focus on data, models, feedback loops, evaluation metrics, and how intelligent agents can learn from it.",
+        "Backend Engineer": "I think about APIs, data modeling, indexing, throughput, and keeping every transaction reliable.",
+        "Frontend Developer": "I focus on usability, clear visual hierarchy, responsiveness, and making the experience effortless for users.",
+        # Legacy aliases
         "Researcher": "I look at the underlying mechanism, what the evidence actually shows, and what open questions remain.",
         "Engineer": "I immediately think about how the principles translate into real-world design, trade-offs, and practical systems.",
         "Farmer": "I think about sustainability, real-world cycles, and how ideas like this support long-term resilience.",

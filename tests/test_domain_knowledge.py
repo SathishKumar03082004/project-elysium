@@ -166,12 +166,12 @@ def test_learn_all_domains_and_domain_prioritized_peer_sharing():
     assert report["citizens_processed"] == 10
     assert report["topics_learned"] == 20
 
-    # Teacher knows a cross-domain topic + a topic in the student's domain ("Thermodynamics")
+    # Teacher knows a cross-domain topic + a topic in the student's domain ("Code refactoring")
     arin = registry.get("CIT-0001")
     mira = registry.get("CIT-0002")
     learning.learn_from_internet(
         arin,
-        topic="Thermodynamics",
+        topic="Code refactoring",
         world_time=datetime(1, 1, 1, 13, 0),
         memory_system=memory,
         allow_curriculum_fallback=True,
@@ -188,7 +188,7 @@ def test_learn_all_domains_and_domain_prioritized_peer_sharing():
 
     shared = learning.share_knowledge(arin, mira, datetime(1, 1, 1, 14, 0), memory_system=memory)
     assert shared is not None
-    assert shared["topic"] == "Thermodynamics"
+    assert shared["topic"] == "Code refactoring"
     assert shared["in_domain"] is True
 
 

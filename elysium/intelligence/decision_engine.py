@@ -26,6 +26,18 @@ class DecisionEngine:
     """Selects self-directed daily activities, destinations, durations, goals, and thoughts."""
 
     EXPLORATION_SPOTS = {
+        # Tech AI Agent Roles
+        "Software Architect": ["research_lab", "library", "workshop"],
+        "Software Developer": ["workshop", "research_lab", "plaza"],
+        "QA Tester": ["clinic", "workshop", "library"],
+        "Requirements Analyst": ["school", "plaza", "library"],
+        "DevOps Engineer": ["construction_site", "workshop", "observatory"],
+        "Cybersecurity Engineer": ["observatory", "research_lab", "library"],
+        "Game Developer": ["studio", "workshop", "plaza"],
+        "AI/ML Engineer": ["research_lab", "observatory", "library"],
+        "Backend Engineer": ["market", "research_lab", "workshop"],
+        "Frontend Developer": ["library", "studio", "plaza"],
+        # Legacy aliases
         "Researcher": ["library", "observatory", "plaza"],
         "Engineer": ["workshop", "construction_site", "plaza"],
         "Farmer": ["farm", "market", "plaza"],
@@ -523,7 +535,7 @@ class DecisionEngine:
         relationships: list[dict[str, Any]] | None = None,
     ) -> tuple[str, list[str]]:
         preferred = ["plaza", "market", "dining_hall"]
-        if citizen.occupation in {"Writer", "Teacher", "Researcher"}:
+        if citizen.occupation in {"Writer", "Teacher", "Researcher", "Requirements Analyst", "Software Architect", "Frontend Developer"}:
             preferred = ["plaza", "library", "dining_hall"]
 
         friend_names = {

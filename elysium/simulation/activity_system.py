@@ -22,6 +22,18 @@ class ActivitySystem:
     }
 
     OCCUPATION_WORKPLACES = {
+        # Tech AI Agent Roles
+        "Software Architect": "research_lab",
+        "Software Developer": "workshop",
+        "QA Tester": "clinic",
+        "Requirements Analyst": "school",
+        "DevOps Engineer": "construction_site",
+        "Cybersecurity Engineer": "observatory",
+        "Game Developer": "studio",
+        "AI/ML Engineer": "research_lab",
+        "Backend Engineer": "market",
+        "Frontend Developer": "library",
+        # Legacy occupation aliases for backward compatibility
         "Researcher": "research_lab",
         "Engineer": "workshop",
         "Farmer": "farm",

@@ -4,144 +4,6 @@
     "short_term": {
         "CIT-0001": [
             {
-                "memory_id": "MEM-000716",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0002-01-02T07:00:00",
-                "event_type": "activity",
-                "location": "library",
-                "description": "Completed walk at library (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "library"
-                ]
-            },
-            {
-                "memory_id": "MEM-000718",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0002-01-02T07:30:00",
-                "event_type": "activity",
-                "location": "observatory",
-                "description": "Completed walk at observatory (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "observatory"
-                ]
-            },
-            {
-                "memory_id": "MEM-000720",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0002-01-02T08:00:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-000722",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0002-01-02T11:00:00",
-                "event_type": "activity",
-                "location": "research_lab",
-                "description": "Completed work at research_lab (3.0h).",
-                "importance": 5,
-                "tags": [
-                    "work",
-                    "research_lab"
-                ]
-            },
-            {
-                "memory_id": "MEM-000724",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0002-01-02T11:30:00",
-                "event_type": "activity",
-                "location": "dining_hall",
-                "description": "Completed eat at dining_hall (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "eat",
-                    "dining_hall"
-                ]
-            },
-            {
-                "memory_id": "MEM-000726",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0002-01-02T14:30:00",
-                "event_type": "activity",
-                "location": "research_lab",
-                "description": "Completed work at research_lab (3.0h).",
-                "importance": 5,
-                "tags": [
-                    "work",
-                    "research_lab"
-                ]
-            },
-            {
-                "memory_id": "MEM-000728",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0002-01-02T16:40:28",
-                "event_type": "life_state",
-                "location": "research_lab",
-                "description": "Started feeling strained while at research_lab.",
-                "importance": 7,
-                "tags": [
-                    "life_state",
-                    "strained"
-                ]
-            },
-            {
-                "memory_id": "MEM-001545",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0002-01-02T17:00:00",
-                "event_type": "activity",
-                "location": "research_lab",
-                "description": "Completed work at research_lab (0.3h).",
-                "importance": 5,
-                "tags": [
-                    "work",
-                    "research_lab"
-                ]
-            },
-            {
-                "memory_id": "MEM-001549",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0002-01-02T17:30:04",
-                "event_type": "learning",
-                "location": "home",
-                "description": "Learned (pmc.ncbi.nlm.nih.gov) [CRISPR gene editing]: Official websites use .gov A .gov website belongs to an official government organization in the United States. Secure .gov websites use HTTPS A lock ( ) or https:// means you've safely connected to the .gov website. Share sensitive information only on official, secure websites.",
-                "importance": 8,
-                "tags": [
-                    "literature & storytelling",
-                    "crispr gene editing",
-                    "pmc.ncbi.nlm.nih.gov",
-                    "learning",
-                    "writing"
-                ]
-            },
-            {
-                "memory_id": "MEM-001550",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0002-01-02T17:30:04",
-                "event_type": "social",
-                "location": "home",
-                "description": "Talked with You at home: \"What is CRISPR gene editing?\" -> replied \"I searched the internet (4 web source(s): en.wikipedia.org, health.clevelandclinic.org, nigms.nih.gov), learne\"",
-                "importance": 7,
-                "tags": [
-                    "chat",
-                    "conversation",
-                    "visitor",
-                    "home",
-                    "crispr",
-                    "gene",
-                    "editing"
-                ]
-            },
-            {
                 "memory_id": "MEM-001550",
                 "citizen_id": "CIT-0001",
                 "timestamp": "0002-01-02T17:30:21",
@@ -303,139 +165,179 @@
                     "feeling",
                     "right"
                 ]
+            },
+            {
+                "memory_id": "MEM-001561",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Software architecture]: High-level structuring of software systems into components, interfaces, and quality-attribute trade-offs.",
+                "importance": 9,
+                "tags": [
+                    "software architecture & system design",
+                    "domain-curriculum",
+                    "software architecture",
+                    "learning",
+                    "architecture",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001562",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Microservices]: Architectural style decomposing an application into loosely coupled, independently deployable services.",
+                "importance": 9,
+                "tags": [
+                    "software architecture & system design",
+                    "microservices",
+                    "domain-curriculum",
+                    "learning",
+                    "architecture",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001563",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Distributed computing]: Coordinating multiple networked nodes to achieve scalability, fault tolerance, and consistency.",
+                "importance": 9,
+                "tags": [
+                    "distributed computing",
+                    "software architecture & system design",
+                    "domain-curriculum",
+                    "learning",
+                    "architecture",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001564",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Event-driven architecture]: Decoupled system design communicating state changes through asynchronous events and message brokers.",
+                "importance": 9,
+                "tags": [
+                    "software architecture & system design",
+                    "event-driven architecture",
+                    "domain-curriculum",
+                    "learning",
+                    "architecture",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001565",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Software design pattern]: Reusable architectural solutions to recurring software design problems such as Factory, Observer, and Strategy.",
+                "importance": 9,
+                "tags": [
+                    "software architecture & system design",
+                    "software design pattern",
+                    "domain-curriculum",
+                    "learning",
+                    "architecture",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001566",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Domain-driven design]: Aligning software models and bounded contexts closely with real business domain concepts.",
+                "importance": 9,
+                "tags": [
+                    "software architecture & system design",
+                    "domain-curriculum",
+                    "learning",
+                    "architecture",
+                    "domain-driven design",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001567",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Load balancing]: Distributing incoming network traffic across servers to maximize throughput and prevent single points of failure.",
+                "importance": 9,
+                "tags": [
+                    "software architecture & system design",
+                    "load balancing",
+                    "domain-curriculum",
+                    "learning",
+                    "architecture",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001568",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Cache (computing)]: High-speed storage layer reducing latency and database load by serving frequently requested data quickly.",
+                "importance": 9,
+                "tags": [
+                    "cache (computing)",
+                    "software architecture & system design",
+                    "domain-curriculum",
+                    "learning",
+                    "architecture",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001569",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [CAP theorem]: Trade-off principle stating distributed stores balance consistency, availability, and partition tolerance.",
+                "importance": 9,
+                "tags": [
+                    "software architecture & system design",
+                    "cap theorem",
+                    "domain-curriculum",
+                    "learning",
+                    "architecture",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001570",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Clean architecture]: Dependency-inversion layering keeping core business logic independent from frameworks and databases.",
+                "importance": 9,
+                "tags": [
+                    "software architecture & system design",
+                    "domain-curriculum",
+                    "learning",
+                    "architecture",
+                    "clean architecture",
+                    "domain"
+                ]
             }
         ],
         "CIT-0002": [
-            {
-                "memory_id": "MEM-000902",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0002-01-01T17:30:00",
-                "event_type": "activity",
-                "location": "dining_hall",
-                "description": "Completed eat at dining_hall (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "eat",
-                    "dining_hall"
-                ]
-            },
-            {
-                "memory_id": "MEM-000904",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0002-01-01T18:00:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-000906",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0002-01-01T18:30:00",
-                "event_type": "activity",
-                "location": "workshop",
-                "description": "Completed walk at workshop (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "workshop"
-                ]
-            },
-            {
-                "memory_id": "MEM-000908",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0002-01-01T19:00:00",
-                "event_type": "activity",
-                "location": "construction_site",
-                "description": "Completed walk at construction_site (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "construction_site"
-                ]
-            },
-            {
-                "memory_id": "MEM-000910",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0002-01-01T19:30:00",
-                "event_type": "activity",
-                "location": "construction_site",
-                "description": "Completed walk at construction_site (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "construction_site"
-                ]
-            },
-            {
-                "memory_id": "MEM-000912",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0002-01-01T20:00:00",
-                "event_type": "activity",
-                "location": "construction_site",
-                "description": "Completed walk at construction_site (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "construction_site"
-                ]
-            },
-            {
-                "memory_id": "MEM-000914",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0002-01-01T20:30:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-000916",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0002-01-01T21:00:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-000918",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0002-01-01T21:30:00",
-                "event_type": "activity",
-                "location": "workshop",
-                "description": "Completed walk at workshop (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "workshop"
-                ]
-            },
-            {
-                "memory_id": "MEM-000920",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0002-01-01T22:00:00",
-                "event_type": "activity",
-                "location": "workshop",
-                "description": "Completed walk at workshop (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "workshop"
-                ]
-            },
             {
                 "memory_id": "MEM-000922",
                 "citizen_id": "CIT-0002",
@@ -570,139 +472,179 @@
                     "ppo behavior policy",
                     "learning"
                 ]
+            },
+            {
+                "memory_id": "MEM-001571",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Computer programming]: Writing, reading, debugging, and maintaining source code to implement reliable software.",
+                "importance": 9,
+                "tags": [
+                    "software engineering & coding",
+                    "coding",
+                    "domain-curriculum",
+                    "learning",
+                    "domain",
+                    "computer programming"
+                ]
+            },
+            {
+                "memory_id": "MEM-001572",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Data structure]: Specialized layouts such as trees, graphs, hash maps, and queues enabling efficient data operations.",
+                "importance": 9,
+                "tags": [
+                    "software engineering & coding",
+                    "data structure",
+                    "coding",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001573",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Algorithm]: Step-by-step computational procedures analyzed by time and space complexity.",
+                "importance": 9,
+                "tags": [
+                    "software engineering & coding",
+                    "coding",
+                    "domain-curriculum",
+                    "learning",
+                    "algorithm",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001574",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Object-oriented programming]: Organizing code around encapsulated objects combining state, behavior, and clear interfaces.",
+                "importance": 9,
+                "tags": [
+                    "software engineering & coding",
+                    "object-oriented programming",
+                    "coding",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001575",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Functional programming]: Declarative programming emphasizing pure functions, immutability, and composable transformations.",
+                "importance": 9,
+                "tags": [
+                    "software engineering & coding",
+                    "functional programming",
+                    "coding",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001576",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Code refactoring]: Restructuring existing code to improve clarity and maintainability without changing external behavior.",
+                "importance": 9,
+                "tags": [
+                    "software engineering & coding",
+                    "code refactoring",
+                    "coding",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001577",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Version control]: Tracking source code history, branching, code reviews, and collaboration using tools like Git.",
+                "importance": 9,
+                "tags": [
+                    "version control",
+                    "software engineering & coding",
+                    "coding",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001578",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [API]: Well-defined contracts enabling software components and external applications to communicate cleanly.",
+                "importance": 9,
+                "tags": [
+                    "api",
+                    "software engineering & coding",
+                    "coding",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001579",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Debugging]: Systematic identification, isolation, and resolution of defects in running software.",
+                "importance": 9,
+                "tags": [
+                    "software engineering & coding",
+                    "debugging",
+                    "coding",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001580",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Concurrency (computer science)]: Safely structuring programs to execute overlapping tasks using threads, async IO, or processes.",
+                "importance": 9,
+                "tags": [
+                    "software engineering & coding",
+                    "coding",
+                    "domain-curriculum",
+                    "learning",
+                    "concurrency (computer science)",
+                    "domain"
+                ]
             }
         ],
         "CIT-0003": [
-            {
-                "memory_id": "MEM-001118",
-                "citizen_id": "CIT-0003",
-                "timestamp": "0002-01-01T21:00:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-001120",
-                "citizen_id": "CIT-0003",
-                "timestamp": "0002-01-01T21:30:00",
-                "event_type": "activity",
-                "location": "farm",
-                "description": "Completed walk at farm (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "farm"
-                ]
-            },
-            {
-                "memory_id": "MEM-001122",
-                "citizen_id": "CIT-0003",
-                "timestamp": "0002-01-01T22:00:00",
-                "event_type": "activity",
-                "location": "farm",
-                "description": "Completed walk at farm (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "farm"
-                ]
-            },
-            {
-                "memory_id": "MEM-001124",
-                "citizen_id": "CIT-0003",
-                "timestamp": "0002-01-02T06:00:00",
-                "event_type": "activity",
-                "location": "home",
-                "description": "Completed sleep at home (8.0h).",
-                "importance": 4,
-                "tags": [
-                    "sleep",
-                    "home"
-                ]
-            },
-            {
-                "memory_id": "MEM-001126",
-                "citizen_id": "CIT-0003",
-                "timestamp": "0002-01-02T06:30:00",
-                "event_type": "activity",
-                "location": "market",
-                "description": "Completed walk at market (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "market"
-                ]
-            },
-            {
-                "memory_id": "MEM-001128",
-                "citizen_id": "CIT-0003",
-                "timestamp": "0002-01-02T07:00:00",
-                "event_type": "activity",
-                "location": "dining_hall",
-                "description": "Completed eat at dining_hall (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "eat",
-                    "dining_hall"
-                ]
-            },
-            {
-                "memory_id": "MEM-001130",
-                "citizen_id": "CIT-0003",
-                "timestamp": "0002-01-02T07:30:00",
-                "event_type": "activity",
-                "location": "market",
-                "description": "Completed walk at market (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "market"
-                ]
-            },
-            {
-                "memory_id": "MEM-001132",
-                "citizen_id": "CIT-0003",
-                "timestamp": "0002-01-02T08:00:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-001134",
-                "citizen_id": "CIT-0003",
-                "timestamp": "0002-01-02T12:00:00",
-                "event_type": "activity",
-                "location": "farm",
-                "description": "Completed work at farm (4.0h).",
-                "importance": 5,
-                "tags": [
-                    "work",
-                    "farm"
-                ]
-            },
-            {
-                "memory_id": "MEM-001136",
-                "citizen_id": "CIT-0003",
-                "timestamp": "0002-01-02T16:00:00",
-                "event_type": "activity",
-                "location": "farm",
-                "description": "Completed work at farm (4.0h).",
-                "importance": 5,
-                "tags": [
-                    "work",
-                    "farm"
-                ]
-            },
             {
                 "memory_id": "MEM-001138",
                 "citizen_id": "CIT-0003",
@@ -870,139 +812,179 @@
                     "tell",
                     "about"
                 ]
+            },
+            {
+                "memory_id": "MEM-001581",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Software testing]: Executing and evaluating software to verify correctness, edge cases, and release readiness.",
+                "importance": 9,
+                "tags": [
+                    "software testing & qa automation",
+                    "domain-curriculum",
+                    "software testing",
+                    "learning",
+                    "domain",
+                    "testing"
+                ]
+            },
+            {
+                "memory_id": "MEM-001582",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Unit testing]: Automated tests isolating individual functions or classes to catch regressions early.",
+                "importance": 9,
+                "tags": [
+                    "software testing & qa automation",
+                    "domain-curriculum",
+                    "unit testing",
+                    "learning",
+                    "domain",
+                    "testing"
+                ]
+            },
+            {
+                "memory_id": "MEM-001583",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Integration testing]: Verifying that multiple modules, APIs, and databases collaborate correctly together.",
+                "importance": 9,
+                "tags": [
+                    "software testing & qa automation",
+                    "integration testing",
+                    "domain-curriculum",
+                    "learning",
+                    "domain",
+                    "testing"
+                ]
+            },
+            {
+                "memory_id": "MEM-001584",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Test-driven development]: Iterative workflow writing failing tests first, implementing minimal code, and refactoring.",
+                "importance": 9,
+                "tags": [
+                    "software testing & qa automation",
+                    "domain-curriculum",
+                    "test-driven development",
+                    "learning",
+                    "domain",
+                    "testing"
+                ]
+            },
+            {
+                "memory_id": "MEM-001585",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Regression testing]: Re-running automated suites after changes to confirm existing features still work.",
+                "importance": 9,
+                "tags": [
+                    "software testing & qa automation",
+                    "regression testing",
+                    "domain-curriculum",
+                    "learning",
+                    "domain",
+                    "testing"
+                ]
+            },
+            {
+                "memory_id": "MEM-001586",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [End-to-end testing]: Validating complete user journeys from UI through backend APIs and persistence.",
+                "importance": 9,
+                "tags": [
+                    "software testing & qa automation",
+                    "domain-curriculum",
+                    "learning",
+                    "domain",
+                    "testing",
+                    "end-to-end testing"
+                ]
+            },
+            {
+                "memory_id": "MEM-001587",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Code coverage]: Measuring which lines and branches of code are exercised during automated test execution.",
+                "importance": 9,
+                "tags": [
+                    "code coverage",
+                    "software testing & qa automation",
+                    "domain-curriculum",
+                    "learning",
+                    "domain",
+                    "testing"
+                ]
+            },
+            {
+                "memory_id": "MEM-001588",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Fuzzing]: Feeding malformed or randomized inputs to discover crashes, security flaws, and edge-case bugs.",
+                "importance": 9,
+                "tags": [
+                    "fuzzing",
+                    "software testing & qa automation",
+                    "domain-curriculum",
+                    "learning",
+                    "domain",
+                    "testing"
+                ]
+            },
+            {
+                "memory_id": "MEM-001589",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Performance testing]: Measuring latency, throughput, and stability under realistic and peak workloads.",
+                "importance": 9,
+                "tags": [
+                    "performance testing",
+                    "software testing & qa automation",
+                    "domain-curriculum",
+                    "learning",
+                    "domain",
+                    "testing"
+                ]
+            },
+            {
+                "memory_id": "MEM-001590",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Test automation]: Building repeatable CI-integrated test frameworks to accelerate safe software delivery.",
+                "importance": 9,
+                "tags": [
+                    "test automation",
+                    "software testing & qa automation",
+                    "domain-curriculum",
+                    "learning",
+                    "domain",
+                    "testing"
+                ]
             }
         ],
         "CIT-0004": [
-            {
-                "memory_id": "MEM-001309",
-                "citizen_id": "CIT-0004",
-                "timestamp": "0002-01-01T17:30:00",
-                "event_type": "activity",
-                "location": "dining_hall",
-                "description": "Completed eat at dining_hall (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "eat",
-                    "dining_hall"
-                ]
-            },
-            {
-                "memory_id": "MEM-001311",
-                "citizen_id": "CIT-0004",
-                "timestamp": "0002-01-01T18:00:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-001313",
-                "citizen_id": "CIT-0004",
-                "timestamp": "0002-01-01T18:30:00",
-                "event_type": "activity",
-                "location": "library",
-                "description": "Completed walk at library (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "library"
-                ]
-            },
-            {
-                "memory_id": "MEM-001315",
-                "citizen_id": "CIT-0004",
-                "timestamp": "0002-01-01T19:00:00",
-                "event_type": "activity",
-                "location": "library",
-                "description": "Completed walk at library (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "library"
-                ]
-            },
-            {
-                "memory_id": "MEM-001317",
-                "citizen_id": "CIT-0004",
-                "timestamp": "0002-01-01T19:30:00",
-                "event_type": "activity",
-                "location": "school",
-                "description": "Completed walk at school (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "school"
-                ]
-            },
-            {
-                "memory_id": "MEM-001319",
-                "citizen_id": "CIT-0004",
-                "timestamp": "0002-01-01T20:00:00",
-                "event_type": "activity",
-                "location": "school",
-                "description": "Completed walk at school (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "school"
-                ]
-            },
-            {
-                "memory_id": "MEM-001321",
-                "citizen_id": "CIT-0004",
-                "timestamp": "0002-01-01T20:30:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-001323",
-                "citizen_id": "CIT-0004",
-                "timestamp": "0002-01-01T21:00:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-001325",
-                "citizen_id": "CIT-0004",
-                "timestamp": "0002-01-01T21:30:00",
-                "event_type": "activity",
-                "location": "library",
-                "description": "Completed walk at library (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "library"
-                ]
-            },
-            {
-                "memory_id": "MEM-001327",
-                "citizen_id": "CIT-0004",
-                "timestamp": "0002-01-01T22:00:00",
-                "event_type": "activity",
-                "location": "library",
-                "description": "Completed walk at library (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "library"
-                ]
-            },
             {
                 "memory_id": "MEM-001329",
                 "citizen_id": "CIT-0004",
@@ -1137,139 +1119,179 @@
                     "ppo behavior policy",
                     "learning"
                 ]
+            },
+            {
+                "memory_id": "MEM-001591",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Requirements engineering]: Systematic elicitation, documentation, validation, and management of software requirements.",
+                "importance": 9,
+                "tags": [
+                    "requirements",
+                    "requirements engineering & product analysis",
+                    "domain-curriculum",
+                    "requirements engineering",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001592",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [User story]: Concise feature description capturing who needs a capability, what they want, and why it matters.",
+                "importance": 9,
+                "tags": [
+                    "requirements",
+                    "user story",
+                    "requirements engineering & product analysis",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001593",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Use case]: Structured scenarios detailing interactions between actors and systems to achieve goals.",
+                "importance": 9,
+                "tags": [
+                    "requirements",
+                    "use case",
+                    "requirements engineering & product analysis",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001594",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Acceptance criteria]: Clear, testable conditions defining when a feature satisfies stakeholder expectations.",
+                "importance": 9,
+                "tags": [
+                    "requirements",
+                    "acceptance criteria",
+                    "requirements engineering & product analysis",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001595",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Software requirements specification]: Formal blueprint capturing functional behavior, constraints, and non-functional requirements.",
+                "importance": 9,
+                "tags": [
+                    "requirements",
+                    "software requirements specification",
+                    "requirements engineering & product analysis",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001596",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Agile software development]: Iterative delivery model emphasizing customer feedback, adaptability, and cross-functional collaboration.",
+                "importance": 9,
+                "tags": [
+                    "requirements",
+                    "agile software development",
+                    "requirements engineering & product analysis",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001597",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Stakeholder analysis]: Identifying, prioritizing, and aligning the needs of users, sponsors, and engineering teams.",
+                "importance": 9,
+                "tags": [
+                    "requirements",
+                    "requirements engineering & product analysis",
+                    "stakeholder analysis",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001598",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Non-functional requirement]: Quality attributes such as latency, security, accessibility, compliance, and availability.",
+                "importance": 9,
+                "tags": [
+                    "requirements",
+                    "requirements engineering & product analysis",
+                    "domain-curriculum",
+                    "learning",
+                    "non-functional requirement",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001599",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Business process modeling]: Visualizing workflows and handoffs to spot bottlenecks and automation opportunities.",
+                "importance": 9,
+                "tags": [
+                    "requirements",
+                    "requirements engineering & product analysis",
+                    "domain-curriculum",
+                    "learning",
+                    "business process modeling",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001600",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Product management]: Balancing user value, technical feasibility, and strategic priorities across a product roadmap.",
+                "importance": 9,
+                "tags": [
+                    "requirements",
+                    "requirements engineering & product analysis",
+                    "domain-curriculum",
+                    "learning",
+                    "domain",
+                    "product management"
+                ]
             }
         ],
         "CIT-0005": [
-            {
-                "memory_id": "MEM-001520",
-                "citizen_id": "CIT-0005",
-                "timestamp": "0002-01-01T17:30:00",
-                "event_type": "activity",
-                "location": "dining_hall",
-                "description": "Completed eat at dining_hall (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "eat",
-                    "dining_hall"
-                ]
-            },
-            {
-                "memory_id": "MEM-001522",
-                "citizen_id": "CIT-0005",
-                "timestamp": "0002-01-01T18:00:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-001524",
-                "citizen_id": "CIT-0005",
-                "timestamp": "0002-01-01T18:30:00",
-                "event_type": "activity",
-                "location": "construction_site",
-                "description": "Completed walk at construction_site (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "construction_site"
-                ]
-            },
-            {
-                "memory_id": "MEM-001526",
-                "citizen_id": "CIT-0005",
-                "timestamp": "0002-01-01T19:00:00",
-                "event_type": "activity",
-                "location": "market",
-                "description": "Completed walk at market (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "market"
-                ]
-            },
-            {
-                "memory_id": "MEM-001528",
-                "citizen_id": "CIT-0005",
-                "timestamp": "0002-01-01T19:30:00",
-                "event_type": "activity",
-                "location": "market",
-                "description": "Completed walk at market (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "market"
-                ]
-            },
-            {
-                "memory_id": "MEM-001530",
-                "citizen_id": "CIT-0005",
-                "timestamp": "0002-01-01T20:00:00",
-                "event_type": "activity",
-                "location": "market",
-                "description": "Completed walk at market (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "market"
-                ]
-            },
-            {
-                "memory_id": "MEM-001532",
-                "citizen_id": "CIT-0005",
-                "timestamp": "0002-01-01T20:30:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-001534",
-                "citizen_id": "CIT-0005",
-                "timestamp": "0002-01-01T21:00:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-001536",
-                "citizen_id": "CIT-0005",
-                "timestamp": "0002-01-01T21:30:00",
-                "event_type": "activity",
-                "location": "construction_site",
-                "description": "Completed walk at construction_site (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "construction_site"
-                ]
-            },
-            {
-                "memory_id": "MEM-001538",
-                "citizen_id": "CIT-0005",
-                "timestamp": "0002-01-01T22:00:00",
-                "event_type": "activity",
-                "location": "construction_site",
-                "description": "Completed walk at construction_site (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "construction_site"
-                ]
-            },
             {
                 "memory_id": "MEM-001540",
                 "citizen_id": "CIT-0005",
@@ -1404,139 +1426,178 @@
                     "ppo behavior policy",
                     "learning"
                 ]
+            },
+            {
+                "memory_id": "MEM-001601",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [DevOps]: Culture and automation practices unifying software development and infrastructure operations.",
+                "importance": 9,
+                "tags": [
+                    "domain-curriculum",
+                    "devops",
+                    "learning",
+                    "devops, cloud & infrastructure",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001602",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [CI/CD]: Automated build, test, and deployment pipelines delivering reliable releases continuously.",
+                "importance": 9,
+                "tags": [
+                    "domain-curriculum",
+                    "devops",
+                    "ci/cd",
+                    "learning",
+                    "devops, cloud & infrastructure",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001603",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Docker (software)]: Containerization packaging applications and dependencies consistently across environments.",
+                "importance": 9,
+                "tags": [
+                    "docker (software)",
+                    "domain-curriculum",
+                    "devops",
+                    "learning",
+                    "devops, cloud & infrastructure",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001604",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Kubernetes]: Container orchestration automating scheduling, scaling, service discovery, and self-healing.",
+                "importance": 9,
+                "tags": [
+                    "domain-curriculum",
+                    "devops",
+                    "kubernetes",
+                    "learning",
+                    "devops, cloud & infrastructure",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001605",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Infrastructure as code]: Managing servers, networks, and cloud resources declaratively through versioned code.",
+                "importance": 9,
+                "tags": [
+                    "infrastructure as code",
+                    "domain-curriculum",
+                    "devops",
+                    "learning",
+                    "devops, cloud & infrastructure",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001606",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Site reliability engineering]: Applying software engineering to operations with SLIs, SLOs, error budgets, and automation.",
+                "importance": 9,
+                "tags": [
+                    "site reliability engineering",
+                    "domain-curriculum",
+                    "devops",
+                    "learning",
+                    "devops, cloud & infrastructure",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001607",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Observability (software)]: Understanding system health in production using structured logs, metrics, and distributed traces.",
+                "importance": 9,
+                "tags": [
+                    "observability (software)",
+                    "domain-curriculum",
+                    "devops",
+                    "learning",
+                    "devops, cloud & infrastructure",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001608",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Cloud computing]: On-demand compute, storage, and managed platform services scaling flexibly over the internet.",
+                "importance": 9,
+                "tags": [
+                    "cloud computing",
+                    "domain-curriculum",
+                    "devops",
+                    "learning",
+                    "devops, cloud & infrastructure",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001609",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Linux]: Open-source operating system powering most cloud servers, containers, and developer infrastructure.",
+                "importance": 9,
+                "tags": [
+                    "linux",
+                    "domain-curriculum",
+                    "devops",
+                    "learning",
+                    "devops, cloud & infrastructure",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001610",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Blue-green deployment]: Zero-downtime release strategy routing traffic between parallel production environments.",
+                "importance": 9,
+                "tags": [
+                    "blue-green deployment",
+                    "domain-curriculum",
+                    "devops",
+                    "learning",
+                    "devops, cloud & infrastructure",
+                    "domain"
+                ]
             }
         ],
         "CIT-0006": [
-            {
-                "memory_id": "MEM-001731",
-                "citizen_id": "CIT-0006",
-                "timestamp": "0002-01-01T17:30:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-001733",
-                "citizen_id": "CIT-0006",
-                "timestamp": "0002-01-01T18:00:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-001735",
-                "citizen_id": "CIT-0006",
-                "timestamp": "0002-01-01T18:30:00",
-                "event_type": "activity",
-                "location": "dining_hall",
-                "description": "Completed eat at dining_hall (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "eat",
-                    "dining_hall"
-                ]
-            },
-            {
-                "memory_id": "MEM-001737",
-                "citizen_id": "CIT-0006",
-                "timestamp": "0002-01-01T19:00:00",
-                "event_type": "activity",
-                "location": "clinic",
-                "description": "Completed walk at clinic (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "clinic"
-                ]
-            },
-            {
-                "memory_id": "MEM-001739",
-                "citizen_id": "CIT-0006",
-                "timestamp": "0002-01-01T19:30:00",
-                "event_type": "activity",
-                "location": "dining_hall",
-                "description": "Completed walk at dining_hall (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "dining_hall"
-                ]
-            },
-            {
-                "memory_id": "MEM-001741",
-                "citizen_id": "CIT-0006",
-                "timestamp": "0002-01-01T20:00:00",
-                "event_type": "activity",
-                "location": "dining_hall",
-                "description": "Completed walk at dining_hall (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "dining_hall"
-                ]
-            },
-            {
-                "memory_id": "MEM-001743",
-                "citizen_id": "CIT-0006",
-                "timestamp": "0002-01-01T20:30:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-001745",
-                "citizen_id": "CIT-0006",
-                "timestamp": "0002-01-01T21:00:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-001747",
-                "citizen_id": "CIT-0006",
-                "timestamp": "0002-01-01T21:30:00",
-                "event_type": "activity",
-                "location": "clinic",
-                "description": "Completed walk at clinic (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "clinic"
-                ]
-            },
-            {
-                "memory_id": "MEM-001749",
-                "citizen_id": "CIT-0006",
-                "timestamp": "0002-01-01T22:00:00",
-                "event_type": "activity",
-                "location": "clinic",
-                "description": "Completed walk at clinic (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "clinic"
-                ]
-            },
             {
                 "memory_id": "MEM-001751",
                 "citizen_id": "CIT-0006",
@@ -1671,139 +1732,179 @@
                     "ppo behavior policy",
                     "learning"
                 ]
+            },
+            {
+                "memory_id": "MEM-001611",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Computer security]: Protecting software, networks, and data from unauthorized access, abuse, and disruption.",
+                "importance": 9,
+                "tags": [
+                    "security",
+                    "cybersecurity & application security",
+                    "domain-curriculum",
+                    "computer security",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001612",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Threat modeling]: Systematically identifying attack surfaces, adversaries, risks, and mitigations early in design.",
+                "importance": 9,
+                "tags": [
+                    "threat modeling",
+                    "security",
+                    "cybersecurity & application security",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001613",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [OWASP]: Industry-standard security guidance covering top web vulnerabilities and secure coding controls.",
+                "importance": 9,
+                "tags": [
+                    "security",
+                    "cybersecurity & application security",
+                    "owasp",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001614",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Cryptography]: Mathematical protocols ensuring confidentiality, integrity, and authenticity of digital data.",
+                "importance": 9,
+                "tags": [
+                    "security",
+                    "cybersecurity & application security",
+                    "domain-curriculum",
+                    "learning",
+                    "cryptography",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001615",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Zero trust security model]: Security model assuming no implicit trust inside networks and verifying every request continuously.",
+                "importance": 9,
+                "tags": [
+                    "zero trust security model",
+                    "security",
+                    "cybersecurity & application security",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001616",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [OAuth]: Open authorization standard enabling scoped, delegated access without sharing raw passwords.",
+                "importance": 9,
+                "tags": [
+                    "security",
+                    "cybersecurity & application security",
+                    "oauth",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001617",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Penetration testing]: Authorized simulated attacks uncovering exploitable weaknesses before real attackers do.",
+                "importance": 9,
+                "tags": [
+                    "security",
+                    "cybersecurity & application security",
+                    "domain-curriculum",
+                    "learning",
+                    "penetration testing",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001618",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [SQL injection]: Preventing untrusted input from altering database queries via parameterized statements.",
+                "importance": 9,
+                "tags": [
+                    "security",
+                    "cybersecurity & application security",
+                    "domain-curriculum",
+                    "learning",
+                    "sql injection",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001619",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Cross-site scripting]: Mitigating injected browser scripts through strict output encoding and Content Security Policy.",
+                "importance": 9,
+                "tags": [
+                    "cross-site scripting",
+                    "security",
+                    "cybersecurity & application security",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001620",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Transport Layer Security]: Cryptographic protocol encrypting network traffic and verifying server identity over HTTPS.",
+                "importance": 9,
+                "tags": [
+                    "security",
+                    "cybersecurity & application security",
+                    "domain-curriculum",
+                    "transport layer security",
+                    "learning",
+                    "domain"
+                ]
             }
         ],
         "CIT-0007": [
-            {
-                "memory_id": "MEM-001956",
-                "citizen_id": "CIT-0007",
-                "timestamp": "0002-01-01T18:00:00",
-                "event_type": "activity",
-                "location": "library",
-                "description": "Completed walk at library (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "library"
-                ]
-            },
-            {
-                "memory_id": "MEM-001958",
-                "citizen_id": "CIT-0007",
-                "timestamp": "0002-01-01T18:30:00",
-                "event_type": "activity",
-                "location": "dining_hall",
-                "description": "Completed eat at dining_hall (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "eat",
-                    "dining_hall"
-                ]
-            },
-            {
-                "memory_id": "MEM-001960",
-                "citizen_id": "CIT-0007",
-                "timestamp": "0002-01-01T19:00:00",
-                "event_type": "activity",
-                "location": "studio",
-                "description": "Completed walk at studio (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "studio"
-                ]
-            },
-            {
-                "memory_id": "MEM-001962",
-                "citizen_id": "CIT-0007",
-                "timestamp": "0002-01-01T19:30:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-001964",
-                "citizen_id": "CIT-0007",
-                "timestamp": "0002-01-01T20:00:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-001966",
-                "citizen_id": "CIT-0007",
-                "timestamp": "0002-01-01T20:30:00",
-                "event_type": "activity",
-                "location": "library",
-                "description": "Completed walk at library (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "library"
-                ]
-            },
-            {
-                "memory_id": "MEM-001968",
-                "citizen_id": "CIT-0007",
-                "timestamp": "0002-01-01T21:00:00",
-                "event_type": "activity",
-                "location": "library",
-                "description": "Completed walk at library (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "library"
-                ]
-            },
-            {
-                "memory_id": "MEM-001970",
-                "citizen_id": "CIT-0007",
-                "timestamp": "0002-01-01T21:30:00",
-                "event_type": "activity",
-                "location": "studio",
-                "description": "Completed walk at studio (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "studio"
-                ]
-            },
-            {
-                "memory_id": "MEM-001972",
-                "citizen_id": "CIT-0007",
-                "timestamp": "0002-01-01T22:00:00",
-                "event_type": "activity",
-                "location": "studio",
-                "description": "Completed walk at studio (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "studio"
-                ]
-            },
-            {
-                "memory_id": "MEM-001974",
-                "citizen_id": "CIT-0007",
-                "timestamp": "0002-01-02T06:00:00",
-                "event_type": "activity",
-                "location": "home",
-                "description": "Completed sleep at home (8.0h).",
-                "importance": 4,
-                "tags": [
-                    "sleep",
-                    "home"
-                ]
-            },
             {
                 "memory_id": "MEM-001976",
                 "citizen_id": "CIT-0007",
@@ -1938,139 +2039,179 @@
                     "ppo behavior policy",
                     "learning"
                 ]
+            },
+            {
+                "memory_id": "MEM-001621",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Video game development]: End-to-end creation of interactive games combining code, art, audio, design, and optimization.",
+                "importance": 9,
+                "tags": [
+                    "game development & graphics",
+                    "domain-curriculum",
+                    "learning",
+                    "video game development",
+                    "gamedev",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001622",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Game engine]: Core software framework providing rendering, physics, audio, input, and scene management.",
+                "importance": 9,
+                "tags": [
+                    "game engine",
+                    "game development & graphics",
+                    "domain-curriculum",
+                    "learning",
+                    "gamedev",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001623",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Shader]: GPU programs controlling lighting, materials, reflections, post-processing, and visual style.",
+                "importance": 9,
+                "tags": [
+                    "game development & graphics",
+                    "domain-curriculum",
+                    "learning",
+                    "shader",
+                    "gamedev",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001624",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Game physics]: Real-time simulation of rigid bodies, collisions, gravity, and articulated character motion.",
+                "importance": 9,
+                "tags": [
+                    "game development & graphics",
+                    "domain-curriculum",
+                    "learning",
+                    "game physics",
+                    "gamedev",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001625",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Procedural generation]: Algorithmic creation of worlds, levels, textures, and quests for rich replayability.",
+                "importance": 9,
+                "tags": [
+                    "procedural generation",
+                    "game development & graphics",
+                    "domain-curriculum",
+                    "learning",
+                    "gamedev",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001626",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Entity component system]: Data-oriented architecture separating game entities, components, and high-performance systems.",
+                "importance": 9,
+                "tags": [
+                    "entity component system",
+                    "game development & graphics",
+                    "domain-curriculum",
+                    "learning",
+                    "gamedev",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001627",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Computer graphics]: Mathematical representation, rasterization, and real-time rendering of 2D and 3D scenes.",
+                "importance": 9,
+                "tags": [
+                    "computer graphics",
+                    "game development & graphics",
+                    "domain-curriculum",
+                    "learning",
+                    "gamedev",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001628",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Artificial intelligence in video games]: Pathfinding (A*), behavior trees, and RL agents driving lifelike NPCs.",
+                "importance": 9,
+                "tags": [
+                    "game development & graphics",
+                    "domain-curriculum",
+                    "artificial intelligence in video games",
+                    "learning",
+                    "gamedev",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001629",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Level design]: Crafting spatial flow, pacing, landmarks, and environmental storytelling in game worlds.",
+                "importance": 9,
+                "tags": [
+                    "level design",
+                    "game development & graphics",
+                    "domain-curriculum",
+                    "learning",
+                    "gamedev",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001630",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [WebGL]: Browser-native 3D graphics API powering interactive web scenes and engines like Three.js.",
+                "importance": 9,
+                "tags": [
+                    "webgl",
+                    "game development & graphics",
+                    "domain-curriculum",
+                    "learning",
+                    "gamedev",
+                    "domain"
+                ]
             }
         ],
         "CIT-0008": [
-            {
-                "memory_id": "MEM-002166",
-                "citizen_id": "CIT-0008",
-                "timestamp": "0002-01-01T17:30:00",
-                "event_type": "activity",
-                "location": "library",
-                "description": "Completed walk at library (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "library"
-                ]
-            },
-            {
-                "memory_id": "MEM-002168",
-                "citizen_id": "CIT-0008",
-                "timestamp": "0002-01-01T18:00:00",
-                "event_type": "activity",
-                "location": "library",
-                "description": "Completed walk at library (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "library"
-                ]
-            },
-            {
-                "memory_id": "MEM-002170",
-                "citizen_id": "CIT-0008",
-                "timestamp": "0002-01-01T18:30:00",
-                "event_type": "activity",
-                "location": "dining_hall",
-                "description": "Completed eat at dining_hall (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "eat",
-                    "dining_hall"
-                ]
-            },
-            {
-                "memory_id": "MEM-002172",
-                "citizen_id": "CIT-0008",
-                "timestamp": "0002-01-01T19:00:00",
-                "event_type": "activity",
-                "location": "observatory",
-                "description": "Completed walk at observatory (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "observatory"
-                ]
-            },
-            {
-                "memory_id": "MEM-002174",
-                "citizen_id": "CIT-0008",
-                "timestamp": "0002-01-01T19:30:00",
-                "event_type": "activity",
-                "location": "research_lab",
-                "description": "Completed walk at research_lab (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "research_lab"
-                ]
-            },
-            {
-                "memory_id": "MEM-002176",
-                "citizen_id": "CIT-0008",
-                "timestamp": "0002-01-01T20:00:00",
-                "event_type": "activity",
-                "location": "research_lab",
-                "description": "Completed walk at research_lab (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "research_lab"
-                ]
-            },
-            {
-                "memory_id": "MEM-002178",
-                "citizen_id": "CIT-0008",
-                "timestamp": "0002-01-01T20:30:00",
-                "event_type": "activity",
-                "location": "library",
-                "description": "Completed walk at library (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "library"
-                ]
-            },
-            {
-                "memory_id": "MEM-002180",
-                "citizen_id": "CIT-0008",
-                "timestamp": "0002-01-01T21:00:00",
-                "event_type": "activity",
-                "location": "library",
-                "description": "Completed walk at library (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "library"
-                ]
-            },
-            {
-                "memory_id": "MEM-002182",
-                "citizen_id": "CIT-0008",
-                "timestamp": "0002-01-01T21:30:00",
-                "event_type": "activity",
-                "location": "observatory",
-                "description": "Completed walk at observatory (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "observatory"
-                ]
-            },
-            {
-                "memory_id": "MEM-002184",
-                "citizen_id": "CIT-0008",
-                "timestamp": "0002-01-01T22:00:00",
-                "event_type": "activity",
-                "location": "observatory",
-                "description": "Completed walk at observatory (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "observatory"
-                ]
-            },
             {
                 "memory_id": "MEM-002186",
                 "citizen_id": "CIT-0008",
@@ -2205,139 +2346,179 @@
                     "ppo behavior policy",
                     "learning"
                 ]
+            },
+            {
+                "memory_id": "MEM-001631",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Artificial intelligence]: Building autonomous software systems capable of reasoning, perception, planning, and learning.",
+                "importance": 9,
+                "tags": [
+                    "artificial intelligence & machine learning",
+                    "ai_ml",
+                    "domain-curriculum",
+                    "learning",
+                    "artificial intelligence",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001632",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Machine learning]: Algorithms that generalize patterns and improve decisions automatically from training data.",
+                "importance": 9,
+                "tags": [
+                    "artificial intelligence & machine learning",
+                    "ai_ml",
+                    "domain-curriculum",
+                    "learning",
+                    "machine learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001633",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Deep learning]: Multi-layer neural networks learning hierarchical representations for vision, speech, and language.",
+                "importance": 9,
+                "tags": [
+                    "artificial intelligence & machine learning",
+                    "deep learning",
+                    "ai_ml",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001634",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Transformer (deep learning architecture)]: Self-attention architecture powering modern large language models and multimodal AI.",
+                "importance": 9,
+                "tags": [
+                    "artificial intelligence & machine learning",
+                    "ai_ml",
+                    "domain-curriculum",
+                    "learning",
+                    "transformer (deep learning architecture)",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001635",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Reinforcement learning]: Training agents via rewards, policy gradients, value functions, and environment interaction.",
+                "importance": 9,
+                "tags": [
+                    "artificial intelligence & machine learning",
+                    "ai_ml",
+                    "domain-curriculum",
+                    "reinforcement learning",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001636",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Proximal Policy Optimization]: Stable policy-gradient RL method clipping probability ratios with GAE advantage estimates.",
+                "importance": 9,
+                "tags": [
+                    "artificial intelligence & machine learning",
+                    "ai_ml",
+                    "proximal policy optimization",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001637",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Retrieval-augmented generation]: Grounding LLM responses with live vector or web search results for accuracy.",
+                "importance": 9,
+                "tags": [
+                    "artificial intelligence & machine learning",
+                    "ai_ml",
+                    "domain-curriculum",
+                    "retrieval-augmented generation",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001638",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Large language model]: Foundation models trained on vast corpora to understand, synthesize, and generate text and code.",
+                "importance": 9,
+                "tags": [
+                    "artificial intelligence & machine learning",
+                    "large language model",
+                    "ai_ml",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001639",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [AI agent]: Goal-directed LLM system combining planning, memory, and tool execution to complete tasks.",
+                "importance": 9,
+                "tags": [
+                    "artificial intelligence & machine learning",
+                    "ai_ml",
+                    "domain-curriculum",
+                    "learning",
+                    "ai agent",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001640",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Model evaluation]: Measuring accuracy, latency, robustness, hallucination rates, and real-world safety of AI models.",
+                "importance": 9,
+                "tags": [
+                    "model evaluation",
+                    "artificial intelligence & machine learning",
+                    "ai_ml",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
             }
         ],
         "CIT-0009": [
-            {
-                "memory_id": "MEM-002371",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0002-01-01T17:30:00",
-                "event_type": "activity",
-                "location": "dining_hall",
-                "description": "Completed eat at dining_hall (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "eat",
-                    "dining_hall"
-                ]
-            },
-            {
-                "memory_id": "MEM-002373",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0002-01-01T18:00:00",
-                "event_type": "activity",
-                "location": "dining_hall",
-                "description": "Completed walk at dining_hall (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "dining_hall"
-                ]
-            },
-            {
-                "memory_id": "MEM-002375",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0002-01-01T18:30:00",
-                "event_type": "activity",
-                "location": "market",
-                "description": "Completed walk at market (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "market"
-                ]
-            },
-            {
-                "memory_id": "MEM-002377",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0002-01-01T19:00:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-002379",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0002-01-01T19:30:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-002381",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0002-01-01T20:00:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-002383",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0002-01-01T20:30:00",
-                "event_type": "activity",
-                "location": "dining_hall",
-                "description": "Completed walk at dining_hall (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "dining_hall"
-                ]
-            },
-            {
-                "memory_id": "MEM-002385",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0002-01-01T21:00:00",
-                "event_type": "activity",
-                "location": "dining_hall",
-                "description": "Completed walk at dining_hall (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "dining_hall"
-                ]
-            },
-            {
-                "memory_id": "MEM-002387",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0002-01-01T21:30:00",
-                "event_type": "activity",
-                "location": "market",
-                "description": "Completed walk at market (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "market"
-                ]
-            },
-            {
-                "memory_id": "MEM-002389",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0002-01-01T22:00:00",
-                "event_type": "activity",
-                "location": "market",
-                "description": "Completed walk at market (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "market"
-                ]
-            },
             {
                 "memory_id": "MEM-002391",
                 "citizen_id": "CIT-0009",
@@ -2472,139 +2653,179 @@
                     "ppo behavior policy",
                     "learning"
                 ]
+            },
+            {
+                "memory_id": "MEM-001641",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Database]: Structured storage systems enabling reliable querying, indexing, and concurrent data access.",
+                "importance": 9,
+                "tags": [
+                    "backend",
+                    "databases & distributed backends",
+                    "domain-curriculum",
+                    "database",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001642",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [SQL]: Declarative query language for defining, joining, aggregating, and updating relational datasets.",
+                "importance": 9,
+                "tags": [
+                    "sql",
+                    "backend",
+                    "databases & distributed backends",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001643",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [PostgreSQL]: Advanced open-source relational database supporting ACID transactions, JSONB, and extensions.",
+                "importance": 9,
+                "tags": [
+                    "backend",
+                    "databases & distributed backends",
+                    "domain-curriculum",
+                    "learning",
+                    "postgresql",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001644",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Database index]: Data structures like B-trees and GIN indexes accelerating lookups from scans to logarithmic time.",
+                "importance": 9,
+                "tags": [
+                    "backend",
+                    "database index",
+                    "databases & distributed backends",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001645",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [ACID]: Atomicity, Consistency, Isolation, and Durability guarantees keeping database transactions trustworthy.",
+                "importance": 9,
+                "tags": [
+                    "backend",
+                    "acid",
+                    "databases & distributed backends",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001646",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [REST]: Stateless HTTP resource architectural style powering clean, cacheable web APIs.",
+                "importance": 9,
+                "tags": [
+                    "backend",
+                    "rest",
+                    "databases & distributed backends",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001647",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [GraphQL]: Typed API query language allowing clients to request precisely the data shape they need.",
+                "importance": 9,
+                "tags": [
+                    "graphql",
+                    "backend",
+                    "databases & distributed backends",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001648",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Message queue]: Asynchronous broker decoupling producers and workers for resilient background job processing.",
+                "importance": 9,
+                "tags": [
+                    "backend",
+                    "message queue",
+                    "databases & distributed backends",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001649",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Redis]: In-memory key-value data store used for caching, rate limiting, sessions, and pub/sub.",
+                "importance": 9,
+                "tags": [
+                    "backend",
+                    "databases & distributed backends",
+                    "domain-curriculum",
+                    "redis",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001650",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Database sharding]: Horizontal partitioning splitting massive datasets across nodes to scale write throughput.",
+                "importance": 9,
+                "tags": [
+                    "backend",
+                    "database sharding",
+                    "databases & distributed backends",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
             }
         ],
         "CIT-0010": [
-            {
-                "memory_id": "MEM-002595",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0002-01-01T20:00:00",
-                "event_type": "activity",
-                "location": "dining_hall",
-                "description": "Completed walk at dining_hall (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "dining_hall"
-                ]
-            },
-            {
-                "memory_id": "MEM-002597",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0002-01-01T20:30:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-002599",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0002-01-01T21:00:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-002601",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0002-01-01T21:30:00",
-                "event_type": "activity",
-                "location": "library",
-                "description": "Completed walk at library (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "library"
-                ]
-            },
-            {
-                "memory_id": "MEM-002603",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0002-01-01T22:00:00",
-                "event_type": "activity",
-                "location": "library",
-                "description": "Completed walk at library (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "library"
-                ]
-            },
-            {
-                "memory_id": "MEM-002605",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0002-01-02T06:00:00",
-                "event_type": "activity",
-                "location": "home",
-                "description": "Completed sleep at home (8.0h).",
-                "importance": 4,
-                "tags": [
-                    "sleep",
-                    "home"
-                ]
-            },
-            {
-                "memory_id": "MEM-002607",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0002-01-02T06:30:00",
-                "event_type": "activity",
-                "location": "library",
-                "description": "Completed walk at library (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "library"
-                ]
-            },
-            {
-                "memory_id": "MEM-002609",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0002-01-02T07:00:00",
-                "event_type": "activity",
-                "location": "dining_hall",
-                "description": "Completed eat at dining_hall (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "eat",
-                    "dining_hall"
-                ]
-            },
-            {
-                "memory_id": "MEM-002611",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0002-01-02T07:30:00",
-                "event_type": "activity",
-                "location": "dining_hall",
-                "description": "Completed walk at dining_hall (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "dining_hall"
-                ]
-            },
-            {
-                "memory_id": "MEM-002613",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0002-01-02T08:00:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
             {
                 "memory_id": "MEM-002615",
                 "citizen_id": "CIT-0010",
@@ -2747,6 +2968,176 @@
                     "autonomous",
                     "sleep",
                     "heuristic"
+                ]
+            },
+            {
+                "memory_id": "MEM-001651",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Front-end web development]: Building fast, interactive, accessible user interfaces that run inside web browsers.",
+                "importance": 9,
+                "tags": [
+                    "front-end web development",
+                    "frontend engineering & ui/ux design",
+                    "frontend",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001652",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [HTML]: Semantic markup structuring documents, forms, media, and accessible page landmarks.",
+                "importance": 9,
+                "tags": [
+                    "frontend engineering & ui/ux design",
+                    "frontend",
+                    "domain-curriculum",
+                    "html",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001653",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Cascading Style Sheets]: Layout, responsive grids, typography, theming, and smooth motion styling for the web.",
+                "importance": 9,
+                "tags": [
+                    "frontend engineering & ui/ux design",
+                    "frontend",
+                    "cascading style sheets",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001654",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [JavaScript]: Dynamic browser programming language powering interactivity, async networking, and UI state.",
+                "importance": 9,
+                "tags": [
+                    "frontend engineering & ui/ux design",
+                    "frontend",
+                    "domain-curriculum",
+                    "learning",
+                    "javascript",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001655",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [TypeScript]: Statically typed superset of JavaScript catching interface bugs early in large frontends.",
+                "importance": 9,
+                "tags": [
+                    "frontend engineering & ui/ux design",
+                    "frontend",
+                    "typescript",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001656",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Responsive web design]: Fluid layouts adapting cleanly across phones, tablets, laptops, and ultrawide monitors.",
+                "importance": 9,
+                "tags": [
+                    "frontend engineering & ui/ux design",
+                    "frontend",
+                    "domain-curriculum",
+                    "responsive web design",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001657",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Web accessibility]: Designing inclusive interfaces supporting screen readers, keyboard navigation, and contrast.",
+                "importance": 9,
+                "tags": [
+                    "frontend engineering & ui/ux design",
+                    "frontend",
+                    "domain-curriculum",
+                    "web accessibility",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001658",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [User experience design]: Crafting intuitive user flows, clear feedback, and low-friction digital interactions.",
+                "importance": 9,
+                "tags": [
+                    "frontend engineering & ui/ux design",
+                    "frontend",
+                    "domain-curriculum",
+                    "learning",
+                    "user experience design",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001659",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Design system]: Reusable UI component libraries, tokens, and guidelines ensuring visual consistency.",
+                "importance": 9,
+                "tags": [
+                    "frontend engineering & ui/ux design",
+                    "frontend",
+                    "domain-curriculum",
+                    "learning",
+                    "design system",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001660",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Web performance]: Optimizing bundle size, rendering, caching, and Core Web Vitals for instant feel.",
+                "importance": 9,
+                "tags": [
+                    "frontend engineering & ui/ux design",
+                    "frontend",
+                    "web performance",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
                 ]
             }
         ]
@@ -4945,6 +5336,189 @@
                     "ppo behavior policy",
                     "learning"
                 ]
+            },
+            {
+                "memory_id": "MEM-001561",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Software architecture]: High-level structuring of software systems into components, interfaces, and quality-attribute trade-offs.",
+                "importance": 9,
+                "tags": [
+                    "software architecture & system design",
+                    "domain-curriculum",
+                    "software architecture",
+                    "learning",
+                    "architecture",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001562",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Microservices]: Architectural style decomposing an application into loosely coupled, independently deployable services.",
+                "importance": 9,
+                "tags": [
+                    "software architecture & system design",
+                    "microservices",
+                    "domain-curriculum",
+                    "learning",
+                    "architecture",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001563",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Distributed computing]: Coordinating multiple networked nodes to achieve scalability, fault tolerance, and consistency.",
+                "importance": 9,
+                "tags": [
+                    "distributed computing",
+                    "software architecture & system design",
+                    "domain-curriculum",
+                    "learning",
+                    "architecture",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001564",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Event-driven architecture]: Decoupled system design communicating state changes through asynchronous events and message brokers.",
+                "importance": 9,
+                "tags": [
+                    "software architecture & system design",
+                    "event-driven architecture",
+                    "domain-curriculum",
+                    "learning",
+                    "architecture",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001565",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Software design pattern]: Reusable architectural solutions to recurring software design problems such as Factory, Observer, and Strategy.",
+                "importance": 9,
+                "tags": [
+                    "software architecture & system design",
+                    "software design pattern",
+                    "domain-curriculum",
+                    "learning",
+                    "architecture",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001566",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Domain-driven design]: Aligning software models and bounded contexts closely with real business domain concepts.",
+                "importance": 9,
+                "tags": [
+                    "software architecture & system design",
+                    "domain-curriculum",
+                    "learning",
+                    "architecture",
+                    "domain-driven design",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-000728",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0002-01-02T16:40:28",
+                "event_type": "life_state",
+                "location": "research_lab",
+                "description": "Started feeling strained while at research_lab.",
+                "importance": 7,
+                "tags": [
+                    "life_state",
+                    "strained"
+                ]
+            },
+            {
+                "memory_id": "MEM-001567",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Load balancing]: Distributing incoming network traffic across servers to maximize throughput and prevent single points of failure.",
+                "importance": 9,
+                "tags": [
+                    "software architecture & system design",
+                    "load balancing",
+                    "domain-curriculum",
+                    "learning",
+                    "architecture",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001568",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Cache (computing)]: High-speed storage layer reducing latency and database load by serving frequently requested data quickly.",
+                "importance": 9,
+                "tags": [
+                    "cache (computing)",
+                    "software architecture & system design",
+                    "domain-curriculum",
+                    "learning",
+                    "architecture",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001569",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [CAP theorem]: Trade-off principle stating distributed stores balance consistency, availability, and partition tolerance.",
+                "importance": 9,
+                "tags": [
+                    "software architecture & system design",
+                    "cap theorem",
+                    "domain-curriculum",
+                    "learning",
+                    "architecture",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001570",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Clean architecture]: Dependency-inversion layering keeping core business logic independent from frameworks and databases.",
+                "importance": 9,
+                "tags": [
+                    "software architecture & system design",
+                    "domain-curriculum",
+                    "learning",
+                    "architecture",
+                    "clean architecture",
+                    "domain"
+                ]
             }
         ],
         "CIT-0002": [
@@ -7089,6 +7663,176 @@
                     "ppo behavior policy",
                     "learning"
                 ]
+            },
+            {
+                "memory_id": "MEM-001571",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Computer programming]: Writing, reading, debugging, and maintaining source code to implement reliable software.",
+                "importance": 9,
+                "tags": [
+                    "software engineering & coding",
+                    "coding",
+                    "domain-curriculum",
+                    "learning",
+                    "domain",
+                    "computer programming"
+                ]
+            },
+            {
+                "memory_id": "MEM-001572",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Data structure]: Specialized layouts such as trees, graphs, hash maps, and queues enabling efficient data operations.",
+                "importance": 9,
+                "tags": [
+                    "software engineering & coding",
+                    "data structure",
+                    "coding",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001573",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Algorithm]: Step-by-step computational procedures analyzed by time and space complexity.",
+                "importance": 9,
+                "tags": [
+                    "software engineering & coding",
+                    "coding",
+                    "domain-curriculum",
+                    "learning",
+                    "algorithm",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001574",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Object-oriented programming]: Organizing code around encapsulated objects combining state, behavior, and clear interfaces.",
+                "importance": 9,
+                "tags": [
+                    "software engineering & coding",
+                    "object-oriented programming",
+                    "coding",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001575",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Functional programming]: Declarative programming emphasizing pure functions, immutability, and composable transformations.",
+                "importance": 9,
+                "tags": [
+                    "software engineering & coding",
+                    "functional programming",
+                    "coding",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001576",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Code refactoring]: Restructuring existing code to improve clarity and maintainability without changing external behavior.",
+                "importance": 9,
+                "tags": [
+                    "software engineering & coding",
+                    "code refactoring",
+                    "coding",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001577",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Version control]: Tracking source code history, branching, code reviews, and collaboration using tools like Git.",
+                "importance": 9,
+                "tags": [
+                    "version control",
+                    "software engineering & coding",
+                    "coding",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001578",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [API]: Well-defined contracts enabling software components and external applications to communicate cleanly.",
+                "importance": 9,
+                "tags": [
+                    "api",
+                    "software engineering & coding",
+                    "coding",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001579",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Debugging]: Systematic identification, isolation, and resolution of defects in running software.",
+                "importance": 9,
+                "tags": [
+                    "software engineering & coding",
+                    "debugging",
+                    "coding",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001580",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Concurrency (computer science)]: Safely structuring programs to execute overlapping tasks using threads, async IO, or processes.",
+                "importance": 9,
+                "tags": [
+                    "software engineering & coding",
+                    "coding",
+                    "domain-curriculum",
+                    "learning",
+                    "concurrency (computer science)",
+                    "domain"
+                ]
             }
         ],
         "CIT-0003": [
@@ -9065,6 +9809,176 @@
                     "rl",
                     "ppo behavior policy",
                     "learning"
+                ]
+            },
+            {
+                "memory_id": "MEM-001581",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Software testing]: Executing and evaluating software to verify correctness, edge cases, and release readiness.",
+                "importance": 9,
+                "tags": [
+                    "software testing & qa automation",
+                    "domain-curriculum",
+                    "software testing",
+                    "learning",
+                    "domain",
+                    "testing"
+                ]
+            },
+            {
+                "memory_id": "MEM-001582",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Unit testing]: Automated tests isolating individual functions or classes to catch regressions early.",
+                "importance": 9,
+                "tags": [
+                    "software testing & qa automation",
+                    "domain-curriculum",
+                    "unit testing",
+                    "learning",
+                    "domain",
+                    "testing"
+                ]
+            },
+            {
+                "memory_id": "MEM-001583",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Integration testing]: Verifying that multiple modules, APIs, and databases collaborate correctly together.",
+                "importance": 9,
+                "tags": [
+                    "software testing & qa automation",
+                    "integration testing",
+                    "domain-curriculum",
+                    "learning",
+                    "domain",
+                    "testing"
+                ]
+            },
+            {
+                "memory_id": "MEM-001584",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Test-driven development]: Iterative workflow writing failing tests first, implementing minimal code, and refactoring.",
+                "importance": 9,
+                "tags": [
+                    "software testing & qa automation",
+                    "domain-curriculum",
+                    "test-driven development",
+                    "learning",
+                    "domain",
+                    "testing"
+                ]
+            },
+            {
+                "memory_id": "MEM-001585",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Regression testing]: Re-running automated suites after changes to confirm existing features still work.",
+                "importance": 9,
+                "tags": [
+                    "software testing & qa automation",
+                    "regression testing",
+                    "domain-curriculum",
+                    "learning",
+                    "domain",
+                    "testing"
+                ]
+            },
+            {
+                "memory_id": "MEM-001586",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [End-to-end testing]: Validating complete user journeys from UI through backend APIs and persistence.",
+                "importance": 9,
+                "tags": [
+                    "software testing & qa automation",
+                    "domain-curriculum",
+                    "learning",
+                    "domain",
+                    "testing",
+                    "end-to-end testing"
+                ]
+            },
+            {
+                "memory_id": "MEM-001587",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Code coverage]: Measuring which lines and branches of code are exercised during automated test execution.",
+                "importance": 9,
+                "tags": [
+                    "code coverage",
+                    "software testing & qa automation",
+                    "domain-curriculum",
+                    "learning",
+                    "domain",
+                    "testing"
+                ]
+            },
+            {
+                "memory_id": "MEM-001588",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Fuzzing]: Feeding malformed or randomized inputs to discover crashes, security flaws, and edge-case bugs.",
+                "importance": 9,
+                "tags": [
+                    "fuzzing",
+                    "software testing & qa automation",
+                    "domain-curriculum",
+                    "learning",
+                    "domain",
+                    "testing"
+                ]
+            },
+            {
+                "memory_id": "MEM-001589",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Performance testing]: Measuring latency, throughput, and stability under realistic and peak workloads.",
+                "importance": 9,
+                "tags": [
+                    "performance testing",
+                    "software testing & qa automation",
+                    "domain-curriculum",
+                    "learning",
+                    "domain",
+                    "testing"
+                ]
+            },
+            {
+                "memory_id": "MEM-001590",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Test automation]: Building repeatable CI-integrated test frameworks to accelerate safe software delivery.",
+                "importance": 9,
+                "tags": [
+                    "test automation",
+                    "software testing & qa automation",
+                    "domain-curriculum",
+                    "learning",
+                    "domain",
+                    "testing"
                 ]
             }
         ],
@@ -11099,6 +12013,176 @@
                     "rl",
                     "ppo behavior policy",
                     "learning"
+                ]
+            },
+            {
+                "memory_id": "MEM-001591",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Requirements engineering]: Systematic elicitation, documentation, validation, and management of software requirements.",
+                "importance": 9,
+                "tags": [
+                    "requirements",
+                    "requirements engineering & product analysis",
+                    "domain-curriculum",
+                    "requirements engineering",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001592",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [User story]: Concise feature description capturing who needs a capability, what they want, and why it matters.",
+                "importance": 9,
+                "tags": [
+                    "requirements",
+                    "user story",
+                    "requirements engineering & product analysis",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001593",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Use case]: Structured scenarios detailing interactions between actors and systems to achieve goals.",
+                "importance": 9,
+                "tags": [
+                    "requirements",
+                    "use case",
+                    "requirements engineering & product analysis",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001594",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Acceptance criteria]: Clear, testable conditions defining when a feature satisfies stakeholder expectations.",
+                "importance": 9,
+                "tags": [
+                    "requirements",
+                    "acceptance criteria",
+                    "requirements engineering & product analysis",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001595",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Software requirements specification]: Formal blueprint capturing functional behavior, constraints, and non-functional requirements.",
+                "importance": 9,
+                "tags": [
+                    "requirements",
+                    "software requirements specification",
+                    "requirements engineering & product analysis",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001596",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Agile software development]: Iterative delivery model emphasizing customer feedback, adaptability, and cross-functional collaboration.",
+                "importance": 9,
+                "tags": [
+                    "requirements",
+                    "agile software development",
+                    "requirements engineering & product analysis",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001597",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Stakeholder analysis]: Identifying, prioritizing, and aligning the needs of users, sponsors, and engineering teams.",
+                "importance": 9,
+                "tags": [
+                    "requirements",
+                    "requirements engineering & product analysis",
+                    "stakeholder analysis",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001598",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Non-functional requirement]: Quality attributes such as latency, security, accessibility, compliance, and availability.",
+                "importance": 9,
+                "tags": [
+                    "requirements",
+                    "requirements engineering & product analysis",
+                    "domain-curriculum",
+                    "learning",
+                    "non-functional requirement",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001599",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Business process modeling]: Visualizing workflows and handoffs to spot bottlenecks and automation opportunities.",
+                "importance": 9,
+                "tags": [
+                    "requirements",
+                    "requirements engineering & product analysis",
+                    "domain-curriculum",
+                    "learning",
+                    "business process modeling",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001600",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Product management]: Balancing user value, technical feasibility, and strategic priorities across a product roadmap.",
+                "importance": 9,
+                "tags": [
+                    "requirements",
+                    "requirements engineering & product analysis",
+                    "domain-curriculum",
+                    "learning",
+                    "domain",
+                    "product management"
                 ]
             }
         ],
@@ -13143,6 +14227,175 @@
                     "ppo behavior policy",
                     "learning"
                 ]
+            },
+            {
+                "memory_id": "MEM-001601",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [DevOps]: Culture and automation practices unifying software development and infrastructure operations.",
+                "importance": 9,
+                "tags": [
+                    "domain-curriculum",
+                    "devops",
+                    "learning",
+                    "devops, cloud & infrastructure",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001602",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [CI/CD]: Automated build, test, and deployment pipelines delivering reliable releases continuously.",
+                "importance": 9,
+                "tags": [
+                    "domain-curriculum",
+                    "devops",
+                    "ci/cd",
+                    "learning",
+                    "devops, cloud & infrastructure",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001603",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Docker (software)]: Containerization packaging applications and dependencies consistently across environments.",
+                "importance": 9,
+                "tags": [
+                    "docker (software)",
+                    "domain-curriculum",
+                    "devops",
+                    "learning",
+                    "devops, cloud & infrastructure",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001604",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Kubernetes]: Container orchestration automating scheduling, scaling, service discovery, and self-healing.",
+                "importance": 9,
+                "tags": [
+                    "domain-curriculum",
+                    "devops",
+                    "kubernetes",
+                    "learning",
+                    "devops, cloud & infrastructure",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001605",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Infrastructure as code]: Managing servers, networks, and cloud resources declaratively through versioned code.",
+                "importance": 9,
+                "tags": [
+                    "infrastructure as code",
+                    "domain-curriculum",
+                    "devops",
+                    "learning",
+                    "devops, cloud & infrastructure",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001606",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Site reliability engineering]: Applying software engineering to operations with SLIs, SLOs, error budgets, and automation.",
+                "importance": 9,
+                "tags": [
+                    "site reliability engineering",
+                    "domain-curriculum",
+                    "devops",
+                    "learning",
+                    "devops, cloud & infrastructure",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001607",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Observability (software)]: Understanding system health in production using structured logs, metrics, and distributed traces.",
+                "importance": 9,
+                "tags": [
+                    "observability (software)",
+                    "domain-curriculum",
+                    "devops",
+                    "learning",
+                    "devops, cloud & infrastructure",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001608",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Cloud computing]: On-demand compute, storage, and managed platform services scaling flexibly over the internet.",
+                "importance": 9,
+                "tags": [
+                    "cloud computing",
+                    "domain-curriculum",
+                    "devops",
+                    "learning",
+                    "devops, cloud & infrastructure",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001609",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Linux]: Open-source operating system powering most cloud servers, containers, and developer infrastructure.",
+                "importance": 9,
+                "tags": [
+                    "linux",
+                    "domain-curriculum",
+                    "devops",
+                    "learning",
+                    "devops, cloud & infrastructure",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001610",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Blue-green deployment]: Zero-downtime release strategy routing traffic between parallel production environments.",
+                "importance": 9,
+                "tags": [
+                    "blue-green deployment",
+                    "domain-curriculum",
+                    "devops",
+                    "learning",
+                    "devops, cloud & infrastructure",
+                    "domain"
+                ]
             }
         ],
         "CIT-0006": [
@@ -15155,6 +16408,91 @@
                     "clinic",
                     "dining_hall",
                     "plaza"
+                ]
+            },
+            {
+                "memory_id": "MEM-001611",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Computer security]: Protecting software, networks, and data from unauthorized access, abuse, and disruption.",
+                "importance": 9,
+                "tags": [
+                    "security",
+                    "cybersecurity & application security",
+                    "domain-curriculum",
+                    "computer security",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001613",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [OWASP]: Industry-standard security guidance covering top web vulnerabilities and secure coding controls.",
+                "importance": 9,
+                "tags": [
+                    "security",
+                    "cybersecurity & application security",
+                    "owasp",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001615",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Zero trust security model]: Security model assuming no implicit trust inside networks and verifying every request continuously.",
+                "importance": 9,
+                "tags": [
+                    "zero trust security model",
+                    "security",
+                    "cybersecurity & application security",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001617",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Penetration testing]: Authorized simulated attacks uncovering exploitable weaknesses before real attackers do.",
+                "importance": 9,
+                "tags": [
+                    "security",
+                    "cybersecurity & application security",
+                    "domain-curriculum",
+                    "learning",
+                    "penetration testing",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001619",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Cross-site scripting]: Mitigating injected browser scripts through strict output encoding and Content Security Policy.",
+                "importance": 9,
+                "tags": [
+                    "cross-site scripting",
+                    "security",
+                    "cybersecurity & application security",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
                 ]
             }
         ],
@@ -17205,6 +18543,176 @@
                     "ppo behavior policy",
                     "learning"
                 ]
+            },
+            {
+                "memory_id": "MEM-001621",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Video game development]: End-to-end creation of interactive games combining code, art, audio, design, and optimization.",
+                "importance": 9,
+                "tags": [
+                    "game development & graphics",
+                    "domain-curriculum",
+                    "learning",
+                    "video game development",
+                    "gamedev",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001622",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Game engine]: Core software framework providing rendering, physics, audio, input, and scene management.",
+                "importance": 9,
+                "tags": [
+                    "game engine",
+                    "game development & graphics",
+                    "domain-curriculum",
+                    "learning",
+                    "gamedev",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001623",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Shader]: GPU programs controlling lighting, materials, reflections, post-processing, and visual style.",
+                "importance": 9,
+                "tags": [
+                    "game development & graphics",
+                    "domain-curriculum",
+                    "learning",
+                    "shader",
+                    "gamedev",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001624",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Game physics]: Real-time simulation of rigid bodies, collisions, gravity, and articulated character motion.",
+                "importance": 9,
+                "tags": [
+                    "game development & graphics",
+                    "domain-curriculum",
+                    "learning",
+                    "game physics",
+                    "gamedev",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001625",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Procedural generation]: Algorithmic creation of worlds, levels, textures, and quests for rich replayability.",
+                "importance": 9,
+                "tags": [
+                    "procedural generation",
+                    "game development & graphics",
+                    "domain-curriculum",
+                    "learning",
+                    "gamedev",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001626",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Entity component system]: Data-oriented architecture separating game entities, components, and high-performance systems.",
+                "importance": 9,
+                "tags": [
+                    "entity component system",
+                    "game development & graphics",
+                    "domain-curriculum",
+                    "learning",
+                    "gamedev",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001627",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Computer graphics]: Mathematical representation, rasterization, and real-time rendering of 2D and 3D scenes.",
+                "importance": 9,
+                "tags": [
+                    "computer graphics",
+                    "game development & graphics",
+                    "domain-curriculum",
+                    "learning",
+                    "gamedev",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001628",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Artificial intelligence in video games]: Pathfinding (A*), behavior trees, and RL agents driving lifelike NPCs.",
+                "importance": 9,
+                "tags": [
+                    "game development & graphics",
+                    "domain-curriculum",
+                    "artificial intelligence in video games",
+                    "learning",
+                    "gamedev",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001629",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Level design]: Crafting spatial flow, pacing, landmarks, and environmental storytelling in game worlds.",
+                "importance": 9,
+                "tags": [
+                    "level design",
+                    "game development & graphics",
+                    "domain-curriculum",
+                    "learning",
+                    "gamedev",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001630",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [WebGL]: Browser-native 3D graphics API powering interactive web scenes and engines like Three.js.",
+                "importance": 9,
+                "tags": [
+                    "webgl",
+                    "game development & graphics",
+                    "domain-curriculum",
+                    "learning",
+                    "gamedev",
+                    "domain"
+                ]
             }
         ],
         "CIT-0008": [
@@ -19248,6 +20756,176 @@
                     "rl",
                     "ppo behavior policy",
                     "learning"
+                ]
+            },
+            {
+                "memory_id": "MEM-001631",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Artificial intelligence]: Building autonomous software systems capable of reasoning, perception, planning, and learning.",
+                "importance": 9,
+                "tags": [
+                    "artificial intelligence & machine learning",
+                    "ai_ml",
+                    "domain-curriculum",
+                    "learning",
+                    "artificial intelligence",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001632",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Machine learning]: Algorithms that generalize patterns and improve decisions automatically from training data.",
+                "importance": 9,
+                "tags": [
+                    "artificial intelligence & machine learning",
+                    "ai_ml",
+                    "domain-curriculum",
+                    "learning",
+                    "machine learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001633",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Deep learning]: Multi-layer neural networks learning hierarchical representations for vision, speech, and language.",
+                "importance": 9,
+                "tags": [
+                    "artificial intelligence & machine learning",
+                    "deep learning",
+                    "ai_ml",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001634",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Transformer (deep learning architecture)]: Self-attention architecture powering modern large language models and multimodal AI.",
+                "importance": 9,
+                "tags": [
+                    "artificial intelligence & machine learning",
+                    "ai_ml",
+                    "domain-curriculum",
+                    "learning",
+                    "transformer (deep learning architecture)",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001635",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Reinforcement learning]: Training agents via rewards, policy gradients, value functions, and environment interaction.",
+                "importance": 9,
+                "tags": [
+                    "artificial intelligence & machine learning",
+                    "ai_ml",
+                    "domain-curriculum",
+                    "reinforcement learning",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001636",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Proximal Policy Optimization]: Stable policy-gradient RL method clipping probability ratios with GAE advantage estimates.",
+                "importance": 9,
+                "tags": [
+                    "artificial intelligence & machine learning",
+                    "ai_ml",
+                    "proximal policy optimization",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001637",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Retrieval-augmented generation]: Grounding LLM responses with live vector or web search results for accuracy.",
+                "importance": 9,
+                "tags": [
+                    "artificial intelligence & machine learning",
+                    "ai_ml",
+                    "domain-curriculum",
+                    "retrieval-augmented generation",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001638",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Large language model]: Foundation models trained on vast corpora to understand, synthesize, and generate text and code.",
+                "importance": 9,
+                "tags": [
+                    "artificial intelligence & machine learning",
+                    "large language model",
+                    "ai_ml",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001639",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [AI agent]: Goal-directed LLM system combining planning, memory, and tool execution to complete tasks.",
+                "importance": 9,
+                "tags": [
+                    "artificial intelligence & machine learning",
+                    "ai_ml",
+                    "domain-curriculum",
+                    "learning",
+                    "ai agent",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001640",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Model evaluation]: Measuring accuracy, latency, robustness, hallucination rates, and real-world safety of AI models.",
+                "importance": 9,
+                "tags": [
+                    "model evaluation",
+                    "artificial intelligence & machine learning",
+                    "ai_ml",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
                 ]
             }
         ],
@@ -21702,6 +23380,176 @@
                     "ppo behavior policy",
                     "learning"
                 ]
+            },
+            {
+                "memory_id": "MEM-001641",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Database]: Structured storage systems enabling reliable querying, indexing, and concurrent data access.",
+                "importance": 9,
+                "tags": [
+                    "backend",
+                    "databases & distributed backends",
+                    "domain-curriculum",
+                    "database",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001642",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [SQL]: Declarative query language for defining, joining, aggregating, and updating relational datasets.",
+                "importance": 9,
+                "tags": [
+                    "sql",
+                    "backend",
+                    "databases & distributed backends",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001643",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [PostgreSQL]: Advanced open-source relational database supporting ACID transactions, JSONB, and extensions.",
+                "importance": 9,
+                "tags": [
+                    "backend",
+                    "databases & distributed backends",
+                    "domain-curriculum",
+                    "learning",
+                    "postgresql",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001644",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Database index]: Data structures like B-trees and GIN indexes accelerating lookups from scans to logarithmic time.",
+                "importance": 9,
+                "tags": [
+                    "backend",
+                    "database index",
+                    "databases & distributed backends",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001645",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [ACID]: Atomicity, Consistency, Isolation, and Durability guarantees keeping database transactions trustworthy.",
+                "importance": 9,
+                "tags": [
+                    "backend",
+                    "acid",
+                    "databases & distributed backends",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001646",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [REST]: Stateless HTTP resource architectural style powering clean, cacheable web APIs.",
+                "importance": 9,
+                "tags": [
+                    "backend",
+                    "rest",
+                    "databases & distributed backends",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001647",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [GraphQL]: Typed API query language allowing clients to request precisely the data shape they need.",
+                "importance": 9,
+                "tags": [
+                    "graphql",
+                    "backend",
+                    "databases & distributed backends",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001648",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Message queue]: Asynchronous broker decoupling producers and workers for resilient background job processing.",
+                "importance": 9,
+                "tags": [
+                    "backend",
+                    "message queue",
+                    "databases & distributed backends",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001649",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Redis]: In-memory key-value data store used for caching, rate limiting, sessions, and pub/sub.",
+                "importance": 9,
+                "tags": [
+                    "backend",
+                    "databases & distributed backends",
+                    "domain-curriculum",
+                    "redis",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001650",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Database sharding]: Horizontal partitioning splitting massive datasets across nodes to scale write throughput.",
+                "importance": 9,
+                "tags": [
+                    "backend",
+                    "database sharding",
+                    "databases & distributed backends",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
             }
         ],
         "CIT-0010": [
@@ -23763,6 +25611,176 @@
                     "rl",
                     "ppo behavior policy",
                     "learning"
+                ]
+            },
+            {
+                "memory_id": "MEM-001651",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Front-end web development]: Building fast, interactive, accessible user interfaces that run inside web browsers.",
+                "importance": 9,
+                "tags": [
+                    "front-end web development",
+                    "frontend engineering & ui/ux design",
+                    "frontend",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001652",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [HTML]: Semantic markup structuring documents, forms, media, and accessible page landmarks.",
+                "importance": 9,
+                "tags": [
+                    "frontend engineering & ui/ux design",
+                    "frontend",
+                    "domain-curriculum",
+                    "html",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001653",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Cascading Style Sheets]: Layout, responsive grids, typography, theming, and smooth motion styling for the web.",
+                "importance": 9,
+                "tags": [
+                    "frontend engineering & ui/ux design",
+                    "frontend",
+                    "cascading style sheets",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001654",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [JavaScript]: Dynamic browser programming language powering interactivity, async networking, and UI state.",
+                "importance": 9,
+                "tags": [
+                    "frontend engineering & ui/ux design",
+                    "frontend",
+                    "domain-curriculum",
+                    "learning",
+                    "javascript",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001655",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [TypeScript]: Statically typed superset of JavaScript catching interface bugs early in large frontends.",
+                "importance": 9,
+                "tags": [
+                    "frontend engineering & ui/ux design",
+                    "frontend",
+                    "typescript",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001656",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Responsive web design]: Fluid layouts adapting cleanly across phones, tablets, laptops, and ultrawide monitors.",
+                "importance": 9,
+                "tags": [
+                    "frontend engineering & ui/ux design",
+                    "frontend",
+                    "domain-curriculum",
+                    "responsive web design",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001657",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Web accessibility]: Designing inclusive interfaces supporting screen readers, keyboard navigation, and contrast.",
+                "importance": 9,
+                "tags": [
+                    "frontend engineering & ui/ux design",
+                    "frontend",
+                    "domain-curriculum",
+                    "web accessibility",
+                    "learning",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001658",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [User experience design]: Crafting intuitive user flows, clear feedback, and low-friction digital interactions.",
+                "importance": 9,
+                "tags": [
+                    "frontend engineering & ui/ux design",
+                    "frontend",
+                    "domain-curriculum",
+                    "learning",
+                    "user experience design",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001659",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Design system]: Reusable UI component libraries, tokens, and guidelines ensuring visual consistency.",
+                "importance": 9,
+                "tags": [
+                    "frontend engineering & ui/ux design",
+                    "frontend",
+                    "domain-curriculum",
+                    "learning",
+                    "design system",
+                    "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001660",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0002-01-02T18:00:00",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (domain-curriculum) [Web performance]: Optimizing bundle size, rendering, caching, and Core Web Vitals for instant feel.",
+                "importance": 9,
+                "tags": [
+                    "frontend engineering & ui/ux design",
+                    "frontend",
+                    "web performance",
+                    "domain-curriculum",
+                    "learning",
+                    "domain"
                 ]
             }
         ]

@@ -333,7 +333,7 @@ def test_structured_ai_explanation_boilerplate_filter_and_followups():
     assert "**Overview**" in main_res["reply"]
     assert "**Key Takeaways**" in main_res["reply"]
     assert "- " in main_res["reply"]
-    assert "**My Take (Engineer)**" in main_res["reply"]
+    assert "**My Take (Software Developer)**" in main_res["reply"]
 
     # Interactive follow-ups build on the previous topic without needing a new web search
     simpler = chat.talk(citizen, "Explain it simpler", now, activities, memories, learning_system=learning, allow_llm=False)

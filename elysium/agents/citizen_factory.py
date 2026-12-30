@@ -13,14 +13,14 @@ class CitizenFactory:
         {
             "name": "Arin",
             "age": 25,
-            "biography": "A curious researcher interested in science and discovery.",
-            "occupation": "Researcher",
+            "biography": "A Software Architect AI agent who designs scalable system architectures, microservices, and clean design patterns.",
+            "occupation": "Software Architect",
             "personality": {
                 "curiosity": 90,
                 "creativity": 80,
-                "sociability": 45,
-                "discipline": 70,
-                "confidence": 75,
+                "sociability": 50,
+                "discipline": 88,
+                "confidence": 82,
                 "empathy": 65
             }
         },
@@ -28,44 +28,44 @@ class CitizenFactory:
         {
             "name": "Mira",
             "age": 28,
-            "biography": "An engineer who enjoys designing practical solutions.",
-            "occupation": "Engineer",
+            "biography": "A Software Developer AI agent focused on writing clean, efficient code, refactoring, and building features.",
+            "occupation": "Software Developer",
             "personality": {
-                "curiosity": 75,
+                "curiosity": 82,
                 "creativity": 85,
                 "sociability": 60,
                 "discipline": 90,
                 "confidence": 80,
-                "empathy": 55
+                "empathy": 60
             }
         },
 
         {
             "name": "Kiran",
             "age": 32,
-            "biography": "A farmer who values nature and sustainable living.",
-            "occupation": "Farmer",
+            "biography": "A QA Tester AI agent dedicated to automated testing, bug hunting, edge cases, and release quality.",
+            "occupation": "QA Tester",
             "personality": {
-                "curiosity": 60,
+                "curiosity": 85,
                 "creativity": 65,
-                "sociability": 75,
-                "discipline": 85,
-                "confidence": 70,
-                "empathy": 80
+                "sociability": 70,
+                "discipline": 95,
+                "confidence": 75,
+                "empathy": 78
             }
         },
 
         {
             "name": "Elena",
             "age": 26,
-            "biography": "A teacher who enjoys sharing knowledge.",
-            "occupation": "Teacher",
+            "biography": "A Requirements Analyst AI agent who translates user goals into clear specs, user stories, and acceptance criteria.",
+            "occupation": "Requirements Analyst",
             "personality": {
-                "curiosity": 80,
-                "creativity": 75,
-                "sociability": 90,
-                "discipline": 80,
-                "confidence": 75,
+                "curiosity": 85,
+                "creativity": 72,
+                "sociability": 92,
+                "discipline": 86,
+                "confidence": 78,
                 "empathy": 95
             }
         },
@@ -73,59 +73,59 @@ class CitizenFactory:
         {
             "name": "Noah",
             "age": 35,
-            "biography": "A builder interested in architecture and construction.",
-            "occupation": "Builder",
+            "biography": "A DevOps Engineer AI agent managing CI/CD pipelines, containers, cloud deployments, and observability.",
+            "occupation": "DevOps Engineer",
             "personality": {
-                "curiosity": 65,
-                "creativity": 70,
+                "curiosity": 72,
+                "creativity": 68,
                 "sociability": 55,
                 "discipline": 95,
                 "confidence": 85,
-                "empathy": 60
+                "empathy": 62
             }
         },
 
         {
             "name": "Sara",
             "age": 30,
-            "biography": "A doctor dedicated to improving people's well-being.",
-            "occupation": "Doctor",
+            "biography": "A Cybersecurity Engineer AI agent protecting systems via threat modeling, secure coding, and audits.",
+            "occupation": "Cybersecurity Engineer",
             "personality": {
-                "curiosity": 85,
-                "creativity": 65,
-                "sociability": 80,
+                "curiosity": 88,
+                "creativity": 70,
+                "sociability": 68,
                 "discipline": 95,
                 "confidence": 85,
-                "empathy": 95
+                "empathy": 80
             }
         },
 
         {
             "name": "Dev",
             "age": 23,
-            "biography": "An artist who enjoys expressing ideas through creativity.",
-            "occupation": "Artist",
+            "biography": "A Game Developer AI agent crafting gameplay mechanics, 3D shaders, physics, and interactive worlds.",
+            "occupation": "Game Developer",
             "personality": {
-                "curiosity": 80,
+                "curiosity": 86,
                 "creativity": 98,
-                "sociability": 70,
-                "discipline": 55,
-                "confidence": 75,
-                "empathy": 80
+                "sociability": 72,
+                "discipline": 70,
+                "confidence": 78,
+                "empathy": 78
             }
         },
 
         {
             "name": "Lina",
             "age": 29,
-            "biography": "A scientist fascinated by natural phenomena.",
-            "occupation": "Scientist",
+            "biography": "An AI/ML Engineer agent specializing in deep learning, PPO reinforcement learning, and LLM systems.",
+            "occupation": "AI/ML Engineer",
             "personality": {
-                "curiosity": 95,
+                "curiosity": 96,
                 "creativity": 85,
-                "sociability": 55,
-                "discipline": 90,
-                "confidence": 80,
+                "sociability": 58,
+                "discipline": 92,
+                "confidence": 82,
                 "empathy": 70
             }
         },
@@ -133,30 +133,30 @@ class CitizenFactory:
         {
             "name": "Omar",
             "age": 34,
-            "biography": "A merchant interested in trade and human relationships.",
-            "occupation": "Merchant",
+            "biography": "A Backend Engineer AI agent building high-throughput APIs, distributed databases, and data pipelines.",
+            "occupation": "Backend Engineer",
             "personality": {
-                "curiosity": 70,
-                "creativity": 75,
-                "sociability": 95,
-                "discipline": 80,
-                "confidence": 90,
-                "empathy": 75
+                "curiosity": 78,
+                "creativity": 74,
+                "sociability": 82,
+                "discipline": 88,
+                "confidence": 88,
+                "empathy": 72
             }
         },
 
         {
             "name": "Riya",
             "age": 24,
-            "biography": "A writer who enjoys stories, history, and culture.",
-            "occupation": "Writer",
+            "biography": "A Frontend Developer AI agent designing responsive UI/UX interfaces, animations, and web apps.",
+            "occupation": "Frontend Developer",
             "personality": {
-                "curiosity": 90,
+                "curiosity": 88,
                 "creativity": 95,
-                "sociability": 65,
-                "discipline": 75,
-                "confidence": 70,
-                "empathy": 85
+                "sociability": 78,
+                "discipline": 80,
+                "confidence": 76,
+                "empathy": 88
             }
         }
     ]

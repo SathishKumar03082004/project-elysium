@@ -29,11 +29,26 @@ through their experiences.
 
 ## Current Version
 
-0.13.0
+0.14.0
 
 ## Development Status
 
-Day 13 - Autonomous Laptop AI Agent
+Day 14 - Tech AI Agent Roles & Engineering Team
+
+## AI Agent Roles
+
+| ID | Name | Role | Workplace | Domain |
+|---|---|---|---|---|
+| `CIT-0001` | Arin | Software Architect | Architecture & AI Lab | Software Architecture & System Design |
+| `CIT-0002` | Mira | Software Developer | Coding Studio | Software Engineering & Coding |
+| `CIT-0003` | Kiran | QA Tester | QA Testing Lab | Software Testing & QA Automation |
+| `CIT-0004` | Elena | Requirements Analyst | Requirements Hub | Requirements Engineering & Product Analysis |
+| `CIT-0005` | Noah | DevOps Engineer | DevOps Cloud Center | DevOps, Cloud & Infrastructure |
+| `CIT-0006` | Sara | Cybersecurity Engineer | Security Operations | Cybersecurity & Application Security |
+| `CIT-0007` | Dev | Game Developer | Game Dev Studio | Game Development & Graphics |
+| `CIT-0008` | Lina | AI/ML Engineer | Architecture & AI Lab | Artificial Intelligence & Machine Learning |
+| `CIT-0009` | Omar | Backend Engineer | Backend Data Hub | Databases & Distributed Backends |
+| `CIT-0010` | Riya | Frontend Developer | UI/UX & Docs Library | Frontend Engineering & UI/UX Design |
 
 ## Run Commands (PowerShell)
 

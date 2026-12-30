@@ -572,7 +572,7 @@ def initialize_elysium():
         Panel(
             "[bold green]PROJECT ELYSIUM[/bold green]\n"
             "Autonomous AI Civilization\n"
-            "Day 13 - Autonomous Laptop AI Agent",
+            "Day 14 - Tech AI Agent Roles & Engineering Team",
             title="Initialization"
         )
     )

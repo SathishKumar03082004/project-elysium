@@ -60,6 +60,16 @@ class SocialSystem:
     """Manages citizen-to-citizen conversations, affinity scores, and social feeds."""
 
     OCCUPATION_TOPICS = {
+        # Tech AI Agent collaborations
+        ("Software Architect", "Software Developer"): "reviewing microservices boundaries and clean code patterns",
+        ("Software Developer", "QA Tester"): "triaging edge-case bugs and automated regression tests",
+        ("Requirements Analyst", "Software Architect"): "translating user stories into system design specs",
+        ("DevOps Engineer", "Backend Engineer"): "tuning CI/CD pipelines, containers, and database scaling",
+        ("Cybersecurity Engineer", "AI/ML Engineer"): "securing AI agents, prompt pipelines, and API tokens",
+        ("Game Developer", "Frontend Developer"): "polishing 3D WebGL shaders, animations, and responsive UI",
+        ("Software Architect", "AI/ML Engineer"): "planning memory, RAG, and PPO agent orchestration",
+        ("QA Tester", "Requirements Analyst"): "aligning acceptance criteria with automated test suites",
+        # Legacy pairs
         ("Researcher", "Scientist"): "comparing field notes on Elysium's natural patterns",
         ("Artist", "Writer"): "brainstorming a story and mural for the Central Plaza",
         ("Engineer", "Builder"): "sketching upgrades for the city's workshops and homes",
