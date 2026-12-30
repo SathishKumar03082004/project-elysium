@@ -83,6 +83,113 @@ def _clean_text(raw: str) -> str:
     return text
 
 
+_BOILERPLATE_PHRASES = (
+    "cookie",
+    "privacy policy",
+    "terms of service",
+    "terms of use",
+    "all rights reserved",
+    "sign in",
+    "sign up",
+    "log in",
+    "subscribe",
+    "newsletter",
+    "accept all",
+    "manage preferences",
+    "featured and latest",
+    "latest images/article",
+    "click here",
+    "read more",
+    "skip to content",
+    "skip to main",
+    "follow us on",
+    "share this article",
+    "advertisement",
+    "copyright",
+    "enable javascript",
+    "your browser",
+    "javascript is disabled",
+    "loading...",
+    "official websites use .gov",
+    ".gov website belongs",
+    "secure .gov websites",
+    "share sensitive information only",
+    "official government organization",
+    "table of contents",
+    "photo credit",
+    "image credit",
+    "getty images",
+    "shutterstock",
+)
+
+def _is_meaningful_sentence(text: str) -> bool:
+    s = text.strip()
+    if len(s) < 55:
+        return False
+    low = s.lower()
+    if any(bp in low for bp in _BOILERPLATE_PHRASES):
+        return False
+    # Reject nav breadcrumbs / menu lists lacking prose structure
+    if s.count("|") >= 2 or s.count("•") >= 2 or s.count("/") >= 4:
+        return False
+    alpha_ratio = sum(1 for ch in s if ch.isalpha() or ch.isspace()) / max(1, len(s))
+    if alpha_ratio < 0.72:
+        return False
+    words = s.split()
+    if len(words) < 9:
+        return False
+    # Ignore pure title-case nav blobs ("Home Featured Articles Images Latest News")
+    if len(words) >= 5 and sum(1 for w in words if w[:1].isupper()) / len(words) > 0.75 and "." not in s[:-1]:
+        return False
+    return True
+
+
+def _split_sentences(text: str) -> list[str]:
+    clean = re.sub(r"\s+", " ", (text or "")).strip()
+    if not clean:
+        return []
+    parts = re.split(r"(?<=[.!?])\s+", clean)
+    return [p.strip() for p in parts if p.strip()]
+
+
+def _extract_key_points(
+    passages: list[str],
+    max_points: int = 5,
+    keywords: list[str] | None = None,
+) -> list[str]:
+    scored: list[tuple[int, int, str]] = []
+    seen_prefixes: set[str] = set()
+    kw_list = [k.lower() for k in (keywords or []) if len(k) >= 3]
+    idx = 0
+    for passage in passages:
+        for sent in _split_sentences(passage):
+            if not _is_meaningful_sentence(sent):
+                continue
+            key = re.sub(r"[^a-z0-9]", "", sent.lower())[:48]
+            if not key or key in seen_prefixes:
+                continue
+            seen_prefixes.add(key)
+            cleaned = sent if len(sent) <= 280 else sent[:277].rsplit(" ", 1)[0] + "..."
+            hits = sum(1 for kw in kw_list if kw in cleaned.lower()) if kw_list else 1
+            scored.append((hits, -idx, cleaned))
+            idx += 1
+
+    if kw_list:
+        scored.sort(key=lambda item: (item[0], item[1]), reverse=True)
+    return [item[2] for item in scored[:max_points]]
+
+
+def _clean_summary_text(text: str, max_chars: int = 480) -> str:
+    s = re.sub(r"\s+", " ", (text or "")).strip()
+    if len(s) <= max_chars:
+        return s
+    cut = s[:max_chars]
+    last_end = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? "))
+    if last_end >= max_chars // 2:
+        return cut[: last_end + 1].strip()
+    return cut.rsplit(" ", 1)[0].rstrip(",;:") + "..."
+
+
 class _ReadableHTMLParser(HTMLParser):
     """Extracts page title, meta description, and clean body paragraphs from HTML."""
 
@@ -90,10 +197,11 @@ class _ReadableHTMLParser(HTMLParser):
         super().__init__(convert_charrefs=True)
         self._skip_depth = 0
         self._in_title = False
-        self._in_p = False
+        self._in_block = False
+        self._block_tag = ""
         self.title_parts: list[str] = []
         self.meta_description = ""
-        self._cur_p: list[str] = []
+        self._cur_text: list[str] = []
         self.paragraphs: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
@@ -103,9 +211,10 @@ class _ReadableHTMLParser(HTMLParser):
             return
         if t == "title" and self._skip_depth == 0:
             self._in_title = True
-        elif t == "p" and self._skip_depth == 0:
-            self._in_p = True
-            self._cur_p = []
+        elif t in {"p", "li"} and self._skip_depth == 0:
+            self._in_block = True
+            self._block_tag = t
+            self._cur_text = []
         elif t == "meta":
             attr_map = {k.lower(): (v or "") for k, v in attrs}
             name = attr_map.get("name", "").lower() or attr_map.get("property", "").lower()
@@ -120,20 +229,21 @@ class _ReadableHTMLParser(HTMLParser):
             return
         if t == "title":
             self._in_title = False
-        elif t == "p" and self._in_p:
-            self._in_p = False
-            para = _clean_text("".join(self._cur_p))
-            if len(para) >= 45:
+        elif t == self._block_tag and self._in_block:
+            self._in_block = False
+            self._block_tag = ""
+            para = _clean_text("".join(self._cur_text))
+            if len(para) >= 45 and _is_meaningful_sentence(para):
                 self.paragraphs.append(para)
-            self._cur_p = []
+            self._cur_text = []
 
     def handle_data(self, data: str) -> None:
         if self._skip_depth > 0:
             return
         if self._in_title:
             self.title_parts.append(data)
-        elif self._in_p:
-            self._cur_p.append(data)
+        elif self._in_block:
+            self._cur_text.append(data)
 
 
 class _DDGLiteParser(HTMLParser):
@@ -394,15 +504,18 @@ class WebKnowledgeFetcher:
 
         domain = _domain_of(clean_url)
         if "text/plain" in ctype.lower():
-            snippet = _clean_text(body)[:550]
-            if not snippet:
+            full_text = _clean_text(body)[:2200]
+            if not full_text:
                 raise ConnectionError(f"Empty page content at {clean_url}")
+            summary = _clean_summary_text(full_text, 480)
             return {
                 "title": domain,
-                "summary": snippet,
+                "summary": summary,
+                "full_content": full_text,
+                "key_points": _extract_key_points([full_text], max_points=5),
                 "url": clean_url,
                 "source": domain,
-                "sources": [{"title": domain, "url": clean_url, "domain": domain, "snippet": snippet[:180]}],
+                "sources": [{"title": domain, "url": clean_url, "domain": domain, "snippet": summary[:180]}],
             }
 
         parser = _ReadableHTMLParser()
@@ -410,23 +523,37 @@ class WebKnowledgeFetcher:
         title = _clean_text(" ".join(parser.title_parts)) or domain
         title = re.sub(r"\s*[-|•–—]\s*[^-|•–—]{2,32}$", "", title).strip() or title
 
-        # Combine meta description or top meaningful body paragraphs
+        # Prefer rich prose paragraphs; only fall back to meta description if meaningful or body is sparse
         chunks: list[str] = []
-        if parser.meta_description:
-            chunks.append(_clean_text(parser.meta_description))
-        for para in parser.paragraphs[:5]:
-            if para not in chunks and not (chunks and para[:40].lower() in chunks[0].lower()):
+        seen_chunk: set[str] = set()
+        for para in parser.paragraphs[:12]:
+            sig = re.sub(r"[^a-z0-9]", "", para.lower())[:48]
+            if sig and sig not in seen_chunk:
+                seen_chunk.add(sig)
                 chunks.append(para)
-            if sum(len(c) for c in chunks) >= 520:
+            if sum(len(c) for c in chunks) >= 2200:
                 break
 
-        summary = " ".join(chunks).strip()[:560]
-        if len(summary) < 40:
+        meta_clean = _clean_text(parser.meta_description) if parser.meta_description else ""
+        if meta_clean and _is_meaningful_sentence(meta_clean) and (not chunks or len(chunks[0]) < 120):
+            chunks.insert(0, meta_clean)
+        elif meta_clean and not chunks:
+            chunks.append(meta_clean)
+
+        full_content = " ".join(chunks).strip()[:2400]
+        if len(full_content) < 40:
             raise ConnectionError(f"No readable text extracted from {clean_url}")
+
+        key_points = _extract_key_points(chunks, max_points=5)
+        summary = _clean_summary_text(chunks[0] if chunks else full_content, 480)
+        if len(summary) < 120 and len(chunks) > 1:
+            summary = _clean_summary_text(" ".join(chunks[:2]), 480)
 
         return {
             "title": title[:90],
             "summary": summary,
+            "full_content": full_content,
+            "key_points": key_points,
             "url": clean_url,
             "source": domain,
             "sources": [{"title": title[:90], "url": clean_url, "domain": domain, "snippet": summary[:180]}],
@@ -452,7 +579,9 @@ class WebKnowledgeFetcher:
                 page_title = str(data.get("title", title))
                 return {
                     "title": page_title,
-                    "summary": extract,
+                    "summary": _clean_summary_text(extract, 480),
+                    "full_content": extract[:2200],
+                    "key_points": _extract_key_points([extract], max_points=5),
                     "url": page_url,
                     "source": "wikipedia",
                     "sources": [{
@@ -490,7 +619,9 @@ class WebKnowledgeFetcher:
                 url = str(data.get("AbstractURL", ddg_url))
                 return {
                     "title": title,
-                    "summary": abstract,
+                    "summary": _clean_summary_text(abstract, 480),
+                    "full_content": abstract[:2000],
+                    "key_points": _extract_key_points([abstract], max_points=4),
                     "url": url,
                     "source": "duckduckgo",
                     "sources": [{
@@ -514,9 +645,10 @@ class WebKnowledgeFetcher:
         if clean_topic.lower().startswith(("http://", "https://")):
             return self.fetch_url(clean_topic)
 
-        # 1. Open-web search across Bing RSS, DuckDuckGo Lite, Hacker News, and arXiv
+        # 1. Open-web search across DuckDuckGo Lite, Hacker News, arXiv, and Bing RSS
         web_results = self.search_web(clean_topic, max_results=6)
         if web_results:
+            collected_passages: list[str] = []
             read_summary = ""
             primary: dict[str, str] = web_results[0]
             pages_read = 0
@@ -526,7 +658,10 @@ class WebKnowledgeFetcher:
                 # Read up to max_pages_to_read actual webpages for rich factual context
                 try:
                     page = self.fetch_url(candidate["url"])
-                    if len(page["summary"]) > len(read_summary):
+                    page_body = page.get("full_content") or page.get("summary", "")
+                    if page_body:
+                        collected_passages.append(page_body)
+                    if len(page.get("summary", "")) > len(read_summary):
                         read_summary = page["summary"]
                         primary = {
                             "title": candidate["title"] or page["title"],
@@ -538,10 +673,38 @@ class WebKnowledgeFetcher:
                 except (urllib.error.URLError, TimeoutError, ConnectionError, ValueError):
                     continue
 
+            # Also fuse search snippets & Wikipedia conceptual overview for richer AI-style explanation
+            snippets = [r["snippet"] for r in web_results[:4] if r.get("snippet")]
+            collected_passages.extend(snippets)
+
+            wiki_extra = self._fetch_wiki_summary(clean_topic)
+            if wiki_extra is None:
+                for cand_title in self._search_wiki_titles(clean_topic, limit=1):
+                    wiki_extra = self._fetch_wiki_summary(cand_title)
+                    if wiki_extra is not None:
+                        break
+            if wiki_extra is not None:
+                wiki_body = wiki_extra.get("full_content") or wiki_extra.get("summary", "")
+                if wiki_body:
+                    # Prefer clean encyclopedic definition when available or if web lead lacks topic terms
+                    kw_hits = self._relevance_score(self._query_keywords(clean_topic), {"title": "", "snippet": read_summary, "url": ""})
+                    if len(read_summary) < 160 or not _is_meaningful_sentence(read_summary) or kw_hits == 0:
+                        read_summary = wiki_extra["summary"]
+                    elif _is_meaningful_sentence(wiki_extra["summary"]):
+                        read_summary = wiki_extra["summary"]
+                    collected_passages.append(wiki_body)
+
             if not read_summary:
-                # Fall back to clean snippets from search results
-                snippets = [r["snippet"] for r in web_results[:3] if r.get("snippet")]
-                read_summary = " ".join(snippets).strip()[:520]
+                read_summary = _clean_summary_text(" ".join(snippets), 480)
+
+            full_content = " ".join(p for p in collected_passages if p).strip()[:2600]
+            key_points = _extract_key_points(
+                collected_passages,
+                max_points=6,
+                keywords=self._query_keywords(clean_topic),
+            )
+            if not key_points and snippets:
+                key_points = [_clean_summary_text(s, 220) for s in snippets[:4] if len(s) >= 30]
 
             if read_summary:
                 sources = [
@@ -556,6 +719,8 @@ class WebKnowledgeFetcher:
                 return {
                     "title": clean_topic if len(clean_topic) <= 60 else primary["title"],
                     "summary": read_summary,
+                    "full_content": full_content,
+                    "key_points": key_points,
                     "url": primary["url"],
                     "source": primary["domain"] or "web",
                     "sources": sources,

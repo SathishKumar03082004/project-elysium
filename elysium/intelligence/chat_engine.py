@@ -130,10 +130,20 @@ class ChatEngine:
 
         history = self.get_history(citizen.citizen_id, limit=8)
 
-        # Live internet learning when the user asks a question or asks the AI to look up/learn a topic
+        # Live internet learning when the user asks a question, bare topic, follow-up, or URL
         learned_web: dict[str, Any] | None = None
         web_lookup_failed: str | None = None
-        if allow_web and learning_system is not None:
+        follow_up_mode = self._detect_follow_up_mode(clean_message)
+        if follow_up_mode:
+            last_topic_info = self._last_learned_in_history(history, model)
+            if last_topic_info is not None:
+                learned_web = {
+                    **last_topic_info,
+                    "newly_learned": False,
+                    "follow_up_mode": follow_up_mode,
+                }
+
+        if learned_web is None and allow_web and learning_system is not None:
             query_topic, force_web = self._extract_query_topic(clean_message)
             if query_topic:
                 existing = self._find_known_topic(model, query_topic)
@@ -141,6 +151,8 @@ class ChatEngine:
                     learned_web = {
                         "topic": existing.get("topic", query_topic),
                         "summary": existing.get("summary", ""),
+                        "full_content": existing.get("full_content", "") or existing.get("summary", ""),
+                        "key_points": list(existing.get("key_points", []))[:6],
                         "url": existing.get("source_url", ""),
                         "source": existing.get("source", "memory"),
                         "sources": list(existing.get("sources", []))[:4],
@@ -162,6 +174,8 @@ class ChatEngine:
                         learned_web = {
                             "topic": fetched["topic"],
                             "summary": fetched["summary"],
+                            "full_content": fetched.get("full_content", "") or fetched["summary"],
+                            "key_points": list(fetched.get("key_points", []))[:6],
                             "url": fetched.get("source_url", ""),
                             "source": fetched.get("source", "web"),
                             "sources": list(fetched.get("sources", []))[:4],
@@ -214,7 +228,7 @@ class ChatEngine:
                 web_lookup_failed=web_lookup_failed,
             )
 
-        reply = result["reply"][:320]
+        reply = result["reply"][:2600]
         mood = result["mood"][:24]
         thought = result.get("thought") or f'Chatted with {sender_name}: "{clean_message[:60]}"'
         action_intent = result.get("action_intent")
@@ -507,14 +521,200 @@ class ChatEngine:
     )
 
     _FORCE_WEB_RE = re.compile(
-        r"\b(?:learn about|study about|study|research|search the web for|search the internet for|search for|search about|search|look up|google|find out about|find info on|read about|browse|summarize|latest news (?:on|about)|news about)\s+(.+)",
+        r"\b(?:learn about|study about|study|research|search the web for|search the internet for|search for|search about|search|look up|google|find out about|find info on|read about|browse|summarize|latest news (?:on|about)|news about|write about|guide to|overview of)\s+(.+)",
         re.IGNORECASE,
     )
 
     _QUESTION_TOPIC_RE = re.compile(
-        r"\b(?:what is|what's the latest on|what are|what was|what were|who is|who was|who invented|who discovered|explain|tell me about|define|how does|how do|why is|why do|do you know about|have you heard of|teach me about|what do you know about|describe)\s+(.+)",
+        r"\b(?:what is|what's the latest on|what's|what are|what was|what were|what happens (?:in|to|when)|who is|who was|who created|who made|who invented|who discovered|when was|when did|where is|can you explain|could you explain|explain|tell me everything about|tell me more about|tell me about|could you tell me about|can you teach me|teach me about|teach me|define|meaning of|difference between|compare|how does|how do|how to|how can i|why is|why do|why does|do you know about|have you heard of|what do you know about|give me details on|describe)\s+(.+)",
         re.IGNORECASE,
     )
+
+    _OCCUPATION_LENSES: dict[str, str] = {
+        "Researcher": "I look at the underlying mechanism, what the evidence actually shows, and what open questions remain.",
+        "Engineer": "I immediately think about how the principles translate into real-world design, trade-offs, and practical systems.",
+        "Farmer": "I think about sustainability, real-world cycles, and how ideas like this support long-term resilience.",
+        "Teacher": "I like breaking concepts into intuitive building blocks so anyone can grasp the core idea quickly.",
+        "Builder": "I picture the structure and fundamentals—strong foundations make everything built on top hold together.",
+        "Doctor": "I pay close attention to precision, safety, and how developments like this affect human health and well-being.",
+        "Artist": "I see the patterns, imagery, and creative inspiration hidden inside complex ideas like this.",
+        "Scientist": "I focus on testable predictions, measurable data, and how this fits into the bigger picture of nature.",
+        "Merchant": "I think about real-world adoption, value, and how people actually put ideas like this to use.",
+        "Writer": "I love the story behind a concept—understanding why it matters makes the facts stick.",
+    }
+
+    @staticmethod
+    def _detect_follow_up_mode(message: str) -> str | None:
+        low = message.lower().strip()
+        if any(p in low for p in ("explain simpler", "simpler", "eli5", "like i'm 5", "like im 5", "easy terms", "in simple words", "break it down", "simple way")):
+            return "simpler"
+        if any(p in low for p in ("tell me more", "go deeper", "more detail", "more details", "elaborate", "explain more", "expand on", "keep going", "continue")):
+            return "deeper"
+        if any(p in low for p in ("key points", "takeaways", "bullet points", "tl;dr", "tldr", "short summary", "recap")):
+            return "bullets"
+        if any(p in low for p in ("example", "real world", "why does it matter", "how is it used", "use case", "application")):
+            return "example"
+        return None
+
+    @staticmethod
+    def _last_learned_in_history(history: list[dict[str, Any]], model: Any | None) -> dict[str, Any] | None:
+        for msg in reversed(history):
+            lw = msg.get("learned_web")
+            if isinstance(lw, dict) and lw.get("topic"):
+                # Enrich from model.knowledge if older history lacked full_content/key_points
+                enriched = dict(lw)
+                if model is not None and (not enriched.get("full_content") or not enriched.get("key_points")):
+                    match = ChatEngine._find_known_topic(model, str(lw["topic"]))
+                    if match is not None:
+                        enriched.setdefault("full_content", match.get("full_content") or match.get("summary", ""))
+                        enriched.setdefault("key_points", list(match.get("key_points", []))[:6])
+                return enriched
+        return None
+
+    @classmethod
+    def _synthesize_ai_explanation(
+        cls,
+        citizen: Any,
+        learned_web: dict[str, Any],
+        domain_progress: dict[str, Any] | None,
+    ) -> tuple[str, str]:
+        """Build a clean, structured, AI-model-style explanation from fetched multi-source content."""
+        topic = str(learned_web.get("topic", "that topic")).strip()
+        summary = str(learned_web.get("summary", "")).strip()
+        full_content = str(learned_web.get("full_content", "") or summary).strip()
+        raw_points = list(learned_web.get("key_points") or [])
+        sources = list(learned_web.get("sources") or [])
+        src = str(learned_web.get("source", "web"))
+        domains = list(dict.fromkeys(s.get("domain", "") for s in sources if s.get("domain")))
+        newly_learned = bool(learned_web.get("newly_learned"))
+        follow_up = learned_web.get("follow_up_mode")
+
+        # Gather clean, non-redundant prose sentences across full_content & snippets
+        all_candidates: list[str] = []
+        seen_keys: set[str] = set()
+
+        def _push(sent: str) -> None:
+            s = re.sub(r"\s+", " ", sent).strip()
+            if len(s) < 40:
+                return
+            key = re.sub(r"[^a-z0-9]", "", s.lower())[:44]
+            if not key or key in seen_keys:
+                return
+            seen_keys.add(key)
+            all_candidates.append(s)
+
+        for pt in raw_points:
+            _push(str(pt))
+        for src_item in sources:
+            if src_item.get("snippet"):
+                for sent in re.split(r"(?<=[.!?])\s+", str(src_item["snippet"])):
+                    _push(sent)
+        for sent in re.split(r"(?<=[.!?])\s+", full_content):
+            _push(sent)
+
+        # Clean opening overview (avoid duplicating identical lead sentences in bullets)
+        overview = summary or (all_candidates[0] if all_candidates else "")
+        overview_sig = re.sub(r"[^a-z0-9]", "", overview.lower())[:44]
+        bullet_pool = [
+            s for s in all_candidates
+            if re.sub(r"[^a-z0-9]", "", s.lower())[:44] != overview_sig
+            and s.lower() not in overview.lower()
+        ]
+        # Clean overly long bullet sentences neatly
+        bullets = [
+            (s if len(s) <= 220 else s[:217].rsplit(" ", 1)[0] + "...")
+            for s in bullet_pool[:4]
+        ]
+
+        lens = cls._OCCUPATION_LENSES.get(
+            citizen.occupation,
+            f"From my perspective as a {citizen.occupation.lower()}, understanding how the core pieces connect makes it much easier to apply.",
+        )
+        domain_name = domain_progress["domain"] if domain_progress else citizen.occupation
+
+        if follow_up == "simpler":
+            short_def = re.split(r"(?<=[.!?])\s+", overview)[0] if overview else overview
+            lines = [
+                f"Here's the simple version of **{topic}**:",
+                "",
+                short_def,
+            ]
+            if bullets:
+                lines.extend(["", "**Put simply:**", f"- {bullets[0]}"])
+                if len(bullets) > 1:
+                    lines.append(f"- {bullets[1]}")
+            lines.extend([
+                "",
+                f"Want a real-world example of **{topic}**, or should we go deeper into how it works?",
+            ])
+            return "\n".join(lines), "helpful"
+
+        if follow_up == "bullets":
+            lines = [f"**Quick Takeaways — {topic}:**", ""]
+            shown = [overview] + bullets if overview else bullets
+            for pt in shown[:5]:
+                trimmed = pt if len(pt) <= 220 else pt[:217].rsplit(" ", 1)[0] + "..."
+                lines.append(f"- {trimmed}")
+            lines.extend(["", f"Which point about **{topic}** would you like me to unpack further?"])
+            return "\n".join(lines), "analytical"
+
+        if follow_up == "example":
+            extra = bullets[1:4] if len(bullets) > 1 else bullets[:3]
+            lines = [
+                f"**Why {topic} Matters & How It Applies:**",
+                "",
+                f"Speaking as a {citizen.occupation.lower()}, {lens[0].lower() + lens[1:]}",
+            ]
+            if extra:
+                lines.extend(["", "**Practical context from what I read:**"])
+                for pt in extra:
+                    lines.append(f"- {pt}")
+            elif overview:
+                lines.extend(["", overview])
+            lines.extend(["", f"Should I compare **{topic}** with something in **{domain_name}**, or simplify it further?"])
+            return "\n".join(lines), "thoughtful"
+
+        if follow_up == "deeper":
+            deep_points = bullets if bullets else all_candidates[:4]
+            lines = [f"**Diving Deeper into {topic}:**", ""]
+            if deep_points:
+                for pt in deep_points[:5]:
+                    lines.append(f"- {pt}")
+            else:
+                lines.append(full_content[:900])
+            lines.extend([
+                "",
+                f"**{citizen.name}'s {citizen.occupation} Perspective:** {lens}",
+                "",
+                f"Would you like the **simple version**, a **short recap**, or to ask about a related concept?",
+            ])
+            return "\n".join(lines), "analytical"
+
+        # Default rich AI-model-style explanation (newly learned OR recalled from memory)
+        if newly_learned:
+            src_desc = (
+                f"{len(sources)} web source(s): {', '.join(domains[:3])}"
+                if len(sources) > 1 and domains
+                else src
+            )
+            header = f"I searched the internet ({src_desc}), learned about {topic}, and saved it to my memory. Here's how I understand it:"
+            mood = "enlightened"
+        else:
+            header = f"I already know about {topic} from my memory! Here's a clear breakdown:"
+            mood = "inspired"
+
+        lines = [header, "", f"**Overview**\n{overview}"]
+        if bullets:
+            lines.extend(["", "**Key Takeaways**"])
+            for pt in bullets:
+                lines.append(f"- {pt}")
+        lines.extend([
+            "",
+            f"**My Take ({citizen.occupation})**\n{lens}",
+            "",
+            f"Want me to **explain it simpler**, **go deeper**, or give a **quick recap**?",
+        ])
+        return "\n".join(lines), mood
 
     @classmethod
     def _clean_extracted_topic(cls, raw: str) -> str | None:
@@ -597,37 +797,27 @@ class ChatEngine:
         mood = self._current_mood(citizen)
         loc_pretty = citizen.location.replace("_", " ")
 
-        # 0. Freshly learned (or matched) internet knowledge answering the user's question
+        # 0. Freshly learned (or matched / follow-up) internet knowledge -> rich AI-model-style explanation
         if learned_web is not None:
-            summary = learned_web.get("summary", "").strip()
-            snippet = summary[:250].rstrip() + ("..." if len(summary) > 250 else "")
-            if learned_web.get("newly_learned"):
-                src = learned_web.get("source", "web")
-                sources = learned_web.get("sources") or []
-                domains = list(dict.fromkeys(s.get("domain", "") for s in sources if s.get("domain")))
-                src_desc = (
-                    f"{len(sources)} web source(s): {', '.join(domains[:3])}"
-                    if len(sources) > 1 and domains
-                    else src
-                )
-                reply = (
-                    f"I searched the internet ({src_desc}) and learned about {learned_web['topic']}, "
-                    f"saving it to my memory! {snippet}"
-                )
-                return {
-                    "reply": reply,
-                    "mood": "enlightened",
-                    "action_intent": None,
-                    "location_intent": None,
-                    "thought": f"Learned {learned_web['topic']} from {src} while chatting!"[:135],
-                }
-            reply = f"I already know about {learned_web['topic']}! {snippet}"
+            reply, exp_mood = self._synthesize_ai_explanation(
+                citizen=citizen,
+                learned_web=learned_web,
+                domain_progress=domain_progress,
+            )
+            src = learned_web.get("source", "web")
+            thought = (
+                f"Explained {learned_web['topic']} ({learned_web['follow_up_mode']})!"
+                if learned_web.get("follow_up_mode")
+                else f"Learned & explained {learned_web['topic']} from {src}!"
+                if learned_web.get("newly_learned")
+                else f"Explained {learned_web['topic']} from memory."
+            )
             return {
                 "reply": reply,
-                "mood": "inspired",
+                "mood": exp_mood,
                 "action_intent": None,
                 "location_intent": None,
-                "thought": f"Answered question about {learned_web['topic']} from memory."[:135],
+                "thought": thought[:135],
             }
 
         if web_lookup_failed:
@@ -661,19 +851,30 @@ class ChatEngine:
                 "thought": reply[:135],
             }
 
-        # 2. Match a specific topic in citizen's learned knowledge
+        # 2. Match a specific topic in citizen's learned knowledge (full structured explanation!)
         if model is not None and model.knowledge:
             for item in model.knowledge:
                 topic = item.get("topic", "")
                 if topic and len(topic) >= 4 and topic.lower() in lower:
-                    summary = item.get("summary", "").strip()
-                    snippet = summary[:150].rstrip() + ("..." if len(summary) > 150 else "")
+                    reply, exp_mood = self._synthesize_ai_explanation(
+                        citizen=citizen,
+                        learned_web={
+                            "topic": topic,
+                            "summary": item.get("summary", ""),
+                            "full_content": item.get("full_content", "") or item.get("summary", ""),
+                            "key_points": list(item.get("key_points", []))[:6],
+                            "source": item.get("source", "memory"),
+                            "sources": list(item.get("sources", []))[:4],
+                            "newly_learned": False,
+                        },
+                        domain_progress=domain_progress,
+                    )
                     return {
-                        "reply": f"Oh, I studied {topic}! {snippet}",
-                        "mood": "inspired",
+                        "reply": reply,
+                        "mood": exp_mood,
                         "action_intent": None,
                         "location_intent": None,
-                        "thought": f"Shared what I know about {topic}."[:135],
+                        "thought": f"Explained what I know about {topic}."[:135],
                     }
 
         # 3. PPO / learning policy questions

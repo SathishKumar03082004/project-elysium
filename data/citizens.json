@@ -17,23 +17,22 @@
                 "empathy": 65
             },
             "needs": {
-                "energy": 47.47551623722382,
-                "hunger": 0.0,
+                "energy": 21.120558088888508,
+                "hunger": 19.081027904444337,
                 "happiness": 100.0,
                 "health": 100.0,
-                "social": 0.0,
-                "comfort": 100.0
+                "social": 0.03021005763888891,
+                "comfort": 97.33102790444468
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "eat",
-            "activity_remaining_hours": 0.22298550611111123,
-            "location": "dining_hall",
-            "current_thought": "Learned latest James Webb Space Telescope discovery from ndtv.com while chatting!",
-            "current_goal": "Apply latest James Webb Space Tele knowledge",
+            "current_activity": "sleep",
+            "activity_remaining_hours": 7.418972095555564,
+            "location": "home",
+            "current_thought": "Explained CRISPR gene editing (simpler)!",
+            "current_goal": "Apply CRISPR gene editing knowledge",
             "decision_source": "heuristic",
             "planned_next": [
-                "sleep at home",
                 "eat at dining_hall"
             ]
         },
@@ -52,24 +51,24 @@
                 "empathy": 55
             },
             "needs": {
-                "energy": 49.40399741805793,
-                "hunger": 9.059409562500456,
-                "happiness": 100.0,
+                "energy": 47.62375709999985,
+                "hunger": 26.83118785499993,
+                "happiness": 96.31623757099987,
                 "health": 100.0,
-                "social": 0.0,
-                "comfort": 99.77342356249876
+                "social": 14.290593927499964,
+                "comfort": 97.58118785500028
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "walk",
-            "activity_remaining_hours": 0.4967144444444446,
-            "location": "construction_site",
-            "current_thought": "Enjoying the sunset glow on a stroll to the construction site.",
-            "current_goal": "Explore construction site",
+            "current_activity": "sleep",
+            "activity_remaining_hours": 6.4188121449999915,
+            "location": "home",
+            "current_thought": "Taking a short rest at home to restore my energy.",
+            "current_goal": "Restorative nap",
             "decision_source": "heuristic",
             "planned_next": [
-                "sleep at home",
-                "work at workshop"
+                "work at workshop",
+                "walk at plaza"
             ]
         },
         {
@@ -87,24 +86,24 @@
                 "empathy": 80
             },
             "needs": {
-                "energy": 44.33285597916869,
-                "hunger": 15.95360465763899,
+                "energy": 47.619169200000314,
+                "hunger": 28.08095845999995,
                 "happiness": 100.0,
-                "health": 92.0,
-                "social": 8.230849243611003,
-                "comfort": 99.64018876374948
+                "health": 100.0,
+                "social": 0.009722222222222219,
+                "comfort": 97.5809584600003
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "sleep",
-            "activity_remaining_hours": 7.710277172777764,
+            "activity_remaining_hours": 6.419041539999968,
             "location": "home",
-            "current_thought": "Taking a short rest at home to restore my energy.",
-            "current_goal": "Restorative nap",
+            "current_thought": "Learned & explained about farming from factretriever.com!",
+            "current_goal": "Apply about farming knowledge",
             "decision_source": "heuristic",
             "planned_next": [
-                "walk at market",
-                "eat at dining_hall"
+                "work at farm",
+                "walk at market"
             ]
         },
         {
@@ -122,24 +121,24 @@
                 "empathy": 95
             },
             "needs": {
-                "energy": 37.07595756528131,
-                "hunger": 16.792674532916635,
-                "happiness": 100.0,
-                "health": 35.261124148667804,
-                "social": 7.773706144583314,
-                "comfort": 99.4614468690263
+                "energy": 47.619169199999746,
+                "hunger": 25.580958459999923,
+                "happiness": 96.31619169199988,
+                "health": 57.43567970422312,
+                "social": 14.790479229999962,
+                "comfort": 97.58095846000028
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "walk",
-            "activity_remaining_hours": 0.21027717277777833,
-            "location": "school",
-            "current_thought": "Enjoying the sunset glow on a stroll to the school.",
-            "current_goal": "Explore school",
+            "current_activity": "sleep",
+            "activity_remaining_hours": 6.419041539999997,
+            "location": "home",
+            "current_thought": "Taking a short rest at home to restore my energy.",
+            "current_goal": "Restorative nap",
             "decision_source": "heuristic",
             "planned_next": [
-                "eat at dining_hall",
-                "sleep at home"
+                "work at school",
+                "walk at plaza"
             ]
         },
         {
@@ -157,24 +156,24 @@
                 "empathy": 60
             },
             "needs": {
-                "energy": 54.36745826166548,
-                "hunger": 3.8604514486121766,
-                "happiness": 100.0,
+                "energy": 47.619169199999746,
+                "hunger": 28.080958459999923,
+                "happiness": 96.31619169199988,
                 "health": 100.0,
-                "social": 5.955819420555095,
-                "comfort": 100.0
+                "social": 15.290479229999962,
+                "comfort": 97.58095846000028
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "walk",
-            "activity_remaining_hours": 0.21027717277777833,
-            "location": "market",
-            "current_thought": "Enjoying the sunset glow on a stroll to the market.",
-            "current_goal": "Explore market",
+            "current_activity": "sleep",
+            "activity_remaining_hours": 6.419041539999997,
+            "location": "home",
+            "current_thought": "Taking a short rest at home to restore my energy.",
+            "current_goal": "Restorative nap",
             "decision_source": "heuristic",
             "planned_next": [
-                "sleep at home",
-                "work at construction_site"
+                "work at construction_site",
+                "walk at market"
             ]
         },
         {
@@ -192,24 +191,23 @@
                 "empathy": 95
             },
             "needs": {
-                "energy": 48.86801984723253,
-                "hunger": 19.036132662223086,
-                "happiness": 100.0,
+                "energy": 45.619169199999746,
+                "hunger": 47.33095845999993,
+                "happiness": 92.31619169199988,
                 "health": 100.0,
-                "social": 0.0,
-                "comfort": 99.59689962472167
+                "social": 13.790479229999962,
+                "comfort": 97.58095846000028
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "walk",
-            "activity_remaining_hours": 0.21027717277777833,
-            "location": "dining_hall",
-            "current_thought": "Enjoying the sunset glow on a stroll to the dining hall.",
-            "current_goal": "Explore dining hall",
+            "current_activity": "sleep",
+            "activity_remaining_hours": 6.419041539999997,
+            "location": "home",
+            "current_thought": "I'm completely exhausted. I need to get home and sleep.",
+            "current_goal": "Deep recovery sleep",
             "decision_source": "heuristic",
             "planned_next": [
-                "eat at dining_hall",
-                "sleep at home"
+                "eat at dining_hall"
             ]
         },
         {
@@ -227,24 +225,23 @@
                 "empathy": 80
             },
             "needs": {
-                "energy": 76.88900749751056,
-                "hunger": 4.065819400278339,
-                "happiness": 100.0,
+                "energy": 21.119169200000094,
+                "hunger": 18.330958459999916,
+                "happiness": 95.21619169199994,
                 "health": 100.0,
-                "social": 0.0,
-                "comfort": 100.0
+                "social": 13.790479229999944,
+                "comfort": 97.33095846000026
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "walk",
-            "activity_remaining_hours": 0.21027717277777833,
-            "location": "plaza",
-            "current_thought": "Told Omar: \"How has your merchant work been going today?\"",
-            "current_goal": "Explore plaza",
+            "current_activity": "sleep",
+            "activity_remaining_hours": 7.419041539999984,
+            "location": "home",
+            "current_thought": "I'm completely exhausted. I need to get home and sleep.",
+            "current_goal": "Deep recovery sleep",
             "decision_source": "heuristic",
             "planned_next": [
-                "sleep at home",
-                "work at studio"
+                "eat at dining_hall"
             ]
         },
         {
@@ -262,23 +259,22 @@
                 "empathy": 70
             },
             "needs": {
-                "energy": 49.13567665862121,
-                "hunger": 11.774113757917467,
-                "happiness": 100.0,
+                "energy": 45.619169199999746,
+                "hunger": 47.33095845999993,
+                "happiness": 92.31619169199988,
                 "health": 100.0,
-                "social": 13.413965342917093,
-                "comfort": 99.67181736513795
+                "social": 14.290479229999962,
+                "comfort": 97.58095846000028
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "walk",
-            "activity_remaining_hours": 0.21027717277777833,
-            "location": "research_lab",
-            "current_thought": "Enjoying the sunset glow on a stroll to the research lab.",
-            "current_goal": "Explore research lab",
+            "current_activity": "sleep",
+            "activity_remaining_hours": 6.419041539999997,
+            "location": "home",
+            "current_thought": "I'm completely exhausted. I need to get home and sleep.",
+            "current_goal": "Deep recovery sleep",
             "decision_source": "heuristic",
             "planned_next": [
-                "socialize at plaza",
                 "eat at dining_hall"
             ]
         },
@@ -297,24 +293,24 @@
                 "empathy": 75
             },
             "needs": {
-                "energy": 37.07449345415859,
-                "hunger": 16.792601327360504,
-                "happiness": 100.0,
-                "health": 24.86111682811,
-                "social": 0.0,
-                "comfort": 99.46137366347017
+                "energy": 47.619169199999746,
+                "hunger": 28.080958459999923,
+                "happiness": 96.31619169199988,
+                "health": 46.68567238366542,
+                "social": 15.290479229999962,
+                "comfort": 97.58095846000028
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "walk",
-            "activity_remaining_hours": 0.21027717277777833,
-            "location": "plaza",
-            "current_thought": "Learned about Printmaking from Dev!",
-            "current_goal": "Explore plaza",
+            "current_activity": "sleep",
+            "activity_remaining_hours": 6.419041539999997,
+            "location": "home",
+            "current_thought": "Taking a short rest at home to restore my energy.",
+            "current_goal": "Restorative nap",
             "decision_source": "heuristic",
             "planned_next": [
-                "eat at dining_hall",
-                "sleep at home"
+                "work at market",
+                "walk at plaza"
             ]
         },
         {
@@ -332,24 +328,23 @@
                 "empathy": 85
             },
             "needs": {
-                "energy": 56.36745826166548,
-                "hunger": 7.860451448612182,
-                "happiness": 100.0,
+                "energy": 17.619169200000073,
+                "hunger": 30.080958459999916,
+                "happiness": 92.8120648219998,
                 "health": 100.0,
-                "social": 4.455819420555095,
-                "comfort": 100.0
+                "social": 13.790479229999944,
+                "comfort": 96.08095846000026
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
-            "current_activity": "walk",
-            "activity_remaining_hours": 0.21027717277777833,
-            "location": "dining_hall",
-            "current_thought": "Enjoying the sunset glow on a stroll to the dining hall.",
-            "current_goal": "Explore dining hall",
+            "current_activity": "sleep",
+            "activity_remaining_hours": 7.419041539999984,
+            "location": "home",
+            "current_thought": "I'm completely exhausted. I need to get home and sleep.",
+            "current_goal": "Deep recovery sleep",
             "decision_source": "heuristic",
             "planned_next": [
-                "sleep at home",
-                "work at library"
+                "eat at dining_hall"
             ]
         }
     ]

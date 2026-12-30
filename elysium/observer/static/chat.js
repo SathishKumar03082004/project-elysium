@@ -22,6 +22,35 @@ const FALLBACK_CITIZENS = [
   { citizen_id: "CIT-0002", name: "Mira", age: 28, occupation: "Engineer", location: "workshop", current_activity: "work", life_state: "healthy", status: "alive", current_goal: "Design practical solutions", current_thought: "Start the observer server for live AI conversations.", needs: { energy: 75, hunger: 25, happiness: 80, health: 100, social: 30, comfort: 80 }, learning: { ppo: { updates: 0 }, insights: [], knowledge: [], domain_progress: { domain: "Engineering", mastery_pct: 0 } }, relationships: [], memories: [], chat_history: [] },
 ];
 
+function formatRichText(raw) {
+  const escaped = escapeHtml(raw);
+  const inline = (s) =>
+    s
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
+
+  const blocks = escaped.split(/\n{2,}/);
+  return blocks
+    .map((block) => {
+      const lines = block.split("\n").map((l) => l.trim()).filter(Boolean);
+      if (lines.length === 0) return "";
+      const isBulletBlock = lines.every((l) => /^[-•]\s+/.test(l));
+      if (isBulletBlock) {
+        const items = lines.map((l) => `<li>${inline(l.replace(/^[-•]\s+/, ""))}</li>`).join("");
+        return `<ul class="rich-list">${items}</ul>`;
+      }
+      // Handle heading/intro line followed by bullets in the same block
+      if (lines.length > 1 && lines.slice(1).every((l) => /^[-•]\s+/.test(l))) {
+        const head = `<p class="rich-p">${inline(lines[0])}</p>`;
+        const items = lines.slice(1).map((l) => `<li>${inline(l.replace(/^[-•]\s+/, ""))}</li>`).join("");
+        return `${head}<ul class="rich-list">${items}</ul>`;
+      }
+      return `<p class="rich-p">${lines.map((l) => inline(l)).join("<br />")}</p>`;
+    })
+    .join("");
+}
+
 function escapeHtml(raw) {
   return String(raw ?? "")
     .replace(/&/g, "&amp;")
@@ -201,7 +230,7 @@ function renderMessages(citizen) {
             <span><strong>${escapeHtml(msg.sender || citizen.name)}</strong> <span class="cw-mood-inline">${escapeHtml(badge)}</span></span>
             <span>${escapeHtml(timeStr)}</span>
           </div>
-          <div class="cw-bubble-text">${escapeHtml(msg.text)}</div>
+          <div class="cw-bubble-text">${formatRichText(msg.text)}</div>
           ${webHtml}
           ${actionHtml}
         </div>

@@ -89,15 +89,18 @@ class LLMClient:
             "name, occupation, biography, personality traits (0-100), current needs (0-100; "
             "hunger & social are higher=worse, energy/happiness/health/comfort are higher=better), "
             "current activity, location, memories, learned domain knowledge, relationships, and "
-            "recent chat history. When `just_learned_from_internet` is provided, directly answer "
-            "the visitor's question using those facts (citing the topic/source naturally). "
-            "Be warm, concise (1-3 sentences), specific, and authentic. "
+            "recent chat history. When `just_learned_from_internet` is provided, DO NOT just list links or echo a raw snippet: "
+            "act like a knowledgeable AI model—teach and clearly explain the topic in plain language with "
+            "a clear overview, 3-5 bullet-point key takeaways (using `- `), a brief personal take from your "
+            "occupation/expertise, and an engaging follow-up question inviting the visitor to dig deeper. "
+            "Use clean Markdown (**bold** terms, `- ` bullets, short paragraphs). "
+            "If the visitor asks a casual greeting or personal question, keep it natural and concise (2-4 sentences). "
             "If the visitor clearly asks or suggests you perform an activity or move somewhere "
             "(and it is in allowed_activities / allowed_locations), set action_intent and/or "
             "location_intent; otherwise set them to null.\n\n"
             "Respond ONLY with valid JSON containing keys:\n"
-            '- "reply": natural first-person spoken response (<= 280 chars)\n'
-            '- "mood": 1-2 word mood label (e.g. "curious", "happy", "tired", "focused", "grateful")\n'
+            '- "reply": helpful, natural, structured first-person response (<= 1800 chars)\n'
+            '- "mood": 1-2 word mood label (e.g. "curious", "happy", "tired", "focused", "grateful", "enlightened")\n'
             '- "action_intent": one of allowed_activities or null\n'
             '- "location_intent": one of allowed_locations or null\n'
             '- "thought": brief updated inner thought after talking (<= 130 chars)'
@@ -112,8 +115,8 @@ class LLMClient:
                     {"role": "user", "content": json.dumps(prompt_payload)},
                 ],
                 response_format={"type": "json_object"},
-                temperature=0.8,
-                max_tokens=260,
+                temperature=0.75,
+                max_tokens=750,
             )
             content = response.choices[0].message.content
             if not content:

@@ -275,3 +275,79 @@ def test_chat_engine_learns_from_internet_and_answers_questions():
     assert fourth["learned_web"] is None
     assert "couldn't find" in fourth["reply"].lower()
 
+
+def test_structured_ai_explanation_boilerplate_filter_and_followups():
+    from elysium.intelligence.web_learner import _is_meaningful_sentence
+
+    assert _is_meaningful_sentence("Featured and Latest Images/Article, Latest News.") is False
+    assert _is_meaningful_sentence("Accept all cookies and read our privacy policy for more details.") is False
+    assert (
+        _is_meaningful_sentence(
+            "CRISPR allows scientists to edit specific sequences of DNA inside living cells with remarkable precision."
+        )
+        is True
+    )
+
+    citizen = CitizenFactory.create_initial_population(count=2, world_time="Day 1")[1]  # Mira (Engineer)
+    activities = ActivitySystem()
+    memories = MemorySystem(enabled=True)
+    learning = LearningSystem()
+    model = learning.get_model(citizen.citizen_id)
+    model.add_knowledge({
+        "topic": "CRISPR gene editing",
+        "summary": "CRISPR is a molecular tool that lets researchers cut and edit DNA at exact locations.",
+        "full_content": (
+            "CRISPR is a molecular tool that lets researchers cut and edit DNA at exact locations. "
+            "It relies on a guide RNA molecule paired with the Cas9 enzyme to locate target genes accurately. "
+            "Scientists use it to study genetic diseases, improve crops, and develop targeted medical therapies. "
+            "Ongoing research focuses on lowering off-target edits and ensuring safe clinical delivery."
+        ),
+        "key_points": [
+            "It relies on a guide RNA molecule paired with the Cas9 enzyme to locate target genes accurately.",
+            "Scientists use it to study genetic diseases, improve crops, and develop targeted medical therapies.",
+            "Ongoing research focuses on lowering off-target edits and ensuring safe clinical delivery.",
+        ],
+        "source": "wikipedia",
+        "source_url": "https://en.wikipedia.org/wiki/CRISPR_gene_editing",
+        "sources": [{"title": "CRISPR", "url": "https://en.wikipedia.org/wiki/CRISPR_gene_editing", "domain": "wikipedia.org"}],
+        "domain": "Medicine & Healthcare",
+        "skill": "engineering",
+        "in_domain": False,
+    })
+
+    chat = ChatEngine()
+    now = datetime(1, 1, 1, 13, 0, 0)
+
+    # Full structured explanation (not chopped at 320 chars!)
+    main_res = chat.talk(
+        citizen,
+        "What is CRISPR gene editing?",
+        now,
+        activities,
+        memories,
+        learning_system=learning,
+        allow_llm=False,
+        allow_web=True,
+    )
+    assert len(main_res["reply"]) > 400
+    assert "**Overview**" in main_res["reply"]
+    assert "**Key Takeaways**" in main_res["reply"]
+    assert "- " in main_res["reply"]
+    assert "**My Take (Engineer)**" in main_res["reply"]
+
+    # Interactive follow-ups build on the previous topic without needing a new web search
+    simpler = chat.talk(citizen, "Explain it simpler", now, activities, memories, learning_system=learning, allow_llm=False)
+    assert "simple version" in simpler["reply"].lower()
+    assert "CRISPR gene editing" in simpler["reply"]
+
+    deeper = chat.talk(citizen, "Tell me more", now, activities, memories, learning_system=learning, allow_llm=False)
+    assert "Diving Deeper" in deeper["reply"]
+    assert "Cas9 enzyme" in deeper["reply"]
+
+    bullets = chat.talk(citizen, "Give me the key points", now, activities, memories, learning_system=learning, allow_llm=False)
+    assert "Quick Takeaways" in bullets["reply"]
+    assert "- " in bullets["reply"]
+
+    example = chat.talk(citizen, "Why does it matter? Give an example", now, activities, memories, learning_system=learning, allow_llm=False)
+    assert "Applies" in example["reply"]
+

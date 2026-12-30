@@ -673,6 +673,8 @@ class LearningSystem:
             "topic": article["title"],
             "curriculum_topic": chosen_topic if is_topic_in_domain(chosen_topic, citizen.occupation) else None,
             "summary": insight,
+            "full_content": str(article.get("full_content", "") or article.get("summary", ""))[:2200],
+            "key_points": list(article.get("key_points", []))[:6],
             "source_url": article.get("url", ""),
             "source": article.get("source", "web"),
             "sources": list(article.get("sources", []))[:4],
@@ -909,10 +911,16 @@ class LearningSystem:
                 )
                 distilled = (resp.choices[0].message.content or "").strip()
                 if distilled:
-                    return distilled[:180]
+                    return distilled[:420]
             except Exception:
                 pass
-        return (raw_summary[:180] + "...") if len(raw_summary) > 180 else raw_summary
+        if len(raw_summary) <= 420:
+            return raw_summary
+        cut = raw_summary[:420]
+        last_end = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? "))
+        if last_end >= 200:
+            return cut[: last_end + 1].strip()
+        return cut.rsplit(" ", 1)[0].rstrip(",;:") + "..."
 
     def save(self, file_path: Path) -> None:
         file_path = Path(file_path)

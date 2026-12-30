@@ -1203,6 +1203,30 @@ function renderInspector(citizen) {
 const speechBubbles = new Map();
 let lastRenderedChatKey = "";
 
+function formatRichText(raw) {
+  const escaped = escapeHtml(raw);
+  const inline = (s) =>
+    s
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
+
+  return escaped
+    .split(/\n{2,}/)
+    .map((block) => {
+      const lines = block.split("\n").map((l) => l.trim()).filter(Boolean);
+      if (lines.length === 0) return "";
+      if (lines.every((l) => /^[-•]\s+/.test(l))) {
+        return `<ul class="rich-list">${lines.map((l) => `<li>${inline(l.replace(/^[-•]\s+/, ""))}</li>`).join("")}</ul>`;
+      }
+      if (lines.length > 1 && lines.slice(1).every((l) => /^[-•]\s+/.test(l))) {
+        return `<p class="rich-p">${inline(lines[0])}</p><ul class="rich-list">${lines.slice(1).map((l) => `<li>${inline(l.replace(/^[-•]\s+/, ""))}</li>`).join("")}</ul>`;
+      }
+      return `<p class="rich-p">${lines.map((l) => inline(l)).join("<br />")}</p>`;
+    })
+    .join("");
+}
+
 function escapeHtml(raw) {
   return String(raw ?? "")
     .replace(/&/g, "&amp;")
@@ -1266,7 +1290,7 @@ function renderChatLog(citizen) {
     }
     row.innerHTML = `
       <div class="chat-meta"><span>${escapeHtml(metaLabel)}</span><span>${escapeHtml((msg.timestamp || "").slice(11, 16))}</span></div>
-      <div>${escapeHtml(msg.text)}</div>
+      <div>${msg.role === "assistant" ? formatRichText(msg.text) : escapeHtml(msg.text)}</div>
       ${webHtml}
       ${actionHtml}
     `;
