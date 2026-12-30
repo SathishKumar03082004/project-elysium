@@ -4,24 +4,6 @@
     "short_term": {
         "CIT-0001": [
             {
-                "memory_id": "MEM-001552",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0002-01-02T17:47:35",
-                "event_type": "learning",
-                "location": "home",
-                "description": "Learned (ppo-training) [PPO Behavior Policy]: PPO trained 40 steps (600 updates, avg reward -0.03, entropy 1.21, clip frac 0.00): eat when hungry, sleep when tired, socialize when lonely.",
-                "importance": 8,
-                "tags": [
-                    "training",
-                    "policy",
-                    "ppo-training",
-                    "ppo",
-                    "rl",
-                    "ppo behavior policy",
-                    "learning"
-                ]
-            },
-            {
                 "memory_id": "MEM-001562",
                 "citizen_id": "CIT-0001",
                 "timestamp": "0002-01-02T17:48:22",
@@ -334,22 +316,25 @@
                     "software architect",
                     "login"
                 ]
+            },
+            {
+                "memory_id": "MEM-001662",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0002-01-02T23:06:52",
+                "event_type": "task",
+                "location": "home",
+                "description": "Collaborated with NEXUS (RUN-0004) on 'Complete Todo Web': delivered System Architecture.",
+                "importance": 8,
+                "tags": [
+                    "nexus",
+                    "master",
+                    "team",
+                    "software architect",
+                    "complete_todo_web"
+                ]
             }
         ],
         "CIT-0002": [
-            {
-                "memory_id": "MEM-000934",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0002-01-02T16:00:00",
-                "event_type": "activity",
-                "location": "workshop",
-                "description": "Completed work at workshop (4.0h).",
-                "importance": 5,
-                "tags": [
-                    "work",
-                    "workshop"
-                ]
-            },
             {
                 "memory_id": "MEM-000936",
                 "citizen_id": "CIT-0002",
@@ -657,26 +642,25 @@
                     "software developer",
                     "login"
                 ]
+            },
+            {
+                "memory_id": "MEM-001664",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0002-01-02T23:06:52",
+                "event_type": "task",
+                "location": "home",
+                "description": "Collaborated with NEXUS (RUN-0004) on 'Complete Todo Web': delivered Code Implementation.",
+                "importance": 8,
+                "tags": [
+                    "nexus",
+                    "master",
+                    "team",
+                    "software developer",
+                    "complete_todo_web"
+                ]
             }
         ],
         "CIT-0003": [
-            {
-                "memory_id": "MEM-001551",
-                "citizen_id": "CIT-0003",
-                "timestamp": "0002-01-02T17:33:42",
-                "event_type": "learning",
-                "location": "home",
-                "description": "Learned (factretriever.com) [about farming]: Farming Simulator is a series of agricultural simulation video games developed by the Swiss studio GIANTS Software. Players take on the role of a farmer: they sow, tend and harvest crops, manage their finances and operate agricultural vehicles licensed from real manufacturers.",
-                "importance": 9,
-                "tags": [
-                    "about farming",
-                    "agriculture & sustainability",
-                    "learning",
-                    "agriculture",
-                    "domain",
-                    "factretriever.com"
-                ]
-            },
             {
                 "memory_id": "MEM-001552",
                 "citizen_id": "CIT-0003",
@@ -997,22 +981,25 @@
                     "qa tester",
                     "login"
                 ]
+            },
+            {
+                "memory_id": "MEM-001668",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0002-01-02T23:06:52",
+                "event_type": "task",
+                "location": "home",
+                "description": "Collaborated with NEXUS (RUN-0004) on 'Complete Todo Web': delivered QA Test Plan & pytest.",
+                "importance": 8,
+                "tags": [
+                    "nexus",
+                    "master",
+                    "team",
+                    "qa tester",
+                    "complete_todo_web"
+                ]
             }
         ],
         "CIT-0004": [
-            {
-                "memory_id": "MEM-001337",
-                "citizen_id": "CIT-0004",
-                "timestamp": "0002-01-02T08:00:00",
-                "event_type": "activity",
-                "location": "dining_hall",
-                "description": "Completed eat at dining_hall (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "eat",
-                    "dining_hall"
-                ]
-            },
             {
                 "memory_id": "MEM-001339",
                 "citizen_id": "CIT-0004",
@@ -1316,22 +1303,25 @@
                     "requirements analyst",
                     "login"
                 ]
+            },
+            {
+                "memory_id": "MEM-001661",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0002-01-02T23:06:52",
+                "event_type": "task",
+                "location": "home",
+                "description": "Collaborated with NEXUS (RUN-0004) on 'Complete Todo Web': delivered PRD & User Stories.",
+                "importance": 8,
+                "tags": [
+                    "nexus",
+                    "master",
+                    "team",
+                    "requirements analyst",
+                    "complete_todo_web"
+                ]
             }
         ],
         "CIT-0005": [
-            {
-                "memory_id": "MEM-001552",
-                "citizen_id": "CIT-0005",
-                "timestamp": "0002-01-02T16:00:00",
-                "event_type": "activity",
-                "location": "construction_site",
-                "description": "Completed work at construction_site (4.0h).",
-                "importance": 5,
-                "tags": [
-                    "work",
-                    "construction_site"
-                ]
-            },
             {
                 "memory_id": "MEM-001554",
                 "citizen_id": "CIT-0005",
@@ -1638,22 +1628,25 @@
                     "devops engineer",
                     "login"
                 ]
+            },
+            {
+                "memory_id": "MEM-001670",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0002-01-02T23:06:52",
+                "event_type": "task",
+                "location": "home",
+                "description": "Collaborated with NEXUS (RUN-0004) on 'Complete Todo Web': delivered Dockerfile & CI/CD Pipeline.",
+                "importance": 8,
+                "tags": [
+                    "nexus",
+                    "master",
+                    "team",
+                    "devops engineer",
+                    "complete_todo_web"
+                ]
             }
         ],
         "CIT-0006": [
-            {
-                "memory_id": "MEM-001763",
-                "citizen_id": "CIT-0006",
-                "timestamp": "0002-01-02T16:00:00",
-                "event_type": "activity",
-                "location": "clinic",
-                "description": "Completed work at clinic (4.0h).",
-                "importance": 5,
-                "tags": [
-                    "work",
-                    "clinic"
-                ]
-            },
             {
                 "memory_id": "MEM-001765",
                 "citizen_id": "CIT-0006",
@@ -1961,22 +1954,25 @@
                     "cybersecurity engineer",
                     "login"
                 ]
+            },
+            {
+                "memory_id": "MEM-001669",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0002-01-02T23:06:52",
+                "event_type": "task",
+                "location": "home",
+                "description": "Collaborated with NEXUS (RUN-0004) on 'Complete Todo Web': delivered Threat Model & Security Checklist.",
+                "importance": 8,
+                "tags": [
+                    "nexus",
+                    "master",
+                    "team",
+                    "cybersecurity engineer",
+                    "complete_todo_web"
+                ]
             }
         ],
         "CIT-0007": [
-            {
-                "memory_id": "MEM-001978",
-                "citizen_id": "CIT-0007",
-                "timestamp": "0002-01-02T07:00:00",
-                "event_type": "activity",
-                "location": "studio",
-                "description": "Completed walk at studio (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "studio"
-                ]
-            },
             {
                 "memory_id": "MEM-001980",
                 "citizen_id": "CIT-0007",
@@ -2271,22 +2267,25 @@
                     "game developer",
                     "login"
                 ]
+            },
+            {
+                "memory_id": "MEM-001666",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0002-01-02T23:06:52",
+                "event_type": "task",
+                "location": "home",
+                "description": "Collaborated with NEXUS (RUN-0004) on 'Complete Todo Web': delivered Gameplay Loop & Starter Code.",
+                "importance": 8,
+                "tags": [
+                    "nexus",
+                    "master",
+                    "team",
+                    "game developer",
+                    "complete_todo_web"
+                ]
             }
         ],
         "CIT-0008": [
-            {
-                "memory_id": "MEM-002188",
-                "citizen_id": "CIT-0008",
-                "timestamp": "0002-01-02T06:30:00",
-                "event_type": "activity",
-                "location": "research_lab",
-                "description": "Completed walk at research_lab (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "research_lab"
-                ]
-            },
             {
                 "memory_id": "MEM-002190",
                 "citizen_id": "CIT-0008",
@@ -2581,22 +2580,25 @@
                     "ai/ml engineer",
                     "login"
                 ]
+            },
+            {
+                "memory_id": "MEM-001667",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0002-01-02T23:06:52",
+                "event_type": "task",
+                "location": "home",
+                "description": "Collaborated with NEXUS (RUN-0004) on 'Complete Todo Web': delivered ML/AI Pipeline & Code.",
+                "importance": 8,
+                "tags": [
+                    "nexus",
+                    "master",
+                    "team",
+                    "ai/ml engineer",
+                    "complete_todo_web"
+                ]
             }
         ],
         "CIT-0009": [
-            {
-                "memory_id": "MEM-002401",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0002-01-02T12:00:00",
-                "event_type": "activity",
-                "location": "market",
-                "description": "Completed work at market (4.0h).",
-                "importance": 5,
-                "tags": [
-                    "work",
-                    "market"
-                ]
-            },
             {
                 "memory_id": "MEM-002403",
                 "citizen_id": "CIT-0009",
@@ -2902,27 +2904,25 @@
                     "backend engineer",
                     "login"
                 ]
+            },
+            {
+                "memory_id": "MEM-001663",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0002-01-02T23:06:52",
+                "event_type": "task",
+                "location": "home",
+                "description": "Collaborated with NEXUS (RUN-0004) on 'Complete Todo Web': delivered Backend API & SQL Schema.",
+                "importance": 8,
+                "tags": [
+                    "nexus",
+                    "master",
+                    "team",
+                    "backend engineer",
+                    "complete_todo_web"
+                ]
             }
         ],
         "CIT-0010": [
-            {
-                "memory_id": "MEM-001561",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0002-01-02T17:47:35",
-                "event_type": "learning",
-                "location": "home",
-                "description": "Learned (ppo-training) [PPO Behavior Policy]: PPO trained 40 steps (596 updates, avg reward +0.19, entropy 1.27, clip frac 0.03): eat when hungry, sleep when tired, socialize when lonely.",
-                "importance": 8,
-                "tags": [
-                    "training",
-                    "policy",
-                    "ppo-training",
-                    "ppo",
-                    "rl",
-                    "ppo behavior policy",
-                    "learning"
-                ]
-            },
             {
                 "memory_id": "MEM-001562",
                 "citizen_id": "CIT-0010",
@@ -3229,6 +3229,22 @@
                     "all-agents",
                     "frontend developer",
                     "login"
+                ]
+            },
+            {
+                "memory_id": "MEM-001665",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0002-01-02T23:06:52",
+                "event_type": "task",
+                "location": "home",
+                "description": "Collaborated with NEXUS (RUN-0004) on 'Complete Todo Web': delivered UI Component & Accessibility.",
+                "importance": 8,
+                "tags": [
+                    "nexus",
+                    "master",
+                    "team",
+                    "frontend developer",
+                    "complete_todo_web"
                 ]
             }
         ]

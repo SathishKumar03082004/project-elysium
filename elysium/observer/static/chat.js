@@ -52,20 +52,22 @@ let isLiveConnected = false;
 let isDispatching = false;
 let lastMessagesSig = "";
 let lastRosterSig = "";
+let lastSessionsSig = "";
+let lastMemSig = "";
 let searchQuery = "";
-let activeReportTabs = {}; // msgIdx -> "summary" | role name
+let activeReportTabs = {};
 
 const FALLBACK_WORKERS = [
-  { citizen_id: "CIT-0001", name: "Arin", occupation: "Software Architect", location: "research_lab", current_activity: "idle", life_state: "healthy", current_goal: "Design scalable systems", learning: { domain_progress: { mastery_pct: 100 } } },
-  { citizen_id: "CIT-0002", name: "Mira", occupation: "Software Developer", location: "workshop", current_activity: "work", life_state: "healthy", current_goal: "Build clean modules", learning: { domain_progress: { mastery_pct: 100 } } },
-  { citizen_id: "CIT-0003", name: "Kiran", occupation: "QA Tester", location: "clinic", current_activity: "work", life_state: "healthy", current_goal: "Verify edge cases", learning: { domain_progress: { mastery_pct: 100 } } },
-  { citizen_id: "CIT-0004", name: "Elena", occupation: "Requirements Analyst", location: "school", current_activity: "idle", life_state: "healthy", current_goal: "Clarify specs", learning: { domain_progress: { mastery_pct: 100 } } },
-  { citizen_id: "CIT-0005", name: "Noah", occupation: "DevOps Engineer", location: "construction_site", current_activity: "work", life_state: "healthy", current_goal: "Automate pipelines", learning: { domain_progress: { mastery_pct: 100 } } },
-  { citizen_id: "CIT-0006", name: "Sara", occupation: "Cybersecurity Engineer", location: "observatory", current_activity: "work", life_state: "healthy", current_goal: "Harden defenses", learning: { domain_progress: { mastery_pct: 100 } } },
-  { citizen_id: "CIT-0007", name: "Dev", occupation: "Game Developer", location: "studio", current_activity: "idle", life_state: "healthy", current_goal: "Polish gameplay loop", learning: { domain_progress: { mastery_pct: 100 } } },
-  { citizen_id: "CIT-0008", name: "Lina", occupation: "AI/ML Engineer", location: "research_lab", current_activity: "work", life_state: "healthy", current_goal: "Optimize policies", learning: { domain_progress: { mastery_pct: 100 } } },
-  { citizen_id: "CIT-0009", name: "Omar", occupation: "Backend Engineer", location: "market", current_activity: "work", life_state: "healthy", current_goal: "Scale APIs & SQL", learning: { domain_progress: { mastery_pct: 100 } } },
-  { citizen_id: "CIT-0010", name: "Riya", occupation: "Frontend Developer", location: "library", current_activity: "work", life_state: "healthy", current_goal: "Craft accessible UI", learning: { domain_progress: { mastery_pct: 100 } } },
+  { citizen_id: "CIT-0001", name: "Arin", occupation: "Software Architect", location: "research_lab", current_activity: "idle", life_state: "healthy", learning: { domain_progress: { mastery_pct: 100 } } },
+  { citizen_id: "CIT-0002", name: "Mira", occupation: "Software Developer", location: "workshop", current_activity: "work", life_state: "healthy", learning: { domain_progress: { mastery_pct: 100 } } },
+  { citizen_id: "CIT-0003", name: "Kiran", occupation: "QA Tester", location: "clinic", current_activity: "work", life_state: "healthy", learning: { domain_progress: { mastery_pct: 100 } } },
+  { citizen_id: "CIT-0004", name: "Elena", occupation: "Requirements Analyst", location: "school", current_activity: "idle", life_state: "healthy", learning: { domain_progress: { mastery_pct: 100 } } },
+  { citizen_id: "CIT-0005", name: "Noah", occupation: "DevOps Engineer", location: "construction_site", current_activity: "work", life_state: "healthy", learning: { domain_progress: { mastery_pct: 100 } } },
+  { citizen_id: "CIT-0006", name: "Sara", occupation: "Cybersecurity Engineer", location: "observatory", current_activity: "work", life_state: "healthy", learning: { domain_progress: { mastery_pct: 100 } } },
+  { citizen_id: "CIT-0007", name: "Dev", occupation: "Game Developer", location: "studio", current_activity: "idle", life_state: "healthy", learning: { domain_progress: { mastery_pct: 100 } } },
+  { citizen_id: "CIT-0008", name: "Lina", occupation: "AI/ML Engineer", location: "research_lab", current_activity: "work", life_state: "healthy", learning: { domain_progress: { mastery_pct: 100 } } },
+  { citizen_id: "CIT-0009", name: "Omar", occupation: "Backend Engineer", location: "market", current_activity: "work", life_state: "healthy", learning: { domain_progress: { mastery_pct: 100 } } },
+  { citizen_id: "CIT-0010", name: "Riya", occupation: "Frontend Developer", location: "library", current_activity: "work", life_state: "healthy", learning: { domain_progress: { mastery_pct: 100 } } },
 ];
 
 function escapeHtml(raw) {
@@ -107,6 +109,9 @@ function formatRichText(raw) {
       if (lines.length > 1 && lines.slice(1).every((l) => /^[-•]\s+/.test(l))) {
         return `<p class="rich-p">${inline(lines[0])}</p><ul class="rich-list">${lines.slice(1).map((l) => `<li>${inline(l.replace(/^[-•]\s+/, ""))}</li>`).join("")}</ul>`;
       }
+      if (lines.every((l) => /^&gt;\s?/.test(l))) {
+        return `<div class="nx-quote-note">${lines.map((l) => inline(l.replace(/^&gt;\s?/, ""))).join("<br />")}</div>`;
+      }
       return `<p class="rich-p">${lines.map((l) => inline(l)).join("<br />")}</p>`;
     })
     .join("");
@@ -140,10 +145,10 @@ function updateRoutePreview() {
   const kind = classifyPrompt(input?.value || "");
   if (kind === "dev") {
     pill.className = "nx-route-pill dev";
-    pill.textContent = "⚡ DEVELOPMENT TASK → Will mobilize ALL 10 AI agents in SDLC order";
+    pill.textContent = "⚡ DEV TASK → ALL 10 AI agents in SDLC order";
   } else if (kind === "direct") {
     pill.className = "nx-route-pill direct";
-    pill.textContent = "👑 NON-DEV TASK → Executed directly by NEXUS Master Controller (workers standby)";
+    pill.textContent = "👑 NON-DEV → NEXUS Direct (LLM + Memory + Context)";
   } else {
     pill.className = "nx-route-pill idle";
     pill.textContent = "Auto-Route: Dev task deploys ALL 10 agents • Non-dev runs inside NEXUS";
@@ -156,7 +161,7 @@ function showToast(msg) {
   el.textContent = msg;
   el.classList.remove("hidden");
   clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => el.classList.add("hidden"), 3000);
+  showToast._t = setTimeout(() => el.classList.add("hidden"), 3200);
 }
 
 async function apiFetch(path, options = {}) {
@@ -181,6 +186,157 @@ function activityDotClass(activity) {
   return "dot-idle";
 }
 
+function renderLlmPill() {
+  const pill = document.getElementById("nx-llm-pill");
+  const text = document.getElementById("nx-llm-text");
+  if (!pill || !text) return;
+  const llm = worldState?.master_agent?.llm;
+  if (!llm) {
+    pill.className = "nx-llm-pill offline";
+    text.textContent = "LLM: Preview";
+    return;
+  }
+  const st = llm.state || "unconfigured";
+  const label = llm.active_provider ? `${llm.active_provider}/${llm.active_model || ""}` : "Not set";
+  if (st === "live") {
+    pill.className = "nx-llm-pill live";
+    text.textContent = `LLM LIVE • ${label}`;
+  } else if (st === "configured") {
+    pill.className = "nx-llm-pill ready";
+    text.textContent = `LLM READY • ${label}`;
+  } else if (st === "no_credits") {
+    pill.className = "nx-llm-pill warn";
+    text.textContent = `LLM: NO CREDITS (${llm.active_provider || "key"})`;
+  } else if (st === "auth_error") {
+    pill.className = "nx-llm-pill warn";
+    text.textContent = "LLM: INVALID KEY";
+  } else if (st === "unreachable") {
+    pill.className = "nx-llm-pill warn";
+    text.textContent = "LLM: UNREACHABLE";
+  } else {
+    pill.className = "nx-llm-pill offline";
+    text.textContent = "LLM: Setup Required";
+  }
+}
+
+function renderSessions() {
+  const el = document.getElementById("nx-sessions-list");
+  const countEl = document.getElementById("nx-session-count");
+  const badge = document.getElementById("nx-active-chat-badge");
+  const ma = worldState?.master_agent || {};
+  const sessions = ma.sessions || [];
+  const active = ma.active_session;
+  if (countEl) countEl.textContent = String(sessions.length);
+  if (badge && active) badge.textContent = active.title || "New Chat";
+  if (!el) return;
+
+  const sig = JSON.stringify(sessions.map((s) => [s.session_id, s.title, s.active, s.message_count]));
+  if (sig === lastSessionsSig) return;
+  lastSessionsSig = sig;
+
+  el.innerHTML = "";
+  sessions.forEach((s) => {
+    const row = document.createElement("div");
+    row.className = `nx-session-item ${s.active ? "active" : ""}`;
+    row.innerHTML = `
+      <button type="button" class="nx-session-main" data-id="${escapeHtml(s.session_id)}" title="${escapeHtml(s.title)}">
+        <span class="nx-session-icon">💬</span>
+        <span class="nx-session-info">
+          <span class="nx-session-title">${escapeHtml(s.title || "New Chat")}</span>
+          <span class="nx-session-meta">${s.message_count || 0} msgs</span>
+        </span>
+      </button>
+      <div class="nx-session-actions">
+        <button type="button" class="nx-icon-btn js-rename-sess" data-id="${escapeHtml(s.session_id)}" data-title="${escapeHtml(s.title || "New Chat")}" title="Rename chat">✎</button>
+        <button type="button" class="nx-icon-btn danger js-del-sess" data-id="${escapeHtml(s.session_id)}" title="Delete chat">✕</button>
+      </div>
+    `;
+    el.appendChild(row);
+  });
+
+  el.querySelectorAll(".nx-session-main").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const sid = btn.getAttribute("data-id");
+      if (!sid || !isLiveConnected) return;
+      try {
+        worldState = await apiFetch("/api/master/sessions/select", {
+          method: "POST",
+          body: JSON.stringify({ session_id: sid }),
+        });
+        activeReportTabs = {};
+        lastMessagesSig = "";
+        lastSessionsSig = "";
+        renderAll();
+        document.getElementById("cw-input")?.focus();
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+  });
+
+  el.querySelectorAll(".js-rename-sess").forEach((btn) => {
+    btn.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      const sid = btn.getAttribute("data-id");
+      const current = btn.getAttribute("data-title") || "";
+      const next = window.prompt("Rename chat session:", current);
+      if (!next || !next.trim() || next.trim() === current) return;
+      try {
+        worldState = await apiFetch("/api/master/sessions/rename", {
+          method: "POST",
+          body: JSON.stringify({ session_id: sid, title: next.trim() }),
+        });
+        lastSessionsSig = "";
+        renderAll();
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+  });
+
+  el.querySelectorAll(".js-del-sess").forEach((btn) => {
+    btn.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      const sid = btn.getAttribute("data-id");
+      if (!sid) return;
+      try {
+        worldState = await apiFetch("/api/master/sessions/delete", {
+          method: "POST",
+          body: JSON.stringify({ session_id: sid }),
+        });
+        activeReportTabs = {};
+        lastMessagesSig = "";
+        lastSessionsSig = "";
+        renderAll();
+        showToast("Chat session deleted.");
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+  });
+}
+
+async function createNewChat() {
+  if (!isLiveConnected) {
+    showToast("Start the observer server to create chat sessions.");
+    return;
+  }
+  try {
+    worldState = await apiFetch("/api/master/sessions/new", {
+      method: "POST",
+      body: JSON.stringify({ title: "New Chat" }),
+    });
+    activeReportTabs = {};
+    lastMessagesSig = "";
+    lastSessionsSig = "";
+    renderAll();
+    document.getElementById("cw-input")?.focus();
+    showToast("Started a brand new chat!");
+  } catch (err) {
+    showToast(err.message);
+  }
+}
+
 function renderPipeline(citizens, lastMsg) {
   const track = document.getElementById("nx-pipeline-track");
   const wrap = document.getElementById("nx-pipeline-wrap");
@@ -193,7 +349,7 @@ function renderPipeline(citizens, lastMsg) {
   const isAll10 = isDispatching
     ? classifyPrompt(document.getElementById("cw-input")?.value || "") === "dev"
     : del?.controller_mode === "all_agents";
-  const isDirect = !isAll10 && (del?.controller_mode === "master_direct" || (lastMsg && String(lastMsg.source || "").startsWith("master-")));
+  const isDirect = !isAll10 && (del?.controller_mode === "master_direct" || (lastMsg && (String(lastMsg.source || "").startsWith("master-") || String(lastMsg.source || "").startsWith("llm:"))));
 
   wrap?.classList.toggle("mode-all", isAll10);
   wrap?.classList.toggle("mode-direct", isDirect);
@@ -202,15 +358,15 @@ function renderPipeline(citizens, lastMsg) {
 
   if (label && badge) {
     if (isDispatching) {
-      label.textContent = "DISPATCHING COMMAND THROUGH NEXUS CORE...";
+      label.textContent = "NEXUS PROCESSING WITH MEMORY & CONTEXT...";
       badge.textContent = "ACTIVE";
       badge.className = "nx-mode-badge active";
     } else if (isAll10) {
-      label.textContent = "LAST RUN: ALL 10 SPECIALIST AGENTS COLLABORATED";
+      label.textContent = "ALL 10 SPECIALIST AGENTS COLLABORATED";
       badge.textContent = "ALL-10 DEV";
       badge.className = "nx-mode-badge dev";
     } else if (isDirect) {
-      label.textContent = "LAST RUN: EXECUTED DIRECTLY BY NEXUS (WORKERS STANDBY)";
+      label.textContent = "HANDLED DIRECTLY BY NEXUS (WORKERS STANDBY)";
       badge.textContent = "NEXUS DIRECT";
       badge.className = "nx-mode-badge direct";
     } else {
@@ -237,7 +393,6 @@ function renderPipeline(citizens, lastMsg) {
     node.innerHTML = `
       <span class="nx-pipe-icon">${meta.icon}</span>
       <span class="nx-pipe-tag">${meta.tag}</span>
-      <span class="nx-pipe-name">${escapeHtml(worker?.name || "")}</span>
     `;
     track.appendChild(node);
     if (idx < PIPELINE_ORDER.length - 1) {
@@ -255,35 +410,30 @@ function renderLockedWorkers(citizens) {
   if (countEl) countEl.textContent = String(citizens.length);
 
   const q = searchQuery.trim().toLowerCase();
-  const sig = `${q}:${citizens.map((c) => `${c.citizen_id}:${c.current_activity}:${c.current_goal}:${Math.round(c.learning?.domain_progress?.mastery_pct ?? 0)}`).join("|")}`;
+  const sig = `${q}:${citizens.map((c) => `${c.citizen_id}:${c.current_activity}:${Math.round(c.learning?.domain_progress?.mastery_pct ?? 0)}`).join("|")}`;
   if (sig === lastRosterSig) return;
   lastRosterSig = sig;
 
   const filtered = citizens.filter((c) => {
     if (!q) return true;
-    return (
-      c.name.toLowerCase().includes(q) ||
-      c.occupation.toLowerCase().includes(q) ||
-      String(c.location || "").toLowerCase().includes(q)
-    );
+    return c.name.toLowerCase().includes(q) || c.occupation.toLowerCase().includes(q);
   });
 
   el.innerHTML = "";
   if (filtered.length === 0) {
-    el.innerHTML = `<div class="muted" style="padding:10px;font-size:0.74rem;">No locked agents match "${escapeHtml(q)}".</div>`;
+    el.innerHTML = `<div class="muted" style="padding:8px;font-size:0.7rem;">No matches.</div>`;
     return;
   }
 
   filtered.forEach((c) => {
     const meta = ROLE_META[c.occupation] || { tag: "AGT", icon: "⚙️", color: "#38bdf8" };
     const mastery = Math.round(c.learning?.domain_progress?.mastery_pct ?? 0);
-    // Intentionally a non-interactive <div> with aria-disabled="true" — NO click handlers!
     const card = document.createElement("div");
-    card.className = "nx-worker-card";
+    card.className = "nx-worker-card nx-worker-compact";
     card.setAttribute("aria-disabled", "true");
-    card.setAttribute("title", "Locked — Managed exclusively by NEXUS Master Controller");
+    card.setAttribute("title", `${c.name} (${c.occupation}) — LOCKED • Managed by NEXUS`);
     card.innerHTML = `
-      <div class="nx-worker-avatar" style="border-color:${meta.color}66; background:${meta.color}1c; color:${meta.color};">
+      <div class="nx-worker-avatar sm" style="border-color:${meta.color}66; background:${meta.color}1c; color:${meta.color};">
         <span>${meta.icon}</span>
         <span class="nx-state-dot ${activityDotClass(c.current_activity)}"></span>
       </div>
@@ -292,8 +442,6 @@ function renderLockedWorkers(citizens) {
           <span class="nx-worker-name">${escapeHtml(c.name)}</span>
           <span class="nx-lock-chip">🔒 ${meta.tag}</span>
         </div>
-        <div class="nx-worker-role">${escapeHtml(c.occupation)}</div>
-        <div class="nx-worker-goal">${escapeHtml(c.current_activity)} • ${escapeHtml(String(c.location || "").replace("_", " "))}</div>
         <div class="nx-mini-bar"><div class="nx-mini-fill" style="width:${mastery}%; background:${meta.color};"></div></div>
       </div>
     `;
@@ -309,29 +457,29 @@ function renderWelcomeHero() {
       <span class="nx-orb-ring lg"></span>
       <span class="nx-orb-core lg">★</span>
     </div>
-    <h2>NEXUS Master Command Center</h2>
-    <p class="nx-hero-sub">The <strong>only interactive AI</strong> in Project Elysium. All 10 specialist agents are locked under NEXUS orchestration.</p>
+    <h2>NEXUS AI Command Center</h2>
+    <p class="nx-hero-sub">Powered by <strong>multi-provider LLM</strong>, persistent <strong>Memory Vault</strong>, rolling <strong>chat context</strong>, and unlimited <strong>+ New Chats</strong>.</p>
 
     <div class="nx-lanes">
       <div class="nx-lane dev">
         <div class="nx-lane-head">⚡ DEVELOPMENT TASKS</div>
-        <div class="nx-lane-title">Mobilizes ALL 10 Agents Together</div>
-        <p>Apps, websites, games, APIs, SQL schemas, UI, QA plans, security audits, Dockerfiles, AI pipelines &amp; bugs.</p>
+        <div class="nx-lane-title">Mobilizes ALL 10 Agents</div>
+        <p>Apps, games, APIs, SQL, UI, QA, security, Docker, AI pipelines &amp; bug fixes—custom generated with context.</p>
         <div class="nx-lane-tags">PRD • ARCH • BE • DEV • FE • GAME • AI • QA • SEC • OPS</div>
       </div>
       <div class="nx-lane direct">
         <div class="nx-lane-head">👑 NON-DEVELOPMENT TASKS</div>
         <div class="nx-lane-title">Handled Directly by NEXUS</div>
-        <p>PC/laptop controls, screenshots, live open-web research, URL summaries, team status &amp; general questions.</p>
-        <div class="nx-lane-tags">MASTER DIRECT • WORKERS STANDBY</div>
+        <p>Natural LLM dialogue, saved memories, web-grounded answers, PC controls &amp; workforce status.</p>
+        <div class="nx-lane-tags">LLM + MEMORY + CHAT CONTEXT + WEB</div>
       </div>
     </div>
 
     <div class="nx-hero-actions">
       <button type="button" class="nx-hero-btn dev js-hero-prompt" data-msg="Build a complete todo web app with REST API and UI">🚀 Build Todo Web App</button>
-      <button type="button" class="nx-hero-btn dev js-hero-prompt" data-msg="Write a QA test plan and pytest cases for user login">🧪 Run 10-Agent QA Sprint</button>
-      <button type="button" class="nx-hero-btn direct js-hero-prompt" data-msg="Check battery and laptop status">💻 Check Laptop Status</button>
-      <button type="button" class="nx-hero-btn direct js-hero-prompt" data-msg="Team status">📊 View Workforce Status</button>
+      <button type="button" class="nx-hero-btn dev js-hero-prompt" data-msg="Write a QA test plan and pytest cases for user login">🧪 10-Agent QA Sprint</button>
+      <button type="button" class="nx-hero-btn direct js-hero-prompt" data-msg="Remember that I prefer Python and FastAPI for backend">🧠 Save a Preference</button>
+      <button type="button" class="nx-hero-btn direct js-hero-prompt" data-msg="Check battery and laptop status">💻 Check Laptop</button>
     </div>
   `;
   hero.querySelectorAll(".js-hero-prompt").forEach((btn) => {
@@ -368,12 +516,7 @@ function renderTeamTabsHtml(msgIdx, teamOutputs) {
       `;
     }
   }
-  return `
-    <div class="nx-report-tabs-wrap">
-      <div class="nx-report-tabs">${tabButtons}</div>
-      ${panelHtml}
-    </div>
-  `;
+  return `<div class="nx-report-tabs-wrap"><div class="nx-report-tabs">${tabButtons}</div>${panelHtml}</div>`;
 }
 
 function renderMessages() {
@@ -383,8 +526,7 @@ function renderMessages() {
   const ma = worldState?.master_agent || {};
   const history = ma.history || [];
   const last = history.length > 0 ? history[history.length - 1] : null;
-  const tabsSig = JSON.stringify(activeReportTabs);
-  const sig = `${history.length}:${last ? last.timestamp + last.text + (last.agent_action?.status || "") : ""}:${tabsSig}`;
+  const sig = `${ma.active_session_id || ""}:${history.length}:${last ? last.timestamp + last.text + (last.agent_action?.status || "") : ""}:${JSON.stringify(activeReportTabs)}`;
   if (sig === lastMessagesSig) return;
   lastMessagesSig = sig;
 
@@ -412,6 +554,12 @@ function renderMessages() {
       const laneBadge = isAll10
         ? `<span class="nx-msg-lane dev">⚡ ALL ${msg.team_outputs?.length || msg.delegation?.agents?.length || 10} AGENTS</span>`
         : `<span class="nx-msg-lane direct">👑 NEXUS DIRECT</span>`;
+      const lm = msg.llm_meta;
+      const llmChip = lm?.mode === "live"
+        ? `<span class="nx-llm-chip live">● ${escapeHtml(lm.provider)}/${escapeHtml(lm.model)}</span>`
+        : lm?.mode === "fallback"
+        ? `<span class="nx-llm-chip fallback" title="${escapeHtml(lm.error || "")}">○ fallback</span>`
+        : "";
 
       const aa = msg.agent_action;
       let agentHtml = "";
@@ -440,8 +588,7 @@ function renderMessages() {
           ? [{ title: lw.topic, url: lw.url, domain: lw.source || "web" }]
           : [];
         if (sources.length > 0) {
-          const links = sources
-            .slice(0, 4)
+          const links = sources.slice(0, 4)
             .map((s) => `<a class="chat-web-pill" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(s.title || s.url)}">🌐 ${escapeHtml(s.domain || lw.source || "web")} ↗</a>`)
             .join("");
           webHtml = `<div class="chat-sources-row"><span class="chat-sources-label">Sources:</span>${links}</div>`;
@@ -463,7 +610,7 @@ function renderMessages() {
         <div class="cw-avatar sm cw-master-avatar">★</div>
         <div class="cw-bubble assistant nx-ai-bubble ${isAll10 ? "is-all10" : "is-direct"}">
           <div class="cw-bubble-meta">
-            <span><strong>NEXUS</strong> ${laneBadge} <span class="cw-mood-inline">${escapeHtml(msg.mood || "ready")}</span></span>
+            <span><strong>NEXUS</strong> ${laneBadge} ${llmChip}</span>
             <span>${escapeHtml(timeStr)}</span>
           </div>
           ${showSummaryBody ? `<div class="cw-bubble-text">${formatRichText(msg.text)}</div>` : ""}
@@ -519,12 +666,10 @@ function renderMessages() {
 
   container.querySelectorAll(".js-open-master-folder").forEach((btn) => {
     btn.addEventListener("click", async () => {
-      const runId = btn.getAttribute("data-run");
-      if (!runId) return;
       try {
         const res = await apiFetch("/api/master/open_folder", {
           method: "POST",
-          body: JSON.stringify({ run_id: runId }),
+          body: JSON.stringify({ run_id: btn.getAttribute("data-run") }),
         });
         showToast(`Opened ${res.path}`);
       } catch (err) {
@@ -538,43 +683,88 @@ function renderMessages() {
   }
 }
 
+function renderMemories() {
+  const ma = worldState?.master_agent || {};
+  const memories = ma.memories || [];
+  const countEl = document.getElementById("nx-mem-count");
+  const ctxPill = document.getElementById("nx-context-pill");
+  const listEl = document.getElementById("nx-mem-list");
+  if (countEl) countEl.textContent = String(memories.length);
+  if (ctxPill) ctxPill.textContent = `🧠 ${memories.length} memories • ${(ma.history || []).length} turns`;
+  if (!listEl) return;
+
+  const sig = JSON.stringify(memories.map((m) => [m.memory_id, m.content]));
+  if (sig === lastMemSig) return;
+  lastMemSig = sig;
+
+  if (memories.length === 0) {
+    listEl.innerHTML = `<div class="muted" style="font-size:0.68rem;">No saved memories yet. Say "Remember that I use..." or add one above.</div>`;
+    return;
+  }
+  listEl.innerHTML = memories
+    .slice(0, 15)
+    .map(
+      (m) => `
+        <div class="nx-mem-item">
+          <div class="nx-mem-meta">
+            <span class="nx-mem-cat-pill">${escapeHtml(m.category)}</span>
+            <button type="button" class="nx-icon-btn danger js-del-mem" data-id="${escapeHtml(m.memory_id)}" title="Forget">×</button>
+          </div>
+          <div class="nx-mem-text">${escapeHtml(m.content)}</div>
+        </div>
+      `
+    )
+    .join("");
+
+  listEl.querySelectorAll(".js-del-mem").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      try {
+        worldState = await apiFetch("/api/memory/delete", {
+          method: "POST",
+          body: JSON.stringify({ memory_id: btn.getAttribute("data-id") }),
+        });
+        lastMemSig = "";
+        renderAll();
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+  });
+}
+
 function renderTelemetry(citizens) {
   const ma = worldState?.master_agent || {};
   const stats = ma.profile?.stats || {};
   const runs = ma.runs || [];
-
-  const sub = document.getElementById("nx-master-sub");
-  if (sub) {
-    sub.textContent = runs[0]
-      ? `Last build: ${runs[0].project_name} (${runs[0].files_created?.length || 0} files)`
-      : "Dev → 10 agents • Other → Direct";
-  }
+  const active = ma.active_session || {};
+  const ctx = active.context || {};
 
   document.getElementById("nx-stat-builds").textContent = String(stats.projects_built ?? runs.length);
   document.getElementById("nx-stat-sprints").textContent = String(stats.dev_sprints ?? 0);
   document.getElementById("nx-stat-direct").textContent = String(stats.direct_tasks ?? 0);
-  document.getElementById("nx-stat-locked").textContent = String(citizens.length);
+  document.getElementById("nx-stat-chats").textContent = String(stats.total_sessions ?? (ma.sessions || []).length);
+
+  document.getElementById("nx-ctx-title").textContent = active.title || "New Chat";
+  document.getElementById("nx-ctx-topic").textContent = ctx.active_topic || "—";
+  document.getElementById("nx-ctx-project").textContent = ctx.last_project || "—";
+  document.getElementById("nx-ctx-summary").textContent = active.summary || "Full rolling context window active (last 12 turns).";
+
+  renderMemories();
 
   const buildsEl = document.getElementById("nx-builds-list");
   if (buildsEl) {
     if (runs.length === 0) {
-      buildsEl.innerHTML = `<div class="muted" style="font-size:0.72rem;">No project builds yet. Give NEXUS a dev build prompt!</div>`;
+      buildsEl.innerHTML = `<div class="muted" style="font-size:0.68rem;">No project builds yet.</div>`;
     } else {
-      buildsEl.innerHTML = runs
-        .slice(0, 5)
-        .map(
-          (r) => `
-            <div class="nx-build-card">
-              <div class="nx-build-top">
-                <strong>${escapeHtml(r.project_name)}</strong>
-                <span class="pill">${escapeHtml(r.run_id)}</span>
-              </div>
-              <div class="nx-build-meta">${(r.steps || []).length} agents • ${(r.files_created || []).length} files • ${escapeHtml(r.status)}</div>
-              ${(r.files_created || []).length > 0 ? `<button type="button" class="btn btn-xs btn-primary js-telemetry-open" data-run="${escapeHtml(r.run_id)}">Open Folder ↗</button>` : ""}
-            </div>
-          `
-        )
-        .join("");
+      buildsEl.innerHTML = runs.slice(0, 4).map(
+        (r) => `
+          <div class="nx-build-card">
+            <div class="nx-build-top"><strong>${escapeHtml(r.project_name)}</strong><span class="pill">${escapeHtml(r.run_id)}</span></div>
+            <div class="nx-build-meta">${(r.steps || []).length} agents • ${(r.files_created || []).length} files</div>
+            ${(r.files_created || []).length > 0 ? `<button type="button" class="btn btn-xs btn-primary js-telemetry-open" data-run="${escapeHtml(r.run_id)}">Open Folder ↗</button>` : ""}
+          </div>
+        `
+      ).join("");
       buildsEl.querySelectorAll(".js-telemetry-open").forEach((b) => {
         b.addEventListener("click", async () => {
           try {
@@ -593,19 +783,17 @@ function renderTelemetry(citizens) {
 
   const matEl = document.getElementById("nx-matrix-list");
   if (matEl) {
-    matEl.innerHTML = citizens
-      .map((c) => {
-        const meta = ROLE_META[c.occupation] || { tag: "AGT", icon: "⚙️", color: "#38bdf8" };
-        const pct = Math.round(c.learning?.domain_progress?.mastery_pct ?? 0);
-        return `
-          <div class="nx-matrix-row">
-            <span class="nx-matrix-who">${meta.icon} <strong>${escapeHtml(c.name)}</strong> <span class="muted">${meta.tag}</span></span>
-            <span class="nx-matrix-act">${escapeHtml(c.current_activity)}</span>
-            <span class="nx-matrix-pct" style="color:${meta.color};">${pct}%</span>
-          </div>
-        `;
-      })
-      .join("");
+    matEl.innerHTML = citizens.map((c) => {
+      const meta = ROLE_META[c.occupation] || { tag: "AGT", icon: "⚙️", color: "#38bdf8" };
+      const pct = Math.round(c.learning?.domain_progress?.mastery_pct ?? 0);
+      return `
+        <div class="nx-matrix-row">
+          <span class="nx-matrix-who">${meta.icon} <strong>${escapeHtml(c.name)}</strong> <span class="muted">${meta.tag}</span></span>
+          <span class="nx-matrix-act">${escapeHtml(c.current_activity)}</span>
+          <span class="nx-matrix-pct" style="color:${meta.color};">${pct}%</span>
+        </div>
+      `;
+    }).join("");
   }
 }
 
@@ -615,10 +803,63 @@ function renderAll() {
   document.getElementById("cw-world-time").textContent = worldState.world?.world_time || "";
   const hist = worldState.master_agent?.history || [];
   const lastAi = [...hist].reverse().find((m) => m.role === "assistant");
+  renderLlmPill();
+  renderSessions();
   renderLockedWorkers(citizens);
   renderPipeline(citizens, lastAi);
   renderMessages();
   renderTelemetry(citizens);
+}
+
+/* ---------------- LLM Settings Modal ---------------- */
+function syncSlotFields() {
+  const llm = worldState?.master_agent?.llm;
+  const slotName = document.getElementById("nx-llm-slot")?.value || "gemini";
+  const slot = (llm?.providers || []).find((p) => p.name === slotName);
+  const keyWrap = document.getElementById("nx-llm-key-wrap");
+  const keyHint = document.getElementById("nx-llm-key-hint");
+  const keyInput = document.getElementById("nx-llm-key");
+  const modelInput = document.getElementById("nx-llm-model");
+  const urlInput = document.getElementById("nx-llm-url");
+  if (keyWrap) keyWrap.style.display = slotName === "ollama" ? "none" : "flex";
+  if (keyHint) keyHint.textContent = slot?.key_preview ? `(saved: ${slot.key_preview})` : "(not set)";
+  if (keyInput) keyInput.value = "";
+  if (modelInput) modelInput.value = slot?.model || slot?.default_model || "";
+  if (urlInput) urlInput.value = slot?.base_url || "";
+}
+
+function renderLlmModal() {
+  const llm = worldState?.master_agent?.llm;
+  const diag = document.getElementById("nx-llm-diag");
+  const provSel = document.getElementById("nx-llm-provider");
+  const grid = document.getElementById("nx-llm-providers-grid");
+  if (!llm) return;
+  if (provSel) provSel.value = llm.provider_mode || "auto";
+  if (diag) {
+    diag.className = `nx-llm-diag state-${llm.state || "unconfigured"}`;
+    diag.textContent = llm.state === "live"
+      ? `✅ LIVE — Connected to ${llm.active_provider}/${llm.active_model}`
+      : `⚠️ Status: ${String(llm.state || "unconfigured").toUpperCase()}${llm.last_error ? ` — ${llm.last_error}` : ""}`;
+  }
+  if (grid) {
+    grid.innerHTML = (llm.providers || []).map((p) => `
+      <div class="nx-prov-card ${p.configured ? "configured" : ""}">
+        <strong>${escapeHtml(p.label)}</strong>
+        <span class="nx-prov-st">${escapeHtml(p.state)}</span>
+        <span class="muted">${escapeHtml(p.model || p.default_model || "—")}</span>
+      </div>
+    `).join("");
+  }
+  syncSlotFields();
+}
+
+function openLlmModal() {
+  document.getElementById("nx-llm-modal")?.classList.remove("hidden");
+  renderLlmModal();
+}
+
+function closeLlmModal() {
+  document.getElementById("nx-llm-modal")?.classList.add("hidden");
 }
 
 async function pollState() {
@@ -636,8 +877,17 @@ async function pollState() {
     connBadge.className = "badge badge-offline";
     if (!worldState) {
       worldState = {
-        world: { world_time: "Year 01 | Month 01 | Day 01 | 08:00:00" },
-        master_agent: { profile: { stats: { projects_built: 0, dev_sprints: 0, direct_tasks: 0 } }, history: [], runs: [] },
+        world: { world_time: "Year 01 | Month 01 | Day 01" },
+        master_agent: {
+          profile: { stats: { projects_built: 0, dev_sprints: 0, direct_tasks: 0, total_sessions: 1 } },
+          active_session_id: "CHAT-0001",
+          active_session: { session_id: "CHAT-0001", title: "New Chat", summary: "", context: {} },
+          sessions: [{ session_id: "CHAT-0001", title: "New Chat", active: true, message_count: 0 }],
+          history: [],
+          runs: [],
+          memories: [],
+          llm: null,
+        },
         citizens: structuredClone(FALLBACK_WORKERS),
       };
       renderAll();
@@ -649,20 +899,20 @@ function setAgentEnabled(enabled, announce = false) {
   const agentToggle = document.getElementById("cw-allow-agent");
   const label = document.getElementById("cw-agent-state-label");
   if (agentToggle) agentToggle.checked = Boolean(enabled);
-  if (label) label.textContent = enabled ? "ON • Safe tasks enabled" : "OFF • Paused";
+  if (label) label.textContent = enabled ? "ON • Safe tasks" : "OFF • Paused";
   agentToggle?.closest(".switch-card")?.classList.toggle("is-off", !enabled);
   localStorage.setItem("elysium_allow_agent", String(Boolean(enabled)));
-  if (announce) showToast(enabled ? "Laptop / PC Access turned ON." : "Laptop / PC Access turned OFF.");
+  if (announce) showToast(enabled ? "PC Access turned ON." : "PC Access turned OFF.");
 }
 
 function setWebEnabled(enabled, announce = false) {
   const webToggle = document.getElementById("cw-allow-web");
   const label = document.getElementById("cw-web-state-label");
   if (webToggle) webToggle.checked = Boolean(enabled);
-  if (label) label.textContent = enabled ? "ON • Live web answers" : "OFF • Offline mode";
+  if (label) label.textContent = enabled ? "ON • Grounded" : "OFF • Offline";
   webToggle?.closest(".switch-card")?.classList.toggle("is-off", !enabled);
   localStorage.setItem("elysium_allow_web", String(Boolean(enabled)));
-  if (announce) showToast(enabled ? "Internet Access turned ON." : "Internet Access turned OFF.");
+  if (announce) showToast(enabled ? "Web Search turned ON." : "Web Search turned OFF.");
 }
 
 async function sendMessage(rawText) {
@@ -686,17 +936,17 @@ async function sendMessage(rawText) {
   const allowWeb = document.getElementById("cw-allow-web")?.checked ?? true;
   const allowAgent = document.getElementById("cw-allow-agent")?.checked ?? true;
   const outDir = document.getElementById("cw-master-dir")?.value?.trim() || null;
+  const sessionId = worldState?.master_agent?.active_session_id || null;
   const sendBtn = document.getElementById("cw-send");
 
   if (!isLiveConnected) {
-    showToast("Start the observer server (python -m elysium.observer.server) to dispatch tasks to NEXUS.");
+    showToast("Start the observer server (python -m elysium.observer.server) to talk to NEXUS.");
     return;
   }
 
   isDispatching = true;
   sendBtn.disabled = true;
-  const predicted = classifyPrompt(text);
-  sendBtn.textContent = predicted === "dev" ? "Deploying 10..." : "Executing...";
+  sendBtn.textContent = classifyPrompt(text) === "dev" ? "Deploying 10..." : "Thinking...";
   renderPipeline(worldState?.citizens || [], null);
 
   try {
@@ -708,21 +958,23 @@ async function sendMessage(rawText) {
         allow_pc: allowAgent,
         allow_web: allowWeb,
         sender,
+        session_id: sessionId,
       }),
     });
-    if (inputEl) {
-      inputEl.value = "";
-      inputEl.style.height = "auto";
-    }
+    if (inputEl) { inputEl.value = ""; inputEl.style.height = "auto"; }
     const mres = worldState.master_result;
-    if (mres?.master_run) {
-      showToast(`All ${mres.master_run.steps.length} agents built "${mres.master_run.project_name}" (${mres.master_run.files_created.length} files)!`);
+    if (mres?.memories_saved?.length) {
+      showToast(`🧠 Saved memory: "${mres.memories_saved[0].content}"`);
+    } else if (mres?.master_run) {
+      showToast(`All ${mres.master_run.steps.length} agents built "${mres.master_run.project_name}"!`);
     } else if (mres?.controller_mode === "all_agents") {
-      showToast(`All ${(mres.delegated || []).length} AI agents delivered for ${mres.feature || "your dev task"}!`);
-    } else {
-      showToast("NEXUS Master Controller executed directly!");
+      showToast(`All ${(mres.delegated || []).length} agents completed ${mres.feature || "sprint"}!`);
+    } else if (mres?.llm_meta?.mode === "live") {
+      showToast(`NEXUS replied via ${mres.llm_meta.provider}/${mres.llm_meta.model}`);
     }
     lastMessagesSig = "";
+    lastSessionsSig = "";
+    lastMemSig = "";
     activeReportTabs = {};
     renderAll();
     updateRoutePreview();
@@ -732,7 +984,7 @@ async function sendMessage(rawText) {
   } finally {
     isDispatching = false;
     sendBtn.disabled = false;
-    sendBtn.textContent = "Dispatch";
+    sendBtn.textContent = "Send";
     const hist = worldState?.master_agent?.history || [];
     const lastAi = [...hist].reverse().find((m) => m.role === "assistant");
     renderPipeline(worldState?.citizens || [], lastAi);
@@ -749,15 +1001,14 @@ function init() {
 
   const savedAgent = localStorage.getItem("elysium_allow_agent");
   setAgentEnabled(savedAgent === null ? true : savedAgent === "true", false);
-  document.getElementById("cw-allow-agent")?.addEventListener("change", (e) => {
-    setAgentEnabled(e.target.checked, true);
-  });
+  document.getElementById("cw-allow-agent")?.addEventListener("change", (e) => setAgentEnabled(e.target.checked, true));
 
   const savedWeb = localStorage.getItem("elysium_allow_web");
   setWebEnabled(savedWeb === null ? true : savedWeb === "true", false);
-  document.getElementById("cw-allow-web")?.addEventListener("change", (e) => {
-    setWebEnabled(e.target.checked, true);
-  });
+  document.getElementById("cw-allow-web")?.addEventListener("change", (e) => setWebEnabled(e.target.checked, true));
+
+  document.getElementById("nx-btn-new-chat")?.addEventListener("click", createNewChat);
+  document.getElementById("nx-header-new-chat")?.addEventListener("click", createNewChat);
 
   document.getElementById("cw-search")?.addEventListener("input", (e) => {
     searchQuery = e.target.value || "";
@@ -786,22 +1037,105 @@ function init() {
   });
 
   document.querySelectorAll(".chat-chip").forEach((chip) => {
-    chip.addEventListener("click", () => {
-      sendMessage(chip.getAttribute("data-msg") || chip.textContent);
-    });
-  });
-
-  document.getElementById("nx-master-card")?.addEventListener("click", () => {
-    document.getElementById("cw-input")?.focus();
+    chip.addEventListener("click", () => sendMessage(chip.getAttribute("data-msg") || chip.textContent));
   });
 
   document.getElementById("cw-btn-toggle-info")?.addEventListener("click", () => {
     document.getElementById("cw-context")?.classList.toggle("hidden");
   });
 
+  // Memory Vault controls
+  document.getElementById("nx-mem-form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const inp = document.getElementById("nx-mem-input");
+    const cat = document.getElementById("nx-mem-cat")?.value || "fact";
+    const content = (inp?.value || "").trim();
+    if (!content) return;
+    try {
+      worldState = await apiFetch("/api/memory/add", {
+        method: "POST",
+        body: JSON.stringify({ content, category: cat, importance: 8 }),
+      });
+      if (inp) inp.value = "";
+      lastMemSig = "";
+      renderAll();
+      showToast("Saved to NEXUS Memory Vault!");
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
+
+  document.getElementById("nx-btn-clear-mem")?.addEventListener("click", async () => {
+    if (!window.confirm("Clear all memories in NEXUS Memory Vault?")) return;
+    try {
+      worldState = await apiFetch("/api/memory/clear", { method: "POST", body: "{}" });
+      lastMemSig = "";
+      renderAll();
+      showToast("Memory Vault cleared.");
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
+
+  // LLM Settings Modal
+  document.getElementById("nx-llm-pill")?.addEventListener("click", openLlmModal);
+  document.getElementById("cw-btn-open-llm")?.addEventListener("click", openLlmModal);
+  document.getElementById("nx-llm-close")?.addEventListener("click", closeLlmModal);
+  document.getElementById("nx-llm-modal")?.addEventListener("click", (e) => {
+    if (e.target.id === "nx-llm-modal") closeLlmModal();
+  });
+  document.getElementById("nx-llm-slot")?.addEventListener("change", syncSlotFields);
+
+  document.getElementById("nx-llm-test")?.addEventListener("click", async () => {
+    const btn = document.getElementById("nx-llm-test");
+    btn.disabled = true;
+    btn.textContent = "Testing...";
+    try {
+      worldState = await apiFetch("/api/llm/test", { method: "POST", body: "{}" });
+      renderLlmPill();
+      renderLlmModal();
+      const st = worldState.llm_status;
+      showToast(st?.ok ? `✅ Connected to ${st.active_provider}/${st.active_model}!` : `⚠️ ${st?.last_error || st?.state}`);
+    } catch (err) {
+      showToast(err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Test Current";
+    }
+  });
+
+  document.getElementById("nx-llm-form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const saveBtn = document.getElementById("nx-llm-save");
+    saveBtn.disabled = true;
+    saveBtn.textContent = "Saving...";
+    try {
+      worldState = await apiFetch("/api/llm/config", {
+        method: "POST",
+        body: JSON.stringify({
+          provider: document.getElementById("nx-llm-provider")?.value,
+          target_provider: document.getElementById("nx-llm-slot")?.value,
+          api_key: document.getElementById("nx-llm-key")?.value || "",
+          model: document.getElementById("nx-llm-model")?.value || "",
+          base_url: document.getElementById("nx-llm-url")?.value || "",
+          test: true,
+        }),
+      });
+      renderLlmPill();
+      renderLlmModal();
+      const st = worldState.llm_status;
+      showToast(st?.ok ? `✅ Saved & LIVE (${st.active_provider}/${st.active_model})!` : `Saved. Status: ${st?.state} ${st?.last_error || ""}`);
+    } catch (err) {
+      showToast(err.message);
+    } finally {
+      saveBtn.disabled = false;
+      saveBtn.textContent = "Save & Test Connection";
+    }
+  });
+
   updateRoutePreview();
   pollState();
-  setInterval(pollState, 1800);
+  setInterval(pollState, 2000);
 }
 
 init();

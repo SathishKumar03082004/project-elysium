@@ -524,9 +524,9 @@ def initialize_elysium():
         enabled=social_enabled,
     )
     learning_system = LearningSystem.load(LEARNING_STATE_PATH)
-    llm_client = LLMClient(
-        api_key=settings.OPENAI_API_KEY,
-        model=settings.OPENAI_MODEL,
+    llm_client = LLMClient.from_settings(
+        settings,
+        config_path=ROOT_DIR / "data" / "llm_config.json",
     )
     decision_engine = DecisionEngine(
         llm_client=llm_client,
@@ -575,7 +575,7 @@ def initialize_elysium():
         Panel(
             "[bold green]PROJECT ELYSIUM[/bold green]\n"
             "Autonomous AI Civilization\n"
-            "Day 18 - NEXUS Exclusive Command Center",
+            "Day 19 - NEXUS LLM Agent + Memory + Multi-Chat",
             title="Initialization"
         )
     )

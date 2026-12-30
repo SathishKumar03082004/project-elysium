@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEXUS — Master AI Command Center | Project Elysium</title>
-  <link rel="stylesheet" href="styles.css?v=0.18.0" />
+  <title>NEXUS — Modern AI Agent Command Center | Project Elysium</title>
+  <link rel="stylesheet" href="styles.css?v=0.19.0" />
 </head>
 <body class="nexus-body">
   <div class="nx-bg-aurora" aria-hidden="true"></div>
@@ -20,18 +20,19 @@
       <div>
         <div class="nx-brand-row">
           <h1>NEXUS</h1>
-          <span class="nx-chip-master">MASTER CONTROLLER</span>
-          <span class="nx-chip-exclusive">SOLE INTERACTIVE AI</span>
+          <span class="nx-chip-master">MASTER AI AGENT</span>
+          <span class="nx-chip-exclusive">LLM • MEMORY • MULTI-CHAT</span>
         </div>
         <p class="subtitle">Dev Tasks → <strong>All 10 Agents</strong> &nbsp;•&nbsp; Non-Dev Tasks → <strong>NEXUS Direct</strong></p>
       </div>
     </div>
 
     <div class="world-metrics cw-metrics">
-      <div class="metric">
-        <span class="label">WORLD CLOCK</span>
-        <span id="cw-world-time" class="value mono">Year 01 | Month 01 | Day 01 | 08:00:00</span>
-      </div>
+      <button type="button" id="nx-llm-pill" class="nx-llm-pill offline" title="Click to configure LLM providers (Gemini, Groq, OpenRouter, OpenAI, Ollama)">
+        <span class="nx-llm-dot" id="nx-llm-dot"></span>
+        <span id="nx-llm-text">LLM: Checking...</span>
+        <span class="nx-llm-gear">⚙</span>
+      </button>
       <div class="metric">
         <span class="label">LINK</span>
         <span id="cw-conn-status" class="badge badge-live">CONNECTING</span>
@@ -39,43 +40,38 @@
     </div>
 
     <div class="controls cw-header-controls">
+      <button type="button" id="nx-header-new-chat" class="btn btn-primary nx-new-btn-sm" title="Start a brand new chat session">+ New Chat</button>
       <label class="cw-sender-wrap" title="Your display name in NEXUS logs">
-        <span class="label">OPERATOR</span>
+        <span class="label">AS</span>
         <input id="cw-sender-name" type="text" class="input cw-sender-input" value="You" maxlength="24" />
       </label>
-      <a href="index.html" class="btn btn-primary" title="Open the 3D City Observer">3D City ↗</a>
+      <a href="index.html" class="btn" title="Open the 3D City Observer">3D City ↗</a>
     </div>
   </header>
 
-  <!-- 3-Column Exclusive Command Center -->
+  <!-- 3-Column Modern AI Agent Workspace -->
   <main class="nx-workspace">
-    <!-- Left Rail: Interactive NEXUS + 10 Locked Read-Only Workers -->
+    <!-- Left Rail: Multi-Chat Sessions + Compact Locked Workers -->
     <aside class="nx-sidebar glass">
-      <div class="nx-section-hdr">
-        <span>INTERACTIVE CONTROLLER</span>
-        <span class="nx-dot-live"></span>
-      </div>
-      <button type="button" id="nx-master-card" class="nx-master-card active">
-        <div class="nx-avatar-master">★</div>
-        <div class="nx-card-body">
-          <div class="nx-card-top">
-            <strong>NEXUS</strong>
-            <span class="nx-pill-open">OPEN</span>
-          </div>
-          <div class="nx-card-sub" id="nx-master-sub">Ready for any command</div>
-        </div>
-      </button>
+      <button type="button" id="nx-btn-new-chat" class="nx-btn-new-chat">+ New Chat</button>
 
       <div class="nx-section-hdr nx-mt">
-        <span>LOCKED WORKERS (<span id="nx-worker-count">10</span>)</span>
-        <span class="nx-pill-lock">🔒 READ-ONLY</span>
+        <span>CHATS (<span id="nx-session-count">1</span>)</span>
+        <span class="nx-dot-live"></span>
       </div>
-      <input id="cw-search" type="search" class="input cw-search" placeholder="Filter workforce monitor..." autocomplete="off" />
-      <p class="nx-lock-note">Worker agents cannot be contacted directly. NEXUS dispatches all 10 together on every development task.</p>
-      <div id="cw-roster" class="nx-worker-list" aria-label="Read-only worker agent monitor"></div>
+      <div id="nx-sessions-list" class="nx-sessions-list" aria-label="Chat sessions"></div>
+
+      <details class="nx-workers-details" open>
+        <summary class="nx-section-hdr nx-workers-summary">
+          <span>LOCKED WORKERS (<span id="nx-worker-count">10</span>)</span>
+          <span class="nx-pill-lock">🔒 READ-ONLY</span>
+        </summary>
+        <input id="cw-search" type="search" class="input cw-search nx-worker-search" placeholder="Filter workers..." autocomplete="off" />
+        <div id="cw-roster" class="nx-worker-list nx-worker-list-compact" aria-label="Read-only worker agent monitor"></div>
+      </details>
     </aside>
 
-    <!-- Center Stage: Sole Interactive NEXUS Console -->
+    <!-- Center Stage: Active Chat Session Console -->
     <section class="nx-stage glass">
       <!-- Live 10-Node Neural Orchestration Pipeline -->
       <div class="nx-pipeline-wrap" id="nx-pipeline-wrap">
@@ -84,7 +80,10 @@
             <span class="nx-pulse-dot" id="nx-pipe-dot"></span>
             <span id="nx-pipe-label">ORCHESTRATION MATRIX • STANDBY</span>
           </span>
-          <span id="nx-pipe-mode" class="nx-mode-badge">READY</span>
+          <div class="nx-pipe-right">
+            <span id="nx-active-chat-badge" class="nx-chat-badge" title="Active chat session">New Chat</span>
+            <span id="nx-pipe-mode" class="nx-mode-badge">READY</span>
+          </div>
         </div>
         <div class="nx-pipeline-track" id="nx-pipeline-track"></div>
       </div>
@@ -95,17 +94,17 @@
           <input id="cw-allow-agent" type="checkbox" checked />
           <span class="switch-track"><span class="switch-thumb"></span></span>
           <span class="switch-meta">
-            <strong>Laptop / PC Access</strong>
-            <span id="cw-agent-state-label" class="switch-state">ON • Safe tasks enabled</span>
+            <strong>PC Access</strong>
+            <span id="cw-agent-state-label" class="switch-state">ON • Safe tasks</span>
           </span>
         </label>
 
-        <label class="switch-card switch-web" title="Allow NEXUS to search the live internet and read URLs for non-dev questions.">
+        <label class="switch-card switch-web" title="Allow NEXUS to search the live internet and read URLs to ground answers.">
           <input id="cw-allow-web" type="checkbox" checked />
           <span class="switch-track"><span class="switch-thumb"></span></span>
           <span class="switch-meta">
-            <strong>Internet Access</strong>
-            <span id="cw-web-state-label" class="switch-state">ON • Live web answers</span>
+            <strong>Web Search</strong>
+            <span id="cw-web-state-label" class="switch-state">ON • Grounded</span>
           </span>
         </label>
 
@@ -114,7 +113,8 @@
           <input id="cw-master-dir" type="text" class="input cw-dir-input" placeholder="Default (or Desktop / D:\Apps)" />
         </label>
 
-        <button id="cw-btn-toggle-info" type="button" class="btn btn-xs nx-telemetry-btn" title="Show or hide Telemetry drawer">Telemetry</button>
+        <button id="cw-btn-open-llm" type="button" class="btn btn-xs" title="Configure LLM providers">⚙ LLM</button>
+        <button id="cw-btn-toggle-info" type="button" class="btn btn-xs nx-telemetry-btn" title="Show or hide Memory & Telemetry drawer">Memory &amp; Info</button>
       </div>
 
       <!-- Conversation Stream -->
@@ -132,29 +132,31 @@
           </div>
           <div class="nx-chip-group">
             <span class="nx-group-tag direct">NEXUS DIRECT</span>
+            <button type="button" class="chat-chip nx-chip-direct" data-msg="Remember that I prefer Python and FastAPI for backend">Save Memory</button>
+            <button type="button" class="chat-chip nx-chip-direct" data-msg="What do you remember about me?">Recall Memory</button>
             <button type="button" class="chat-chip nx-chip-direct" data-msg="Check battery and laptop status">Check Laptop</button>
-            <button type="button" class="chat-chip nx-chip-direct" data-msg="Team status">Team Status</button>
             <button type="button" class="chat-chip nx-chip-direct" data-msg="What is quantum entanglement?">Web Research</button>
           </div>
         </div>
 
         <div class="nx-route-preview" id="nx-route-preview">
-          <span id="nx-route-pill" class="nx-route-pill direct">👑 Auto-Route: Type a task to preview execution lane</span>
+          <span id="nx-route-pill" class="nx-route-pill idle">Auto-Route: Dev task deploys ALL 10 agents • Non-dev runs inside NEXUS</span>
+          <span id="nx-context-pill" class="nx-ctx-chip">🧠 0 memories • 0 turns</span>
         </div>
 
         <form id="cw-form" class="cw-form nx-form">
-          <textarea id="cw-input" class="input cw-textarea nx-textarea" rows="1" placeholder="Command NEXUS: give any development task (runs all 10 agents) OR any PC, web, or status request (runs directly)..."></textarea>
-          <button id="cw-send" type="submit" class="btn btn-primary cw-send-btn nx-send-btn">Dispatch</button>
+          <textarea id="cw-input" class="input cw-textarea nx-textarea" rows="1" placeholder="Ask anything, remember preferences, build a project (all 10 agents), or start a + New Chat..."></textarea>
+          <button id="cw-send" type="submit" class="btn btn-primary cw-send-btn nx-send-btn">Send</button>
         </form>
       </div>
     </section>
 
-    <!-- Right Rail: Command Telemetry & Builds Gallery -->
+    <!-- Right Rail: Memory Vault, Chat Context & Command Telemetry -->
     <aside id="cw-context" class="nx-telemetry glass">
       <div class="panel-header">
         <div>
-          <h2>Command Telemetry</h2>
-          <span class="muted">Live NEXUS Orchestration Metrics</span>
+          <h2>Memory &amp; Telemetry</h2>
+          <span id="cw-world-time" class="muted mono" style="font-size:0.62rem;">Year 01 | Month 01 | Day 01</span>
         </div>
       </div>
 
@@ -169,36 +171,115 @@
         </div>
         <div class="nx-kpi direct">
           <span class="nx-kpi-val" id="nx-stat-direct">0</span>
-          <span class="nx-kpi-lbl">DIRECT MASTER</span>
+          <span class="nx-kpi-lbl">DIRECT</span>
         </div>
         <div class="nx-kpi lock">
-          <span class="nx-kpi-val" id="nx-stat-locked">10</span>
-          <span class="nx-kpi-lbl">LOCKED AGENTS</span>
+          <span class="nx-kpi-val" id="nx-stat-chats">1</span>
+          <span class="nx-kpi-lbl">CHATS</span>
         </div>
       </div>
 
-      <div class="section-title">Routing Protocol</div>
+      <!-- Active Chat Context -->
+      <div class="section-title">Active Chat Context</div>
       <div class="nx-rule-card">
-        <div class="nx-rule-row">
-          <span class="nx-rule-badge dev">DEV TASK</span>
-          <span>Deploys <strong>all 10 agents</strong> in SDLC order (PRD → ARCH → BE → DEV → FE → GAME → AI → QA → SEC → OPS)</span>
-        </div>
-        <div class="nx-rule-row">
-          <span class="nx-rule-badge direct">NON-DEV</span>
-          <span>Executed directly by <strong>NEXUS</strong> (PC tools, web search, URLs, status, chat)</span>
-        </div>
+        <div class="nx-ctx-line"><span>Title:</span> <strong id="nx-ctx-title">New Chat</strong></div>
+        <div class="nx-ctx-line"><span>Topic:</span> <strong id="nx-ctx-topic">—</strong></div>
+        <div class="nx-ctx-line"><span>Last Build:</span> <strong id="nx-ctx-project">—</strong></div>
+        <div id="nx-ctx-summary" class="nx-ctx-summary">Full rolling context window active (last 12 turns).</div>
       </div>
+
+      <!-- Persistent Long-Term Memory Vault -->
+      <div class="section-title nx-mem-hdr">
+        <span>Memory Vault (<span id="nx-mem-count">0</span>)</span>
+        <button type="button" id="nx-btn-clear-mem" class="btn btn-xs" title="Clear all saved memories">Clear</button>
+      </div>
+      <form id="nx-mem-form" class="nx-mem-form">
+        <input id="nx-mem-input" type="text" class="input nx-mem-input" placeholder="Add memory (e.g. Prefer TypeScript)..." autocomplete="off" />
+        <select id="nx-mem-cat" class="select nx-mem-cat" title="Memory category">
+          <option value="preference">Pref</option>
+          <option value="fact">Fact</option>
+          <option value="instruction">Rule</option>
+          <option value="project">Proj</option>
+        </select>
+        <button type="submit" class="btn btn-primary btn-xs">Save</button>
+      </form>
+      <div id="nx-mem-list" class="nx-mem-list"></div>
 
       <div class="section-title">Project Builds</div>
       <div id="nx-builds-list" class="nx-builds-list"></div>
 
-      <div class="section-title">Managed Workforce Matrix</div>
+      <div class="section-title">Workforce Matrix</div>
       <div id="nx-matrix-list" class="nx-matrix-list"></div>
     </aside>
   </main>
 
+  <!-- LLM Provider Configuration Modal -->
+  <div id="nx-llm-modal" class="nx-modal hidden" role="dialog" aria-modal="true" aria-labelledby="nx-llm-modal-title">
+    <div class="nx-modal-card glass">
+      <div class="nx-modal-head">
+        <div>
+          <h2 id="nx-llm-modal-title">⚙ LLM Engine Settings</h2>
+          <p class="muted" style="font-size:0.72rem;">Keys stay local in gitignored <code>data/llm_config.json</code> and are never exposed.</p>
+        </div>
+        <button type="button" id="nx-llm-close" class="btn btn-xs">✕</button>
+      </div>
+
+      <div id="nx-llm-diag" class="nx-llm-diag">Checking status...</div>
+
+      <form id="nx-llm-form" class="nx-llm-form">
+        <label class="nx-field">
+          <span class="label">ACTIVE PROVIDER MODE</span>
+          <select id="nx-llm-provider" class="select">
+            <option value="auto">Auto (Fallback Chain: Gemini → Groq → OpenRouter → OpenAI → Custom → Ollama)</option>
+            <option value="gemini">Google Gemini (Free Tier Available)</option>
+            <option value="groq">Groq (Ultra-Fast Free Tier)</option>
+            <option value="openrouter">OpenRouter (Free &amp; Paid Models)</option>
+            <option value="openai">OpenAI (GPT-4o / GPT-4o-mini)</option>
+            <option value="ollama">Ollama (100% Free Local on Your PC)</option>
+            <option value="custom">Custom OpenAI-Compatible Endpoint</option>
+          </select>
+        </label>
+
+        <label class="nx-field">
+          <span class="label">CONFIGURE PROVIDER SLOT</span>
+          <select id="nx-llm-slot" class="select">
+            <option value="gemini">Google Gemini</option>
+            <option value="groq">Groq</option>
+            <option value="openrouter">OpenRouter</option>
+            <option value="openai">OpenAI</option>
+            <option value="ollama">Ollama (Local)</option>
+            <option value="custom">Custom</option>
+          </select>
+        </label>
+
+        <label class="nx-field" id="nx-llm-key-wrap">
+          <span class="label">API KEY <span id="nx-llm-key-hint" class="muted"></span></span>
+          <input id="nx-llm-key" type="password" class="input" placeholder="Paste API key (leave blank to keep existing)" autocomplete="off" />
+        </label>
+
+        <div class="nx-field-row">
+          <label class="nx-field">
+            <span class="label">MODEL</span>
+            <input id="nx-llm-model" type="text" class="input" placeholder="e.g. gemini-2.0-flash" />
+          </label>
+          <label class="nx-field">
+            <span class="label">BASE URL</span>
+            <input id="nx-llm-url" type="text" class="input" placeholder="OpenAI-compatible /v1 URL" />
+          </label>
+        </div>
+
+        <div id="nx-llm-providers-grid" class="nx-providers-grid"></div>
+
+        <div class="nx-modal-actions">
+          <button type="button" id="nx-llm-test" class="btn">Test Current</button>
+          <button type="submit" id="nx-llm-save" class="btn btn-primary">Save &amp; Test Connection</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div id="cw-toast" class="toast hidden"></div>
 
-  <script type="module" src="chat.js?v=0.18.0"></script>
+  <script type="module" src="chat.js?v=0.19.0"></script>
 </body>
 </html>

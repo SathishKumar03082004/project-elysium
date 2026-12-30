@@ -15,7 +15,7 @@ from config.settings import ROOT_DIR, load_yaml, settings
 from elysium.agents.citizen_factory import CitizenFactory
 from elysium.agents.citizen_registry import CitizenRegistry
 from elysium.core.world_clock import WorldClock
-from elysium.intelligence import ChatEngine, DecisionEngine, LLMClient, LaptopAgent, LearningSystem, MasterOrchestrator, get_role_profile
+from elysium.intelligence import ChatEngine, DecisionEngine, LLMClient, LaptopAgent, LearningSystem, MasterOrchestrator, NexusMemoryStore, get_role_profile
 from elysium.memory.memory_system import MemorySystem
 from elysium.simulation.activity_system import ActivitySystem
 from elysium.simulation.needs_system import NeedsSystem
@@ -32,6 +32,8 @@ LEARNING_STATE_PATH = ROOT_DIR / "data" / "learning_state.json"
 CHAT_HISTORY_PATH = ROOT_DIR / "data" / "conversations.json"
 AGENT_LOG_PATH = ROOT_DIR / "data" / "agent_actions.json"
 MASTER_STATE_PATH = ROOT_DIR / "data" / "master_runs.json"
+NEXUS_MEMORY_PATH = ROOT_DIR / "data" / "nexus_memory.json"
+LLM_CONFIG_PATH = ROOT_DIR / "data" / "llm_config.json"
 
 
 class ElysiumSimulationService:
@@ -48,6 +50,9 @@ class ElysiumSimulationService:
         chat_path: Path = CHAT_HISTORY_PATH,
         agent_log_path: Path = AGENT_LOG_PATH,
         master_state_path: Path = MASTER_STATE_PATH,
+        nexus_memory_path: Path | None = None,
+        llm_config_path: Path | None = None,
+        llm_client: LLMClient | None = None,
         projects_root: Path | None = None,
         agent_dry_run: bool = False,
         enable_llm: bool = False,
@@ -63,6 +68,9 @@ class ElysiumSimulationService:
         self.chat_path = chat_path
         self.agent_log_path = agent_log_path
         self.master_state_path = master_state_path
+        self.nexus_memory_path = nexus_memory_path or (master_state_path.parent / "nexus_memory.json")
+        self.llm_config_path = llm_config_path or (master_state_path.parent / "llm_config.json")
+        self._custom_llm_client = llm_client
         self.enable_llm = enable_llm
 
         self.config = load_yaml("simulation.yaml")
@@ -97,10 +105,11 @@ class ElysiumSimulationService:
             self.learning_path,
             web_fetcher=web_fetcher,
         )
-        self.llm_client = LLMClient(
-            api_key=settings.OPENAI_API_KEY,
-            model=settings.OPENAI_MODEL,
+        self.llm_client = self._custom_llm_client or LLMClient.from_settings(
+            settings,
+            config_path=self.llm_config_path,
         )
+        self.nexus_memory = NexusMemoryStore(path=self.nexus_memory_path)
         self.decision_engine = DecisionEngine(
             llm_client=self.llm_client,
             autonomous=autonomous_enabled,
@@ -117,6 +126,7 @@ class ElysiumSimulationService:
         self.master_agent = MasterOrchestrator(
             state_path=self.master_state_path,
             projects_root=projects_root,
+            nexus_memory=self.nexus_memory,
         )
 
         for citizen in self.registry.get_all():
@@ -313,8 +323,18 @@ class ElysiumSimulationService:
                 "agent_pending": self.laptop_agent.get_pending(),
                 "master_agent": {
                     "profile": self.master_agent.get_profile(),
-                    "history": self.master_agent.get_history(limit=24),
-                    "runs": self.master_agent.get_runs(limit=10),
+                    "active_session_id": self.master_agent.active_session_id,
+                    "active_session": {
+                        "session_id": self.master_agent.get_session()["session_id"],
+                        "title": self.master_agent.get_session().get("title", "New Chat"),
+                        "summary": self.master_agent.get_session().get("summary", ""),
+                        "context": self.master_agent.get_session().get("context", {}),
+                    },
+                    "sessions": self.master_agent.get_sessions_summary(),
+                    "history": self.master_agent.get_history(limit=40),
+                    "runs": self.master_agent.get_runs(limit=15),
+                    "memories": self.nexus_memory.list_all(limit=40),
+                    "llm": self.llm_client.get_status(),
                 },
                 "citizens": citizens_payload,
             }
@@ -740,8 +760,9 @@ class ElysiumSimulationService:
         allow_web: bool = True,
         selected_roles: list[str] | None = None,
         sender: str = "You",
+        session_id: str | None = None,
     ) -> dict[str, Any]:
-        """Centralized NEXUS controller: route ANY task (build, dev, PC, web, status) to worker agents."""
+        """Centralized NEXUS controller: route ANY task (build, dev, PC, web, status) with memory & context."""
         with self.lock:
             self.tick(allow_llm=False)
             result = self.master_agent.dispatch_task(
@@ -761,12 +782,104 @@ class ElysiumSimulationService:
                 allow_llm=self.enable_llm and settings.LLM_ENABLED,
                 selected_roles=selected_roles,
                 sender_name=str(sender).strip() or "You",
+                session_id=session_id,
             )
             self.save()
             state = self.get_state()
             state["master_result"] = result
             if result.get("master_run"):
                 state["master_run"] = result["master_run"]
+            return state
+
+    def create_master_session(self, title: str = "New Chat") -> dict[str, Any]:
+        with self.lock:
+            sess = self.master_agent.create_session(title=title)
+            state = self.get_state()
+            state["active_session_id"] = sess["session_id"]
+            return state
+
+    def select_master_session(self, session_id: str) -> dict[str, Any]:
+        with self.lock:
+            sess = self.master_agent.select_session(session_id)
+            state = self.get_state()
+            state["active_session_id"] = sess["session_id"]
+            return state
+
+    def rename_master_session(self, session_id: str, title: str) -> dict[str, Any]:
+        with self.lock:
+            self.master_agent.rename_session(session_id, title)
+            return self.get_state()
+
+    def delete_master_session(self, session_id: str) -> dict[str, Any]:
+        with self.lock:
+            sess = self.master_agent.delete_session(session_id)
+            state = self.get_state()
+            state["active_session_id"] = sess["session_id"]
+            return state
+
+    def get_nexus_memories(self) -> dict[str, Any]:
+        with self.lock:
+            return {"memories": self.nexus_memory.list_all(limit=100)}
+
+    def add_nexus_memory(self, content: str, category: str = "fact", importance: int = 8) -> dict[str, Any]:
+        with self.lock:
+            entry = self.nexus_memory.add(
+                content=content,
+                category=category,
+                importance=importance,
+                session_id=self.master_agent.active_session_id,
+                world_time=self.clock.simulation_time,
+            )
+            state = self.get_state()
+            state["memory_entry"] = entry
+            return state
+
+    def delete_nexus_memory(self, memory_id: str) -> dict[str, Any]:
+        with self.lock:
+            deleted = self.nexus_memory.delete(memory_id)
+            state = self.get_state()
+            state["deleted"] = deleted
+            return state
+
+    def clear_nexus_memories(self) -> dict[str, Any]:
+        with self.lock:
+            count = self.nexus_memory.clear()
+            state = self.get_state()
+            state["cleared"] = count
+            return state
+
+    def get_llm_status(self) -> dict[str, Any]:
+        with self.lock:
+            return self.llm_client.get_status()
+
+    def update_llm_config(
+        self,
+        provider: str | None = None,
+        api_key: str | None = None,
+        model: str | None = None,
+        base_url: str | None = None,
+        target_provider: str | None = None,
+        run_test: bool = False,
+    ) -> dict[str, Any]:
+        with self.lock:
+            status = self.llm_client.save_config(
+                provider=provider,
+                api_key=api_key,
+                model=model,
+                base_url=base_url,
+                target_provider=target_provider,
+            )
+            if run_test:
+                status = self.llm_client.test_connection()
+            state = self.get_state()
+            state["llm_status"] = status
+            return state
+
+    def test_llm_connection(self) -> dict[str, Any]:
+        with self.lock:
+            status = self.llm_client.test_connection()
+            state = self.get_state()
+            state["llm_status"] = status
             return state
 
     def run_master_build(
@@ -855,6 +968,12 @@ def make_handler(service: ElysiumSimulationService):
             if parsed.path == "/api/master/status":
                 self._send_json(service.get_master_status())
                 return
+            if parsed.path == "/api/memory":
+                self._send_json(service.get_nexus_memories())
+                return
+            if parsed.path == "/api/llm/status":
+                self._send_json(service.get_llm_status())
+                return
             if parsed.path == "/":
                 self.path = "/index.html"
             elif parsed.path == "/chat":
@@ -924,6 +1043,7 @@ def make_handler(service: ElysiumSimulationService):
                     allow_web = bool(body.get("allow_web", True))
                     selected_roles = body.get("selected_roles")
                     sender = str(body.get("sender", "You"))
+                    session_id = body.get("session_id")
                     self._send_json(
                         service.run_master_task(
                             prompt=prompt,
@@ -932,8 +1052,42 @@ def make_handler(service: ElysiumSimulationService):
                             allow_web=allow_web,
                             selected_roles=selected_roles if isinstance(selected_roles, list) else None,
                             sender=sender,
+                            session_id=str(session_id) if session_id else None,
                         )
                     )
+                elif parsed.path == "/api/master/sessions/new":
+                    self._send_json(service.create_master_session(title=str(body.get("title", "New Chat"))))
+                elif parsed.path == "/api/master/sessions/select":
+                    self._send_json(service.select_master_session(str(body["session_id"])))
+                elif parsed.path == "/api/master/sessions/rename":
+                    self._send_json(service.rename_master_session(str(body["session_id"]), str(body["title"])))
+                elif parsed.path == "/api/master/sessions/delete":
+                    self._send_json(service.delete_master_session(str(body["session_id"])))
+                elif parsed.path == "/api/memory/add":
+                    self._send_json(
+                        service.add_nexus_memory(
+                            content=str(body.get("content", "")),
+                            category=str(body.get("category", "fact")),
+                            importance=int(body.get("importance", 8)),
+                        )
+                    )
+                elif parsed.path == "/api/memory/delete":
+                    self._send_json(service.delete_nexus_memory(str(body["memory_id"])))
+                elif parsed.path == "/api/memory/clear":
+                    self._send_json(service.clear_nexus_memories())
+                elif parsed.path == "/api/llm/config":
+                    self._send_json(
+                        service.update_llm_config(
+                            provider=body.get("provider"),
+                            api_key=body.get("api_key"),
+                            model=body.get("model"),
+                            base_url=body.get("base_url"),
+                            target_provider=body.get("target_provider"),
+                            run_test=bool(body.get("test", False)),
+                        )
+                    )
+                elif parsed.path == "/api/llm/test":
+                    self._send_json(service.test_llm_connection())
                 elif parsed.path == "/api/master/build":
                     prompt = str(body.get("prompt", ""))
                     output_dir = body.get("output_dir")

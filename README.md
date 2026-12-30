@@ -130,6 +130,10 @@ python -m elysium.main --agent --talk CIT-0001 "check battery and laptop status"
 # View audit log of laptop agent actions
 python -m elysium.main --agent-log
 
+# Launch NEXUS AI Command Center (multi-provider LLM, Memory Vault, + New Chat, locked workers)
+python -m elysium.observer.server
+# Open http://127.0.0.1:8000/chat (click the LLM pill in the header to add Gemini, Groq, OpenRouter, OpenAI, or Ollama)
+
 # Assign ANY task to NEXUS (sole interactive Master Controller)
 # Development tasks automatically mobilize ALL 10 AI agents; non-dev tasks run directly inside NEXUS
 python -m elysium.main --master "Write a QA test plan and pytest cases for user login"

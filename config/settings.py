@@ -10,15 +10,34 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 class Settings(BaseSettings):
 
     APP_NAME: str = "Project Elysium"
-    APP_VERSION: str = "0.1.0"
+    APP_VERSION: str = "0.19.0"
 
     ENVIRONMENT: str = "development"
 
     DATABASE_URL: str = "sqlite:///./data/elysium.db"
 
+    # Primary / OpenAI
     OPENAI_API_KEY: str = ""
     OPENAI_MODEL: str = "gpt-4o-mini"
+
+    # Multi-provider OpenAI-compatible LLM options
     LLM_ENABLED: bool = True
+    LLM_PROVIDER: str = "auto"  # auto | openai | gemini | groq | openrouter | ollama | custom
+    LLM_API_KEY: str = ""
+    LLM_BASE_URL: str = ""
+    LLM_MODEL: str = ""
+
+    GEMINI_API_KEY: str = ""
+    GEMINI_MODEL: str = "gemini-2.0-flash"
+
+    GROQ_API_KEY: str = ""
+    GROQ_MODEL: str = "llama-3.3-70b-versatile"
+
+    OPENROUTER_API_KEY: str = ""
+    OPENROUTER_MODEL: str = "meta-llama/llama-3.3-70b-instruct:free"
+
+    OLLAMA_BASE_URL: str = "http://127.0.0.1:11434/v1"
+    OLLAMA_MODEL: str = ""
 
     model_config = SettingsConfigDict(
         env_file=ROOT_DIR / ".env",

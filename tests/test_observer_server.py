@@ -287,6 +287,81 @@ def test_observer_api_state_and_controls(tmp_path):
             assert web_state["master_result"]["delegated"] == []
             assert web_state["master_result"]["learned_web"]["newly_learned"] is True
 
+        # 4m. Multi-chat sessions, persistent memory vault & LLM config endpoints
+        new_sess_req = Request(
+            f"{base}/api/master/sessions/new",
+            data=json.dumps({"title": "Fresh Chat"}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(new_sess_req) as resp:
+            ns_state = json.loads(resp.read().decode("utf-8"))
+            new_sid = ns_state["active_session_id"]
+            assert len(ns_state["master_agent"]["sessions"]) >= 2
+
+        ren_req = Request(
+            f"{base}/api/master/sessions/rename",
+            data=json.dumps({"session_id": new_sid, "title": "Renamed Chat"}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(ren_req) as resp:
+            rn_state = json.loads(resp.read().decode("utf-8"))
+            assert rn_state["master_agent"]["active_session"]["title"] == "Renamed Chat"
+
+        mem_add_req = Request(
+            f"{base}/api/memory/add",
+            data=json.dumps({"content": "Always use Python type hints", "category": "instruction"}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(mem_add_req) as resp:
+            mem_state = json.loads(resp.read().decode("utf-8"))
+            mem_id = mem_state["memory_entry"]["memory_id"]
+            assert any(m["memory_id"] == mem_id for m in mem_state["master_agent"]["memories"])
+
+        mem_del_req = Request(
+            f"{base}/api/memory/delete",
+            data=json.dumps({"memory_id": mem_id}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(mem_del_req) as resp:
+            assert json.loads(resp.read().decode("utf-8"))["deleted"] is True
+
+        del_sess_req = Request(
+            f"{base}/api/master/sessions/delete",
+            data=json.dumps({"session_id": new_sid}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(del_sess_req) as resp:
+            ds_state = json.loads(resp.read().decode("utf-8"))
+            assert all(s["session_id"] != new_sid for s in ds_state["master_agent"]["sessions"])
+
+        llm_cfg_req = Request(
+            f"{base}/api/llm/config",
+            data=json.dumps({
+                "provider": "gemini",
+                "target_provider": "gemini",
+                "api_key": "AIza-test-hidden-secret-1234",
+                "model": "gemini-2.0-flash",
+                "test": False,
+            }).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(llm_cfg_req) as resp:
+            raw_txt = resp.read().decode("utf-8")
+            assert "AIza-test-hidden-secret-1234" not in raw_txt
+            cfg_state = json.loads(raw_txt)
+            assert cfg_state["llm_status"]["provider_mode"] == "gemini"
+            assert cfg_state["llm_status"]["configured"] is True
+
+        with urlopen(f"{base}/api/llm/status") as resp:
+            st_raw = resp.read().decode("utf-8")
+            assert "AIza-test-hidden-secret-1234" not in st_raw
+
         nexus_pc_req = Request(
             f"{base}/api/master/task",
             data=json.dumps({

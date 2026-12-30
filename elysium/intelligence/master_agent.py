@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from config.settings import ROOT_DIR
+from elysium.intelligence.nexus_memory import NexusMemoryStore
 from elysium.intelligence.role_agent import (
     TEAM_DIRECTORY,
     extract_feature_name,
@@ -102,29 +103,207 @@ class MasterOrchestrator:
     ROLE = "Master Orchestrator"
     MAX_RUNS = 30
     MAX_HISTORY = 40
+    MAX_SESSIONS = 40
+    CONTEXT_WINDOW = 12
 
-    def __init__(self, state_path: Path | None = None, projects_root: Path | None = None) -> None:
+    def __init__(
+        self,
+        state_path: Path | None = None,
+        projects_root: Path | None = None,
+        nexus_memory: NexusMemoryStore | None = None,
+    ) -> None:
         self.state_path = state_path
         self.projects_root = projects_root or (ROOT_DIR / "data" / "projects")
+        if nexus_memory is not None:
+            self.nexus_memory = nexus_memory
+        elif state_path is not None:
+            self.nexus_memory = NexusMemoryStore(path=state_path.parent / "nexus_memory.json")
+        else:
+            self.nexus_memory = NexusMemoryStore(path=None)
         self.runs: list[dict[str, Any]] = []
-        self.history: list[dict[str, Any]] = []
+        self.sessions: list[dict[str, Any]] = []
+        self.active_session_id: str = ""
         self._counter = 1
+        self._session_counter = 1
         if self.state_path is not None and self.state_path.exists():
             self._load()
+        self._ensure_session()
+
+    @property
+    def history(self) -> list[dict[str, Any]]:
+        """Active session message list (keeps legacy `master.history` callers working)."""
+        return self._ensure_session()["messages"]
+
+    @history.setter
+    def history(self, value: list[dict[str, Any]]) -> None:
+        self._ensure_session()["messages"] = list(value)
 
     def _next_run_id(self) -> str:
         run_id = f"RUN-{self._counter:04d}"
         self._counter += 1
         return run_id
 
+    def _next_session_id(self) -> str:
+        sid = f"CHAT-{self._session_counter:04d}"
+        self._session_counter += 1
+        return sid
+
+    def _now_iso(self, world_time: datetime | str | None = None) -> str:
+        if isinstance(world_time, datetime):
+            return world_time.isoformat(timespec="seconds")
+        if isinstance(world_time, str) and world_time.strip():
+            return world_time.strip()
+        return datetime.now().isoformat(timespec="seconds")
+
+    def _ensure_session(self) -> dict[str, Any]:
+        if not self.sessions:
+            now = datetime.now().isoformat(timespec="seconds")
+            sess = {
+                "session_id": self._next_session_id(),
+                "title": "New Chat",
+                "created_at": now,
+                "updated_at": now,
+                "summary": "",
+                "context": {"active_topic": "", "last_project": "", "last_mode": ""},
+                "messages": [],
+            }
+            self.sessions.append(sess)
+            self.active_session_id = sess["session_id"]
+            return sess
+        for s in self.sessions:
+            if s.get("session_id") == self.active_session_id:
+                return s
+        self.active_session_id = self.sessions[0]["session_id"]
+        return self.sessions[0]
+
+    def get_session(self, session_id: str | None = None) -> dict[str, Any]:
+        if session_id:
+            for s in self.sessions:
+                if s.get("session_id") == session_id:
+                    return s
+        return self._ensure_session()
+
+    def create_session(self, title: str = "New Chat") -> dict[str, Any]:
+        now = datetime.now().isoformat(timespec="seconds")
+        clean_title = (title or "New Chat").strip()[:60] or "New Chat"
+        sess = {
+            "session_id": self._next_session_id(),
+            "title": clean_title,
+            "created_at": now,
+            "updated_at": now,
+            "summary": "",
+            "context": {"active_topic": "", "last_project": "", "last_mode": ""},
+            "messages": [],
+        }
+        self.sessions.insert(0, sess)
+        if len(self.sessions) > self.MAX_SESSIONS:
+            self.sessions = self.sessions[: self.MAX_SESSIONS]
+        self.active_session_id = sess["session_id"]
+        self._save()
+        return sess
+
+    def select_session(self, session_id: str) -> dict[str, Any]:
+        for s in self.sessions:
+            if s.get("session_id") == session_id:
+                self.active_session_id = session_id
+                self._save()
+                return s
+        raise KeyError(f"Chat session '{session_id}' not found.")
+
+    def rename_session(self, session_id: str, title: str) -> dict[str, Any]:
+        clean = (title or "").strip()[:60]
+        if not clean:
+            raise ValueError("Chat title cannot be empty.")
+        for s in self.sessions:
+            if s.get("session_id") == session_id:
+                s["title"] = clean
+                s["updated_at"] = datetime.now().isoformat(timespec="seconds")
+                self._save()
+                return s
+        raise KeyError(f"Chat session '{session_id}' not found.")
+
+    def delete_session(self, session_id: str) -> dict[str, Any]:
+        before = len(self.sessions)
+        self.sessions = [s for s in self.sessions if s.get("session_id") != session_id]
+        if len(self.sessions) == before:
+            raise KeyError(f"Chat session '{session_id}' not found.")
+        if not self.sessions:
+            return self.create_session("New Chat")
+        if self.active_session_id == session_id:
+            self.active_session_id = self.sessions[0]["session_id"]
+        self._save()
+        return self._ensure_session()
+
+    def get_sessions_summary(self) -> list[dict[str, Any]]:
+        out = []
+        for s in self.sessions:
+            msgs = s.get("messages", [])
+            last_msg = msgs[-1] if msgs else None
+            out.append({
+                "session_id": s["session_id"],
+                "title": s.get("title", "New Chat"),
+                "created_at": s.get("created_at", ""),
+                "updated_at": s.get("updated_at", ""),
+                "message_count": len(msgs),
+                "preview": (last_msg.get("text", "")[:70] if last_msg else "Empty conversation"),
+                "active": s["session_id"] == self.active_session_id,
+                "context": s.get("context", {}),
+                "summary": s.get("summary", ""),
+            })
+        return out
+
+    def _auto_title_if_needed(self, session: dict[str, Any], prompt: str) -> None:
+        if session.get("title") != "New Chat":
+            return
+        words = re.sub(r"https?://\S+", "Web Link", prompt).strip().split()
+        if not words:
+            return
+        short = " ".join(words[:6]).rstrip("?!.,:;")
+        session["title"] = (short[:42] + ("..." if len(short) > 42 else "")) or "New Chat"
+
+    def _build_context_messages(
+        self,
+        session: dict[str, Any],
+        system_prompt: str,
+        current_prompt: str,
+    ) -> list[dict[str, str]]:
+        """Assemble system + recalled memory + rolling summary + last N turns."""
+        msgs = [{"role": "system", "content": system_prompt}]
+        history = session.get("messages", [])[-self.CONTEXT_WINDOW :]
+        for item in history:
+            role = item.get("role")
+            text = str(item.get("text", "")).strip()
+            if role in {"user", "assistant"} and text:
+                msgs.append({"role": role, "content": text[:1600]})
+        msgs.append({"role": "user", "content": current_prompt})
+        return msgs
+
+    def _update_session_summary(self, session: dict[str, Any]) -> None:
+        msgs = session.get("messages", [])
+        if len(msgs) <= self.CONTEXT_WINDOW:
+            return
+        older = msgs[: -self.CONTEXT_WINDOW]
+        user_snippets = [
+            re.sub(r"\s+", " ", str(m.get("text", "")).strip())[:60]
+            for m in older
+            if m.get("role") == "user"
+        ][-6:]
+        if user_snippets:
+            session["summary"] = "Earlier in this chat: " + "; ".join(user_snippets)
+
     def _save(self) -> None:
         if self.state_path is None:
             return
         self.state_path.parent.mkdir(parents=True, exist_ok=True)
+        active = self._ensure_session()
         payload = {
             "counter": self._counter,
+            "session_counter": self._session_counter,
+            "active_session_id": self.active_session_id,
+            "sessions": self.sessions[: self.MAX_SESSIONS],
             "runs": self.runs[: self.MAX_RUNS],
-            "history": self.history[: self.MAX_HISTORY],
+            # Keep top-level legacy history synced to active session
+            "history": active.get("messages", [])[-self.MAX_HISTORY :],
         }
         tmp = self.state_path.with_suffix(".tmp")
         with open(tmp, "w", encoding="utf-8") as file:
@@ -138,11 +317,31 @@ class MasterOrchestrator:
             with open(self.state_path, "r", encoding="utf-8") as file:
                 data = json.load(file)
             self._counter = max(1, int(data.get("counter", 1)))
+            self._session_counter = max(1, int(data.get("session_counter", 1)))
             self.runs = list(data.get("runs", []))[: self.MAX_RUNS]
-            self.history = list(data.get("history", []))[: self.MAX_HISTORY]
+
+            loaded_sessions = data.get("sessions")
+            if isinstance(loaded_sessions, list) and loaded_sessions:
+                self.sessions = list(loaded_sessions)[: self.MAX_SESSIONS]
+                self.active_session_id = str(data.get("active_session_id") or self.sessions[0].get("session_id", ""))
+            else:
+                legacy_history = list(data.get("history", []))[-self.MAX_HISTORY :]
+                now = datetime.now().isoformat(timespec="seconds")
+                first_id = self._next_session_id()
+                self.sessions = [{
+                    "session_id": first_id,
+                    "title": "Previous Session" if legacy_history else "New Chat",
+                    "created_at": now,
+                    "updated_at": now,
+                    "summary": "",
+                    "context": {"active_topic": "", "last_project": "", "last_mode": ""},
+                    "messages": legacy_history,
+                }]
+                self.active_session_id = first_id
         except Exception:
             self.runs = []
-            self.history = []
+            self.sessions = []
+            self.active_session_id = ""
 
     ALL_TEAM_ROLES: tuple[str, ...] = (
         "Requirements Analyst",
@@ -263,12 +462,18 @@ class MasterOrchestrator:
             "timestamp": ts,
             **(extra or {}),
         }
-        self.history.extend([
+        sess = self._ensure_session()
+        self._auto_title_if_needed(sess, user_text)
+        sess.setdefault("messages", []).extend([
             {"role": "user", "sender": sender_name, "text": user_text, "timestamp": ts},
             ai_entry,
         ])
-        if len(self.history) > self.MAX_HISTORY:
-            self.history = self.history[-self.MAX_HISTORY :]
+        if len(sess["messages"]) > self.MAX_HISTORY:
+            sess["messages"] = sess["messages"][-self.MAX_HISTORY :]
+        sess["updated_at"] = ts
+        ctx = sess.setdefault("context", {"active_topic": "", "last_project": "", "last_mode": ""})
+        ctx["last_mode"] = (extra or {}).get("delegation", {}).get("mode", source)
+        self._update_session_summary(sess)
         self._save()
         return ai_entry
 
@@ -283,14 +488,17 @@ class MasterOrchestrator:
         allow_web: bool = True,
         allow_llm: bool = True,
     ) -> dict[str, Any]:
-        """Handle any non-development task directly as NEXUS Master Controller (no workers used)."""
+        """Handle any non-development task directly as NEXUS using LLM + Memory + Chat Context + Web."""
         low = clean_prompt.lower()
+        sess = self._ensure_session()
         learned_web: dict[str, Any] | None = None
+        web_context_text = ""
         reply = ""
         mood = "analytical"
         source = "master-direct"
+        llm_meta: dict[str, Any] = {"mode": "fallback", "state": "unconfigured", "error": ""}
 
-        # 1. Direct URL or Open-Web research handled straight by NEXUS
+        # 1. Optional live web search / URL reading to ground the answer
         url = re.search(r"https?://[^\s<>\"')]+", clean_prompt, re.IGNORECASE)
         wants_web = allow_web and learning_system is not None and (
             url is not None
@@ -298,13 +506,14 @@ class MasterOrchestrator:
             or "?" in clean_prompt
             or len(clean_prompt.split()) >= 3
         )
+        web_info: dict[str, Any] | None = None
         if wants_web and learning_system is not None:
             fetcher = getattr(learning_system, "web_fetcher", None)
             if fetcher is not None:
                 try:
                     if url is not None:
                         target_url = url.group(0).rstrip(".,;)")
-                        info = fetcher.fetch_url(target_url)
+                        web_info = fetcher.fetch_url(target_url)
                     else:
                         query = re.sub(
                             r"^(?:what is|what are|who is|who was|when was|where is|why is|why does|how does|tell me about|search(?: for| the web for)?|look up|explain|summarize)\s+",
@@ -312,70 +521,116 @@ class MasterOrchestrator:
                             clean_prompt,
                             flags=re.IGNORECASE,
                         ).strip(" ?.!") or clean_prompt
-                        info = fetcher.fetch_topic(query)
+                        web_info = fetcher.fetch_topic(query)
 
-                    summary = (info.get("summary") or "").strip()
-                    key_points = [str(p).strip() for p in info.get("key_points", []) if str(p).strip()][:5]
-                    sources = info.get("sources") or (
-                        [{"title": info.get("title", clean_prompt), "url": info["url"], "domain": info.get("source", "web")}]
-                        if info.get("url")
-                        else []
-                    )
-                    lines = [f"**NEXUS Master Controller — Direct Answer:**", "", f"**{info.get('title', clean_prompt)}**"]
-                    if summary:
-                        lines.extend(["", summary])
-                    if key_points:
-                        lines.extend(["", "**Key Takeaways**"])
-                        lines.extend(f"- {kp}" for kp in key_points)
-                    lines.extend([
-                        "",
-                        "**NEXUS Take:** Handled directly by Master Controller (non-development task — worker team stayed on standby).",
-                    ])
-                    reply = "\n".join(lines)[:3200]
-                    learned_web = {
-                        "topic": info.get("title", clean_prompt),
-                        "source": info.get("source", "web"),
-                        "url": info.get("url", ""),
-                        "sources": sources,
-                        "newly_learned": True,
-                    }
-                    source = "master-web"
-                    mood = "curious"
+                    if web_info:
+                        sources = web_info.get("sources") or (
+                            [{"title": web_info.get("title", clean_prompt), "url": web_info["url"], "domain": web_info.get("source", "web")}]
+                            if web_info.get("url")
+                            else []
+                        )
+                        learned_web = {
+                            "topic": web_info.get("title", clean_prompt),
+                            "source": web_info.get("source", "web"),
+                            "url": web_info.get("url", ""),
+                            "sources": sources,
+                            "newly_learned": True,
+                        }
+                        kps = "\n".join(f"- {p}" for p in (web_info.get("key_points") or [])[:5])
+                        web_context_text = (
+                            f"Title: {web_info.get('title', clean_prompt)}\n"
+                            f"Summary: {web_info.get('summary', '')}\n"
+                            f"{kps}"
+                        ).strip()
+                        sess.setdefault("context", {})["active_topic"] = str(web_info.get("title", clean_prompt))[:60]
                 except Exception:
-                    reply = ""
+                    web_info = None
 
-        # 2. Optional LLM response if configured and web didn't answer
-        if not reply and allow_llm and llm_client is not None and getattr(llm_client, "is_configured", False):
-            try:
-                system_msg = (
-                    "You are NEXUS, the sole interactive Master Controller of Project Elysium. "
-                    "Answer non-development requests clearly and concisely directly yourself."
-                )
-                llm_text = llm_client.generate_text(system_msg, clean_prompt) if hasattr(llm_client, "generate_text") else ""
-                if llm_text:
-                    reply = f"**NEXUS Master Controller:**\n\n{llm_text.strip()}"
-                    source = "master-llm"
-            except Exception:
-                reply = ""
+        # 2. Primary Brain: Real Multi-Turn LLM with Memory + Chat Context + Web Grounding!
+        recalled_mem_text = self.nexus_memory.format_for_prompt(clean_prompt, limit=6)
+        if allow_llm and llm_client is not None and getattr(llm_client, "is_configured", False):
+            sys_parts = [
+                "You are NEXUS, the intelligent Master AI Agent & sole interactive controller of Project Elysium.",
+                "Answer naturally, clearly, accurately, and concisely like a modern AI assistant (ChatGPT/Claude/Gemini).",
+                "Use Markdown formatting (**bold**, bullets, code blocks) when helpful.",
+                "Remember the conversation history and saved user memories below. Never claim to have executed PC actions you didn't run.",
+            ]
+            if recalled_mem_text:
+                sys_parts.append(f"\nLong-Term Memories About User & Projects:\n{recalled_mem_text}")
+            if sess.get("summary"):
+                sys_parts.append(f"\nEarlier Chat Context:\n{sess['summary']}")
+            ctx = sess.get("context") or {}
+            if ctx.get("last_project"):
+                sys_parts.append(f"\nMost Recent Project Built in This Chat: {ctx['last_project']}")
+            if web_context_text:
+                sys_parts.append(f"\nLive Web Search Context (synthesize naturally, don't dump raw text):\n{web_context_text}")
 
-        # 3. Clean built-in Master Controller fallback
-        if not reply:
-            if any(k in low for k in ("thanks", "thank you")):
-                reply = "You're welcome! Send me any **development task** to unleash **all 10 AI agents**, or ask me anything else directly."
-                mood = "friendly"
-            elif not allow_web:
-                reply = (
-                    f"**NEXUS Master Controller (Direct):**\n\n"
-                    f"I handled *\"{clean_prompt}\"* directly without waking the worker team. "
-                    "Turn ON **Internet Access** if you want live web research & summaries, "
-                    "or give me a **development task** (code, app, API, DB, UI, QA, security, DevOps, game, AI) to mobilize **all 10 agents**."
-                )
+            llm_messages = self._build_context_messages(sess, "\n".join(sys_parts), clean_prompt)
+            llm_res = llm_client.generate_text(messages=llm_messages, temperature=0.65, max_tokens=1100)
+            if llm_res and llm_res.get("text"):
+                reply = llm_res["text"].strip()
+                source = f"llm:{llm_res['provider']}"
+                mood = "focused"
+                llm_meta = {
+                    "mode": "live",
+                    "provider": llm_res["provider"],
+                    "model": llm_res["model"],
+                    "state": "live",
+                    "error": "",
+                }
             else:
+                st = llm_client.get_status() if hasattr(llm_client, "get_status") else {}
+                llm_meta = {
+                    "mode": "fallback",
+                    "state": st.get("state", "error"),
+                    "error": st.get("last_error", "LLM call failed."),
+                }
+        elif llm_client is not None and hasattr(llm_client, "get_status"):
+            st = llm_client.get_status()
+            llm_meta = {
+                "mode": "fallback",
+                "state": st.get("state", "unconfigured"),
+                "error": st.get("last_error", "No LLM configured."),
+            }
+
+        # 3. Grounded Web Fallback (when LLM is offline / out of credits)
+        if not reply and web_info is not None:
+            summary = (web_info.get("summary") or "").strip()
+            key_points = [str(p).strip() for p in web_info.get("key_points", []) if str(p).strip()][:5]
+            lines = [f"**NEXUS Master Controller — Direct Answer:**", "", f"**{web_info.get('title', clean_prompt)}**"]
+            if summary:
+                lines.extend(["", summary])
+            if key_points:
+                lines.extend(["", "**Key Takeaways**"])
+                lines.extend(f"- {kp}" for kp in key_points)
+            lines.extend(["", "**NEXUS Take:** Synthesized from live web search while LLM is in fallback mode."])
+            reply = "\n".join(lines)[:3200]
+            source = "master-web"
+            mood = "curious"
+
+        # 4. Memory/Context-aware Offline Fallback
+        if not reply:
+            if any(k in low for k in ("what do you remember", "my memory", "what did i tell you", "my preferences")):
+                if recalled_mem_text:
+                    reply = f"**Here is what I remember from my Memory Vault:**\n\n{recalled_mem_text}"
+                    mood = "analytical"
+                else:
+                    reply = "My Memory Vault is empty so far! Tell me things like *\"Remember that I prefer Python and FastAPI\"* and I'll keep them across every chat."
+            elif any(k in low for k in ("thanks", "thank you")):
+                reply = "You're welcome! Start a **+ New Chat** anytime, ask me anything, or give a **development task** to unleash **all 10 AI agents**."
+                mood = "friendly"
+            elif recalled_mem_text and any(k in low for k in ("my name", "who am i", "my stack")):
+                reply = f"**From my Memory Vault:**\n\n{recalled_mem_text}"
+                mood = "friendly"
+            else:
+                ctx_hint = ""
+                if (sess.get("context") or {}).get("last_project"):
+                    ctx_hint = f"\n\n*(Active context: working on **{sess['context']['last_project']}**)*"
+                reason = f"\n\n> **LLM Status:** `{llm_meta.get('state')}` — {llm_meta.get('error') or 'Click **⚙️ LLM** in the header to connect Gemini, Groq, OpenRouter, OpenAI, or Ollama.'}"
                 reply = (
-                    f"**NEXUS Master Controller (Direct):**\n\n"
-                    f"I processed *\"{clean_prompt}\"* directly (worker team remained on standby because this isn't a development task). "
-                    "Ask me to check/control your laptop, search a live topic or URL, check **team status**, "
-                    "or give a **development task** to dispatch **all 10 specialist agents** together."
+                    f"**NEXUS Master Controller (Fallback Mode):**\n\n"
+                    f"I noted *\"{clean_prompt}\"* in this chat's context."
+                    f"{ctx_hint}{reason}"
                 )
 
         delegation = {"mode": "master_direct", "controller_mode": "master_direct", "agents": []}
@@ -386,7 +641,11 @@ class MasterOrchestrator:
             ts,
             mood=mood,
             source=source,
-            extra={"learned_web": learned_web, "delegation": delegation},
+            extra={
+                "learned_web": learned_web,
+                "delegation": delegation,
+                "llm_meta": llm_meta,
+            },
         )
         return {
             "mode": "master_direct",
@@ -394,6 +653,7 @@ class MasterOrchestrator:
             "reply": reply,
             "delegated": [],
             "learned_web": learned_web,
+            "llm_meta": llm_meta,
         }
 
     def run_team_sprint(
@@ -403,20 +663,56 @@ class MasterOrchestrator:
         world_time: datetime | str,
         memory_system: Any | None = None,
         chat_engine: Any | None = None,
+        llm_client: Any | None = None,
+        allow_llm: bool = True,
         sender_name: str = "You",
     ) -> dict[str, Any]:
-        """Mobilize ALL 10 specialist AI agents on any focused development task."""
+        """Mobilize ALL 10 specialist AI agents on any focused development task (LLM-powered when live!)."""
         clean_prompt = str(prompt).strip()
         if not clean_prompt:
             raise ValueError("Development task prompt cannot be empty.")
 
-        ts = (
-            world_time.isoformat(timespec="seconds")
-            if isinstance(world_time, datetime)
-            else str(world_time)
-        )
+        ts = self._now_iso(world_time)
+        sess = self._ensure_session()
         feature_label, slug = extract_feature_name(clean_prompt)
         lead_role = self.pick_specialist(clean_prompt)
+        sess.setdefault("context", {})["active_topic"] = feature_label
+
+        # Optional single-shot LLM call generating custom deliverables for ALL 10 roles!
+        llm_role_outputs: dict[str, str] = {}
+        llm_meta: dict[str, Any] = {"mode": "fallback", "state": "unconfigured", "error": ""}
+        if allow_llm and llm_client is not None and getattr(llm_client, "is_configured", False):
+            recalled = self.nexus_memory.format_for_prompt(clean_prompt, limit=6)
+            roles_list = ", ".join(self.ALL_TEAM_ROLES)
+            sys_prompt = (
+                "You are NEXUS orchestrating ALL 10 specialist software engineering agents together. "
+                "Generate tailored, concrete, prompt-specific deliverables (actual code, SQL, tests, architecture, UI, security, DevOps) "
+                "for the user's EXACT request—do NOT write generic boilerplate.\n"
+                f"Respond ONLY with valid JSON mapping each exact role name ({roles_list}) to a concise Markdown string deliverable (<= 700 chars each; lead role '{lead_role}' up to 1400 chars)."
+            )
+            if recalled:
+                sys_prompt += f"\n\nSaved User Memories:\n{recalled}"
+            if sess.get("summary"):
+                sys_prompt += f"\n\nEarlier Chat Context:\n{sess['summary']}"
+            msgs = self._build_context_messages(sess, sys_prompt, clean_prompt)
+            parsed, meta = llm_client.generate_json(messages=msgs, temperature=0.45, max_tokens=3000)
+            if isinstance(parsed, dict) and meta:
+                for role in self.ALL_TEAM_ROLES:
+                    val = parsed.get(role)
+                    if isinstance(val, str) and val.strip():
+                        llm_role_outputs[role] = val.strip()[:2400]
+                if llm_role_outputs:
+                    llm_meta = {
+                        "mode": "live",
+                        "provider": meta["provider"],
+                        "model": meta["model"],
+                        "state": "live",
+                        "error": "",
+                    }
+            if llm_meta["mode"] != "live" and hasattr(llm_client, "get_status"):
+                st = llm_client.get_status()
+                llm_meta = {"mode": "fallback", "state": st.get("state", "error"), "error": st.get("last_error", "")}
+
         steps: list[dict[str, Any]] = []
         team_outputs: list[dict[str, Any]] = []
         lead_output: dict[str, Any] | None = None
@@ -434,6 +730,7 @@ class MasterOrchestrator:
             rd = deliv["role_deliverable"]
             is_lead = role == lead_role
             short_tag = self.ROLE_SHORT_TAGS.get(role, role[:3].upper())
+            content_text = llm_role_outputs.get(role) or deliv["reply"][:2400]
 
             citizen.current_goal = f"NEXUS Sprint: {rd['deliverable_type']}"[:48]
             citizen.current_thought = f"Delivered {rd['deliverable_type']} for {feature_label}."[:140]
@@ -464,9 +761,9 @@ class MasterOrchestrator:
                         "role": "assistant",
                         "sender": citizen.name,
                         "citizen_id": citizen.citizen_id,
-                        "text": deliv["reply"][:2600],
+                        "text": content_text,
                         "mood": "focused",
-                        "source": "role-agent",
+                        "source": "llm-role" if role in llm_role_outputs else "role-agent",
                         "timestamp": ts,
                         "action_taken": None,
                         "learned_web": None,
@@ -483,7 +780,7 @@ class MasterOrchestrator:
                 "role": role,
                 "short_tag": short_tag,
                 "deliverable": rd["deliverable_type"],
-                "reply": deliv["reply"][:2400],
+                "reply": content_text,
                 "is_lead": is_lead,
                 "status": "completed",
             }
@@ -500,7 +797,6 @@ class MasterOrchestrator:
             if is_lead:
                 lead_output = entry
 
-        # Put lead specialist first in reply tab order while keeping SDLC list in `steps`
         if lead_output is None and team_outputs:
             lead_output = team_outputs[0]
 
@@ -509,8 +805,9 @@ class MasterOrchestrator:
             for o in team_outputs
         )
         lead_text = lead_output["reply"] if lead_output else ""
+        llm_badge = f" (`{llm_meta['provider']}/{llm_meta['model']}`)" if llm_meta["mode"] == "live" else ""
         reply = (
-            f"**NEXUS mobilized ALL {len(team_outputs)} AI agents** for **{feature_label}** "
+            f"**NEXUS mobilized ALL {len(team_outputs)} AI agents{llm_badge}** for **{feature_label}** "
             f"(Lead: **{lead_output['name'] if lead_output else 'Team'} — {lead_output['role'] if lead_output else ''}**)\n\n"
             f"{lead_text}\n\n"
             f"**All {len(team_outputs)} Agent Contributions**\n{roster_lines}"
@@ -531,6 +828,7 @@ class MasterOrchestrator:
                 "delegation": delegation,
                 "team_outputs": team_outputs,
                 "sprint_feature": feature_label,
+                "llm_meta": llm_meta,
             },
         )
         return {
@@ -540,6 +838,7 @@ class MasterOrchestrator:
             "reply": reply,
             "delegated": steps,
             "team_outputs": team_outputs,
+            "llm_meta": llm_meta,
         }
 
     def dispatch_task(
@@ -560,8 +859,9 @@ class MasterOrchestrator:
         allow_llm: bool = True,
         selected_roles: list[str] | None = None,
         sender_name: str = "You",
+        session_id: str | None = None,
     ) -> dict[str, Any]:
-        """Centralized NEXUS controller:
+        """Centralized NEXUS controller with multi-chat sessions, persistent memory, chat context & LLM:
         - Development task -> mobilize ALL 10 specialist AI agents together.
         - Non-development task -> handled directly by NEXUS Master Controller.
         """
@@ -569,12 +869,20 @@ class MasterOrchestrator:
         if not clean_prompt:
             raise ValueError("Task prompt cannot be empty.")
 
-        ts = (
-            world_time.isoformat(timespec="seconds")
-            if isinstance(world_time, datetime)
-            else str(world_time)
-        )
+        if session_id:
+            if any(s.get("session_id") == session_id for s in self.sessions):
+                self.active_session_id = session_id
+        sess = self._ensure_session()
+
+        ts = self._now_iso(world_time)
         low = clean_prompt.lower()
+
+        # Always extract persistent preferences/facts/instructions into NEXUS Memory Vault
+        memories_saved = self.nexus_memory.extract_and_save(
+            clean_prompt,
+            session_id=sess["session_id"],
+            world_time=world_time,
+        )
 
         # 1. Non-Dev: Team Status (Master Controller direct read-only telemetry)
         if any(k in low for k in ("team status", "agent status", "show team", "who is on the team", "list agents", "worker status", "all agents")):
@@ -692,9 +1000,20 @@ class MasterOrchestrator:
                 selected_roles=selected_roles,
                 sender_name=sender_name,
             )
+            sess.setdefault("context", {})["last_project"] = run["project_name"]
+            self.nexus_memory.add(
+                content=f"Built project '{run['project_name']}' ({len(run['files_created'])} files) at {run['target_dir']}",
+                category="project",
+                importance=7,
+                session_id=sess["session_id"],
+                world_time=world_time,
+            )
             return {
                 "mode": "project_build",
                 "controller_mode": "all_agents",
+                "session_id": sess["session_id"],
+                "session_title": sess.get("title", "New Chat"),
+                "memories_saved": memories_saved,
                 "reply": run["reply"],
                 "master_run": run,
                 "delegated": run["steps"],
@@ -702,17 +1021,23 @@ class MasterOrchestrator:
             }
 
         if self.is_development_task(clean_prompt):
-            return self.run_team_sprint(
+            res = self.run_team_sprint(
                 prompt=clean_prompt,
                 registry=registry,
                 world_time=world_time,
                 memory_system=memory_system,
                 chat_engine=chat_engine,
+                llm_client=llm_client,
+                allow_llm=allow_llm,
                 sender_name=sender_name,
             )
+            res["session_id"] = sess["session_id"]
+            res["session_title"] = sess.get("title", "New Chat")
+            res["memories_saved"] = memories_saved
+            return res
 
         # 5. Non-Development Task → Handled directly by NEXUS Master Controller!
-        return self._handle_master_direct_query(
+        res = self._handle_master_direct_query(
             clean_prompt=clean_prompt,
             world_time=world_time,
             ts=ts,
@@ -722,32 +1047,41 @@ class MasterOrchestrator:
             allow_web=allow_web,
             allow_llm=allow_llm,
         )
+        res["session_id"] = sess["session_id"]
+        res["session_title"] = sess.get("title", "New Chat")
+        res["memories_saved"] = memories_saved
+        return res
 
     def get_profile(self) -> dict[str, Any]:
         dev_sprints = sum(
-            1 for m in self.history if m.get("role") == "assistant" and m.get("source") == "all-10-sprint"
+            1 for s in self.sessions for m in s.get("messages", [])
+            if m.get("role") == "assistant" and m.get("source") == "all-10-sprint"
         )
         direct_tasks = sum(
-            1 for m in self.history
-            if m.get("role") == "assistant" and str(m.get("source", "")).startswith("master-") and m.get("source") != "master-agent"
+            1 for s in self.sessions for m in s.get("messages", [])
+            if m.get("role") == "assistant"
+            and (str(m.get("source", "")).startswith("master-") or str(m.get("source", "")).startswith("llm:"))
+            and m.get("source") != "master-agent"
         )
         return {
             "agent_id": self.AGENT_ID,
             "name": self.NAME,
             "role": self.ROLE,
             "exclusive_control": True,
-            "tagline": "The sole interactive AI Controller — Dev tasks mobilize all 10 agents; non-dev tasks run directly inside NEXUS",
+            "tagline": "Modern Master AI Agent with multi-provider LLM, persistent memory, chat context & multi-chat sessions",
             "deliverables": [
-                "Dev Task → All 10 AI Agents",
-                "Non-Dev Task → NEXUS Direct",
-                "Workers locked (read-only)",
-                "Runnable builds + safety gate",
+                "Multi-Provider LLM + Fallback",
+                "Persistent Memory Vault",
+                "Multi-Chat Sessions & Context",
+                "Dev → All 10 • Other → Direct",
             ],
             "stats": {
                 "projects_built": len(self.runs),
                 "dev_sprints": dev_sprints,
                 "direct_tasks": direct_tasks,
                 "managed_agents": len(self.ALL_TEAM_ROLES),
+                "total_sessions": len(self.sessions),
+                "memories_count": len(self.nexus_memory.memories),
             },
             "quick_prompts": [
                 {"group": "dev", "label": "Build Todo Web App", "message": "Build a complete todo web app with REST API and UI"},
@@ -999,7 +1333,14 @@ class MasterOrchestrator:
         self.runs.insert(0, run_record)
         self.runs = self.runs[: self.MAX_RUNS]
 
-        self.history.extend([
+        sess = self._ensure_session()
+        self._auto_title_if_needed(sess, clean_prompt)
+        sess["updated_at"] = ts
+        ctx = sess.setdefault("context", {"active_topic": "", "last_project": "", "last_mode": ""})
+        ctx["last_project"] = feature_label
+        ctx["active_topic"] = feature_label
+        ctx["last_mode"] = "project_build"
+        sess.setdefault("messages", []).extend([
             {
                 "role": "user",
                 "sender": sender_name,
@@ -1032,8 +1373,9 @@ class MasterOrchestrator:
                 },
             },
         ])
-        if len(self.history) > self.MAX_HISTORY:
-            self.history = self.history[-self.MAX_HISTORY :]
+        if len(sess["messages"]) > self.MAX_HISTORY:
+            sess["messages"] = sess["messages"][-self.MAX_HISTORY :]
+        self._update_session_summary(sess)
 
         self._save()
         return run_record
