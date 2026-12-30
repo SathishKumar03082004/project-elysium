@@ -1,6 +1,7 @@
 import json
 import threading
 from http.server import ThreadingHTTPServer
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 from elysium.intelligence import WebKnowledgeFetcher
@@ -86,6 +87,8 @@ def test_observer_api_state_and_controls(tmp_path):
                 chat_html = resp.read().decode("utf-8")
                 assert "cw-allow-agent" in chat_html
                 assert "cw-control-strip" in chat_html
+                assert "nx-pipeline-track" in chat_html
+                assert "NEXUS" in chat_html
 
         # 2. Returns full state JSON including memories
         with urlopen(f"{base}/api/state") as resp:
@@ -141,8 +144,8 @@ def test_observer_api_state_and_controls(tmp_path):
             assert "learning" in city_state["citizens"][0]
             assert "role_profile" in city_state["citizens"][0]
 
-        # 4j. Backend Engineer (CIT-0009 Omar) plays his Backend role in /api/chat
-        be_req = Request(
+        # 4j. Worker agents are strictly locked (non-interactable) on POST /api/chat -> 403 Forbidden
+        blocked_req = Request(
             f"{base}/api/chat",
             data=json.dumps({
                 "citizen_id": "CIT-0009",
@@ -152,13 +155,14 @@ def test_observer_api_state_and_controls(tmp_path):
             headers={"Content-Type": "application/json"},
             method="POST",
         )
-        with urlopen(be_req) as resp:
-            be_state = json.loads(resp.read().decode("utf-8"))
-            assert be_state["chat_response"]["source"] == "role-agent"
-            assert "CREATE TABLE" in be_state["chat_response"]["reply"]
-            assert be_state["chat_response"]["role_deliverable"]["handoff_name"] == "Riya"
-            omar = next(c for c in be_state["citizens"] if c["citizen_id"] == "CIT-0009")
-            assert omar["active_context"]["feature"] == "Orders"
+        try:
+            urlopen(blocked_req)
+            assert False, "Expected 403 Forbidden for locked worker chat"
+        except HTTPError as err:
+            assert err.code == 403
+            err_body = json.loads(err.read().decode("utf-8"))
+            assert err_body["locked"] is True
+            assert err_body["master_endpoint"] == "/api/master/task"
 
         # 4d. Trains all 10 citizen PPO actor-critic models
         train_req = Request(
@@ -204,80 +208,11 @@ def test_observer_api_state_and_controls(tmp_path):
             assert mira["learning"]["domain_progress"]["learned_count"] == 3
             assert mira["learning"]["domain_progress"]["total_topics"] == 10
 
-        # 4g. Interactive chat with Mira about her coding domain and action request
-        chat_req = Request(
-            f"{base}/api/chat",
-            data=json.dumps({
-                "citizen_id": "CIT-0002",
-                "message": "What have you learned in your domain?",
-                "sender": "Architect",
-            }).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
-            method="POST",
-        )
-        with urlopen(chat_req) as resp:
-            chat_state = json.loads(resp.read().decode("utf-8"))
-            assert chat_state["chat_response"]["citizen_id"] == "CIT-0002"
-            assert "Software Engineering & Coding" in chat_state["chat_response"]["reply"]
-            assert len(chat_state["chat_feed"]) >= 2
-            mira = next(c for c in chat_state["citizens"] if c["citizen_id"] == "CIT-0002")
-            assert len(mira["chat_history"]) == 2
-            assert any("Talked with Architect" in m["description"] for m in mira["memories"])
-
-        # 4h. Live internet learning via chat question
-        web_chat_req = Request(
-            f"{base}/api/chat",
-            data=json.dumps({
-                "citizen_id": "CIT-0001",
-                "message": "What is Photosynthesis?",
-                "sender": "Architect",
-                "allow_web": True,
-            }).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
-            method="POST",
-        )
-        with urlopen(web_chat_req) as resp:
-            web_chat_state = json.loads(resp.read().decode("utf-8"))
-            lw = web_chat_state["chat_response"]["learned_web"]
-            assert lw is not None
-            assert lw["newly_learned"] is True
-            assert lw["topic"] == "Photosynthesis"
-            assert "Photosynthesis" in web_chat_state["chat_response"]["reply"]
-            arin = next(c for c in web_chat_state["citizens"] if c["citizen_id"] == "CIT-0001")
-            assert any(k["topic"] == "Photosynthesis" for k in arin["learning"]["knowledge"])
-
-        # 4i. Laptop Agent low-risk task + high-risk confirmation flow
-        agent_req = Request(
-            f"{base}/api/chat",
-            data=json.dumps({
-                "citizen_id": "CIT-0001",
-                "message": "run command Get-Date",
-                "allow_agent": True,
-            }).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
-            method="POST",
-        )
-        with urlopen(agent_req) as resp:
-            agent_state = json.loads(resp.read().decode("utf-8"))
-            aa = agent_state["chat_response"]["agent_action"]
-            assert aa["status"] == "needs_confirmation"
-            assert len(agent_state["agent_pending"]) == 1
-            action_id = aa["action_id"]
-
-        confirm_req = Request(
-            f"{base}/api/agent/confirm",
-            data=json.dumps({"action_id": action_id, "approved": True}).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
-            method="POST",
-        )
-        with urlopen(confirm_req) as resp:
-            confirmed = json.loads(resp.read().decode("utf-8"))
-            assert confirmed["agent_result"]["status"] == "executed"
-            assert len(confirmed["agent_pending"]) == 0
-
-        with urlopen(f"{base}/api/agent/history") as resp:
-            hist = json.loads(resp.read().decode("utf-8"))
-            assert len(hist["history"]) >= 2
+        # 4g-4i. Verify all citizens report locked=True in /api/state (read-only)
+        with urlopen(f"{base}/api/state") as resp:
+            lock_state = json.loads(resp.read().decode("utf-8"))
+            assert all(c["locked"] is True for c in lock_state["citizens"])
+            assert lock_state["master_agent"]["profile"]["exclusive_control"] is True
 
         # 4k. NEXUS Master Orchestrator builds a real multi-file project using all agents
         master_req = Request(
@@ -294,7 +229,8 @@ def test_observer_api_state_and_controls(tmp_path):
             run = master_state["master_run"]
             assert run["status"] == "built"
             assert run["syntax_ok"] is True
-            assert len(run["steps"]) >= 8
+            assert len(run["steps"]) == 10
+            assert len(run["team_outputs"]) == 10
             assert len(run["files_created"]) >= 9
             assert master_state["master_agent"]["runs"][0]["run_id"] == run["run_id"]
 
@@ -302,6 +238,88 @@ def test_observer_api_state_and_controls(tmp_path):
             mstat = json.loads(resp.read().decode("utf-8"))
             assert mstat["profile"]["name"] == "NEXUS"
             assert len(mstat["runs"]) == 1
+
+        # 4l. Exclusive NEXUS routing (/api/master/task): dev -> ALL 10, non-dev -> Master Direct
+        team_req = Request(
+            f"{base}/api/master/task",
+            data=json.dumps({"prompt": "team status"}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(team_req) as resp:
+            team_state = json.loads(resp.read().decode("utf-8"))
+            assert team_state["master_result"]["mode"] == "team_status"
+            assert team_state["master_result"]["controller_mode"] == "master_direct"
+            assert team_state["master_result"]["delegated"] == []
+
+        qa_req = Request(
+            f"{base}/api/master/task",
+            data=json.dumps({
+                "prompt": "Write a QA test plan and pytest cases for login",
+                "allow_web": False,
+            }).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(qa_req) as resp:
+            qa_state = json.loads(resp.read().decode("utf-8"))
+            mres = qa_state["master_result"]
+            assert mres["mode"] == "team_dev_sprint"
+            assert mres["controller_mode"] == "all_agents"
+            assert len(mres["delegated"]) == 10
+            assert len(mres["team_outputs"]) == 10
+            assert any(d["name"] == "Kiran" and d["is_lead"] for d in mres["delegated"])
+            assert "def test_" in mres["reply"]
+
+        web_req = Request(
+            f"{base}/api/master/task",
+            data=json.dumps({
+                "prompt": "What is Solar energy?",
+                "allow_web": True,
+            }).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(web_req) as resp:
+            web_state = json.loads(resp.read().decode("utf-8"))
+            assert web_state["master_result"]["mode"] == "master_direct"
+            assert web_state["master_result"]["controller_mode"] == "master_direct"
+            assert web_state["master_result"]["delegated"] == []
+            assert web_state["master_result"]["learned_web"]["newly_learned"] is True
+
+        nexus_pc_req = Request(
+            f"{base}/api/master/task",
+            data=json.dumps({
+                "prompt": "run command Get-Date",
+                "allow_pc": True,
+            }).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(nexus_pc_req) as resp:
+            npc_state = json.loads(resp.read().decode("utf-8"))
+            npc_action = npc_state["master_result"]["agent_action"]
+            assert npc_state["master_result"]["mode"] == "laptop_task"
+            assert npc_action["status"] == "needs_confirmation"
+            npc_action_id = npc_action["action_id"]
+
+        npc_confirm_req = Request(
+            f"{base}/api/agent/confirm",
+            data=json.dumps({"action_id": npc_action_id, "approved": True}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(npc_confirm_req) as resp:
+            npc_done = json.loads(resp.read().decode("utf-8"))
+            assert npc_done["agent_result"]["status"] == "executed"
+            synced = [
+                m for m in npc_done["master_agent"]["history"]
+                if isinstance(m.get("agent_action"), dict)
+                and m["agent_action"].get("action_id") == npc_action_id
+            ]
+            assert len(synced) == 1
+            assert synced[0]["agent_action"]["status"] == "executed"
+            assert "NEXUS approved & executed" in synced[0]["text"]
 
         # 4c. Advances forward to target solar hour (sunset 18:15)
         sunset_req = Request(

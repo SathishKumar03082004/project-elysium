@@ -6,21 +6,6 @@
             {
                 "memory_id": "MEM-001552",
                 "citizen_id": "CIT-0001",
-                "timestamp": "0002-01-02T17:39:00",
-                "event_type": "task",
-                "location": "home",
-                "description": "Laptop Agent (executed): check battery and laptop status -> Checked your laptop status.",
-                "importance": 7,
-                "tags": [
-                    "agent",
-                    "laptop",
-                    "system_info",
-                    "executed"
-                ]
-            },
-            {
-                "memory_id": "MEM-001552",
-                "citizen_id": "CIT-0001",
                 "timestamp": "0002-01-02T17:47:35",
                 "event_type": "learning",
                 "location": "home",
@@ -333,22 +318,25 @@
                     "software architect",
                     "check_battery_laptop"
                 ]
+            },
+            {
+                "memory_id": "MEM-001661",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0002-01-02T22:52:19",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via NEXUS on 'Login': System Architecture (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "nexus",
+                    "dev-sprint",
+                    "all-agents",
+                    "software architect",
+                    "login"
+                ]
             }
         ],
         "CIT-0002": [
-            {
-                "memory_id": "MEM-000932",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0002-01-02T12:00:00",
-                "event_type": "activity",
-                "location": "workshop",
-                "description": "Completed work at workshop (4.0h).",
-                "importance": 5,
-                "tags": [
-                    "work",
-                    "workshop"
-                ]
-            },
             {
                 "memory_id": "MEM-000934",
                 "citizen_id": "CIT-0002",
@@ -653,44 +641,25 @@
                     "software developer",
                     "check_battery_laptop"
                 ]
+            },
+            {
+                "memory_id": "MEM-001663",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0002-01-02T22:52:19",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via NEXUS on 'Login': Code Implementation (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "nexus",
+                    "dev-sprint",
+                    "all-agents",
+                    "software developer",
+                    "login"
+                ]
             }
         ],
         "CIT-0003": [
-            {
-                "memory_id": "MEM-001552",
-                "citizen_id": "CIT-0003",
-                "timestamp": "0002-01-02T17:23:33",
-                "event_type": "learning",
-                "location": "home",
-                "description": "Learned (farming-simulator.com) [Farming]: Welcome to the official website of Farming Simulator, the #1 farming simulation game by GIANTS Software. News, mods, tutorials, support & more: Get all important information about ...",
-                "importance": 9,
-                "tags": [
-                    "agriculture & sustainability",
-                    "domain",
-                    "farming",
-                    "agriculture",
-                    "learning",
-                    "farming-simulator.com"
-                ]
-            },
-            {
-                "memory_id": "MEM-001553",
-                "citizen_id": "CIT-0003",
-                "timestamp": "0002-01-02T17:23:33",
-                "event_type": "social",
-                "location": "home",
-                "description": "Talked with You at home: \"tell me about Farming\" -> replied \"I searched the internet (4 web source(s): farming-simulator.com, crazygames.com, usda.gov) and learned about F\"",
-                "importance": 7,
-                "tags": [
-                    "chat",
-                    "conversation",
-                    "visitor",
-                    "home",
-                    "tell",
-                    "about",
-                    "farming"
-                ]
-            },
             {
                 "memory_id": "MEM-001551",
                 "citizen_id": "CIT-0003",
@@ -997,22 +966,40 @@
                     "qa tester",
                     "check_battery_laptop"
                 ]
+            },
+            {
+                "memory_id": "MEM-001660",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0002-01-02T22:41:27",
+                "event_type": "task",
+                "location": "home",
+                "description": "QA Tester deliverable (QA Test Plan & pytest) for 'Login': Write a QA test plan and pytest cases for user login",
+                "importance": 8,
+                "tags": [
+                    "role",
+                    "development",
+                    "qa tester",
+                    "login"
+                ]
+            },
+            {
+                "memory_id": "MEM-001667",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0002-01-02T22:52:19",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via NEXUS on 'Login': QA Test Plan & pytest (LEAD).",
+                "importance": 8,
+                "tags": [
+                    "nexus",
+                    "dev-sprint",
+                    "all-agents",
+                    "qa tester",
+                    "login"
+                ]
             }
         ],
         "CIT-0004": [
-            {
-                "memory_id": "MEM-001335",
-                "citizen_id": "CIT-0004",
-                "timestamp": "0002-01-02T07:30:00",
-                "event_type": "activity",
-                "location": "school",
-                "description": "Completed walk at school (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "school"
-                ]
-            },
             {
                 "memory_id": "MEM-001337",
                 "citizen_id": "CIT-0004",
@@ -1313,48 +1300,25 @@
                     "requirements analyst",
                     "check_battery_laptop"
                 ]
+            },
+            {
+                "memory_id": "MEM-001660",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0002-01-02T22:52:19",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via NEXUS on 'Login': PRD & User Stories (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "nexus",
+                    "dev-sprint",
+                    "all-agents",
+                    "requirements analyst",
+                    "login"
+                ]
             }
         ],
         "CIT-0005": [
-            {
-                "memory_id": "MEM-001546",
-                "citizen_id": "CIT-0005",
-                "timestamp": "0002-01-02T07:30:00",
-                "event_type": "activity",
-                "location": "market",
-                "description": "Completed walk at market (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "market"
-                ]
-            },
-            {
-                "memory_id": "MEM-001548",
-                "citizen_id": "CIT-0005",
-                "timestamp": "0002-01-02T08:00:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-001550",
-                "citizen_id": "CIT-0005",
-                "timestamp": "0002-01-02T12:00:00",
-                "event_type": "activity",
-                "location": "construction_site",
-                "description": "Completed work at construction_site (4.0h).",
-                "importance": 5,
-                "tags": [
-                    "work",
-                    "construction_site"
-                ]
-            },
             {
                 "memory_id": "MEM-001552",
                 "citizen_id": "CIT-0005",
@@ -1628,48 +1592,55 @@
                     "devops engineer",
                     "check_battery_laptop"
                 ]
+            },
+            {
+                "memory_id": "MEM-001661",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0002-01-02T22:43:04",
+                "event_type": "task",
+                "location": "home",
+                "description": "NEXUS PC dispatch (executed): List files on Desktop -> Listed 1 item(s) in Desktop.",
+                "importance": 7,
+                "tags": [
+                    "nexus",
+                    "master",
+                    "laptop",
+                    "list_files"
+                ]
+            },
+            {
+                "memory_id": "MEM-001663",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0002-01-02T22:43:16",
+                "event_type": "task",
+                "location": "home",
+                "description": "NEXUS PC dispatch (executed): List files on Desktop -> Listed 1 item(s) in Desktop.",
+                "importance": 7,
+                "tags": [
+                    "nexus",
+                    "master",
+                    "laptop",
+                    "list_files"
+                ]
+            },
+            {
+                "memory_id": "MEM-001669",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0002-01-02T22:52:19",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via NEXUS on 'Login': Dockerfile & CI/CD Pipeline (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "nexus",
+                    "dev-sprint",
+                    "all-agents",
+                    "devops engineer",
+                    "login"
+                ]
             }
         ],
         "CIT-0006": [
-            {
-                "memory_id": "MEM-001757",
-                "citizen_id": "CIT-0006",
-                "timestamp": "0002-01-02T07:30:00",
-                "event_type": "activity",
-                "location": "dining_hall",
-                "description": "Completed walk at dining_hall (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "dining_hall"
-                ]
-            },
-            {
-                "memory_id": "MEM-001759",
-                "citizen_id": "CIT-0006",
-                "timestamp": "0002-01-02T08:00:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-001761",
-                "citizen_id": "CIT-0006",
-                "timestamp": "0002-01-02T12:00:00",
-                "event_type": "activity",
-                "location": "clinic",
-                "description": "Completed work at clinic (4.0h).",
-                "importance": 5,
-                "tags": [
-                    "work",
-                    "clinic"
-                ]
-            },
             {
                 "memory_id": "MEM-001763",
                 "citizen_id": "CIT-0006",
@@ -1944,22 +1915,55 @@
                     "cybersecurity engineer",
                     "check_battery_laptop"
                 ]
+            },
+            {
+                "memory_id": "MEM-001660",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0002-01-02T22:43:04",
+                "event_type": "task",
+                "location": "home",
+                "description": "NEXUS PC dispatch (executed): List files on Desktop -> Listed 1 item(s) in Desktop.",
+                "importance": 7,
+                "tags": [
+                    "nexus",
+                    "master",
+                    "laptop",
+                    "list_files"
+                ]
+            },
+            {
+                "memory_id": "MEM-001662",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0002-01-02T22:43:16",
+                "event_type": "task",
+                "location": "home",
+                "description": "NEXUS PC dispatch (executed): List files on Desktop -> Listed 1 item(s) in Desktop.",
+                "importance": 7,
+                "tags": [
+                    "nexus",
+                    "master",
+                    "laptop",
+                    "list_files"
+                ]
+            },
+            {
+                "memory_id": "MEM-001668",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0002-01-02T22:52:19",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via NEXUS on 'Login': Threat Model & Security Checklist (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "nexus",
+                    "dev-sprint",
+                    "all-agents",
+                    "cybersecurity engineer",
+                    "login"
+                ]
             }
         ],
         "CIT-0007": [
-            {
-                "memory_id": "MEM-001976",
-                "citizen_id": "CIT-0007",
-                "timestamp": "0002-01-02T06:30:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
             {
                 "memory_id": "MEM-001978",
                 "citizen_id": "CIT-0007",
@@ -2251,22 +2255,25 @@
                     "gamedev",
                     "domain"
                 ]
+            },
+            {
+                "memory_id": "MEM-001665",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0002-01-02T22:52:19",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via NEXUS on 'Login': Gameplay Loop & Starter Code (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "nexus",
+                    "dev-sprint",
+                    "all-agents",
+                    "game developer",
+                    "login"
+                ]
             }
         ],
         "CIT-0008": [
-            {
-                "memory_id": "MEM-002186",
-                "citizen_id": "CIT-0008",
-                "timestamp": "0002-01-02T06:00:00",
-                "event_type": "activity",
-                "location": "home",
-                "description": "Completed sleep at home (8.0h).",
-                "importance": 4,
-                "tags": [
-                    "sleep",
-                    "home"
-                ]
-            },
             {
                 "memory_id": "MEM-002188",
                 "citizen_id": "CIT-0008",
@@ -2558,22 +2565,25 @@
                     "learning",
                     "domain"
                 ]
+            },
+            {
+                "memory_id": "MEM-001666",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0002-01-02T22:52:19",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via NEXUS on 'Login': ML/AI Pipeline & Code (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "nexus",
+                    "dev-sprint",
+                    "all-agents",
+                    "ai/ml engineer",
+                    "login"
+                ]
             }
         ],
         "CIT-0009": [
-            {
-                "memory_id": "MEM-002399",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0002-01-02T08:00:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
             {
                 "memory_id": "MEM-002401",
                 "citizen_id": "CIT-0009",
@@ -2876,22 +2886,25 @@
                     "backend engineer",
                     "check_battery_laptop"
                 ]
+            },
+            {
+                "memory_id": "MEM-001662",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0002-01-02T22:52:19",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via NEXUS on 'Login': Backend API & SQL Schema (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "nexus",
+                    "dev-sprint",
+                    "all-agents",
+                    "backend engineer",
+                    "login"
+                ]
             }
         ],
         "CIT-0010": [
-            {
-                "memory_id": "MEM-001549",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0002-01-02T17:00:00",
-                "event_type": "activity",
-                "location": "library",
-                "description": "Completed work at library (0.3h).",
-                "importance": 5,
-                "tags": [
-                    "work",
-                    "library"
-                ]
-            },
             {
                 "memory_id": "MEM-001561",
                 "citizen_id": "CIT-0010",
@@ -3200,6 +3213,22 @@
                     "team",
                     "frontend developer",
                     "check_battery_laptop"
+                ]
+            },
+            {
+                "memory_id": "MEM-001664",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0002-01-02T22:52:19",
+                "event_type": "task",
+                "location": "home",
+                "description": "All-10 Dev Sprint via NEXUS on 'Login': UI Component & Accessibility (SUPPORT).",
+                "importance": 6,
+                "tags": [
+                    "nexus",
+                    "dev-sprint",
+                    "all-agents",
+                    "frontend developer",
+                    "login"
                 ]
             }
         ]
@@ -10072,6 +10101,24 @@
                 "tags": [
                     "life_state",
                     "strained"
+                ]
+            },
+            {
+                "memory_id": "MEM-001553",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0002-01-02T17:23:33",
+                "event_type": "social",
+                "location": "home",
+                "description": "Talked with You at home: \"tell me about Farming\" -> replied \"I searched the internet (4 web source(s): farming-simulator.com, crazygames.com, usda.gov) and learned about F\"",
+                "importance": 7,
+                "tags": [
+                    "chat",
+                    "conversation",
+                    "visitor",
+                    "home",
+                    "tell",
+                    "about",
+                    "farming"
                 ]
             }
         ],

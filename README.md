@@ -29,11 +29,11 @@ through their experiences.
 
 ## Current Version
 
-0.16.0
+0.17.0
 
 ## Development Status
 
-Day 16 - NEXUS Master AI Orchestrator
+Day 17 - Centralized NEXUS Master Controller
 
 ## AI Agent Roles
 
@@ -130,15 +130,17 @@ python -m elysium.main --agent --talk CIT-0001 "check battery and laptop status"
 # View audit log of laptop agent actions
 python -m elysium.main --agent-log
 
-# Have NEXUS Master Agent orchestrate all 10 AI agents to build a real app anywhere on your PC
+# Assign ANY task to NEXUS (sole interactive Master Controller)
+# Development tasks automatically mobilize ALL 10 AI agents; non-dev tasks run directly inside NEXUS
+python -m elysium.main --master "Write a QA test plan and pytest cases for user login"
 python -m elysium.main --master "Build a complete todo web app with REST API and UI"
 python -m elysium.main --master "Build a playable neon snake game" --master-dir Desktop
+python -m elysium.main --master "Check battery and laptop status"
+python -m elysium.main --master "What is quantum entanglement?"
+python -m elysium.main --master "Team status"
 
 # View NEXUS build history
 python -m elysium.main --master-runs
-
-# Start a live multi-turn terminal chat session with a citizen (type exit to stop)
-python -m elysium.main --chat CIT-0001
 
 # Train all 10 citizen AI models with Proximal Policy Optimization (PPO)
 python -m elysium.main --train --train-epochs 80 --ppo-epochs 4 --clip-epsilon 0.2

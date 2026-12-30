@@ -144,23 +144,619 @@ class MasterOrchestrator:
             self.runs = []
             self.history = []
 
+    ALL_TEAM_ROLES: tuple[str, ...] = (
+        "Requirements Analyst",
+        "Software Architect",
+        "Backend Engineer",
+        "Software Developer",
+        "Frontend Developer",
+        "Game Developer",
+        "AI/ML Engineer",
+        "QA Tester",
+        "Cybersecurity Engineer",
+        "DevOps Engineer",
+    )
+
+    ROLE_SHORT_TAGS: dict[str, str] = {
+        "Requirements Analyst": "PRD",
+        "Software Architect": "ARCH",
+        "Backend Engineer": "BE",
+        "Software Developer": "DEV",
+        "Frontend Developer": "FE",
+        "Game Developer": "GAME",
+        "AI/ML Engineer": "AI",
+        "QA Tester": "QA",
+        "Cybersecurity Engineer": "SEC",
+        "DevOps Engineer": "OPS",
+    }
+
+    _SPECIALIST_KEYWORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
+        ("QA Tester", ("qa", "test plan", "pytest", "unit test", "integration test", "regression", "edge case", "bug hunt", "test case", "testing")),
+        ("Cybersecurity Engineer", ("security", "threat model", "owasp", "xss", "sql injection", "vulnerability", "audit", "secure", "encrypt", "auth bypass", "pentest")),
+        ("DevOps Engineer", ("docker", "dockerfile", "kubernetes", "ci/cd", "cicd", "github actions", "pipeline", "deploy", "deployment", "monitoring", "slo", "terraform", "devops", "rollback")),
+        ("Requirements Analyst", ("requirement", "user story", "user stories", "acceptance criteria", "prd", "spec ", "specification", "stakeholder", "scope")),
+        ("Game Developer", ("game", "snake", "platformer", "pong", "shader", "unity", "unreal", "godot", "three.js", "webgl", "gameplay", "rpg", "physics loop")),
+        ("AI/ML Engineer", ("rag", "ppo", "fine-tune", "embedding", "llm", "machine learning", "neural", "transformer", "ml pipeline", "model eval", "reinforcement learning")),
+        ("Backend Engineer", ("backend", "postgres", "postgresql", "sql", "schema", "database", "rest api", "graphql", "redis", "endpoint", "fastapi", "index", "api ")),
+        ("Frontend Developer", ("frontend", "ui ", "ux ", "html", "css", "navbar", "dashboard", "responsive", "accessibility", "login form", "component", "aria", "animation")),
+        ("Software Architect", ("architect", "architecture", "microservices", "system design", "adr", "cap theorem", "scalab", "distributed", "boundaries")),
+        ("Software Developer", ("python", "javascript", "typescript", "refactor", "function", "class", "module", "implement", "algorithm", "cli tool", "script", "code", "feature", "bug", "debug", "app ", "website", "webapp")),
+    )
+
+    _NON_DEV_QUESTION_PREFIXES: tuple[str, ...] = (
+        "what is ", "what are ", "who is ", "who was ", "when was ", "when is ",
+        "where is ", "why is ", "why does ", "how does ", "tell me about ",
+        "search ", "look up ", "latest news", "summarize ",
+    )
+
+    def pick_specialist(self, prompt: str) -> str:
+        """Select the lead specialist role for a development task."""
+        low = f" {prompt.lower()} "
+        best_role = "Software Developer"
+        best_score = 0
+        for role, keywords in self._SPECIALIST_KEYWORDS:
+            score = sum(1 for kw in keywords if kw in low)
+            if score > best_score:
+                best_score = score
+                best_role = role
+        return best_role
+
+    def _is_full_project_build(self, prompt: str) -> bool:
+        low = prompt.lower()
+        build_verbs = ("build ", "create ", "make ", "generate ", "scaffold ")
+        full_project_nouns = (
+            "complete ", "full ", "web app", "webapp", "full app", "application",
+            "project", "snake game", "pong game", "platformer", "todo app", "notes app",
+            "chat app", "ecommerce", "website", "study tool", "study assistant", "system in ",
+        )
+        if any(p in low for p in ("on desktop", "on my desktop", "in documents", "in downloads", ":\\")):
+            if any(low.startswith(v) or f" {v}" in low for v in build_verbs):
+                return True
+        return any(low.startswith(v) or f" {v}" in low for v in build_verbs) and any(n in low for n in full_project_nouns)
+
+    def is_development_task(self, prompt: str) -> bool:
+        """Determine whether a prompt is a software development task (uses ALL 10 agents)."""
+        clean = str(prompt).strip()
+        if not clean:
+            return False
+        low = f" {clean.lower()} "
+        if self._is_full_project_build(clean):
+            return True
+        if re.search(r"https?://", clean, re.IGNORECASE):
+            return False
+        if any(k in low for k in (" team status", " agent status", " show team", " list agents", " worker status", " all agents")):
+            return False
+        if re.match(r"^(?:hi|hello|hey|greetings|help|what can you do|start|thanks|thank you)[\s!.?]*$", clean.lower()):
+            return False
+        # Pure factual / search questions should be handled directly by NEXUS Master Controller
+        is_question_lead = any(clean.lower().startswith(p) for p in self._NON_DEV_QUESTION_PREFIXES)
+        strong_dev_verbs = ("build ", "create ", "implement ", "design ", "write ", "code ", "develop ", "refactor ", "fix ", "debug ", "deploy ", "test ", "audit ", "architect ", "scaffold ", "generate ", "threat model")
+        if is_question_lead and not any(v in low for v in strong_dev_verbs):
+            return False
+        if any(kw in low for _, kws in self._SPECIALIST_KEYWORDS for kw in kws):
+            return True
+        return any(v in low for v in ("build ", "implement ", "refactor ", "scaffold ", "develop ", "debug "))
+
+    def classify_task_mode(self, prompt: str, has_output_dir: bool = False) -> str:
+        """Return 'all_agents' for development tasks and 'master_direct' otherwise."""
+        if has_output_dir or self.is_development_task(prompt):
+            return "all_agents"
+        return "master_direct"
+
+    def _record_history(
+        self,
+        sender_name: str,
+        user_text: str,
+        reply: str,
+        ts: str,
+        mood: str = "orchestrating",
+        source: str = "master-agent",
+        extra: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        ai_entry: dict[str, Any] = {
+            "role": "assistant",
+            "sender": self.NAME,
+            "citizen_id": self.AGENT_ID,
+            "text": reply[:3600],
+            "mood": mood,
+            "source": source,
+            "timestamp": ts,
+            **(extra or {}),
+        }
+        self.history.extend([
+            {"role": "user", "sender": sender_name, "text": user_text, "timestamp": ts},
+            ai_entry,
+        ])
+        if len(self.history) > self.MAX_HISTORY:
+            self.history = self.history[-self.MAX_HISTORY :]
+        self._save()
+        return ai_entry
+
+    def _handle_master_direct_query(
+        self,
+        clean_prompt: str,
+        world_time: datetime | str,
+        ts: str,
+        sender_name: str,
+        learning_system: Any | None = None,
+        llm_client: Any | None = None,
+        allow_web: bool = True,
+        allow_llm: bool = True,
+    ) -> dict[str, Any]:
+        """Handle any non-development task directly as NEXUS Master Controller (no workers used)."""
+        low = clean_prompt.lower()
+        learned_web: dict[str, Any] | None = None
+        reply = ""
+        mood = "analytical"
+        source = "master-direct"
+
+        # 1. Direct URL or Open-Web research handled straight by NEXUS
+        url = re.search(r"https?://[^\s<>\"')]+", clean_prompt, re.IGNORECASE)
+        wants_web = allow_web and learning_system is not None and (
+            url is not None
+            or any(low.startswith(p) for p in self._NON_DEV_QUESTION_PREFIXES)
+            or "?" in clean_prompt
+            or len(clean_prompt.split()) >= 3
+        )
+        if wants_web and learning_system is not None:
+            fetcher = getattr(learning_system, "web_fetcher", None)
+            if fetcher is not None:
+                try:
+                    if url is not None:
+                        target_url = url.group(0).rstrip(".,;)")
+                        info = fetcher.fetch_url(target_url)
+                    else:
+                        query = re.sub(
+                            r"^(?:what is|what are|who is|who was|when was|where is|why is|why does|how does|tell me about|search(?: for| the web for)?|look up|explain|summarize)\s+",
+                            "",
+                            clean_prompt,
+                            flags=re.IGNORECASE,
+                        ).strip(" ?.!") or clean_prompt
+                        info = fetcher.fetch_topic(query)
+
+                    summary = (info.get("summary") or "").strip()
+                    key_points = [str(p).strip() for p in info.get("key_points", []) if str(p).strip()][:5]
+                    sources = info.get("sources") or (
+                        [{"title": info.get("title", clean_prompt), "url": info["url"], "domain": info.get("source", "web")}]
+                        if info.get("url")
+                        else []
+                    )
+                    lines = [f"**NEXUS Master Controller — Direct Answer:**", "", f"**{info.get('title', clean_prompt)}**"]
+                    if summary:
+                        lines.extend(["", summary])
+                    if key_points:
+                        lines.extend(["", "**Key Takeaways**"])
+                        lines.extend(f"- {kp}" for kp in key_points)
+                    lines.extend([
+                        "",
+                        "**NEXUS Take:** Handled directly by Master Controller (non-development task — worker team stayed on standby).",
+                    ])
+                    reply = "\n".join(lines)[:3200]
+                    learned_web = {
+                        "topic": info.get("title", clean_prompt),
+                        "source": info.get("source", "web"),
+                        "url": info.get("url", ""),
+                        "sources": sources,
+                        "newly_learned": True,
+                    }
+                    source = "master-web"
+                    mood = "curious"
+                except Exception:
+                    reply = ""
+
+        # 2. Optional LLM response if configured and web didn't answer
+        if not reply and allow_llm and llm_client is not None and getattr(llm_client, "is_configured", False):
+            try:
+                system_msg = (
+                    "You are NEXUS, the sole interactive Master Controller of Project Elysium. "
+                    "Answer non-development requests clearly and concisely directly yourself."
+                )
+                llm_text = llm_client.generate_text(system_msg, clean_prompt) if hasattr(llm_client, "generate_text") else ""
+                if llm_text:
+                    reply = f"**NEXUS Master Controller:**\n\n{llm_text.strip()}"
+                    source = "master-llm"
+            except Exception:
+                reply = ""
+
+        # 3. Clean built-in Master Controller fallback
+        if not reply:
+            if any(k in low for k in ("thanks", "thank you")):
+                reply = "You're welcome! Send me any **development task** to unleash **all 10 AI agents**, or ask me anything else directly."
+                mood = "friendly"
+            elif not allow_web:
+                reply = (
+                    f"**NEXUS Master Controller (Direct):**\n\n"
+                    f"I handled *\"{clean_prompt}\"* directly without waking the worker team. "
+                    "Turn ON **Internet Access** if you want live web research & summaries, "
+                    "or give me a **development task** (code, app, API, DB, UI, QA, security, DevOps, game, AI) to mobilize **all 10 agents**."
+                )
+            else:
+                reply = (
+                    f"**NEXUS Master Controller (Direct):**\n\n"
+                    f"I processed *\"{clean_prompt}\"* directly (worker team remained on standby because this isn't a development task). "
+                    "Ask me to check/control your laptop, search a live topic or URL, check **team status**, "
+                    "or give a **development task** to dispatch **all 10 specialist agents** together."
+                )
+
+        delegation = {"mode": "master_direct", "controller_mode": "master_direct", "agents": []}
+        self._record_history(
+            sender_name,
+            clean_prompt,
+            reply,
+            ts,
+            mood=mood,
+            source=source,
+            extra={"learned_web": learned_web, "delegation": delegation},
+        )
+        return {
+            "mode": "master_direct",
+            "controller_mode": "master_direct",
+            "reply": reply,
+            "delegated": [],
+            "learned_web": learned_web,
+        }
+
+    def run_team_sprint(
+        self,
+        prompt: str,
+        registry: Any,
+        world_time: datetime | str,
+        memory_system: Any | None = None,
+        chat_engine: Any | None = None,
+        sender_name: str = "You",
+    ) -> dict[str, Any]:
+        """Mobilize ALL 10 specialist AI agents on any focused development task."""
+        clean_prompt = str(prompt).strip()
+        if not clean_prompt:
+            raise ValueError("Development task prompt cannot be empty.")
+
+        ts = (
+            world_time.isoformat(timespec="seconds")
+            if isinstance(world_time, datetime)
+            else str(world_time)
+        )
+        feature_label, slug = extract_feature_name(clean_prompt)
+        lead_role = self.pick_specialist(clean_prompt)
+        steps: list[dict[str, Any]] = []
+        team_outputs: list[dict[str, Any]] = []
+        lead_output: dict[str, Any] | None = None
+
+        for role in self.ALL_TEAM_ROLES:
+            cid, default_name = TEAM_DIRECTORY[role]
+            citizen = registry.get(cid)
+            if citizen is None:
+                continue
+            deliv = generate_role_deliverable(
+                citizen=citizen,
+                message=clean_prompt,
+                active_context=feature_label,
+            )
+            rd = deliv["role_deliverable"]
+            is_lead = role == lead_role
+            short_tag = self.ROLE_SHORT_TAGS.get(role, role[:3].upper())
+
+            citizen.current_goal = f"NEXUS Sprint: {rd['deliverable_type']}"[:48]
+            citizen.current_thought = f"Delivered {rd['deliverable_type']} for {feature_label}."[:140]
+            citizen.needs.social = max(0.0, citizen.needs.social - 4.0)
+            citizen.needs.happiness = min(100.0, citizen.needs.happiness + 2.0)
+
+            if memory_system is not None:
+                memory_system.record_event(
+                    citizen=citizen,
+                    event_type="task",
+                    description=f"All-10 Dev Sprint via NEXUS on '{feature_label}': {rd['deliverable_type']} ({'LEAD' if is_lead else 'SUPPORT'}).",
+                    world_time=world_time,
+                    importance=8 if is_lead else 6,
+                    location=citizen.location,
+                    tags=["nexus", "dev-sprint", "all-agents", role.lower(), slug],
+                )
+
+            if chat_engine is not None:
+                thread = chat_engine.history.setdefault(citizen.citizen_id, [])
+                thread.extend([
+                    {
+                        "role": "user",
+                        "sender": f"NEXUS (for {sender_name})",
+                        "text": f"[Dev Sprint: {feature_label}] {clean_prompt}",
+                        "timestamp": ts,
+                    },
+                    {
+                        "role": "assistant",
+                        "sender": citizen.name,
+                        "citizen_id": citizen.citizen_id,
+                        "text": deliv["reply"][:2600],
+                        "mood": "focused",
+                        "source": "role-agent",
+                        "timestamp": ts,
+                        "action_taken": None,
+                        "learned_web": None,
+                        "agent_action": None,
+                        "role_deliverable": rd,
+                    },
+                ])
+                if len(thread) > chat_engine.MAX_HISTORY_PER_CITIZEN:
+                    chat_engine.history[citizen.citizen_id] = thread[-chat_engine.MAX_HISTORY_PER_CITIZEN :]
+
+            entry = {
+                "citizen_id": citizen.citizen_id,
+                "name": citizen.name or default_name,
+                "role": role,
+                "short_tag": short_tag,
+                "deliverable": rd["deliverable_type"],
+                "reply": deliv["reply"][:2400],
+                "is_lead": is_lead,
+                "status": "completed",
+            }
+            team_outputs.append(entry)
+            steps.append({
+                "citizen_id": entry["citizen_id"],
+                "name": entry["name"],
+                "role": role,
+                "short_tag": short_tag,
+                "deliverable": entry["deliverable"],
+                "is_lead": is_lead,
+                "status": "completed",
+            })
+            if is_lead:
+                lead_output = entry
+
+        # Put lead specialist first in reply tab order while keeping SDLC list in `steps`
+        if lead_output is None and team_outputs:
+            lead_output = team_outputs[0]
+
+        roster_lines = "\n".join(
+            f"- **{'★ ' if o['is_lead'] else ''}{o['name']} ({o['role']})** — {o['deliverable']}"
+            for o in team_outputs
+        )
+        lead_text = lead_output["reply"] if lead_output else ""
+        reply = (
+            f"**NEXUS mobilized ALL {len(team_outputs)} AI agents** for **{feature_label}** "
+            f"(Lead: **{lead_output['name'] if lead_output else 'Team'} — {lead_output['role'] if lead_output else ''}**)\n\n"
+            f"{lead_text}\n\n"
+            f"**All {len(team_outputs)} Agent Contributions**\n{roster_lines}"
+        )
+        delegation = {
+            "mode": "team_dev_sprint",
+            "controller_mode": "all_agents",
+            "agents": steps,
+        }
+        self._record_history(
+            sender_name,
+            clean_prompt,
+            reply,
+            ts,
+            mood="orchestrating",
+            source="all-10-sprint",
+            extra={
+                "delegation": delegation,
+                "team_outputs": team_outputs,
+                "sprint_feature": feature_label,
+            },
+        )
+        return {
+            "mode": "team_dev_sprint",
+            "controller_mode": "all_agents",
+            "feature": feature_label,
+            "reply": reply,
+            "delegated": steps,
+            "team_outputs": team_outputs,
+        }
+
+    def dispatch_task(
+        self,
+        prompt: str,
+        registry: Any,
+        world_time: datetime | str,
+        activity_system: Any,
+        memory_system: Any | None = None,
+        social_system: Any | None = None,
+        learning_system: Any | None = None,
+        chat_engine: Any | None = None,
+        laptop_agent: Any | None = None,
+        llm_client: Any | None = None,
+        output_dir: str | None = None,
+        allow_pc: bool = True,
+        allow_web: bool = True,
+        allow_llm: bool = True,
+        selected_roles: list[str] | None = None,
+        sender_name: str = "You",
+    ) -> dict[str, Any]:
+        """Centralized NEXUS controller:
+        - Development task -> mobilize ALL 10 specialist AI agents together.
+        - Non-development task -> handled directly by NEXUS Master Controller.
+        """
+        clean_prompt = str(prompt).strip()
+        if not clean_prompt:
+            raise ValueError("Task prompt cannot be empty.")
+
+        ts = (
+            world_time.isoformat(timespec="seconds")
+            if isinstance(world_time, datetime)
+            else str(world_time)
+        )
+        low = clean_prompt.lower()
+
+        # 1. Non-Dev: Team Status (Master Controller direct read-only telemetry)
+        if any(k in low for k in ("team status", "agent status", "show team", "who is on the team", "list agents", "worker status", "all agents")):
+            lines = ["**NEXUS Master Controller — Managed Workforce Status (10 Locked Agents):**", ""]
+            for role in self.ALL_TEAM_ROLES:
+                cid, _ = TEAM_DIRECTORY[role]
+                c = registry.get(cid)
+                if c is None:
+                    continue
+                lines.append(
+                    f"- 🔒 **{c.name} ({c.occupation})** — `{c.current_activity}` @ `{c.location}` "
+                    f"| life: `{c.life_state}` | goal: {c.current_goal}"
+                )
+            lines.extend(["", "*All worker agents are read-only and controlled solely by NEXUS. Give a development task to mobilize all 10 agents, or any other task for direct Master execution.*"])
+            reply = "\n".join(lines)
+            self._record_history(
+                sender_name,
+                clean_prompt,
+                reply,
+                ts,
+                mood="analytical",
+                source="master-direct",
+                extra={"delegation": {"mode": "team_status", "controller_mode": "master_direct", "agents": []}},
+            )
+            return {
+                "mode": "team_status",
+                "controller_mode": "master_direct",
+                "reply": reply,
+                "delegated": [],
+            }
+
+        # 2. Non-Dev: Laptop / PC Control (handled directly by NEXUS Master Controller)
+        if laptop_agent is not None:
+            parsed_pc = laptop_agent.parse_task(clean_prompt)
+            if parsed_pc is not None:
+                agent_action = laptop_agent.handle_message(
+                    clean_prompt,
+                    citizen_name=f"{self.NAME} (Master Controller)",
+                    allow_agent=allow_pc,
+                )
+                status = agent_action["status"]
+                out = (agent_action.get("output") or "").strip()
+                if status == "executed":
+                    reply = f"**NEXUS Master Controller — Direct PC Action:**\n\nDone! **{agent_action['summary']}**"
+                    if out:
+                        reply += f"\n\n```\n{out[:1000]}\n```"
+                    mood = "focused"
+                elif status == "needs_confirmation":
+                    reply = (
+                        f"**NEXUS Master Controller — Safety Gate:**\n\n"
+                        f"Approve before executing on your PC:\n"
+                        f"- **Action:** {agent_action['summary']}\n"
+                        f"- **Risk:** High (explicit approval required)"
+                    )
+                    mood = "cautious"
+                else:
+                    reply = f"**NEXUS Master Controller ({status}):** {agent_action['summary']}\n\n{out}"
+                    mood = "cautious"
+
+                self._record_history(
+                    sender_name,
+                    clean_prompt,
+                    reply,
+                    ts,
+                    mood=mood,
+                    source="master-pc",
+                    extra={
+                        "agent_action": agent_action,
+                        "delegation": {"mode": "laptop_task", "controller_mode": "master_direct", "agents": []},
+                    },
+                )
+                return {
+                    "mode": "laptop_task",
+                    "controller_mode": "master_direct",
+                    "reply": reply,
+                    "agent_action": agent_action,
+                    "delegated": [],
+                }
+
+        # 3. Non-Dev: Greeting / Help (Master Controller direct)
+        if re.match(r"^(?:hi|hello|hey|greetings|help|what can you do|start)[\s!.?]*$", low):
+            reply = (
+                f"I'm **{self.NAME}**, the **only interactive Master Controller** in Project Elysium.\n\n"
+                "- **Development Task → ALL 10 Agents:** Give any coding, app, website, game, API, database, UI, QA, security, DevOps, architecture, or AI task — I mobilize **Elena, Arin, Omar, Mira, Riya, Kiran, Dev, Lina, Sara & Noah** together.\n"
+                "- **Non-Development Task → NEXUS Direct:** Laptop/PC commands, open-web research, URLs, factual questions, and team status are handled **directly by me** while worker agents remain locked on standby.\n\n"
+                "What should we do first?"
+            )
+            self._record_history(
+                sender_name,
+                clean_prompt,
+                reply,
+                ts,
+                mood="friendly",
+                source="master-direct",
+                extra={"delegation": {"mode": "greeting", "controller_mode": "master_direct", "agents": []}},
+            )
+            return {
+                "mode": "greeting",
+                "controller_mode": "master_direct",
+                "reply": reply,
+                "delegated": [],
+            }
+
+        # 4. Development Task → ALWAYS mobilize ALL 10 AI agents!
+        if output_dir or selected_roles or self._is_full_project_build(clean_prompt):
+            run = self.build_project(
+                prompt=clean_prompt,
+                registry=registry,
+                world_time=world_time,
+                memory_system=memory_system,
+                chat_engine=chat_engine,
+                laptop_agent=laptop_agent,
+                output_dir=output_dir,
+                allow_pc=allow_pc,
+                selected_roles=selected_roles,
+                sender_name=sender_name,
+            )
+            return {
+                "mode": "project_build",
+                "controller_mode": "all_agents",
+                "reply": run["reply"],
+                "master_run": run,
+                "delegated": run["steps"],
+                "team_outputs": run.get("team_outputs", []),
+            }
+
+        if self.is_development_task(clean_prompt):
+            return self.run_team_sprint(
+                prompt=clean_prompt,
+                registry=registry,
+                world_time=world_time,
+                memory_system=memory_system,
+                chat_engine=chat_engine,
+                sender_name=sender_name,
+            )
+
+        # 5. Non-Development Task → Handled directly by NEXUS Master Controller!
+        return self._handle_master_direct_query(
+            clean_prompt=clean_prompt,
+            world_time=world_time,
+            ts=ts,
+            sender_name=sender_name,
+            learning_system=learning_system,
+            llm_client=llm_client,
+            allow_web=allow_web,
+            allow_llm=allow_llm,
+        )
+
     def get_profile(self) -> dict[str, Any]:
+        dev_sprints = sum(
+            1 for m in self.history if m.get("role") == "assistant" and m.get("source") == "all-10-sprint"
+        )
+        direct_tasks = sum(
+            1 for m in self.history
+            if m.get("role") == "assistant" and str(m.get("source", "")).startswith("master-") and m.get("source") != "master-agent"
+        )
         return {
             "agent_id": self.AGENT_ID,
             "name": self.NAME,
             "role": self.ROLE,
-            "tagline": "Coordinates all 10 specialist AI agents & builds real multi-file projects across your PC",
+            "exclusive_control": True,
+            "tagline": "The sole interactive AI Controller — Dev tasks mobilize all 10 agents; non-dev tasks run directly inside NEXUS",
             "deliverables": [
-                "Multi-agent execution plan",
-                "Real project files on disk",
-                "Runnable backend, UI/game & tests",
-                "Docs, security review & Dockerfile",
+                "Dev Task → All 10 AI Agents",
+                "Non-Dev Task → NEXUS Direct",
+                "Workers locked (read-only)",
+                "Runnable builds + safety gate",
             ],
+            "stats": {
+                "projects_built": len(self.runs),
+                "dev_sprints": dev_sprints,
+                "direct_tasks": direct_tasks,
+                "managed_agents": len(self.ALL_TEAM_ROLES),
+            },
             "quick_prompts": [
-                {"label": "Build Todo Web App", "message": "Build a complete todo web app with REST API and UI"},
-                {"label": "Build Snake Game", "message": "Build a playable neon snake game in HTML5 Canvas"},
-                {"label": "Build Notes API", "message": "Build a notes manager backend API and database schema"},
-                {"label": "Build AI Study Tool", "message": "Build an AI study assistant web app with quiz tracker"},
+                {"group": "dev", "label": "Build Todo Web App", "message": "Build a complete todo web app with REST API and UI"},
+                {"group": "dev", "label": "Build Snake Game", "message": "Build a playable neon snake game in HTML5 Canvas"},
+                {"group": "dev", "label": "QA Test Plan", "message": "Write a QA test plan and pytest cases for user login"},
+                {"group": "dev", "label": "DB Schema & API", "message": "Design a PostgreSQL schema and REST API for orders"},
+                {"group": "direct", "label": "Check Laptop", "message": "Check battery and laptop status"},
+                {"group": "direct", "label": "Team Status", "message": "Team status"},
+                {"group": "direct", "label": "Web Research", "message": "What is quantum entanglement?"},
             ],
         }
 
@@ -175,25 +771,8 @@ class MasterOrchestrator:
             valid = [r for r in selected_roles if r in TEAM_DIRECTORY]
             if valid:
                 return valid
-
-        low = prompt.lower()
-        team = [
-            "Requirements Analyst",
-            "Software Architect",
-        ]
-        if any(k in low for k in ("game", "snake", "platformer", "pong", "3d", "arcade", "canvas", "rpg")):
-            team.append("Game Developer")
-        if any(k in low for k in ("ai", "ml", "rag", "llm", "chatbot", "study", "predict", "model", "agent")):
-            team.append("AI/ML Engineer")
-        team.extend([
-            "Backend Engineer",
-            "Software Developer",
-            "Frontend Developer",
-            "QA Tester",
-            "Cybersecurity Engineer",
-            "DevOps Engineer",
-        ])
-        return list(dict.fromkeys(team))
+        # Always mobilize ALL 10 AI agents for development builds
+        return list(self.ALL_TEAM_ROLES)
 
     def build_project(
         self,
@@ -245,7 +824,9 @@ class MasterOrchestrator:
             raise PermissionError(f"Blocked unsafe or protected system path: {target_dir}")
 
         team_roles = self.select_team(clean_prompt, selected_roles=selected_roles)
+        lead_role = self.pick_specialist(clean_prompt)
         steps: list[dict[str, Any]] = []
+        team_outputs: list[dict[str, Any]] = []
         artifacts_by_role: dict[str, dict[str, Any]] = {}
 
         # 1. Delegate to every selected AI agent and record real participation
@@ -304,12 +885,21 @@ class MasterOrchestrator:
                 if len(thread) > chat_engine.MAX_HISTORY_PER_CITIZEN:
                     chat_engine.history[citizen.citizen_id] = thread[-chat_engine.MAX_HISTORY_PER_CITIZEN :]
 
-            steps.append({
+            short_tag = self.ROLE_SHORT_TAGS.get(role, role[:3].upper())
+            is_lead = role == lead_role
+            step_item = {
                 "citizen_id": citizen.citizen_id,
                 "name": citizen.name or default_name,
                 "role": role,
+                "short_tag": short_tag,
                 "deliverable": rd["deliverable_type"],
+                "is_lead": is_lead,
                 "status": "completed",
+            }
+            steps.append(step_item)
+            team_outputs.append({
+                **step_item,
+                "reply": deliv["reply"][:2400],
             })
 
         # 2. Generate REAL multi-file runnable project on disk
@@ -402,6 +992,7 @@ class MasterOrchestrator:
             "allow_pc": allow_pc,
             "syntax_ok": syntax_ok,
             "steps": steps,
+            "team_outputs": team_outputs,
             "files_created": files_created,
             "reply": reply,
         }
@@ -423,11 +1014,18 @@ class MasterOrchestrator:
                 "mood": "orchestrating",
                 "source": "master-agent",
                 "timestamp": ts,
+                "delegation": {
+                    "mode": "project_build",
+                    "controller_mode": "all_agents",
+                    "agents": steps,
+                },
+                "team_outputs": team_outputs,
                 "master_run": {
                     "run_id": run_id,
                     "project_name": feature_label,
                     "target_dir": str(target_dir),
                     "status": write_status,
+                    "syntax_ok": syntax_ok,
                     "files_count": len(files_created),
                     "agents_count": len(steps),
                     "steps": steps,

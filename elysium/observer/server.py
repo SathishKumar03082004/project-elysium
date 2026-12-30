@@ -289,6 +289,7 @@ class ElysiumSimulationService:
                 data["active_context"] = self.chat_engine.get_active_context(
                     citizen.citizen_id
                 )
+                data["locked"] = True
                 citizens_payload.append(data)
 
             return {
@@ -701,6 +702,24 @@ class ElysiumSimulationService:
                         else:
                             msg["text"] = f"Failed after approval: {result['summary']}"
                             msg["mood"] = "thoughtful"
+            # Sync NEXUS Master Controller confirmation bubble if task originated in NEXUS
+            for msg in self.master_agent.history:
+                aa = msg.get("agent_action")
+                if isinstance(aa, dict) and aa.get("action_id") == action_id:
+                    msg["agent_action"] = result
+                    out = (result.get("output") or "").strip()
+                    if result["status"] == "executed":
+                        msg["text"] = f"**NEXUS approved & executed:** {result['summary']}" + (
+                            f"\n\n```\n{out[:1000]}\n```" if out else ""
+                        )
+                        msg["mood"] = "focused"
+                    elif result["status"] == "cancelled":
+                        msg["text"] = f"**NEXUS cancelled:** {result['summary']}"
+                        msg["mood"] = "calm"
+                    else:
+                        msg["text"] = f"**NEXUS failed after approval:** {result['summary']}"
+                        msg["mood"] = "thoughtful"
+            self.master_agent._save()
             self.save()
             state = self.get_state()
             state["agent_result"] = result
@@ -712,6 +731,43 @@ class ElysiumSimulationService:
                 "history": self.laptop_agent.get_history(limit=30),
                 "pending": self.laptop_agent.get_pending(),
             }
+
+    def run_master_task(
+        self,
+        prompt: str,
+        output_dir: str | None = None,
+        allow_pc: bool = True,
+        allow_web: bool = True,
+        selected_roles: list[str] | None = None,
+        sender: str = "You",
+    ) -> dict[str, Any]:
+        """Centralized NEXUS controller: route ANY task (build, dev, PC, web, status) to worker agents."""
+        with self.lock:
+            self.tick(allow_llm=False)
+            result = self.master_agent.dispatch_task(
+                prompt=prompt,
+                registry=self.registry,
+                world_time=self.clock.simulation_time,
+                activity_system=self.activity_system,
+                memory_system=self.memory_system,
+                social_system=self.social_system,
+                learning_system=self.learning_system,
+                chat_engine=self.chat_engine,
+                laptop_agent=self.laptop_agent,
+                llm_client=self.llm_client,
+                output_dir=output_dir,
+                allow_pc=allow_pc,
+                allow_web=allow_web,
+                allow_llm=self.enable_llm and settings.LLM_ENABLED,
+                selected_roles=selected_roles,
+                sender_name=str(sender).strip() or "You",
+            )
+            self.save()
+            state = self.get_state()
+            state["master_result"] = result
+            if result.get("master_run"):
+                state["master_run"] = result["master_run"]
+            return state
 
     def run_master_build(
         self,
@@ -841,19 +897,16 @@ def make_handler(service: ElysiumSimulationService):
                 elif parsed.path == "/api/think_all":
                     self._send_json(service.think_city())
                 elif parsed.path == "/api/chat":
-                    citizen_id = str(body["citizen_id"])
-                    message = str(body.get("message", ""))
-                    sender = str(body.get("sender", "You"))
-                    allow_web = bool(body.get("allow_web", True))
-                    allow_agent = bool(body.get("allow_agent", False))
                     self._send_json(
-                        service.talk_to_citizen(
-                            citizen_id=citizen_id,
-                            message=message,
-                            sender=sender,
-                            allow_web=allow_web,
-                            allow_agent=allow_agent,
-                        )
+                        {
+                            "error": (
+                                "Worker AI agents are locked and non-interactive. "
+                                "Send all requests to NEXUS (Master Controller) via /api/master/task."
+                            ),
+                            "locked": True,
+                            "master_endpoint": "/api/master/task",
+                        },
+                        status=HTTPStatus.FORBIDDEN,
                     )
                 elif parsed.path == "/api/agent/confirm":
                     action_id = str(body["action_id"])
@@ -862,6 +915,23 @@ def make_handler(service: ElysiumSimulationService):
                         service.confirm_agent_action(
                             action_id=action_id,
                             approved=approved,
+                        )
+                    )
+                elif parsed.path == "/api/master/task":
+                    prompt = str(body.get("prompt", ""))
+                    output_dir = body.get("output_dir")
+                    allow_pc = bool(body.get("allow_pc", True))
+                    allow_web = bool(body.get("allow_web", True))
+                    selected_roles = body.get("selected_roles")
+                    sender = str(body.get("sender", "You"))
+                    self._send_json(
+                        service.run_master_task(
+                            prompt=prompt,
+                            output_dir=str(output_dir) if output_dir else None,
+                            allow_pc=allow_pc,
+                            allow_web=allow_web,
+                            selected_roles=selected_roles if isinstance(selected_roles, list) else None,
+                            sender=sender,
                         )
                     )
                 elif parsed.path == "/api/master/build":

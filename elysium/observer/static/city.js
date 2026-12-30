@@ -1299,58 +1299,8 @@ function renderChatLog(citizen) {
   logEl.scrollTop = logEl.scrollHeight;
 }
 
-async function sendChatMessage(message) {
-  const clean = String(message || "").trim();
-  if (!clean || !selectedCitizenId) return;
-  const input = document.getElementById("chat-input");
-  const sendBtn = document.getElementById("btn-chat-send");
-  if (!isLiveConnected) {
-    const localCitizen = worldState?.citizens?.find((c) => c.citizen_id === selectedCitizenId);
-    if (localCitizen) {
-      localCitizen.chat_history = localCitizen.chat_history || [];
-      const ts = new Date().toISOString().slice(0, 19);
-      const reply = `Hey! I'm ${localCitizen.name} (${localCitizen.occupation}). Start the observer server for live AI conversations and memory saving.`;
-      localCitizen.chat_history.push(
-        { role: "user", sender: "You", text: clean, timestamp: ts },
-        { role: "assistant", sender: localCitizen.name, text: reply, mood: "preview", source: "offline", timestamp: ts }
-      );
-      lastRenderedChatKey = "";
-      renderChatLog(localCitizen);
-      showSpeechBubble(localCitizen.citizen_id, reply);
-      if (input) input.value = "";
-    }
-    return;
-  }
-
-  if (sendBtn) {
-    sendBtn.textContent = "...";
-    sendBtn.disabled = true;
-  }
-  try {
-    worldState = await apiFetch("/api/chat", {
-      method: "POST",
-      body: JSON.stringify({ citizen_id: selectedCitizenId, message: clean, sender: "You" }),
-    });
-    if (input) input.value = "";
-    const resp = worldState.chat_response;
-    if (resp) {
-      showSpeechBubble(resp.citizen_id, resp.reply);
-      const actionNote = resp.action_taken
-        ? ` (started ${resp.action_taken.activity} at ${resp.action_taken.location})`
-        : "";
-      showToast(`${resp.citizen_name} [${resp.mood}]: "${resp.reply.slice(0, 80)}${resp.reply.length > 80 ? "..." : ""}"${actionNote}`);
-    }
-    lastRenderedChatKey = "";
-    syncCitizens3D(worldState.citizens);
-    renderHUD(worldState);
-  } catch (err) {
-    showToast(err.message);
-  } finally {
-    if (sendBtn) {
-      sendBtn.textContent = "Send";
-      sendBtn.disabled = false;
-    }
-  }
+async function sendChatMessage() {
+  showToast("Worker agents are locked. Open NEXUS Command Center to assign tasks.");
 }
 
 function selectCitizen(citizenId, focusCamera = false) {
@@ -1661,9 +1611,8 @@ function initUI() {
   });
 
   function openChatWindow() {
-    const query = selectedCitizenId ? `?citizen=${encodeURIComponent(selectedCitizenId)}` : "";
-    const url = `chat.html${query}`;
-    const win = window.open(url, "elysium_chat", "width=1180,height=760,resizable=yes,scrollbars=yes");
+    const url = "chat.html";
+    const win = window.open(url, "elysium_chat", "width=1280,height=800,resizable=yes,scrollbars=yes");
     if (!win) {
       window.open(url, "_blank");
     } else {
@@ -1673,23 +1622,6 @@ function initUI() {
 
   document.getElementById("btn-open-chat")?.addEventListener("click", openChatWindow);
   document.getElementById("btn-popout-chat")?.addEventListener("click", openChatWindow);
-
-  const chatForm = document.getElementById("chat-form");
-  if (chatForm) {
-    chatForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const input = document.getElementById("chat-input");
-      if (!input) return;
-      await sendChatMessage(input.value);
-    });
-  }
-
-  document.querySelectorAll(".chat-chip").forEach((chip) => {
-    chip.addEventListener("click", async () => {
-      const msg = chip.getAttribute("data-msg") || chip.textContent;
-      await sendChatMessage(msg);
-    });
-  });
 
   document.getElementById("assign-form").addEventListener("submit", async (e) => {
     e.preventDefault();

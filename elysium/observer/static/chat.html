@@ -3,169 +3,202 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Project Elysium — AI Citizen Chat</title>
-  <link rel="stylesheet" href="styles.css?v=0.16.0" />
+  <title>NEXUS — Master AI Command Center | Project Elysium</title>
+  <link rel="stylesheet" href="styles.css?v=0.18.0" />
 </head>
-<body class="chat-page">
-  <!-- Header -->
-  <header class="chat-window-header glass">
-    <div class="brand">
-      <span class="brand-dot"></span>
+<body class="nexus-body">
+  <div class="nx-bg-aurora" aria-hidden="true"></div>
+  <div class="nx-bg-grid" aria-hidden="true"></div>
+
+  <!-- Top Command Header -->
+  <header class="nx-header glass">
+    <div class="nx-brand">
+      <div class="nx-orb-wrap" id="nx-header-orb">
+        <span class="nx-orb-ring"></span>
+        <span class="nx-orb-core">★</span>
+      </div>
       <div>
-        <h1>PROJECT ELYSIUM • CHAT</h1>
-        <p class="subtitle">AI Citizen Dialogue &amp; Laptop Agent</p>
+        <div class="nx-brand-row">
+          <h1>NEXUS</h1>
+          <span class="nx-chip-master">MASTER CONTROLLER</span>
+          <span class="nx-chip-exclusive">SOLE INTERACTIVE AI</span>
+        </div>
+        <p class="subtitle">Dev Tasks → <strong>All 10 Agents</strong> &nbsp;•&nbsp; Non-Dev Tasks → <strong>NEXUS Direct</strong></p>
       </div>
     </div>
 
     <div class="world-metrics cw-metrics">
       <div class="metric">
-        <span class="label">WORLD TIME</span>
+        <span class="label">WORLD CLOCK</span>
         <span id="cw-world-time" class="value mono">Year 01 | Month 01 | Day 01 | 08:00:00</span>
       </div>
       <div class="metric">
-        <span class="label">STATUS</span>
+        <span class="label">LINK</span>
         <span id="cw-conn-status" class="badge badge-live">CONNECTING</span>
       </div>
     </div>
 
     <div class="controls cw-header-controls">
-      <label class="cw-sender-wrap" title="Your display name shown to AI citizens">
-        <span class="label">AS</span>
+      <label class="cw-sender-wrap" title="Your display name in NEXUS logs">
+        <span class="label">OPERATOR</span>
         <input id="cw-sender-name" type="text" class="input cw-sender-input" value="You" maxlength="24" />
       </label>
       <a href="index.html" class="btn btn-primary" title="Open the 3D City Observer">3D City ↗</a>
     </div>
   </header>
 
-  <!-- 3-Column Chat Workspace -->
-  <main class="chat-workspace">
-    <!-- Left Sidebar: Citizens Roster -->
-    <aside class="cw-sidebar glass">
-      <div class="cw-sidebar-top">
-        <input id="cw-search" type="search" class="input cw-search" placeholder="Search citizens or roles..." autocomplete="off" />
+  <!-- 3-Column Exclusive Command Center -->
+  <main class="nx-workspace">
+    <!-- Left Rail: Interactive NEXUS + 10 Locked Read-Only Workers -->
+    <aside class="nx-sidebar glass">
+      <div class="nx-section-hdr">
+        <span>INTERACTIVE CONTROLLER</span>
+        <span class="nx-dot-live"></span>
       </div>
-      <div id="cw-roster" class="cw-roster"></div>
+      <button type="button" id="nx-master-card" class="nx-master-card active">
+        <div class="nx-avatar-master">★</div>
+        <div class="nx-card-body">
+          <div class="nx-card-top">
+            <strong>NEXUS</strong>
+            <span class="nx-pill-open">OPEN</span>
+          </div>
+          <div class="nx-card-sub" id="nx-master-sub">Ready for any command</div>
+        </div>
+      </button>
+
+      <div class="nx-section-hdr nx-mt">
+        <span>LOCKED WORKERS (<span id="nx-worker-count">10</span>)</span>
+        <span class="nx-pill-lock">🔒 READ-ONLY</span>
+      </div>
+      <input id="cw-search" type="search" class="input cw-search" placeholder="Filter workforce monitor..." autocomplete="off" />
+      <p class="nx-lock-note">Worker agents cannot be contacted directly. NEXUS dispatches all 10 together on every development task.</p>
+      <div id="cw-roster" class="nx-worker-list" aria-label="Read-only worker agent monitor"></div>
     </aside>
 
-    <!-- Center Stage: Active Conversation -->
-    <section class="cw-stage glass">
-      <div class="cw-stage-header">
-        <div class="cw-active-identity">
-          <div id="cw-active-avatar" class="cw-avatar">A</div>
-          <div>
-            <div class="cw-active-title-row">
-              <h2 id="cw-active-name">Select a Citizen</h2>
-              <span id="cw-active-life" class="badge badge-healthy">Healthy</span>
-              <span id="cw-active-mood" class="pill">ready</span>
-            </div>
-            <p id="cw-active-sub" class="muted">Pick an AI citizen on the left to start talking.</p>
-          </div>
+    <!-- Center Stage: Sole Interactive NEXUS Console -->
+    <section class="nx-stage glass">
+      <!-- Live 10-Node Neural Orchestration Pipeline -->
+      <div class="nx-pipeline-wrap" id="nx-pipeline-wrap">
+        <div class="nx-pipeline-head">
+          <span class="nx-pipe-title">
+            <span class="nx-pulse-dot" id="nx-pipe-dot"></span>
+            <span id="nx-pipe-label">ORCHESTRATION MATRIX • STANDBY</span>
+          </span>
+          <span id="nx-pipe-mode" class="nx-mode-badge">READY</span>
         </div>
-        <div class="cw-stage-actions">
-          <button id="cw-btn-think" type="button" class="btn" title="Ask this citizen to re-evaluate their goal">Think Now</button>
-          <button id="cw-btn-toggle-info" type="button" class="btn" title="Show or hide citizen context drawer">Citizen Info</button>
-        </div>
+        <div class="nx-pipeline-track" id="nx-pipeline-track"></div>
       </div>
 
-      <!-- Always-visible user-friendly AI permission switches -->
-      <div class="cw-control-strip">
-        <label class="switch-card switch-agent" title="Turn ON to let AI citizens control safe laptop tasks. Risky commands always ask approval.">
+      <!-- Permission Switches & Build Path -->
+      <div class="cw-control-strip nx-controls">
+        <label class="switch-card switch-agent" title="Allow NEXUS to execute safe PC/laptop actions & write project files. Risky commands always ask approval.">
           <input id="cw-allow-agent" type="checkbox" checked />
           <span class="switch-track"><span class="switch-thumb"></span></span>
           <span class="switch-meta">
-            <strong>Laptop Agent</strong>
+            <strong>Laptop / PC Access</strong>
             <span id="cw-agent-state-label" class="switch-state">ON • Safe tasks enabled</span>
           </span>
         </label>
 
-        <label class="switch-card switch-web" title="Turn ON to let AI citizens search the live internet and read web pages.">
+        <label class="switch-card switch-web" title="Allow NEXUS to search the live internet and read URLs for non-dev questions.">
           <input id="cw-allow-web" type="checkbox" checked />
           <span class="switch-track"><span class="switch-thumb"></span></span>
           <span class="switch-meta">
             <strong>Internet Access</strong>
-            <span id="cw-web-state-label" class="switch-state">ON • Live web learning</span>
+            <span id="cw-web-state-label" class="switch-state">ON • Live web answers</span>
           </span>
         </label>
 
-        <label id="cw-master-dir-wrap" class="cw-dir-wrap hidden" title="Optional folder on your PC (e.g. Desktop, Documents, or D:\MyApps\todo). Blank = data/projects/<name>">
-          <span class="label">SAVE TO</span>
-          <input id="cw-master-dir" type="text" class="input cw-dir-input" placeholder="Default (or Desktop / D:\MyApps)" />
+        <label id="cw-master-dir-wrap" class="cw-dir-wrap" title="Optional folder for generated dev builds (e.g. Desktop, Documents, or D:\MyApps\todo)">
+          <span class="label">BUILD DIR</span>
+          <input id="cw-master-dir" type="text" class="input cw-dir-input" placeholder="Default (or Desktop / D:\Apps)" />
         </label>
+
+        <button id="cw-btn-toggle-info" type="button" class="btn btn-xs nx-telemetry-btn" title="Show or hide Telemetry drawer">Telemetry</button>
       </div>
 
-      <div id="cw-messages" class="cw-messages"></div>
+      <!-- Conversation Stream -->
+      <div id="cw-messages" class="cw-messages nx-messages"></div>
 
-      <div class="cw-composer-area">
-        <div id="cw-role-chips" class="chat-chips cw-role-chips"></div>
-        <div id="cw-chips" class="chat-chips">
-          <button type="button" class="chat-chip agent-chip" data-msg="Check battery and laptop status">Check battery</button>
-          <button type="button" class="chat-chip agent-chip" data-msg="Take a screenshot">Screenshot</button>
-          <button type="button" class="chat-chip agent-chip" data-msg="List files on Desktop">Desktop files</button>
-          <button type="button" class="chat-chip agent-chip" data-msg="Open Calculator">Open Calculator</button>
-          <button type="button" class="chat-chip" data-msg="Explain it simpler">Explain simpler</button>
-          <button type="button" class="chat-chip" data-msg="Tell me more">Go deeper</button>
-          <button type="button" class="chat-chip" data-msg="What have you learned in your domain?">Domain stats</button>
-          <button type="button" class="chat-chip" data-msg="Search latest James Webb Space Telescope discovery">Web search</button>
+      <!-- Smart Composer with Live Routing Indicator -->
+      <div class="cw-composer-area nx-composer">
+        <div class="nx-chip-rows">
+          <div class="nx-chip-group">
+            <span class="nx-group-tag dev">DEV → ALL 10</span>
+            <button type="button" class="chat-chip nx-chip-dev" data-msg="Build a complete todo web app with REST API and UI">Todo Web App</button>
+            <button type="button" class="chat-chip nx-chip-dev" data-msg="Build a playable neon snake game in HTML5 Canvas">Snake Game</button>
+            <button type="button" class="chat-chip nx-chip-dev" data-msg="Write a QA test plan and pytest cases for user login">QA Test Plan</button>
+            <button type="button" class="chat-chip nx-chip-dev" data-msg="Design a PostgreSQL schema and REST API for orders">DB &amp; API</button>
+          </div>
+          <div class="nx-chip-group">
+            <span class="nx-group-tag direct">NEXUS DIRECT</span>
+            <button type="button" class="chat-chip nx-chip-direct" data-msg="Check battery and laptop status">Check Laptop</button>
+            <button type="button" class="chat-chip nx-chip-direct" data-msg="Team status">Team Status</button>
+            <button type="button" class="chat-chip nx-chip-direct" data-msg="What is quantum entanglement?">Web Research</button>
+          </div>
         </div>
-        <form id="cw-form" class="cw-form">
-          <textarea id="cw-input" class="input cw-textarea" rows="1" placeholder="Ask anything, paste a URL, or give a laptop task (e.g. 'open calculator', 'check battery', 'create note todo.txt saying ...')!"></textarea>
-          <button id="cw-send" type="submit" class="btn btn-primary cw-send-btn">Send</button>
+
+        <div class="nx-route-preview" id="nx-route-preview">
+          <span id="nx-route-pill" class="nx-route-pill direct">👑 Auto-Route: Type a task to preview execution lane</span>
+        </div>
+
+        <form id="cw-form" class="cw-form nx-form">
+          <textarea id="cw-input" class="input cw-textarea nx-textarea" rows="1" placeholder="Command NEXUS: give any development task (runs all 10 agents) OR any PC, web, or status request (runs directly)..."></textarea>
+          <button id="cw-send" type="submit" class="btn btn-primary cw-send-btn nx-send-btn">Dispatch</button>
         </form>
       </div>
     </section>
 
-    <!-- Right Drawer: Live Citizen Context -->
-    <aside id="cw-context" class="cw-context glass">
+    <!-- Right Rail: Command Telemetry & Builds Gallery -->
+    <aside id="cw-context" class="nx-telemetry glass">
       <div class="panel-header">
         <div>
-          <h2 id="cw-ctx-title">Citizen Mind</h2>
-          <span id="cw-ctx-loc" class="muted">Live simulation state</span>
+          <h2>Command Telemetry</h2>
+          <span class="muted">Live NEXUS Orchestration Metrics</span>
         </div>
       </div>
 
-      <div class="section-title">Role Playbook &amp; Dev Context</div>
-      <div class="thought-box">
-        <div class="thought-head">
-          <span id="cw-ctx-role" class="label">ROLE</span>
-          <span id="cw-ctx-active-feature" class="pill">Ready</span>
+      <div class="nx-kpi-grid">
+        <div class="nx-kpi dev">
+          <span class="nx-kpi-val" id="nx-stat-builds">0</span>
+          <span class="nx-kpi-lbl">BUILDS</span>
         </div>
-        <div id="cw-ctx-tagline" class="thought-text">—</div>
-        <div id="cw-ctx-deliverables" class="role-deliv-list"></div>
-        <div id="cw-ctx-handoff" class="thought-plan">—</div>
+        <div class="nx-kpi sprint">
+          <span class="nx-kpi-val" id="nx-stat-sprints">0</span>
+          <span class="nx-kpi-lbl">ALL-10 SPRINTS</span>
+        </div>
+        <div class="nx-kpi direct">
+          <span class="nx-kpi-val" id="nx-stat-direct">0</span>
+          <span class="nx-kpi-lbl">DIRECT MASTER</span>
+        </div>
+        <div class="nx-kpi lock">
+          <span class="nx-kpi-val" id="nx-stat-locked">10</span>
+          <span class="nx-kpi-lbl">LOCKED AGENTS</span>
+        </div>
       </div>
 
-      <div class="thought-box">
-        <div class="thought-head">
-          <span class="label">CURRENT THOUGHT</span>
-          <span id="cw-ctx-src" class="pill">heuristic</span>
+      <div class="section-title">Routing Protocol</div>
+      <div class="nx-rule-card">
+        <div class="nx-rule-row">
+          <span class="nx-rule-badge dev">DEV TASK</span>
+          <span>Deploys <strong>all 10 agents</strong> in SDLC order (PRD → ARCH → BE → DEV → FE → GAME → AI → QA → SEC → OPS)</span>
         </div>
-        <div id="cw-ctx-goal" class="thought-goal">—</div>
-        <div id="cw-ctx-thought" class="thought-text">—</div>
+        <div class="nx-rule-row">
+          <span class="nx-rule-badge direct">NON-DEV</span>
+          <span>Executed directly by <strong>NEXUS</strong> (PC tools, web search, URLs, status, chat)</span>
+        </div>
       </div>
 
-      <div class="section-title">Needs</div>
-      <div id="cw-ctx-needs" class="bars"></div>
+      <div class="section-title">Project Builds</div>
+      <div id="nx-builds-list" class="nx-builds-list"></div>
 
-      <div class="section-title">PPO Learning &amp; Domain</div>
-      <div class="thought-box">
-        <div class="thought-head">
-          <span id="cw-ctx-ppo" class="label">PPO • 0 upd</span>
-          <span id="cw-ctx-mastery" class="pill">0%</span>
-        </div>
-        <div id="cw-ctx-insights" class="thought-plan">—</div>
-      </div>
-      <div id="cw-ctx-knowledge" class="memories-list"></div>
-
-      <div class="section-title">Relationships</div>
-      <div id="cw-ctx-rels" class="memories-list"></div>
-
-      <div class="section-title">Recent Memories</div>
-      <div id="cw-ctx-memories" class="memories-list"></div>
+      <div class="section-title">Managed Workforce Matrix</div>
+      <div id="nx-matrix-list" class="nx-matrix-list"></div>
     </aside>
   </main>
 
   <div id="cw-toast" class="toast hidden"></div>
 
-  <script type="module" src="chat.js?v=0.16.0"></script>
+  <script type="module" src="chat.js?v=0.18.0"></script>
 </body>
 </html>

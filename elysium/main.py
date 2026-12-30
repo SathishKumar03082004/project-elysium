@@ -575,7 +575,7 @@ def initialize_elysium():
         Panel(
             "[bold green]PROJECT ELYSIUM[/bold green]\n"
             "Autonomous AI Civilization\n"
-            "Day 16 - NEXUS Master AI Orchestrator",
+            "Day 18 - NEXUS Exclusive Command Center",
             title="Initialization"
         )
     )
@@ -1110,15 +1110,21 @@ def run_simulation():
     if args.master:
         build_prompt = " ".join(args.master).strip()
         try:
-            run = master_agent.build_project(
+            res = master_agent.dispatch_task(
                 prompt=build_prompt,
                 registry=registry,
                 world_time=clock.simulation_time,
+                activity_system=activity_system,
                 memory_system=memory_system,
+                social_system=social_system,
+                learning_system=learning_system,
                 chat_engine=chat_engine,
                 laptop_agent=laptop_agent,
+                llm_client=decision_engine.llm_client,
                 output_dir=args.master_dir,
                 allow_pc=True,
+                allow_web=True,
+                allow_llm=settings.LLM_ENABLED,
             )
             save_world(
                 clock,
@@ -1131,12 +1137,12 @@ def run_simulation():
                 learning_system=learning_system,
                 chat_engine=chat_engine,
             )
-            console.print(
-                Panel(
-                    rich_escape(run["reply"]),
-                    title=f"NEXUS Master Build — {run['run_id']} ({run['project_name']})",
-                )
+            title = (
+                f"NEXUS Master Build — {res['master_run']['run_id']} ({res['master_run']['project_name']})"
+                if res.get("master_run")
+                else f"NEXUS Master Controller ({res['mode']})"
             )
+            console.print(Panel(rich_escape(res["reply"]), title=title))
         except (PermissionError, ValueError) as err:
             console.print(f"[red]{err}[/red]")
         return
@@ -1168,140 +1174,24 @@ def run_simulation():
     # -----------------------------------------------------
 
     if args.talk:
-        citizen_id = args.talk[0]
-        message = " ".join(args.talk[1:]).strip()
-        if not message:
-            parser.error("--talk requires a message after CITIZEN_ID.")
-        citizen = registry.get(citizen_id)
-        if citizen is None:
-            console.print(f"[red]Citizen {citizen_id} not found.[/red]")
-            return
-        try:
-            res = chat_engine.talk(
-                citizen=citizen,
-                message=message,
-                world_time=clock.simulation_time,
-                activity_system=activity_system,
-                memory_system=memory_system,
-                social_system=social_system,
-                learning_system=learning_system,
-                world_context=activity_system.build_world_context(registry),
-                allow_llm=settings.LLM_ENABLED,
-                laptop_agent=laptop_agent,
-                allow_agent=args.agent,
+        console.print(
+            Panel(
+                "[yellow]Worker AI agents are locked (read-only) and managed exclusively by NEXUS.[/yellow]\n"
+                "Send your task directly to the Master Controller:\n"
+                "[cyan].\\.venv\\Scripts\\python.exe -m elysium.main --master \"Your task here\"[/cyan]",
+                title="NEXUS Exclusive Control",
             )
-            save_world(
-                clock,
-                registry,
-                needs_system,
-                activity_system,
-                memory_system,
-                decision_engine,
-                social_system=social_system,
-                learning_system=learning_system,
-                chat_engine=chat_engine,
-            )
-            action_note = (
-                f"\n[yellow]Action taken:[/yellow] {res['action_taken']['activity']} at {res['action_taken']['location']} ({res['action_taken']['duration_hours']}h)"
-                if res["action_taken"]
-                else ""
-            )
-            web_note = ""
-            if res.get("learned_web"):
-                lw = res["learned_web"]
-                status_lbl = "Learned from internet & saved" if lw.get("newly_learned") else "Recalled from memory"
-                sources = lw.get("sources") or []
-                if sources:
-                    src_lines = "\n".join(
-                        f"  - {s.get('domain', 'web')}: {s.get('url', '')}"
-                        for s in sources[:4]
-                        if s.get("url")
-                    )
-                    web_note = f"\n[magenta]{status_lbl}:[/magenta] {lw['topic']}\n{src_lines}"
-                else:
-                    url_part = f" — {lw['url']}" if lw.get("url") else ""
-                    web_note = f"\n[magenta]{status_lbl} ({lw.get('source', 'web')}):[/magenta] {lw['topic']}{url_part}"
-            console.print(
-                Panel(
-                    f"[cyan]You:[/cyan] {rich_escape(res['message'])}\n\n"
-                    f"[green]{citizen.name}[/green] [dim]({res['mood']} • {res['source']})[/dim]: "
-                    f"{rich_escape(res['reply'])}{web_note}{action_note}",
-                    title=f"Conversation with {citizen.name} ({citizen.occupation})"
-                )
-            )
-        except ValueError as err:
-            console.print(f"[red]{err}[/red]")
+        )
         return
 
     if args.chat:
-        citizen = registry.get(args.chat)
-        if citizen is None:
-            console.print(f"[red]Citizen {args.chat} not found.[/red]")
-            return
-        if citizen.status != "alive":
-            console.print(f"[red]{citizen.name} is no longer alive and cannot chat.[/red]")
-            return
         console.print(
             Panel(
-                f"Chatting with [bold green]{citizen.name}[/bold green] ({citizen.occupation} @ {citizen.location}).\n"
-                "Type your message and press Enter. Type [yellow]exit[/yellow] or [yellow]quit[/yellow] to end.",
-                title="Project Elysium - Live Citizen Chat"
+                "[yellow]Direct worker chat is locked. Only NEXUS (Master Controller) is interactive.[/yellow]\n"
+                "Use [cyan]--master \"Your task here\"[/cyan] or open [cyan]http://127.0.0.1:8000/chat[/cyan].",
+                title="NEXUS Exclusive Control",
             )
         )
-        try:
-            while True:
-                user_text = input("You > ").strip()
-                if not user_text:
-                    continue
-                if user_text.lower() in {"exit", "quit", "bye"}:
-                    console.print(f"[dim]Ended conversation with {citizen.name}.[/dim]")
-                    break
-                res = chat_engine.talk(
-                    citizen=citizen,
-                    message=user_text,
-                    world_time=clock.simulation_time,
-                    activity_system=activity_system,
-                    memory_system=memory_system,
-                    social_system=social_system,
-                    learning_system=learning_system,
-                    world_context=activity_system.build_world_context(registry),
-                    allow_llm=settings.LLM_ENABLED,
-                    laptop_agent=laptop_agent,
-                    allow_agent=args.agent,
-                )
-                save_world(
-                    clock,
-                    registry,
-                    needs_system,
-                    activity_system,
-                    memory_system,
-                    decision_engine,
-                    social_system=social_system,
-                    learning_system=learning_system,
-                    chat_engine=chat_engine,
-                )
-                console.print(
-                    f"[green]{citizen.name}[/green] [dim]({res['mood']} • {res['source']})[/dim] > {res['reply']}"
-                )
-                aa = res.get("agent_action")
-                if aa and aa.get("status") == "needs_confirmation":
-                    ans = input(f"Approve '{aa['summary']}'? [y/N] > ").strip().lower()
-                    outcome = laptop_agent.execute_pending(aa["action_id"], approved=(ans in {"y", "yes"}))
-                    console.print(f"[cyan]Agent ({outcome['status']}):[/cyan] {outcome['summary']}")
-                    if outcome.get("output"):
-                        console.print(outcome["output"])
-                if res.get("learned_web"):
-                    lw = res["learned_web"]
-                    tag = "Learned & saved" if lw.get("newly_learned") else "From memory"
-                    console.print(
-                        f"[magenta]  [{tag} · {lw.get('source', 'web')}][/magenta] {lw['topic']} {lw.get('url', '')}"
-                    )
-                if res["action_taken"]:
-                    console.print(
-                        f"[yellow]  → Started {res['action_taken']['activity']} at {res['action_taken']['location']}[/yellow]"
-                    )
-        except (EOFError, KeyboardInterrupt):
-            console.print(f"\n[dim]Conversation with {citizen.name} saved.[/dim]")
         return
 
     # -----------------------------------------------------
