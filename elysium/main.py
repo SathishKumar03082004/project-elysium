@@ -15,7 +15,7 @@ from elysium.agents.citizen_registry import CitizenRegistry
 from elysium.simulation.needs_system import NeedsSystem
 from elysium.simulation.activity_system import ActivitySystem
 from elysium.memory.memory_system import MemorySystem
-from elysium.intelligence import ChatEngine, DecisionEngine, LLMClient, LearningSystem
+from elysium.intelligence import ChatEngine, DecisionEngine, LLMClient, LaptopAgent, LearningSystem
 from elysium.social import SocialSystem
 
 
@@ -29,6 +29,7 @@ MEMORY_PATH = ROOT_DIR / "data" / "memories.json"
 RELATIONSHIP_PATH = ROOT_DIR / "data" / "relationships.json"
 LEARNING_STATE_PATH = ROOT_DIR / "data" / "learning_state.json"
 CHAT_HISTORY_PATH = ROOT_DIR / "data" / "conversations.json"
+AGENT_LOG_PATH = ROOT_DIR / "data" / "agent_actions.json"
 
 
 # ---------------------------------------------------------
@@ -531,6 +532,7 @@ def initialize_elysium():
         use_llm=settings.LLM_ENABLED,
     )
     chat_engine = ChatEngine.load(CHAT_HISTORY_PATH, llm_client=llm_client)
+    laptop_agent = LaptopAgent(log_path=AGENT_LOG_PATH)
 
     for citizen in registry.get_all():
         memory_system.ensure_arrival_memory(citizen, clock.simulation_time)
@@ -570,7 +572,7 @@ def initialize_elysium():
         Panel(
             "[bold green]PROJECT ELYSIUM[/bold green]\n"
             "Autonomous AI Civilization\n"
-            "Day 12 - Open-Web Internet Learning & Dialogue",
+            "Day 13 - Autonomous Laptop AI Agent",
             title="Initialization"
         )
     )
@@ -588,7 +590,8 @@ def initialize_elysium():
         decision_engine,
         social_system,
         learning_system,
-        chat_engine
+        chat_engine,
+        laptop_agent
     )
 
 
@@ -704,6 +707,18 @@ def run_simulation():
         help="Start an interactive multi-turn chat session with a citizen in the terminal"
     )
 
+    parser.add_argument(
+        "--agent",
+        action="store_true",
+        help="Allow --talk/--chat AI citizens to perform safe laptop agent tasks"
+    )
+
+    parser.add_argument(
+        "--agent-log",
+        action="store_true",
+        help="Display recent laptop tasks performed by AI agents"
+    )
+
     # Learning & Internet Knowledge
     parser.add_argument(
         "--train",
@@ -810,7 +825,8 @@ def run_simulation():
         decision_engine,
         social_system,
         learning_system,
-        chat_engine
+        chat_engine,
+        laptop_agent
     ) = initialize_elysium()
 
     # -----------------------------------------------------
@@ -1043,6 +1059,28 @@ def run_simulation():
         return
 
     # -----------------------------------------------------
+    # LAPTOP AGENT LOG
+    # -----------------------------------------------------
+
+    if args.agent_log:
+        table = Table(title="AI Laptop Agent Action Log")
+        table.add_column("ID", style="cyan")
+        table.add_column("Citizen")
+        table.add_column("Tool", style="magenta")
+        table.add_column("Status", style="green")
+        table.add_column("Summary")
+        for item in laptop_agent.get_history(limit=20):
+            table.add_row(
+                item["action_id"],
+                item["citizen_name"],
+                item["tool"],
+                item["status"],
+                item["summary"],
+            )
+        console.print(table)
+        return
+
+    # -----------------------------------------------------
     # INTERACTIVE CONVERSATION (--talk / --chat)
     # -----------------------------------------------------
 
@@ -1066,6 +1104,8 @@ def run_simulation():
                 learning_system=learning_system,
                 world_context=activity_system.build_world_context(registry),
                 allow_llm=settings.LLM_ENABLED,
+                laptop_agent=laptop_agent,
+                allow_agent=args.agent,
             )
             save_world(
                 clock,
@@ -1143,6 +1183,8 @@ def run_simulation():
                     learning_system=learning_system,
                     world_context=activity_system.build_world_context(registry),
                     allow_llm=settings.LLM_ENABLED,
+                    laptop_agent=laptop_agent,
+                    allow_agent=args.agent,
                 )
                 save_world(
                     clock,
@@ -1158,6 +1200,13 @@ def run_simulation():
                 console.print(
                     f"[green]{citizen.name}[/green] [dim]({res['mood']} • {res['source']})[/dim] > {res['reply']}"
                 )
+                aa = res.get("agent_action")
+                if aa and aa.get("status") == "needs_confirmation":
+                    ans = input(f"Approve '{aa['summary']}'? [y/N] > ").strip().lower()
+                    outcome = laptop_agent.execute_pending(aa["action_id"], approved=(ans in {"y", "yes"}))
+                    console.print(f"[cyan]Agent ({outcome['status']}):[/cyan] {outcome['summary']}")
+                    if outcome.get("output"):
+                        console.print(outcome["output"])
                 if res.get("learned_web"):
                     lw = res["learned_web"]
                     tag = "Learned & saved" if lw.get("newly_learned") else "From memory"

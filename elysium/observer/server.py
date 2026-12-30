@@ -15,7 +15,7 @@ from config.settings import ROOT_DIR, load_yaml, settings
 from elysium.agents.citizen_factory import CitizenFactory
 from elysium.agents.citizen_registry import CitizenRegistry
 from elysium.core.world_clock import WorldClock
-from elysium.intelligence import ChatEngine, DecisionEngine, LLMClient, LearningSystem
+from elysium.intelligence import ChatEngine, DecisionEngine, LLMClient, LaptopAgent, LearningSystem
 from elysium.memory.memory_system import MemorySystem
 from elysium.simulation.activity_system import ActivitySystem
 from elysium.simulation.needs_system import NeedsSystem
@@ -30,6 +30,7 @@ MEMORY_PATH = ROOT_DIR / "data" / "memories.json"
 RELATIONSHIP_PATH = ROOT_DIR / "data" / "relationships.json"
 LEARNING_STATE_PATH = ROOT_DIR / "data" / "learning_state.json"
 CHAT_HISTORY_PATH = ROOT_DIR / "data" / "conversations.json"
+AGENT_LOG_PATH = ROOT_DIR / "data" / "agent_actions.json"
 
 
 class ElysiumSimulationService:
@@ -44,6 +45,8 @@ class ElysiumSimulationService:
         relationship_path: Path = RELATIONSHIP_PATH,
         learning_path: Path = LEARNING_STATE_PATH,
         chat_path: Path = CHAT_HISTORY_PATH,
+        agent_log_path: Path = AGENT_LOG_PATH,
+        agent_dry_run: bool = False,
         enable_llm: bool = False,
         web_fetcher: Any | None = None,
     ):
@@ -55,6 +58,7 @@ class ElysiumSimulationService:
         self.relationship_path = relationship_path
         self.learning_path = learning_path
         self.chat_path = chat_path
+        self.agent_log_path = agent_log_path
         self.enable_llm = enable_llm
 
         self.config = load_yaml("simulation.yaml")
@@ -101,6 +105,10 @@ class ElysiumSimulationService:
         self.chat_engine = ChatEngine.load(
             self.chat_path,
             llm_client=self.llm_client,
+        )
+        self.laptop_agent = LaptopAgent(
+            log_path=self.agent_log_path,
+            dry_run=agent_dry_run,
         )
 
         for citizen in self.registry.get_all():
@@ -289,6 +297,7 @@ class ElysiumSimulationService:
                 },
                 "social_feed": self.social_system.recent_conversations[:10],
                 "chat_feed": self.chat_engine.get_recent_exchanges(limit=15),
+                "agent_pending": self.laptop_agent.get_pending(),
                 "citizens": citizens_payload,
             }
 
@@ -625,6 +634,7 @@ class ElysiumSimulationService:
         message: str,
         sender: str = "You",
         allow_web: bool = True,
+        allow_agent: bool = False,
     ) -> dict[str, Any]:
         """Conduct an interactive conversation turn with a citizen."""
         with self.lock:
@@ -643,12 +653,48 @@ class ElysiumSimulationService:
                 world_context=self.activity_system.build_world_context(self.registry),
                 allow_llm=self.enable_llm and settings.LLM_ENABLED,
                 allow_web=allow_web,
+                laptop_agent=self.laptop_agent,
+                allow_agent=allow_agent,
                 sender_name=str(sender).strip() or "You",
             )
             self.save()
             state = self.get_state()
             state["chat_response"] = response
             return state
+
+    def confirm_agent_action(self, action_id: str, approved: bool = True) -> dict[str, Any]:
+        """Approve or cancel a queued high-risk LaptopAgent action and sync chat history."""
+        with self.lock:
+            result = self.laptop_agent.execute_pending(action_id, approved=approved)
+            # Update the matching message bubble inside chat_engine.history
+            for msgs in self.chat_engine.history.values():
+                for msg in msgs:
+                    aa = msg.get("agent_action")
+                    if isinstance(aa, dict) and aa.get("action_id") == action_id:
+                        msg["agent_action"] = result
+                        if result["status"] == "executed":
+                            out = (result.get("output") or "").strip()
+                            msg["text"] = f"Approved & done! **{result['summary']}**" + (
+                                f"\n\n```\n{out[:1000]}\n```" if out else ""
+                            )
+                            msg["mood"] = "focused"
+                        elif result["status"] == "cancelled":
+                            msg["text"] = f"Cancelled: {result['summary']}"
+                            msg["mood"] = "calm"
+                        else:
+                            msg["text"] = f"Failed after approval: {result['summary']}"
+                            msg["mood"] = "thoughtful"
+            self.save()
+            state = self.get_state()
+            state["agent_result"] = result
+            return state
+
+    def get_agent_history(self) -> dict[str, Any]:
+        with self.lock:
+            return {
+                "history": self.laptop_agent.get_history(limit=30),
+                "pending": self.laptop_agent.get_pending(),
+            }
 
 
 def make_handler(service: ElysiumSimulationService):
@@ -678,10 +724,19 @@ def make_handler(service: ElysiumSimulationService):
             raw = self.rfile.read(length)
             return json.loads(raw.decode("utf-8"))
 
+        def end_headers(self) -> None:
+            parsed_path = urlparse(self.path).path.lower()
+            if parsed_path.endswith((".html", ".js", ".css")) or parsed_path in {"/", "/chat"}:
+                self.send_header("Cache-Control", "no-store, max-age=0")
+            super().end_headers()
+
         def do_GET(self) -> None:
             parsed = urlparse(self.path)
             if parsed.path == "/api/state":
                 self._send_json(service.get_state())
+                return
+            if parsed.path == "/api/agent/history":
+                self._send_json(service.get_agent_history())
                 return
             if parsed.path == "/":
                 self.path = "/index.html"
@@ -729,12 +784,23 @@ def make_handler(service: ElysiumSimulationService):
                     message = str(body.get("message", ""))
                     sender = str(body.get("sender", "You"))
                     allow_web = bool(body.get("allow_web", True))
+                    allow_agent = bool(body.get("allow_agent", False))
                     self._send_json(
                         service.talk_to_citizen(
                             citizen_id=citizen_id,
                             message=message,
                             sender=sender,
                             allow_web=allow_web,
+                            allow_agent=allow_agent,
+                        )
+                    )
+                elif parsed.path == "/api/agent/confirm":
+                    action_id = str(body["action_id"])
+                    approved = bool(body.get("approved", False))
+                    self._send_json(
+                        service.confirm_agent_action(
+                            action_id=action_id,
+                            approved=approved,
                         )
                     )
                 elif parsed.path == "/api/train":

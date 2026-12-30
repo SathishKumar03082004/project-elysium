@@ -29,11 +29,11 @@ through their experiences.
 
 ## Current Version
 
-0.12.0
+0.13.0
 
 ## Development Status
 
-Day 12 - Open-Web Internet Learning & Dialogue
+Day 13 - Autonomous Laptop AI Agent
 
 ## Run Commands (PowerShell)
 
@@ -108,6 +108,12 @@ python -m elysium.main --talk CIT-0001 "Search latest James Webb Space Telescope
 
 # Paste any public website URL for a citizen to read and remember
 python -m elysium.main --talk CIT-0002 "Summarize https://science.nasa.gov/mission/webb/"
+
+# Run safe laptop agent tasks via a citizen (put --agent before --talk)
+python -m elysium.main --agent --talk CIT-0001 "check battery and laptop status"
+
+# View audit log of laptop agent actions
+python -m elysium.main --agent-log
 
 # Start a live multi-turn terminal chat session with a citizen (type exit to stop)
 python -m elysium.main --chat CIT-0001

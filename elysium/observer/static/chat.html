@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Project Elysium — AI Citizen Chat</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=0.13.1" />
 </head>
 <body class="chat-page">
   <!-- Header -->
@@ -12,27 +12,23 @@
     <div class="brand">
       <span class="brand-dot"></span>
       <div>
-        <h1>PROJECT ELYSIUM • CITIZEN CHAT</h1>
-        <p class="subtitle">Direct Multi-Turn Dialogue with Autonomous AI Citizens</p>
+        <h1>PROJECT ELYSIUM • CHAT</h1>
+        <p class="subtitle">AI Citizen Dialogue &amp; Laptop Agent</p>
       </div>
     </div>
 
-    <div class="world-metrics">
+    <div class="world-metrics cw-metrics">
       <div class="metric">
         <span class="label">WORLD TIME</span>
         <span id="cw-world-time" class="value mono">Year 01 | Month 01 | Day 01 | 08:00:00</span>
       </div>
       <div class="metric">
-        <span class="label">CONNECTION</span>
+        <span class="label">STATUS</span>
         <span id="cw-conn-status" class="badge badge-live">CONNECTING</span>
       </div>
     </div>
 
-    <div class="controls">
-      <label class="cw-web-toggle" title="Allow AI citizens to search the live internet and save newly learned answers to memory">
-        <input id="cw-allow-web" type="checkbox" checked />
-        <span>Internet Access</span>
-      </label>
+    <div class="controls cw-header-controls">
       <label class="cw-sender-wrap" title="Your display name shown to AI citizens">
         <span class="label">AS</span>
         <input id="cw-sender-name" type="text" class="input cw-sender-input" value="You" maxlength="24" />
@@ -71,10 +67,36 @@
         </div>
       </div>
 
+      <!-- Always-visible user-friendly AI permission switches -->
+      <div class="cw-control-strip">
+        <label class="switch-card switch-agent" title="Turn ON to let AI citizens control safe laptop tasks. Risky commands always ask approval.">
+          <input id="cw-allow-agent" type="checkbox" checked />
+          <span class="switch-track"><span class="switch-thumb"></span></span>
+          <span class="switch-meta">
+            <strong>Laptop Agent</strong>
+            <span id="cw-agent-state-label" class="switch-state">ON • Safe tasks enabled</span>
+          </span>
+        </label>
+
+        <label class="switch-card switch-web" title="Turn ON to let AI citizens search the live internet and read web pages.">
+          <input id="cw-allow-web" type="checkbox" checked />
+          <span class="switch-track"><span class="switch-thumb"></span></span>
+          <span class="switch-meta">
+            <strong>Internet Access</strong>
+            <span id="cw-web-state-label" class="switch-state">ON • Live web learning</span>
+          </span>
+        </label>
+      </div>
+
       <div id="cw-messages" class="cw-messages"></div>
 
       <div class="cw-composer-area">
         <div id="cw-chips" class="chat-chips">
+          <button type="button" class="chat-chip agent-chip" data-msg="Check battery and laptop status">Check battery</button>
+          <button type="button" class="chat-chip agent-chip" data-msg="Take a screenshot">Screenshot</button>
+          <button type="button" class="chat-chip agent-chip" data-msg="List files on Desktop">Desktop files</button>
+          <button type="button" class="chat-chip agent-chip" data-msg="Open Calculator">Open Calculator</button>
+          <button type="button" class="chat-chip agent-chip" data-msg="Open YouTube">Open YouTube</button>
           <button type="button" class="chat-chip" data-msg="Hey! How are you feeling right now?">How are you?</button>
           <button type="button" class="chat-chip" data-msg="What have you learned in your domain?">What did you learn?</button>
           <button type="button" class="chat-chip" data-msg="Tell me about your PPO policy.">PPO policy?</button>
@@ -91,7 +113,7 @@
           <button type="button" class="chat-chip" data-msg="Go get some sleep.">Go sleep</button>
         </div>
         <form id="cw-form" class="cw-form">
-          <textarea id="cw-input" class="input cw-textarea" rows="1" placeholder="Ask anything, paste any website URL, or say 'search ...' to browse the entire internet!"></textarea>
+          <textarea id="cw-input" class="input cw-textarea" rows="1" placeholder="Ask anything, paste a URL, or give a laptop task (e.g. 'open calculator', 'check battery', 'create note todo.txt saying ...')!"></textarea>
           <button id="cw-send" type="submit" class="btn btn-primary cw-send-btn">Send</button>
         </form>
       </div>
@@ -138,6 +160,6 @@
 
   <div id="cw-toast" class="toast hidden"></div>
 
-  <script type="module" src="chat.js"></script>
+  <script type="module" src="chat.js?v=0.13.1"></script>
 </body>
 </html>

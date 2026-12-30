@@ -77,6 +77,8 @@ class ChatEngine:
         world_context: dict[str, Any] | None = None,
         allow_llm: bool = True,
         allow_web: bool = True,
+        laptop_agent: Any | None = None,
+        allow_agent: bool = False,
         sender_name: str = "You",
     ) -> dict[str, Any]:
         """Send a message to a citizen, update their needs/memory/state, and return their reply."""
@@ -129,6 +131,94 @@ class ChatEngine:
             )
 
         history = self.get_history(citizen.citizen_id, limit=8)
+
+        # Direct Laptop AI Agent task execution (never triggered by indirect web text!)
+        agent_action: dict[str, Any] | None = None
+        if laptop_agent is not None:
+            agent_action = laptop_agent.handle_message(
+                clean_message,
+                citizen_name=citizen.name,
+                allow_agent=allow_agent,
+            )
+
+        if agent_action is not None:
+            status = agent_action["status"]
+            output_txt = (agent_action.get("output") or "").strip()
+            if status == "executed":
+                reply = f"Done! **{agent_action['summary']}**"
+                if output_txt:
+                    reply += f"\n\n```\n{output_txt[:1000]}\n```"
+                reply += "\n\nNeed me to run another laptop task or explain anything else?"
+                mood = "focused"
+            elif status == "needs_confirmation":
+                reply = (
+                    f"Before I run this on your laptop, please confirm:\n\n"
+                    f"- **Action:** {agent_action['summary']}\n"
+                    f"- **Risk:** High (requires your explicit approval)\n\n"
+                    f"Click **Approve & Run** below if you want me to proceed, or **Cancel** to skip."
+                )
+                mood = "cautious"
+            elif status == "blocked":
+                reply = f"I didn't run that: **{agent_action['summary']}**\n\n{output_txt}"
+                mood = "cautious"
+            else:
+                reply = f"I tried to complete that task, but hit an error: **{agent_action['summary']}**"
+                mood = "thoughtful"
+
+            source = "agent"
+            thought = f"Laptop task ({status}): {agent_action['summary']}"[:140]
+            citizen.current_thought = thought
+            citizen.needs.social = max(0.0, citizen.needs.social - 6.0)
+            if memory_system is not None:
+                memory_system.record_event(
+                    citizen=citizen,
+                    event_type="task",
+                    description=f"Laptop Agent ({status}): {clean_message[:80]} -> {agent_action['summary'][:100]}",
+                    world_time=world_time,
+                    importance=7,
+                    location=citizen.location,
+                    tags=["agent", "laptop", agent_action["tool"], status],
+                )
+            user_entry = {
+                "role": "user",
+                "sender": sender_name,
+                "text": clean_message,
+                "timestamp": ts,
+            }
+            ai_entry = {
+                "role": "assistant",
+                "sender": citizen.name,
+                "citizen_id": citizen.citizen_id,
+                "text": reply[:2600],
+                "mood": mood,
+                "source": source,
+                "timestamp": ts,
+                "action_taken": None,
+                "learned_web": None,
+                "agent_action": agent_action,
+            }
+            thread = self.history.setdefault(citizen.citizen_id, [])
+            thread.extend([user_entry, ai_entry])
+            if len(thread) > self.MAX_HISTORY_PER_CITIZEN:
+                self.history[citizen.citizen_id] = thread[-self.MAX_HISTORY_PER_CITIZEN :]
+            exchange = {
+                "citizen_id": citizen.citizen_id,
+                "citizen_name": citizen.name,
+                "occupation": citizen.occupation,
+                "location": citizen.location,
+                "sender": sender_name,
+                "message": clean_message,
+                "reply": reply[:2600],
+                "mood": mood,
+                "source": source,
+                "timestamp": ts,
+                "action_taken": None,
+                "learned_web": None,
+                "agent_action": agent_action,
+            }
+            self.recent_exchanges.insert(0, exchange)
+            self.recent_exchanges = self.recent_exchanges[: self.MAX_FEED_ITEMS]
+            return exchange
 
         # Live internet learning when the user asks a question, bare topic, follow-up, or URL
         learned_web: dict[str, Any] | None = None

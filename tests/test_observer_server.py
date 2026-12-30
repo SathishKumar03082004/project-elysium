@@ -49,6 +49,8 @@ def _start_test_server(tmp_path):
         relationship_path=tmp_path / "relationships.json",
         learning_path=tmp_path / "learning_state.json",
         chat_path=tmp_path / "conversations.json",
+        agent_log_path=tmp_path / "agent_actions.json",
+        agent_dry_run=True,
         web_fetcher=fetcher,
     )
     server = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(service))
@@ -78,8 +80,10 @@ def test_observer_api_state_and_controls(tmp_path):
         for chat_route in ("/chat", "/chat.html"):
             with urlopen(f"{base}{chat_route}") as resp:
                 assert resp.status == 200
+                assert "no-store" in resp.headers.get("Cache-Control", "")
                 chat_html = resp.read().decode("utf-8")
-                assert "CITIZEN CHAT" in chat_html
+                assert "cw-allow-agent" in chat_html
+                assert "cw-control-strip" in chat_html
 
         # 2. Returns full state JSON including memories
         with urlopen(f"{base}/api/state") as resp:
@@ -219,6 +223,39 @@ def test_observer_api_state_and_controls(tmp_path):
             assert "Photosynthesis" in web_chat_state["chat_response"]["reply"]
             arin = next(c for c in web_chat_state["citizens"] if c["citizen_id"] == "CIT-0001")
             assert any(k["topic"] == "Photosynthesis" for k in arin["learning"]["knowledge"])
+
+        # 4i. Laptop Agent low-risk task + high-risk confirmation flow
+        agent_req = Request(
+            f"{base}/api/chat",
+            data=json.dumps({
+                "citizen_id": "CIT-0001",
+                "message": "run command Get-Date",
+                "allow_agent": True,
+            }).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(agent_req) as resp:
+            agent_state = json.loads(resp.read().decode("utf-8"))
+            aa = agent_state["chat_response"]["agent_action"]
+            assert aa["status"] == "needs_confirmation"
+            assert len(agent_state["agent_pending"]) == 1
+            action_id = aa["action_id"]
+
+        confirm_req = Request(
+            f"{base}/api/agent/confirm",
+            data=json.dumps({"action_id": action_id, "approved": True}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(confirm_req) as resp:
+            confirmed = json.loads(resp.read().decode("utf-8"))
+            assert confirmed["agent_result"]["status"] == "executed"
+            assert len(confirmed["agent_pending"]) == 0
+
+        with urlopen(f"{base}/api/agent/history") as resp:
+            hist = json.loads(resp.read().decode("utf-8"))
+            assert len(hist["history"]) >= 2
 
         # 4c. Advances forward to target solar hour (sunset 18:15)
         sunset_req = Request(

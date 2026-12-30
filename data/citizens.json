@@ -17,22 +17,23 @@
                 "empathy": 65
             },
             "needs": {
-                "energy": 21.120558088888508,
-                "hunger": 19.081027904444337,
+                "energy": 28.11258229999973,
+                "hunger": 19.43062911499979,
                 "happiness": 100.0,
                 "health": 100.0,
-                "social": 0.03021005763888891,
-                "comfort": 97.33102790444468
+                "social": 0.027953611111111137,
+                "comfort": 97.68062911500095
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "sleep",
-            "activity_remaining_hours": 7.418972095555564,
+            "activity_remaining_hours": 7.878933887499975,
             "location": "home",
-            "current_thought": "Explained CRISPR gene editing (simpler)!",
-            "current_goal": "Apply CRISPR gene editing knowledge",
+            "current_thought": "Greeted a visitor warmly.",
+            "current_goal": "Restorative nap",
             "decision_source": "heuristic",
             "planned_next": [
+                "walk at plaza",
                 "eat at dining_hall"
             ]
         },
@@ -51,17 +52,17 @@
                 "empathy": 55
             },
             "needs": {
-                "energy": 47.62375709999985,
-                "hunger": 26.83118785499993,
-                "happiness": 96.31623757099987,
+                "energy": 54.615781311111014,
+                "hunger": 27.18078906555538,
+                "happiness": 96.38615781311164,
                 "health": 100.0,
-                "social": 14.290593927499964,
-                "comfort": 97.58118785500028
+                "social": 14.46539453277769,
+                "comfort": 97.93078906555655
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "sleep",
-            "activity_remaining_hours": 6.4188121449999915,
+            "activity_remaining_hours": 6.069210934444409,
             "location": "home",
             "current_thought": "Taking a short rest at home to restore my energy.",
             "current_goal": "Restorative nap",
@@ -86,19 +87,19 @@
                 "empathy": 80
             },
             "needs": {
-                "energy": 47.619169200000314,
-                "hunger": 28.08095845999995,
+                "energy": 54.61119341111148,
+                "hunger": 28.430559670555404,
                 "happiness": 100.0,
                 "health": 100.0,
-                "social": 0.009722222222222219,
-                "comfort": 97.5809584600003
+                "social": 0.0027604166666666662,
+                "comfort": 97.93055967055658
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "sleep",
-            "activity_remaining_hours": 6.419041539999968,
+            "activity_remaining_hours": 6.069440329444386,
             "location": "home",
-            "current_thought": "Learned & explained about farming from factretriever.com!",
+            "current_thought": "Explained what I know about about farming.",
             "current_goal": "Apply about farming knowledge",
             "decision_source": "heuristic",
             "planned_next": [
@@ -121,17 +122,17 @@
                 "empathy": 95
             },
             "needs": {
-                "energy": 47.619169199999746,
-                "hunger": 25.580958459999923,
-                "happiness": 96.31619169199988,
-                "health": 57.43567970422312,
-                "social": 14.790479229999962,
-                "comfort": 97.58095846000028
+                "energy": 54.61119341111091,
+                "hunger": 25.930559670555375,
+                "happiness": 96.38611193411164,
+                "health": 57.491602027334906,
+                "social": 14.965279835277688,
+                "comfort": 97.93055967055655
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "sleep",
-            "activity_remaining_hours": 6.419041539999997,
+            "activity_remaining_hours": 6.069440329444414,
             "location": "home",
             "current_thought": "Taking a short rest at home to restore my energy.",
             "current_goal": "Restorative nap",
@@ -156,17 +157,17 @@
                 "empathy": 60
             },
             "needs": {
-                "energy": 47.619169199999746,
-                "hunger": 28.080958459999923,
-                "happiness": 96.31619169199988,
+                "energy": 54.61119341111091,
+                "hunger": 28.430559670555375,
+                "happiness": 96.38611193411164,
                 "health": 100.0,
-                "social": 15.290479229999962,
-                "comfort": 97.58095846000028
+                "social": 15.465279835277688,
+                "comfort": 97.93055967055655
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "sleep",
-            "activity_remaining_hours": 6.419041539999997,
+            "activity_remaining_hours": 6.069440329444414,
             "location": "home",
             "current_thought": "Taking a short rest at home to restore my energy.",
             "current_goal": "Restorative nap",
@@ -191,17 +192,17 @@
                 "empathy": 95
             },
             "needs": {
-                "energy": 45.619169199999746,
-                "hunger": 47.33095845999993,
-                "happiness": 92.31619169199988,
+                "energy": 52.61119341111091,
+                "hunger": 47.680559670555326,
+                "happiness": 92.38611193411164,
                 "health": 100.0,
-                "social": 13.790479229999962,
-                "comfort": 97.58095846000028
+                "social": 13.965279835277688,
+                "comfort": 97.93055967055655
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "sleep",
-            "activity_remaining_hours": 6.419041539999997,
+            "activity_remaining_hours": 6.069440329444414,
             "location": "home",
             "current_thought": "I'm completely exhausted. I need to get home and sleep.",
             "current_goal": "Deep recovery sleep",
@@ -225,17 +226,17 @@
                 "empathy": 80
             },
             "needs": {
-                "energy": 21.119169200000094,
-                "hunger": 18.330958459999916,
-                "happiness": 95.21619169199994,
+                "energy": 28.111193411111316,
+                "hunger": 18.68055967055537,
+                "happiness": 95.2861119341117,
                 "health": 100.0,
-                "social": 13.790479229999944,
-                "comfort": 97.33095846000026
+                "social": 13.96527983527767,
+                "comfort": 97.68055967055653
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "sleep",
-            "activity_remaining_hours": 7.419041539999984,
+            "activity_remaining_hours": 7.069440329444402,
             "location": "home",
             "current_thought": "I'm completely exhausted. I need to get home and sleep.",
             "current_goal": "Deep recovery sleep",
@@ -259,17 +260,17 @@
                 "empathy": 70
             },
             "needs": {
-                "energy": 45.619169199999746,
-                "hunger": 47.33095845999993,
-                "happiness": 92.31619169199988,
+                "energy": 52.61119341111091,
+                "hunger": 47.680559670555326,
+                "happiness": 92.38611193411164,
                 "health": 100.0,
-                "social": 14.290479229999962,
-                "comfort": 97.58095846000028
+                "social": 14.465279835277688,
+                "comfort": 97.93055967055655
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "sleep",
-            "activity_remaining_hours": 6.419041539999997,
+            "activity_remaining_hours": 6.069440329444414,
             "location": "home",
             "current_thought": "I'm completely exhausted. I need to get home and sleep.",
             "current_goal": "Deep recovery sleep",
@@ -293,17 +294,17 @@
                 "empathy": 75
             },
             "needs": {
-                "energy": 47.619169199999746,
-                "hunger": 28.080958459999923,
-                "happiness": 96.31619169199988,
-                "health": 46.68567238366542,
-                "social": 15.290479229999962,
-                "comfort": 97.58095846000028
+                "energy": 54.61119341111091,
+                "hunger": 28.430559670555375,
+                "happiness": 96.38611193411164,
+                "health": 46.74159470677721,
+                "social": 15.465279835277688,
+                "comfort": 97.93055967055655
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "sleep",
-            "activity_remaining_hours": 6.419041539999997,
+            "activity_remaining_hours": 6.069440329444414,
             "location": "home",
             "current_thought": "Taking a short rest at home to restore my energy.",
             "current_goal": "Restorative nap",
@@ -328,22 +329,23 @@
                 "empathy": 85
             },
             "needs": {
-                "energy": 17.619169200000073,
-                "hunger": 30.080958459999916,
-                "happiness": 92.8120648219998,
+                "energy": 24.611193411111294,
+                "hunger": 30.43055967055537,
+                "happiness": 92.88198506411156,
                 "health": 100.0,
-                "social": 13.790479229999944,
-                "comfort": 96.08095846000026
+                "social": 0.015570833333333334,
+                "comfort": 96.43055967055653
             },
             "status": "alive",
             "created_at_world_time": "Year 01 | Month 01 | Day 11 | 01:57:33",
             "current_activity": "sleep",
-            "activity_remaining_hours": 7.419041539999984,
+            "activity_remaining_hours": 7.97105027777777,
             "location": "home",
-            "current_thought": "I'm completely exhausted. I need to get home and sleep.",
-            "current_goal": "Deep recovery sleep",
+            "current_thought": "Taking a short rest at home to restore my energy.",
+            "current_goal": "Restorative nap",
             "decision_source": "heuristic",
             "planned_next": [
+                "walk at plaza",
                 "eat at dining_hall"
             ]
         }

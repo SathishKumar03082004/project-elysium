@@ -4,84 +4,6 @@
     "short_term": {
         "CIT-0001": [
             {
-                "memory_id": "MEM-000704",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0002-01-01T20:30:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-000706",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0002-01-01T21:00:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-000708",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0002-01-01T21:30:00",
-                "event_type": "activity",
-                "location": "library",
-                "description": "Completed walk at library (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "library"
-                ]
-            },
-            {
-                "memory_id": "MEM-000710",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0002-01-01T22:00:00",
-                "event_type": "activity",
-                "location": "library",
-                "description": "Completed walk at library (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "library"
-                ]
-            },
-            {
-                "memory_id": "MEM-000712",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0002-01-02T06:00:00",
-                "event_type": "activity",
-                "location": "home",
-                "description": "Completed sleep at home (8.0h).",
-                "importance": 4,
-                "tags": [
-                    "sleep",
-                    "home"
-                ]
-            },
-            {
-                "memory_id": "MEM-000714",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0002-01-02T06:30:00",
-                "event_type": "activity",
-                "location": "observatory",
-                "description": "Completed walk at observatory (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "observatory"
-                ]
-            },
-            {
                 "memory_id": "MEM-000716",
                 "citizen_id": "CIT-0001",
                 "timestamp": "0002-01-02T07:00:00",
@@ -286,22 +208,104 @@
                     "explain",
                     "simpler"
                 ]
+            },
+            {
+                "memory_id": "MEM-001552",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0002-01-02T17:39:00",
+                "event_type": "task",
+                "location": "home",
+                "description": "Laptop Agent (executed): check battery and laptop status -> Checked your laptop status.",
+                "importance": 7,
+                "tags": [
+                    "agent",
+                    "laptop",
+                    "system_info",
+                    "executed"
+                ]
+            },
+            {
+                "memory_id": "MEM-001552",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0002-01-02T17:47:35",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (ppo-training) [PPO Behavior Policy]: PPO trained 40 steps (600 updates, avg reward -0.03, entropy 1.21, clip frac 0.00): eat when hungry, sleep when tired, socialize when lonely.",
+                "importance": 8,
+                "tags": [
+                    "training",
+                    "policy",
+                    "ppo-training",
+                    "ppo",
+                    "rl",
+                    "ppo behavior policy",
+                    "learning"
+                ]
+            },
+            {
+                "memory_id": "MEM-001562",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0002-01-02T17:48:22",
+                "event_type": "task",
+                "location": "home",
+                "description": "Laptop Agent (blocked): check battery and laptop status -> Laptop Agent is currently turned OFF.",
+                "importance": 7,
+                "tags": [
+                    "agent",
+                    "laptop",
+                    "system_info",
+                    "blocked"
+                ]
+            },
+            {
+                "memory_id": "MEM-001563",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0002-01-02T17:48:35",
+                "event_type": "thought",
+                "location": "home",
+                "description": "Decided (heuristic): Taking a short rest at home to restore my energy.",
+                "importance": 5,
+                "tags": [
+                    "autonomous",
+                    "sleep",
+                    "heuristic"
+                ]
+            },
+            {
+                "memory_id": "MEM-001564",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0002-01-02T17:48:49",
+                "event_type": "task",
+                "location": "home",
+                "description": "Laptop Agent (blocked): check battery and laptop status -> Laptop Agent is currently turned OFF.",
+                "importance": 7,
+                "tags": [
+                    "agent",
+                    "laptop",
+                    "system_info",
+                    "blocked"
+                ]
+            },
+            {
+                "memory_id": "MEM-001561",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0002-01-02T17:52:29",
+                "event_type": "social",
+                "location": "home",
+                "description": "Talked with You at home: \"Hey! How are you feeling right now?\" -> replied \"Hey! I'm Arin, the researcher here in Elysium. I'm at the home right now (sleep)—what's on your mind?\"",
+                "importance": 7,
+                "tags": [
+                    "chat",
+                    "conversation",
+                    "visitor",
+                    "home",
+                    "hey",
+                    "feeling",
+                    "right"
+                ]
             }
         ],
         "CIT-0002": [
-            {
-                "memory_id": "MEM-000900",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0002-01-01T17:00:00",
-                "event_type": "activity",
-                "location": "workshop",
-                "description": "Completed work at workshop (3.5h).",
-                "importance": 5,
-                "tags": [
-                    "work",
-                    "workshop"
-                ]
-            },
             {
                 "memory_id": "MEM-000902",
                 "citizen_id": "CIT-0002",
@@ -548,48 +552,27 @@
                     "life_state",
                     "healthy"
                 ]
+            },
+            {
+                "memory_id": "MEM-001553",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0002-01-02T17:47:35",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (ppo-training) [PPO Behavior Policy]: PPO trained 40 steps (596 updates, avg reward +0.25, entropy 1.29, clip frac 0.12): eat when hungry, sleep when tired, socialize when lonely.",
+                "importance": 8,
+                "tags": [
+                    "training",
+                    "policy",
+                    "ppo-training",
+                    "ppo",
+                    "rl",
+                    "ppo behavior policy",
+                    "learning"
+                ]
             }
         ],
         "CIT-0003": [
-            {
-                "memory_id": "MEM-001112",
-                "citizen_id": "CIT-0003",
-                "timestamp": "0002-01-01T19:30:00",
-                "event_type": "activity",
-                "location": "market",
-                "description": "Completed walk at market (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "market"
-                ]
-            },
-            {
-                "memory_id": "MEM-001114",
-                "citizen_id": "CIT-0003",
-                "timestamp": "0002-01-01T20:00:00",
-                "event_type": "activity",
-                "location": "market",
-                "description": "Completed walk at market (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "market"
-                ]
-            },
-            {
-                "memory_id": "MEM-001116",
-                "citizen_id": "CIT-0003",
-                "timestamp": "0002-01-01T20:30:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
             {
                 "memory_id": "MEM-001118",
                 "citizen_id": "CIT-0003",
@@ -833,22 +816,63 @@
                     "about",
                     "farming"
                 ]
+            },
+            {
+                "memory_id": "MEM-001554",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0002-01-02T17:47:35",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (ppo-training) [PPO Behavior Policy]: PPO trained 40 steps (596 updates, avg reward +0.30, entropy 1.19, clip frac 0.09): work when hungry, sleep when tired, socialize when lonely.",
+                "importance": 8,
+                "tags": [
+                    "training",
+                    "policy",
+                    "ppo-training",
+                    "ppo",
+                    "rl",
+                    "ppo behavior policy",
+                    "learning"
+                ]
+            },
+            {
+                "memory_id": "MEM-001567",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0002-01-02T17:55:06",
+                "event_type": "social",
+                "location": "home",
+                "description": "Talked with You at home: \"open recycle bin\" -> replied \"As a farmer, I've been thinking about that while at the home. Right now I'm mostly Learned & explained about f\"",
+                "importance": 7,
+                "tags": [
+                    "chat",
+                    "conversation",
+                    "visitor",
+                    "home",
+                    "open",
+                    "recycle",
+                    "bin"
+                ]
+            },
+            {
+                "memory_id": "MEM-001568",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0002-01-02T17:55:31",
+                "event_type": "social",
+                "location": "home",
+                "description": "Talked with You at home: \"then tell about farming\" -> replied \"I already know about about farming from my memory! Here's a clear breakdown:\n\n**Overview**\nFarming Simulator i\"",
+                "importance": 7,
+                "tags": [
+                    "chat",
+                    "conversation",
+                    "visitor",
+                    "home",
+                    "then",
+                    "tell",
+                    "about"
+                ]
             }
         ],
         "CIT-0004": [
-            {
-                "memory_id": "MEM-001307",
-                "citizen_id": "CIT-0004",
-                "timestamp": "0002-01-01T17:00:00",
-                "event_type": "activity",
-                "location": "school",
-                "description": "Completed work at school (4.0h).",
-                "importance": 5,
-                "tags": [
-                    "work",
-                    "school"
-                ]
-            },
             {
                 "memory_id": "MEM-001309",
                 "citizen_id": "CIT-0004",
@@ -1095,22 +1119,27 @@
                     "life_state",
                     "healthy"
                 ]
+            },
+            {
+                "memory_id": "MEM-001555",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0002-01-02T17:47:35",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (ppo-training) [PPO Behavior Policy]: PPO trained 40 steps (596 updates, avg reward +0.25, entropy 0.92, clip frac 0.09): work when hungry, sleep when tired, eat when lonely.",
+                "importance": 8,
+                "tags": [
+                    "training",
+                    "policy",
+                    "ppo-training",
+                    "ppo",
+                    "rl",
+                    "ppo behavior policy",
+                    "learning"
+                ]
             }
         ],
         "CIT-0005": [
-            {
-                "memory_id": "MEM-001518",
-                "citizen_id": "CIT-0005",
-                "timestamp": "0002-01-01T17:00:00",
-                "event_type": "activity",
-                "location": "construction_site",
-                "description": "Completed work at construction_site (0.5h).",
-                "importance": 5,
-                "tags": [
-                    "work",
-                    "construction_site"
-                ]
-            },
             {
                 "memory_id": "MEM-001520",
                 "citizen_id": "CIT-0005",
@@ -1357,22 +1386,27 @@
                     "life_state",
                     "healthy"
                 ]
+            },
+            {
+                "memory_id": "MEM-001556",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0002-01-02T17:47:35",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (ppo-training) [PPO Behavior Policy]: PPO trained 40 steps (596 updates, avg reward +0.21, entropy 1.14, clip frac 0.00): eat when hungry, sleep when tired, socialize when lonely.",
+                "importance": 8,
+                "tags": [
+                    "training",
+                    "policy",
+                    "ppo-training",
+                    "ppo",
+                    "rl",
+                    "ppo behavior policy",
+                    "learning"
+                ]
             }
         ],
         "CIT-0006": [
-            {
-                "memory_id": "MEM-001729",
-                "citizen_id": "CIT-0006",
-                "timestamp": "0002-01-01T17:00:00",
-                "event_type": "activity",
-                "location": "clinic",
-                "description": "Completed work at clinic (3.5h).",
-                "importance": 5,
-                "tags": [
-                    "work",
-                    "clinic"
-                ]
-            },
             {
                 "memory_id": "MEM-001731",
                 "citizen_id": "CIT-0006",
@@ -1619,22 +1653,27 @@
                     "life_state",
                     "healthy"
                 ]
+            },
+            {
+                "memory_id": "MEM-001557",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0002-01-02T17:47:35",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (ppo-training) [PPO Behavior Policy]: PPO trained 40 steps (596 updates, avg reward +0.22, entropy 0.97, clip frac 0.00): work when hungry, sleep when tired, socialize when lonely.",
+                "importance": 8,
+                "tags": [
+                    "training",
+                    "policy",
+                    "ppo-training",
+                    "ppo",
+                    "rl",
+                    "ppo behavior policy",
+                    "learning"
+                ]
             }
         ],
         "CIT-0007": [
-            {
-                "memory_id": "MEM-001954",
-                "citizen_id": "CIT-0007",
-                "timestamp": "0002-01-01T17:30:00",
-                "event_type": "activity",
-                "location": "library",
-                "description": "Completed walk at library (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "library"
-                ]
-            },
             {
                 "memory_id": "MEM-001956",
                 "citizen_id": "CIT-0007",
@@ -1881,22 +1920,27 @@
                     "work",
                     "studio"
                 ]
+            },
+            {
+                "memory_id": "MEM-001558",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0002-01-02T17:47:35",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (ppo-training) [PPO Behavior Policy]: PPO trained 40 steps (600 updates, avg reward +0.23, entropy 0.97, clip frac 0.12): work when hungry, sleep when tired, socialize when lonely.",
+                "importance": 8,
+                "tags": [
+                    "training",
+                    "policy",
+                    "ppo-training",
+                    "ppo",
+                    "rl",
+                    "ppo behavior policy",
+                    "learning"
+                ]
             }
         ],
         "CIT-0008": [
-            {
-                "memory_id": "MEM-002164",
-                "citizen_id": "CIT-0008",
-                "timestamp": "0002-01-01T17:00:00",
-                "event_type": "activity",
-                "location": "observatory",
-                "description": "Completed work at observatory (4.0h).",
-                "importance": 5,
-                "tags": [
-                    "work",
-                    "observatory"
-                ]
-            },
             {
                 "memory_id": "MEM-002166",
                 "citizen_id": "CIT-0008",
@@ -2143,22 +2187,27 @@
                     "life_state",
                     "healthy"
                 ]
+            },
+            {
+                "memory_id": "MEM-001559",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0002-01-02T17:47:35",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (ppo-training) [PPO Behavior Policy]: PPO trained 40 steps (596 updates, avg reward +0.19, entropy 0.99, clip frac 0.09): work when hungry, sleep when tired, socialize when lonely.",
+                "importance": 8,
+                "tags": [
+                    "training",
+                    "policy",
+                    "ppo-training",
+                    "ppo",
+                    "rl",
+                    "ppo behavior policy",
+                    "learning"
+                ]
             }
         ],
         "CIT-0009": [
-            {
-                "memory_id": "MEM-002369",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0002-01-01T17:00:00",
-                "event_type": "activity",
-                "location": "market",
-                "description": "Completed work at market (0.5h).",
-                "importance": 5,
-                "tags": [
-                    "work",
-                    "market"
-                ]
-            },
             {
                 "memory_id": "MEM-002371",
                 "citizen_id": "CIT-0009",
@@ -2405,87 +2454,27 @@
                     "life_state",
                     "healthy"
                 ]
+            },
+            {
+                "memory_id": "MEM-001560",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0002-01-02T17:47:35",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (ppo-training) [PPO Behavior Policy]: PPO trained 40 steps (596 updates, avg reward +0.28, entropy 1.04, clip frac 0.12): work when hungry, sleep when tired, socialize when lonely.",
+                "importance": 8,
+                "tags": [
+                    "training",
+                    "policy",
+                    "ppo-training",
+                    "ppo",
+                    "rl",
+                    "ppo behavior policy",
+                    "learning"
+                ]
             }
         ],
         "CIT-0010": [
-            {
-                "memory_id": "MEM-002583",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0002-01-01T17:00:00",
-                "event_type": "activity",
-                "location": "dining_hall",
-                "description": "Completed eat at dining_hall (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "eat",
-                    "dining_hall"
-                ]
-            },
-            {
-                "memory_id": "MEM-002585",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0002-01-01T17:30:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-002587",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0002-01-01T18:00:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-002589",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0002-01-01T18:30:00",
-                "event_type": "activity",
-                "location": "library",
-                "description": "Completed walk at library (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "library"
-                ]
-            },
-            {
-                "memory_id": "MEM-002591",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0002-01-01T19:00:00",
-                "event_type": "activity",
-                "location": "library",
-                "description": "Completed walk at library (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "library"
-                ]
-            },
-            {
-                "memory_id": "MEM-002593",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0002-01-01T19:30:00",
-                "event_type": "activity",
-                "location": "dining_hall",
-                "description": "Completed walk at dining_hall (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "dining_hall"
-                ]
-            },
             {
                 "memory_id": "MEM-002595",
                 "citizen_id": "CIT-0010",
@@ -2666,6 +2655,98 @@
                 "tags": [
                     "work",
                     "library"
+                ]
+            },
+            {
+                "memory_id": "MEM-001561",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0002-01-02T17:47:35",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (ppo-training) [PPO Behavior Policy]: PPO trained 40 steps (596 updates, avg reward +0.19, entropy 1.27, clip frac 0.03): eat when hungry, sleep when tired, socialize when lonely.",
+                "importance": 8,
+                "tags": [
+                    "training",
+                    "policy",
+                    "ppo-training",
+                    "ppo",
+                    "rl",
+                    "ppo behavior policy",
+                    "learning"
+                ]
+            },
+            {
+                "memory_id": "MEM-001562",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0002-01-02T17:53:16",
+                "event_type": "task",
+                "location": "home",
+                "description": "Laptop Agent (executed): Check battery and laptop status -> Checked your laptop status.",
+                "importance": 7,
+                "tags": [
+                    "agent",
+                    "laptop",
+                    "system_info",
+                    "executed"
+                ]
+            },
+            {
+                "memory_id": "MEM-001563",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0002-01-02T17:53:22",
+                "event_type": "task",
+                "location": "home",
+                "description": "Laptop Agent (executed): Check battery and laptop status -> Checked your laptop status.",
+                "importance": 7,
+                "tags": [
+                    "agent",
+                    "laptop",
+                    "system_info",
+                    "executed"
+                ]
+            },
+            {
+                "memory_id": "MEM-001564",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0002-01-02T17:53:29",
+                "event_type": "task",
+                "location": "home",
+                "description": "Laptop Agent (executed): Open YouTube -> Opened Youtube in your browser.",
+                "importance": 7,
+                "tags": [
+                    "agent",
+                    "laptop",
+                    "open_url",
+                    "executed"
+                ]
+            },
+            {
+                "memory_id": "MEM-001565",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0002-01-02T17:53:58",
+                "event_type": "task",
+                "location": "home",
+                "description": "Laptop Agent (blocked): Open YouTube -> Laptop Agent is currently turned OFF.",
+                "importance": 7,
+                "tags": [
+                    "agent",
+                    "laptop",
+                    "open_url",
+                    "blocked"
+                ]
+            },
+            {
+                "memory_id": "MEM-001566",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0002-01-02T17:54:06",
+                "event_type": "thought",
+                "location": "home",
+                "description": "Decided (heuristic): Taking a short rest at home to restore my energy.",
+                "importance": 5,
+                "tags": [
+                    "autonomous",
+                    "sleep",
+                    "heuristic"
                 ]
             }
         ]
@@ -4846,6 +4927,24 @@
                     "crispr gene editing",
                     "pmc.ncbi.nlm.nih.gov"
                 ]
+            },
+            {
+                "memory_id": "MEM-001552",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0002-01-02T17:47:35",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (ppo-training) [PPO Behavior Policy]: PPO trained 40 steps (600 updates, avg reward -0.03, entropy 1.21, clip frac 0.00): eat when hungry, sleep when tired, socialize when lonely.",
+                "importance": 8,
+                "tags": [
+                    "training",
+                    "policy",
+                    "ppo-training",
+                    "ppo",
+                    "rl",
+                    "ppo behavior policy",
+                    "learning"
+                ]
             }
         ],
         "CIT-0002": [
@@ -6972,6 +7071,24 @@
                     "dining_hall",
                     "workshop"
                 ]
+            },
+            {
+                "memory_id": "MEM-001553",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0002-01-02T17:47:35",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (ppo-training) [PPO Behavior Policy]: PPO trained 40 steps (596 updates, avg reward +0.25, entropy 1.29, clip frac 0.12): eat when hungry, sleep when tired, socialize when lonely.",
+                "importance": 8,
+                "tags": [
+                    "training",
+                    "policy",
+                    "ppo-training",
+                    "ppo",
+                    "rl",
+                    "ppo behavior policy",
+                    "learning"
+                ]
             }
         ],
         "CIT-0003": [
@@ -8930,6 +9047,24 @@
                     "agriculture",
                     "domain",
                     "factretriever.com"
+                ]
+            },
+            {
+                "memory_id": "MEM-001554",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0002-01-02T17:47:35",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (ppo-training) [PPO Behavior Policy]: PPO trained 40 steps (596 updates, avg reward +0.30, entropy 1.19, clip frac 0.09): work when hungry, sleep when tired, socialize when lonely.",
+                "importance": 8,
+                "tags": [
+                    "training",
+                    "policy",
+                    "ppo-training",
+                    "ppo",
+                    "rl",
+                    "ppo behavior policy",
+                    "learning"
                 ]
             }
         ],
@@ -10946,6 +11081,24 @@
                     "reflection",
                     "dining_hall",
                     "school"
+                ]
+            },
+            {
+                "memory_id": "MEM-001555",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0002-01-02T17:47:35",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (ppo-training) [PPO Behavior Policy]: PPO trained 40 steps (596 updates, avg reward +0.25, entropy 0.92, clip frac 0.09): work when hungry, sleep when tired, eat when lonely.",
+                "importance": 8,
+                "tags": [
+                    "training",
+                    "policy",
+                    "ppo-training",
+                    "ppo",
+                    "rl",
+                    "ppo behavior policy",
+                    "learning"
                 ]
             }
         ],
@@ -12971,6 +13124,24 @@
                     "dining_hall",
                     "market",
                     "plaza"
+                ]
+            },
+            {
+                "memory_id": "MEM-001556",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0002-01-02T17:47:35",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (ppo-training) [PPO Behavior Policy]: PPO trained 40 steps (596 updates, avg reward +0.21, entropy 1.14, clip frac 0.00): eat when hungry, sleep when tired, socialize when lonely.",
+                "importance": 8,
+                "tags": [
+                    "training",
+                    "policy",
+                    "ppo-training",
+                    "ppo",
+                    "rl",
+                    "ppo behavior policy",
+                    "learning"
                 ]
             }
         ],
@@ -17016,6 +17187,24 @@
                     "dining_hall",
                     "studio"
                 ]
+            },
+            {
+                "memory_id": "MEM-001558",
+                "citizen_id": "CIT-0007",
+                "timestamp": "0002-01-02T17:47:35",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (ppo-training) [PPO Behavior Policy]: PPO trained 40 steps (600 updates, avg reward +0.23, entropy 0.97, clip frac 0.12): work when hungry, sleep when tired, socialize when lonely.",
+                "importance": 8,
+                "tags": [
+                    "training",
+                    "policy",
+                    "ppo-training",
+                    "ppo",
+                    "rl",
+                    "ppo behavior policy",
+                    "learning"
+                ]
             }
         ],
         "CIT-0008": [
@@ -19041,6 +19230,24 @@
                     "library",
                     "observatory",
                     "research_lab"
+                ]
+            },
+            {
+                "memory_id": "MEM-001559",
+                "citizen_id": "CIT-0008",
+                "timestamp": "0002-01-02T17:47:35",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (ppo-training) [PPO Behavior Policy]: PPO trained 40 steps (596 updates, avg reward +0.19, entropy 0.99, clip frac 0.09): work when hungry, sleep when tired, socialize when lonely.",
+                "importance": 8,
+                "tags": [
+                    "training",
+                    "policy",
+                    "ppo-training",
+                    "ppo",
+                    "rl",
+                    "ppo behavior policy",
+                    "learning"
                 ]
             }
         ],
@@ -21477,6 +21684,24 @@
                     "market",
                     "plaza"
                 ]
+            },
+            {
+                "memory_id": "MEM-001560",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0002-01-02T17:47:35",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (ppo-training) [PPO Behavior Policy]: PPO trained 40 steps (596 updates, avg reward +0.28, entropy 1.04, clip frac 0.12): work when hungry, sleep when tired, socialize when lonely.",
+                "importance": 8,
+                "tags": [
+                    "training",
+                    "policy",
+                    "ppo-training",
+                    "ppo",
+                    "rl",
+                    "ppo behavior policy",
+                    "learning"
+                ]
             }
         ],
         "CIT-0010": [
@@ -23520,6 +23745,24 @@
                     "reflection",
                     "library",
                     "plaza"
+                ]
+            },
+            {
+                "memory_id": "MEM-001561",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0002-01-02T17:47:35",
+                "event_type": "learning",
+                "location": "home",
+                "description": "Learned (ppo-training) [PPO Behavior Policy]: PPO trained 40 steps (596 updates, avg reward +0.19, entropy 1.27, clip frac 0.03): eat when hungry, sleep when tired, socialize when lonely.",
+                "importance": 8,
+                "tags": [
+                    "training",
+                    "policy",
+                    "ppo-training",
+                    "ppo",
+                    "rl",
+                    "ppo behavior policy",
+                    "learning"
                 ]
             }
         ]

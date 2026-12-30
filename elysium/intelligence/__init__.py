@@ -2,6 +2,7 @@
 
 from elysium.intelligence.chat_engine import ChatEngine
 from elysium.intelligence.decision_engine import CitizenDecision, DecisionEngine
+from elysium.intelligence.laptop_agent import LaptopAgent
 from elysium.intelligence.domain_knowledge import (
     DOMAIN_CURRICULA,
     classify_domain_for_topic,
@@ -36,6 +37,7 @@ __all__ = [
     "CitizenLearningModel",
     "DecisionEngine",
     "LLMClient",
+    "LaptopAgent",
     "LearningSystem",
     "PPOAgent",
     "WebKnowledgeFetcher",

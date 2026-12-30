@@ -23,7 +23,15 @@ const FALLBACK_CITIZENS = [
 ];
 
 function formatRichText(raw) {
-  const escaped = escapeHtml(raw);
+  const src = String(raw ?? "");
+  const codeBlocks = [];
+  const placeholderText = src.replace(/```([\s\S]*?)```/g, (_, code) => {
+    const idx = codeBlocks.length;
+    codeBlocks.push(escapeHtml(code.trim()));
+    return `@@CODEBLOCK_${idx}@@`;
+  });
+
+  const escaped = escapeHtml(placeholderText);
   const inline = (s) =>
     s
       .replace(/`([^`]+)`/g, "<code>$1</code>")
@@ -31,8 +39,12 @@ function formatRichText(raw) {
       .replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
 
   const blocks = escaped.split(/\n{2,}/);
-  return blocks
+  const rendered = blocks
     .map((block) => {
+      const codeMatch = block.trim().match(/^@@CODEBLOCK_(\d+)@@$/);
+      if (codeMatch) {
+        return `<pre class="rich-pre"><code>${codeBlocks[Number(codeMatch[1])]}</code></pre>`;
+      }
       const lines = block.split("\n").map((l) => l.trim()).filter(Boolean);
       if (lines.length === 0) return "";
       const isBulletBlock = lines.every((l) => /^[-•]\s+/.test(l));
@@ -40,7 +52,6 @@ function formatRichText(raw) {
         const items = lines.map((l) => `<li>${inline(l.replace(/^[-•]\s+/, ""))}</li>`).join("");
         return `<ul class="rich-list">${items}</ul>`;
       }
-      // Handle heading/intro line followed by bullets in the same block
       if (lines.length > 1 && lines.slice(1).every((l) => /^[-•]\s+/.test(l))) {
         const head = `<p class="rich-p">${inline(lines[0])}</p>`;
         const items = lines.slice(1).map((l) => `<li>${inline(l.replace(/^[-•]\s+/, ""))}</li>`).join("");
@@ -49,6 +60,7 @@ function formatRichText(raw) {
       return `<p class="rich-p">${lines.map((l) => inline(l)).join("<br />")}</p>`;
     })
     .join("");
+  return rendered.replace(/@@CODEBLOCK_(\d+)@@/g, (_, idx) => `<pre class="rich-pre"><code>${codeBlocks[Number(idx)]}</code></pre>`);
 }
 
 function escapeHtml(raw) {
@@ -164,7 +176,7 @@ function renderMessages(citizen) {
 
   const history = citizen.chat_history || [];
   const last = history.length > 0 ? history[history.length - 1] : null;
-  const sig = `${citizen.citizen_id}:${history.length}:${last ? last.timestamp + last.text : ""}`;
+  const sig = `${citizen.citizen_id}:${history.length}:${last ? last.timestamp + last.text + (last.agent_action?.status || "") : ""}`;
   if (sig === lastMessagesSig) return;
   lastMessagesSig = sig;
 
@@ -194,6 +206,23 @@ function renderMessages(citizen) {
     const actionHtml = msg.action_taken
       ? `<div class="chat-action-pill">→ Started ${escapeHtml(msg.action_taken.activity)} at ${escapeHtml(msg.action_taken.location)} (${escapeHtml(msg.action_taken.duration_hours)}h)</div>`
       : "";
+    const aa = msg.agent_action;
+    let agentHtml = "";
+    if (aa) {
+      const st = escapeHtml(aa.status || "executed");
+      const badgeCls = aa.status === "executed" ? "agent-ok" : aa.status === "needs_confirmation" ? "agent-wait" : "agent-block";
+      const confirmBtns = aa.status === "needs_confirmation"
+        ? `<div class="agent-confirm-row">
+             <button type="button" class="btn btn-primary btn-xs js-agent-confirm" data-id="${escapeHtml(aa.action_id)}" data-approve="true">Approve &amp; Run</button>
+             <button type="button" class="btn btn-xs js-agent-confirm" data-id="${escapeHtml(aa.action_id)}" data-approve="false">Cancel</button>
+           </div>`
+        : aa.status === "blocked" && String(aa.summary || "").toLowerCase().includes("turned off")
+        ? `<div class="agent-confirm-row">
+             <button type="button" class="btn btn-primary btn-xs js-agent-enable-retry" data-retry="${escapeHtml(aa.instruction || "")}">Turn ON Laptop Agent &amp; Retry</button>
+           </div>`
+        : "";
+      agentHtml = `<div class="agent-card ${badgeCls}"><span class="agent-status">💻 ${escapeHtml(aa.tool)} • ${st.toUpperCase()}</span>${confirmBtns}</div>`;
+    }
     const lw = msg.learned_web;
     let webHtml = "";
     if (lw) {
@@ -231,12 +260,43 @@ function renderMessages(citizen) {
             <span>${escapeHtml(timeStr)}</span>
           </div>
           <div class="cw-bubble-text">${formatRichText(msg.text)}</div>
+          ${agentHtml}
           ${webHtml}
           ${actionHtml}
         </div>
       `;
     }
     container.appendChild(row);
+  });
+
+  container.querySelectorAll(".js-agent-confirm").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const actionId = btn.getAttribute("data-id");
+      const approved = btn.getAttribute("data-approve") === "true";
+      btn.disabled = true;
+      try {
+        worldState = await apiFetch("/api/agent/confirm", {
+          method: "POST",
+          body: JSON.stringify({ action_id: actionId, approved }),
+        });
+        const res = worldState.agent_result;
+        showToast(res ? `${res.status.toUpperCase()}: ${res.summary}` : "Updated action.");
+        lastMessagesSig = "";
+        renderAll();
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+  });
+
+  container.querySelectorAll(".js-agent-enable-retry").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const retryMsg = btn.getAttribute("data-retry") || "";
+      setAgentEnabled(true, true);
+      if (retryMsg) {
+        await sendMessage(retryMsg);
+      }
+    });
   });
 
   container.scrollTop = container.scrollHeight;
@@ -381,15 +441,59 @@ async function pollState() {
   }
 }
 
+function setAgentEnabled(enabled, announce = false) {
+  const agentToggle = document.getElementById("cw-allow-agent");
+  const label = document.getElementById("cw-agent-state-label");
+  if (agentToggle) agentToggle.checked = Boolean(enabled);
+  if (label) {
+    label.textContent = enabled ? "ON • Safe tasks enabled" : "OFF • Paused";
+  }
+  const card = agentToggle?.closest(".switch-card");
+  if (card) card.classList.toggle("is-off", !enabled);
+  localStorage.setItem("elysium_allow_agent", String(Boolean(enabled)));
+  if (announce) {
+    showToast(enabled ? "Laptop Agent turned ON (risky tasks still ask approval)." : "Laptop Agent turned OFF.");
+  }
+}
+
+function setWebEnabled(enabled, announce = false) {
+  const webToggle = document.getElementById("cw-allow-web");
+  const label = document.getElementById("cw-web-state-label");
+  if (webToggle) webToggle.checked = Boolean(enabled);
+  if (label) {
+    label.textContent = enabled ? "ON • Live web learning" : "OFF • Memory only";
+  }
+  const card = webToggle?.closest(".switch-card");
+  if (card) card.classList.toggle("is-off", !enabled);
+  localStorage.setItem("elysium_allow_web", String(Boolean(enabled)));
+  if (announce) {
+    showToast(enabled ? "Internet Access turned ON." : "Internet Access turned OFF.");
+  }
+}
+
 async function sendMessage(rawText) {
   const text = String(rawText || "").trim();
   const citizen = getSelectedCitizen();
   if (!text || !citizen) return;
 
+  // Friendly in-chat voice commands to switch Laptop Agent / Internet ON or OFF
+  const lowText = text.toLowerCase();
+  const inputEl = document.getElementById("cw-input");
+  if (/^(turn on|enable|activate|switch on)\s+(?:the\s+)?laptop\s+agent$/.test(lowText)) {
+    setAgentEnabled(true, true);
+    if (inputEl) { inputEl.value = ""; inputEl.style.height = "auto"; }
+    return;
+  }
+  if (/^(turn off|disable|deactivate|switch off)\s+(?:the\s+)?laptop\s+agent$/.test(lowText)) {
+    setAgentEnabled(false, true);
+    if (inputEl) { inputEl.value = ""; inputEl.style.height = "auto"; }
+    return;
+  }
+
   const senderInput = document.getElementById("cw-sender-name");
   const sender = (senderInput?.value || "You").trim() || "You";
   const allowWeb = document.getElementById("cw-allow-web")?.checked ?? true;
-  const inputEl = document.getElementById("cw-input");
+  const allowAgent = document.getElementById("cw-allow-agent")?.checked ?? false;
   const sendBtn = document.getElementById("cw-send");
 
   if (!isLiveConnected) {
@@ -425,6 +529,7 @@ async function sendMessage(rawText) {
         message: text,
         sender,
         allow_web: allowWeb,
+        allow_agent: allowAgent,
       }),
     });
     if (inputEl) {
@@ -454,6 +559,18 @@ function init() {
   if (savedSender && senderInput) senderInput.value = savedSender;
   senderInput?.addEventListener("input", () => {
     localStorage.setItem("elysium_sender_name", senderInput.value.trim() || "You");
+  });
+
+  const savedAgent = localStorage.getItem("elysium_allow_agent");
+  setAgentEnabled(savedAgent === null ? true : savedAgent === "true", false);
+  document.getElementById("cw-allow-agent")?.addEventListener("change", (e) => {
+    setAgentEnabled(e.target.checked, true);
+  });
+
+  const savedWeb = localStorage.getItem("elysium_allow_web");
+  setWebEnabled(savedWeb === null ? true : savedWeb === "true", false);
+  document.getElementById("cw-allow-web")?.addEventListener("change", (e) => {
+    setWebEnabled(e.target.checked, true);
   });
 
   document.getElementById("cw-search")?.addEventListener("input", (e) => {
