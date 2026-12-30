@@ -29,11 +29,11 @@ through their experiences.
 
 ## Current Version
 
-0.14.0
+0.16.0
 
 ## Development Status
 
-Day 14 - Tech AI Agent Roles & Engineering Team
+Day 16 - NEXUS Master AI Orchestrator
 
 ## AI Agent Roles
 
@@ -129,6 +129,13 @@ python -m elysium.main --agent --talk CIT-0001 "check battery and laptop status"
 
 # View audit log of laptop agent actions
 python -m elysium.main --agent-log
+
+# Have NEXUS Master Agent orchestrate all 10 AI agents to build a real app anywhere on your PC
+python -m elysium.main --master "Build a complete todo web app with REST API and UI"
+python -m elysium.main --master "Build a playable neon snake game" --master-dir Desktop
+
+# View NEXUS build history
+python -m elysium.main --master-runs
 
 # Start a live multi-turn terminal chat session with a citizen (type exit to stop)
 python -m elysium.main --chat CIT-0001

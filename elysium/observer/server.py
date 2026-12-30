@@ -15,7 +15,7 @@ from config.settings import ROOT_DIR, load_yaml, settings
 from elysium.agents.citizen_factory import CitizenFactory
 from elysium.agents.citizen_registry import CitizenRegistry
 from elysium.core.world_clock import WorldClock
-from elysium.intelligence import ChatEngine, DecisionEngine, LLMClient, LaptopAgent, LearningSystem
+from elysium.intelligence import ChatEngine, DecisionEngine, LLMClient, LaptopAgent, LearningSystem, MasterOrchestrator, get_role_profile
 from elysium.memory.memory_system import MemorySystem
 from elysium.simulation.activity_system import ActivitySystem
 from elysium.simulation.needs_system import NeedsSystem
@@ -31,6 +31,7 @@ RELATIONSHIP_PATH = ROOT_DIR / "data" / "relationships.json"
 LEARNING_STATE_PATH = ROOT_DIR / "data" / "learning_state.json"
 CHAT_HISTORY_PATH = ROOT_DIR / "data" / "conversations.json"
 AGENT_LOG_PATH = ROOT_DIR / "data" / "agent_actions.json"
+MASTER_STATE_PATH = ROOT_DIR / "data" / "master_runs.json"
 
 
 class ElysiumSimulationService:
@@ -46,6 +47,8 @@ class ElysiumSimulationService:
         learning_path: Path = LEARNING_STATE_PATH,
         chat_path: Path = CHAT_HISTORY_PATH,
         agent_log_path: Path = AGENT_LOG_PATH,
+        master_state_path: Path = MASTER_STATE_PATH,
+        projects_root: Path | None = None,
         agent_dry_run: bool = False,
         enable_llm: bool = False,
         web_fetcher: Any | None = None,
@@ -59,6 +62,7 @@ class ElysiumSimulationService:
         self.learning_path = learning_path
         self.chat_path = chat_path
         self.agent_log_path = agent_log_path
+        self.master_state_path = master_state_path
         self.enable_llm = enable_llm
 
         self.config = load_yaml("simulation.yaml")
@@ -109,6 +113,10 @@ class ElysiumSimulationService:
         self.laptop_agent = LaptopAgent(
             log_path=self.agent_log_path,
             dry_run=agent_dry_run,
+        )
+        self.master_agent = MasterOrchestrator(
+            state_path=self.master_state_path,
+            projects_root=projects_root,
         )
 
         for citizen in self.registry.get_all():
@@ -277,6 +285,10 @@ class ElysiumSimulationService:
                     citizen.citizen_id,
                     limit=24,
                 )
+                data["role_profile"] = get_role_profile(citizen.occupation)
+                data["active_context"] = self.chat_engine.get_active_context(
+                    citizen.citizen_id
+                )
                 citizens_payload.append(data)
 
             return {
@@ -298,6 +310,11 @@ class ElysiumSimulationService:
                 "social_feed": self.social_system.recent_conversations[:10],
                 "chat_feed": self.chat_engine.get_recent_exchanges(limit=15),
                 "agent_pending": self.laptop_agent.get_pending(),
+                "master_agent": {
+                    "profile": self.master_agent.get_profile(),
+                    "history": self.master_agent.get_history(limit=24),
+                    "runs": self.master_agent.get_runs(limit=10),
+                },
                 "citizens": citizens_payload,
             }
 
@@ -696,6 +713,47 @@ class ElysiumSimulationService:
                 "pending": self.laptop_agent.get_pending(),
             }
 
+    def run_master_build(
+        self,
+        prompt: str,
+        output_dir: str | None = None,
+        allow_pc: bool = True,
+        selected_roles: list[str] | None = None,
+        sender: str = "You",
+    ) -> dict[str, Any]:
+        """Run NEXUS Master Orchestrator across all AI agents and build files on PC."""
+        with self.lock:
+            self.tick(allow_llm=False)
+            run = self.master_agent.build_project(
+                prompt=prompt,
+                registry=self.registry,
+                world_time=self.clock.simulation_time,
+                memory_system=self.memory_system,
+                chat_engine=self.chat_engine,
+                laptop_agent=self.laptop_agent,
+                output_dir=output_dir,
+                allow_pc=allow_pc,
+                selected_roles=selected_roles,
+                sender_name=str(sender).strip() or "You",
+            )
+            self.save()
+            state = self.get_state()
+            state["master_run"] = run
+            return state
+
+    def get_master_status(self) -> dict[str, Any]:
+        with self.lock:
+            return {
+                "profile": self.master_agent.get_profile(),
+                "history": self.master_agent.get_history(limit=30),
+                "runs": self.master_agent.get_runs(limit=20),
+            }
+
+    def open_master_folder(self, run_id_or_path: str) -> dict[str, Any]:
+        with self.lock:
+            opened = self.master_agent.open_project_folder(run_id_or_path)
+            return {"ok": True, "path": opened}
+
 
 def make_handler(service: ElysiumSimulationService):
     """Build an HTTP request handler bound to a simulation service instance."""
@@ -737,6 +795,9 @@ def make_handler(service: ElysiumSimulationService):
                 return
             if parsed.path == "/api/agent/history":
                 self._send_json(service.get_agent_history())
+                return
+            if parsed.path == "/api/master/status":
+                self._send_json(service.get_master_status())
                 return
             if parsed.path == "/":
                 self.path = "/index.html"
@@ -803,6 +864,24 @@ def make_handler(service: ElysiumSimulationService):
                             approved=approved,
                         )
                     )
+                elif parsed.path == "/api/master/build":
+                    prompt = str(body.get("prompt", ""))
+                    output_dir = body.get("output_dir")
+                    allow_pc = bool(body.get("allow_pc", True))
+                    selected_roles = body.get("selected_roles")
+                    sender = str(body.get("sender", "You"))
+                    self._send_json(
+                        service.run_master_build(
+                            prompt=prompt,
+                            output_dir=str(output_dir) if output_dir else None,
+                            allow_pc=allow_pc,
+                            selected_roles=selected_roles if isinstance(selected_roles, list) else None,
+                            sender=sender,
+                        )
+                    )
+                elif parsed.path == "/api/master/open_folder":
+                    target = str(body.get("run_id") or body.get("path") or "")
+                    self._send_json(service.open_master_folder(target))
                 elif parsed.path == "/api/train":
                     epochs = int(body.get("epochs", 40))
                     ppo_epochs = int(body.get("ppo_epochs", 4))

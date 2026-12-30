@@ -15,6 +15,7 @@ let worldState = null;
 let selectedCitizenId = new URLSearchParams(window.location.search).get("citizen") || null;
 let isLiveConnected = false;
 let lastMessagesSig = "";
+let lastRoleChipsSig = "";
 let searchQuery = "";
 
 const FALLBACK_CITIZENS = [
@@ -106,7 +107,45 @@ async function apiFetch(path, options = {}) {
   return res.json();
 }
 
+function isMasterSelected() {
+  return selectedCitizenId === "MASTER";
+}
+
 function getSelectedCitizen() {
+  if (isMasterSelected()) {
+    const ma = worldState?.master_agent || {};
+    const profile = ma.profile || {
+      agent_id: "MASTER",
+      name: "NEXUS",
+      role: "Master Orchestrator",
+      tagline: "Coordinates all 10 specialist AI agents & builds real multi-file projects across your PC",
+      deliverables: ["Multi-agent plan", "Real project files", "Runnable app & tests"],
+      quick_prompts: [
+        { label: "Build Todo Web App", message: "Build a complete todo web app with REST API and UI" },
+        { label: "Build Snake Game", message: "Build a playable neon snake game in HTML5 Canvas" },
+      ],
+    };
+    return {
+      citizen_id: "MASTER",
+      name: profile.name || "NEXUS",
+      occupation: profile.role || "Master Orchestrator",
+      biography: profile.tagline,
+      location: "PC_Workspace",
+      current_activity: "orchestrating",
+      life_state: "healthy",
+      status: "online",
+      current_goal: "Build whatever you ask using all 10 AI agents",
+      current_thought: "Ready to delegate across Elena, Arin, Omar, Mira, Riya, Kiran, Sara, Noah, Dev & Lina.",
+      needs: { energy: 100, hunger: 0, happiness: 100, health: 100, social: 0, comfort: 100 },
+      learning: { ppo: { updates: 0 }, insights: ["Multi-agent orchestration"], knowledge: [], domain_progress: { domain: "All 10 Tech Domains", mastery_pct: 100 } },
+      relationships: [],
+      memories: [],
+      chat_history: ma.history || [],
+      role_profile: profile,
+      active_context: ma.runs?.[0] ? { feature: ma.runs[0].project_name } : null,
+      master_runs: ma.runs || [],
+    };
+  }
   if (!worldState?.citizens?.length) return null;
   let found = worldState.citizens.find((c) => c.citizen_id === selectedCitizenId);
   if (!found) {
@@ -120,6 +159,36 @@ function renderRoster(citizens) {
   const el = document.getElementById("cw-roster");
   if (!el) return;
   el.innerHTML = "";
+
+  // Pin NEXUS Master Orchestrator at the very top!
+  const ma = worldState?.master_agent || {};
+  const maHist = ma.history || [];
+  const maRuns = ma.runs || [];
+  const masterBtn = document.createElement("button");
+  masterBtn.type = "button";
+  masterBtn.className = `cw-roster-item cw-master-item ${isMasterSelected() ? "active" : ""}`;
+  masterBtn.innerHTML = `
+    <div class="cw-avatar sm cw-master-avatar">★</div>
+    <div class="cw-roster-body">
+      <div class="cw-roster-top">
+        <span class="cw-roster-name">NEXUS</span>
+        <span class="cw-master-badge">MASTER</span>
+      </div>
+      <div class="cw-roster-preview">${escapeHtml(maRuns[0] ? `Built: ${maRuns[0].project_name}` : "Builds apps using all 10 AI agents")}</div>
+    </div>
+    ${maHist.length > 0 ? `<span class="pill cw-msg-count">${Math.ceil(maHist.length / 2)}</span>` : ""}
+  `;
+  masterBtn.addEventListener("click", () => {
+    selectedCitizenId = "MASTER";
+    const url = new URL(window.location.href);
+    url.searchParams.set("citizen", "MASTER");
+    window.history.replaceState({}, "", url);
+    lastMessagesSig = "";
+    lastRoleChipsSig = "";
+    renderAll();
+    document.getElementById("cw-input")?.focus();
+  });
+  el.appendChild(masterBtn);
 
   const q = searchQuery.trim().toLowerCase();
   const filtered = citizens.filter((c) => {
@@ -163,6 +232,7 @@ function renderRoster(citizens) {
       url.searchParams.set("citizen", c.citizen_id);
       window.history.replaceState({}, "", url);
       lastMessagesSig = "";
+      lastRoleChipsSig = "";
       renderAll();
       document.getElementById("cw-input")?.focus();
     });
@@ -252,14 +322,30 @@ function renderMessages(citizen) {
       `;
     } else {
       const badge = `${msg.mood || "thoughtful"} • ${msg.source || "ai"}`;
+      const rd = msg.role_deliverable;
+      const roleHtml = rd
+        ? `<div class="role-deliverable-bar">
+             <span>🛠️ <strong>${escapeHtml(rd.deliverable_type)}</strong> • ${escapeHtml(rd.feature)}</span>
+             ${rd.handoff_id ? `<button type="button" class="btn btn-primary btn-xs js-role-handoff" data-target="${escapeHtml(rd.handoff_id)}" data-role="${escapeHtml(rd.handoff_role)}" data-feature="${escapeHtml(rd.feature)}">Hand off to ${escapeHtml(rd.handoff_name)} →</button>` : ""}
+           </div>`
+        : "";
+      const mr = msg.master_run;
+      const masterHtml = mr
+        ? `<div class="master-run-bar">
+             <span>★ <strong>${escapeHtml(mr.run_id)}</strong> • ${mr.agents_count} AI Agents • ${mr.files_count} Files • ${escapeHtml(mr.status)}</span>
+             ${mr.files_count > 0 ? `<button type="button" class="btn btn-primary btn-xs js-open-master-folder" data-run="${escapeHtml(mr.run_id)}">Open Folder ↗</button>` : ""}
+           </div>`
+        : "";
       row.innerHTML = `
-        <div class="cw-avatar sm" style="background:${col}28; border-color:${col}; color:${col};">${escapeHtml(citizen.name[0] || "?")}</div>
+        <div class="cw-avatar sm ${isMasterSelected() ? "cw-master-avatar" : ""}" style="${isMasterSelected() ? "" : `background:${col}28; border-color:${col}; color:${col};`}">${isMasterSelected() ? "★" : escapeHtml(citizen.name[0] || "?")}</div>
         <div class="cw-bubble assistant">
           <div class="cw-bubble-meta">
             <span><strong>${escapeHtml(msg.sender || citizen.name)}</strong> <span class="cw-mood-inline">${escapeHtml(badge)}</span></span>
             <span>${escapeHtml(timeStr)}</span>
           </div>
           <div class="cw-bubble-text">${formatRichText(msg.text)}</div>
+          ${masterHtml}
+          ${roleHtml}
           ${agentHtml}
           ${webHtml}
           ${actionHtml}
@@ -299,6 +385,39 @@ function renderMessages(citizen) {
     });
   });
 
+  container.querySelectorAll(".js-role-handoff").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const targetId = btn.getAttribute("data-target");
+      const targetRole = btn.getAttribute("data-role") || "specialist";
+      const feature = btn.getAttribute("data-feature") || "this feature";
+      if (!targetId) return;
+      selectedCitizenId = targetId;
+      const url = new URL(window.location.href);
+      url.searchParams.set("citizen", targetId);
+      window.history.replaceState({}, "", url);
+      lastMessagesSig = "";
+      lastRoleChipsSig = "";
+      renderAll();
+      await sendMessage(`Build the ${targetRole} deliverable for ${feature}`);
+    });
+  });
+
+  container.querySelectorAll(".js-open-master-folder").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const runId = btn.getAttribute("data-run");
+      if (!runId) return;
+      try {
+        const res = await apiFetch("/api/master/open_folder", {
+          method: "POST",
+          body: JSON.stringify({ run_id: runId }),
+        });
+        showToast(`Opened ${res.path}`);
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+  });
+
   container.scrollTop = container.scrollHeight;
 }
 
@@ -307,11 +426,22 @@ function renderStageHeader(citizen) {
   const col = avatarColor(citizen.citizen_id);
   const avatar = document.getElementById("cw-active-avatar");
   if (avatar) {
-    avatar.textContent = citizen.name[0] || "?";
-    avatar.style.background = `${col}28`;
-    avatar.style.borderColor = col;
-    avatar.style.color = col;
+    if (isMasterSelected()) {
+      avatar.textContent = "★";
+      avatar.style.background = "";
+      avatar.style.borderColor = "";
+      avatar.style.color = "";
+      avatar.classList.add("cw-master-avatar");
+    } else {
+      avatar.classList.remove("cw-master-avatar");
+      avatar.textContent = citizen.name[0] || "?";
+      avatar.style.background = `${col}28`;
+      avatar.style.borderColor = col;
+      avatar.style.color = col;
+    }
   }
+  const dirWrap = document.getElementById("cw-master-dir-wrap");
+  if (dirWrap) dirWrap.classList.toggle("hidden", !isMasterSelected());
   document.getElementById("cw-active-name").textContent = citizen.name;
   const lifeEl = document.getElementById("cw-active-life");
   lifeEl.textContent = citizen.life_state;
@@ -324,12 +454,54 @@ function renderStageHeader(citizen) {
     : "ready";
   document.getElementById("cw-active-sub").textContent =
     `${citizen.occupation} • ${citizen.current_activity} at ${citizen.location.replace("_", " ")} (${citizen.status})`;
+
+  const rp = citizen.role_profile;
+  const roleChipsEl = document.getElementById("cw-role-chips");
+  if (roleChipsEl && rp) {
+    const sig = `${citizen.citizen_id}:${rp.role}`;
+    if (sig !== lastRoleChipsSig) {
+      lastRoleChipsSig = sig;
+      roleChipsEl.innerHTML = "";
+      (rp.quick_prompts || []).forEach((qp) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "chat-chip role-chip";
+        b.textContent = `🛠️ ${qp.label}`;
+        b.addEventListener("click", () => sendMessage(qp.message));
+        roleChipsEl.appendChild(b);
+      });
+    }
+  }
+  const inputEl = document.getElementById("cw-input");
+  if (inputEl && rp) {
+    inputEl.placeholder = `Ask ${citizen.name} (${citizen.occupation}): e.g. "${rp.quick_prompts?.[0]?.message || "Build a feature"}"`;
+  }
 }
 
 function renderContext(citizen) {
   if (!citizen) return;
   document.getElementById("cw-ctx-title").textContent = `${citizen.name} • Mind`;
   document.getElementById("cw-ctx-loc").textContent = `${citizen.citizen_id} • ${citizen.location.replace("_", " ")}`;
+
+  const rp = citizen.role_profile || {};
+  const ctxRole = document.getElementById("cw-ctx-role");
+  const ctxFeat = document.getElementById("cw-ctx-active-feature");
+  const ctxTag = document.getElementById("cw-ctx-tagline");
+  const ctxDeliv = document.getElementById("cw-ctx-deliverables");
+  const ctxHand = document.getElementById("cw-ctx-handoff");
+  if (ctxRole) ctxRole.textContent = (rp.role || citizen.occupation).toUpperCase();
+  if (ctxFeat) ctxFeat.textContent = citizen.active_context?.feature || "Ready";
+  if (ctxTag) ctxTag.textContent = rp.tagline || "";
+  if (ctxDeliv) {
+    ctxDeliv.innerHTML = (rp.deliverables || [])
+      .map((d) => `<span class="role-deliv-tag">${escapeHtml(d)}</span>`)
+      .join("");
+  }
+  if (ctxHand) {
+    ctxHand.textContent = rp.handoff_name
+      ? `Next handoff: ${rp.handoff_name} (${rp.handoff_role})`
+      : "Next handoff: —";
+  }
   document.getElementById("cw-ctx-src").textContent = (citizen.decision_source || "heuristic").toUpperCase();
   document.getElementById("cw-ctx-goal").textContent = citizen.current_goal || "Maintain daily balance";
   document.getElementById("cw-ctx-thought").textContent = `"${citizen.current_thought || "Thinking..."}"`;
@@ -520,8 +692,32 @@ async function sendMessage(rawText) {
   }
 
   sendBtn.disabled = true;
-  sendBtn.textContent = "Thinking...";
+  sendBtn.textContent = isMasterSelected() ? "Building..." : "Thinking...";
   try {
+    if (isMasterSelected()) {
+      const outDir = document.getElementById("cw-master-dir")?.value?.trim() || null;
+      worldState = await apiFetch("/api/master/build", {
+        method: "POST",
+        body: JSON.stringify({
+          prompt: text,
+          output_dir: outDir,
+          allow_pc: allowAgent,
+          sender,
+        }),
+      });
+      if (inputEl) {
+        inputEl.value = "";
+        inputEl.style.height = "auto";
+      }
+      const run = worldState.master_run;
+      if (run) {
+        showToast(`NEXUS built "${run.project_name}" (${run.files_created.length} files via ${run.steps.length} AI agents)!`);
+      }
+      lastMessagesSig = "";
+      renderAll();
+      inputEl?.focus();
+      return;
+    }
     worldState = await apiFetch("/api/chat", {
       method: "POST",
       body: JSON.stringify({

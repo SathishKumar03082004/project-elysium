@@ -9,6 +9,12 @@ from pathlib import Path
 from typing import Any
 
 from elysium.intelligence.llm_client import LLMClient
+from elysium.intelligence.role_agent import (
+    build_team_roster,
+    generate_role_deliverable,
+    get_role_profile,
+    is_role_dev_task,
+)
 
 
 class ChatEngine:
@@ -64,6 +70,14 @@ class ChatEngine:
     def get_recent_exchanges(self, limit: int = 15) -> list[dict[str, Any]]:
         """Return latest user-citizen conversation exchanges across the city."""
         return list(self.recent_exchanges[:limit])
+
+    def get_active_context(self, citizen_id: str) -> dict[str, Any] | None:
+        """Return the latest active development feature/deliverable context for a citizen."""
+        for msg in reversed(self.history.get(citizen_id, [])):
+            rd = msg.get("role_deliverable")
+            if isinstance(rd, dict) and rd.get("feature"):
+                return dict(rd)
+        return None
 
     def talk(
         self,
@@ -220,6 +234,113 @@ class ChatEngine:
             self.recent_exchanges = self.recent_exchanges[: self.MAX_FEED_ITEMS]
             return exchange
 
+        # Role-based software development task execution (Mira codes, Omar backends, Arin architects, Kiran tests, etc.)
+        role_profile = get_role_profile(citizen.occupation)
+        active_ctx = self.get_active_context(citizen.citizen_id)
+        active_feature = active_ctx.get("feature") if active_ctx else None
+        if is_role_dev_task(clean_message, citizen.occupation):
+            deliv = generate_role_deliverable(
+                citizen=citizen,
+                message=clean_message,
+                active_context=active_feature,
+            )
+            role_deliverable = deliv["role_deliverable"]
+            reply = deliv["reply"][:2600]
+            mood = deliv["mood"]
+            source = "role-agent"
+            thought = deliv["thought"][:140]
+
+            if (
+                allow_llm
+                and self.llm_client is not None
+                and self.llm_client.is_configured
+            ):
+                payload = self._build_llm_payload(
+                    citizen=citizen,
+                    message=clean_message,
+                    sender_name=sender_name,
+                    world_time=ts,
+                    recalled_memories=recalled,
+                    relationships=relationships,
+                    model=model,
+                    domain_progress=dp,
+                    recent_history=history,
+                    allowed_activities=allowed_activities,
+                    allowed_locations=allowed_locations,
+                    learned_web=None,
+                    role_profile=role_profile,
+                    active_dev_context=active_ctx,
+                )
+                llm_raw = self.llm_client.chat_with_citizen(payload)
+                parsed = self._parse_llm_response(llm_raw, allowed_activities, allowed_locations)
+                if parsed is not None:
+                    reply = parsed["reply"][:2600]
+                    mood = parsed["mood"][:24]
+                    thought = (parsed.get("thought") or thought)[:140]
+                    source = "llm"
+
+            citizen.current_thought = thought
+            citizen.current_goal = f"{role_deliverable['deliverable_type']}: {role_deliverable['feature']}"[:48]
+            citizen.needs.social = max(0.0, citizen.needs.social - 8.0)
+            citizen.needs.happiness = min(100.0, citizen.needs.happiness + 3.0)
+
+            if memory_system is not None:
+                memory_system.record_event(
+                    citizen=citizen,
+                    event_type="task",
+                    description=(
+                        f"{citizen.occupation} deliverable ({role_deliverable['deliverable_type']}) "
+                        f"for '{role_deliverable['feature']}': {clean_message[:90]}"
+                    ),
+                    world_time=world_time,
+                    importance=8,
+                    location=citizen.location,
+                    tags=["role", "development", citizen.occupation.lower(), role_deliverable["feature"].lower()],
+                )
+
+            user_entry = {
+                "role": "user",
+                "sender": sender_name,
+                "text": clean_message,
+                "timestamp": ts,
+            }
+            ai_entry = {
+                "role": "assistant",
+                "sender": citizen.name,
+                "citizen_id": citizen.citizen_id,
+                "text": reply,
+                "mood": mood,
+                "source": source,
+                "timestamp": ts,
+                "action_taken": None,
+                "learned_web": None,
+                "agent_action": None,
+                "role_deliverable": role_deliverable,
+            }
+            thread = self.history.setdefault(citizen.citizen_id, [])
+            thread.extend([user_entry, ai_entry])
+            if len(thread) > self.MAX_HISTORY_PER_CITIZEN:
+                self.history[citizen.citizen_id] = thread[-self.MAX_HISTORY_PER_CITIZEN :]
+            exchange = {
+                "citizen_id": citizen.citizen_id,
+                "citizen_name": citizen.name,
+                "occupation": citizen.occupation,
+                "location": citizen.location,
+                "sender": sender_name,
+                "message": clean_message,
+                "reply": reply,
+                "mood": mood,
+                "source": source,
+                "timestamp": ts,
+                "action_taken": None,
+                "learned_web": None,
+                "agent_action": None,
+                "role_deliverable": role_deliverable,
+            }
+            self.recent_exchanges.insert(0, exchange)
+            self.recent_exchanges = self.recent_exchanges[: self.MAX_FEED_ITEMS]
+            return exchange
+
         # Live internet learning when the user asks a question, bare topic, follow-up, or URL
         learned_web: dict[str, Any] | None = None
         web_lookup_failed: str | None = None
@@ -298,6 +419,8 @@ class ChatEngine:
                 allowed_activities=allowed_activities,
                 allowed_locations=allowed_locations,
                 learned_web=learned_web,
+                role_profile=role_profile,
+                active_dev_context=active_ctx,
             )
             llm_raw = self.llm_client.chat_with_citizen(payload)
             result = self._parse_llm_response(llm_raw, allowed_activities, allowed_locations)
@@ -440,6 +563,8 @@ class ChatEngine:
         allowed_activities: list[str],
         allowed_locations: list[str],
         learned_web: dict[str, Any] | None = None,
+        role_profile: dict[str, Any] | None = None,
+        active_dev_context: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         return {
             "visitor_name": sender_name,
@@ -493,6 +618,9 @@ class ChatEngine:
                 else []
             ),
             "just_learned_from_internet": learned_web,
+            "role_profile": role_profile or get_role_profile(citizen.occupation),
+            "team_roster": build_team_roster(),
+            "active_dev_context": active_dev_context,
             "ppo_metrics": (
                 {
                     "updates": model.ppo.updates,
@@ -1060,18 +1188,19 @@ class ChatEngine:
                 "thought": "Reflecting on past memories."[:135],
             }
 
-        # 8. Greeting
+        # 8. Greeting (fully role-aware!)
         if re.search(r"\b(hi|hello|hey|greetings|morning|evening|yo)\b", lower):
+            profile = get_role_profile(citizen.occupation)
             reply = (
-                f"Hey! I'm {citizen.name}, the {citizen.occupation.lower()} here in Elysium. "
-                f"I'm at the {loc_pretty} right now ({citizen.current_activity})—what's on your mind?"
+                f"Hey! I'm {citizen.name}, your **{citizen.occupation}** ({loc_pretty}). "
+                f"{profile['greeting']}"
             )
             return {
                 "reply": reply,
                 "mood": "friendly",
                 "action_intent": None,
                 "location_intent": None,
-                "thought": "Greeted a visitor warmly."[:135],
+                "thought": f"Greeted visitor as {citizen.occupation}."[:135],
             }
 
         # 9. Status / feelings / current activity
@@ -1098,11 +1227,13 @@ class ChatEngine:
                 "thought": f"Checked in about how I'm feeling ({feel})."[:135],
             }
 
-        # 10. Grounded general conversational reply
-        thought_snippet = citizen.current_thought or f"staying focused on my {citizen.occupation.lower()} goals"
+        # 10. Grounded role-aware general conversational reply
+        profile = get_role_profile(citizen.occupation)
+        delivs = ", ".join(profile["deliverables"][:3])
         reply = (
-            f"As a {citizen.occupation.lower()}, I've been thinking about that while at the {loc_pretty}. "
-            f"Right now I'm mostly {thought_snippet[:95].rstrip('.')}. Want to ask about my studies or suggest what I should do next?"
+            f"As your **{citizen.occupation}** (at {loc_pretty}), I can help produce **{delivs}**.\n\n"
+            f"Try asking me directly to build something in my lane—for example: "
+            f"*\"{profile['quick_prompts'][0]['message']}\"* — or ask any web question!"
         )
         return {
             "reply": reply,

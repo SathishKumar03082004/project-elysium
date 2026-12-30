@@ -3,6 +3,7 @@ import argparse
 import time
 
 from rich.console import Console
+from rich.markup import escape as rich_escape
 from rich.panel import Panel
 from rich.table import Table
 
@@ -15,7 +16,7 @@ from elysium.agents.citizen_registry import CitizenRegistry
 from elysium.simulation.needs_system import NeedsSystem
 from elysium.simulation.activity_system import ActivitySystem
 from elysium.memory.memory_system import MemorySystem
-from elysium.intelligence import ChatEngine, DecisionEngine, LLMClient, LaptopAgent, LearningSystem
+from elysium.intelligence import ChatEngine, DecisionEngine, LLMClient, LaptopAgent, LearningSystem, MasterOrchestrator
 from elysium.social import SocialSystem
 
 
@@ -30,6 +31,7 @@ RELATIONSHIP_PATH = ROOT_DIR / "data" / "relationships.json"
 LEARNING_STATE_PATH = ROOT_DIR / "data" / "learning_state.json"
 CHAT_HISTORY_PATH = ROOT_DIR / "data" / "conversations.json"
 AGENT_LOG_PATH = ROOT_DIR / "data" / "agent_actions.json"
+MASTER_STATE_PATH = ROOT_DIR / "data" / "master_runs.json"
 
 
 # ---------------------------------------------------------
@@ -533,6 +535,7 @@ def initialize_elysium():
     )
     chat_engine = ChatEngine.load(CHAT_HISTORY_PATH, llm_client=llm_client)
     laptop_agent = LaptopAgent(log_path=AGENT_LOG_PATH)
+    master_agent = MasterOrchestrator(state_path=MASTER_STATE_PATH)
 
     for citizen in registry.get_all():
         memory_system.ensure_arrival_memory(citizen, clock.simulation_time)
@@ -572,7 +575,7 @@ def initialize_elysium():
         Panel(
             "[bold green]PROJECT ELYSIUM[/bold green]\n"
             "Autonomous AI Civilization\n"
-            "Day 14 - Tech AI Agent Roles & Engineering Team",
+            "Day 16 - NEXUS Master AI Orchestrator",
             title="Initialization"
         )
     )
@@ -591,7 +594,8 @@ def initialize_elysium():
         social_system,
         learning_system,
         chat_engine,
-        laptop_agent
+        laptop_agent,
+        master_agent
     )
 
 
@@ -719,6 +723,26 @@ def run_simulation():
         help="Display recent laptop tasks performed by AI agents"
     )
 
+    parser.add_argument(
+        "--master",
+        nargs="+",
+        metavar="PROMPT",
+        help="Have NEXUS Master Agent orchestrate all 10 AI agents to build a project on your PC"
+    )
+
+    parser.add_argument(
+        "--master-dir",
+        type=str,
+        default=None,
+        help="Optional target folder on your PC for --master (e.g. Desktop or D:\\MyApps\\todo)"
+    )
+
+    parser.add_argument(
+        "--master-runs",
+        action="store_true",
+        help="Display previous NEXUS Master Agent project builds"
+    )
+
     # Learning & Internet Knowledge
     parser.add_argument(
         "--train",
@@ -826,7 +850,8 @@ def run_simulation():
         social_system,
         learning_system,
         chat_engine,
-        laptop_agent
+        laptop_agent,
+        master_agent
     ) = initialize_elysium()
 
     # -----------------------------------------------------
@@ -1059,6 +1084,64 @@ def run_simulation():
         return
 
     # -----------------------------------------------------
+    # NEXUS MASTER ORCHESTRATOR (--master / --master-runs)
+    # -----------------------------------------------------
+
+    if args.master_runs:
+        table = Table(title="NEXUS Master Agent Build History")
+        table.add_column("Run ID", style="cyan")
+        table.add_column("Project", style="green")
+        table.add_column("Agents", justify="right")
+        table.add_column("Files", justify="right")
+        table.add_column("Status")
+        table.add_column("Folder")
+        for r in master_agent.get_runs(limit=15):
+            table.add_row(
+                r["run_id"],
+                r["project_name"],
+                str(len(r["steps"])),
+                str(len(r["files_created"])),
+                r["status"],
+                r["target_dir"],
+            )
+        console.print(table)
+        return
+
+    if args.master:
+        build_prompt = " ".join(args.master).strip()
+        try:
+            run = master_agent.build_project(
+                prompt=build_prompt,
+                registry=registry,
+                world_time=clock.simulation_time,
+                memory_system=memory_system,
+                chat_engine=chat_engine,
+                laptop_agent=laptop_agent,
+                output_dir=args.master_dir,
+                allow_pc=True,
+            )
+            save_world(
+                clock,
+                registry,
+                needs_system,
+                activity_system,
+                memory_system,
+                decision_engine,
+                social_system=social_system,
+                learning_system=learning_system,
+                chat_engine=chat_engine,
+            )
+            console.print(
+                Panel(
+                    rich_escape(run["reply"]),
+                    title=f"NEXUS Master Build — {run['run_id']} ({run['project_name']})",
+                )
+            )
+        except (PermissionError, ValueError) as err:
+            console.print(f"[red]{err}[/red]")
+        return
+
+    # -----------------------------------------------------
     # LAPTOP AGENT LOG
     # -----------------------------------------------------
 
@@ -1140,9 +1223,9 @@ def run_simulation():
                     web_note = f"\n[magenta]{status_lbl} ({lw.get('source', 'web')}):[/magenta] {lw['topic']}{url_part}"
             console.print(
                 Panel(
-                    f"[cyan]You:[/cyan] {res['message']}\n\n"
+                    f"[cyan]You:[/cyan] {rich_escape(res['message'])}\n\n"
                     f"[green]{citizen.name}[/green] [dim]({res['mood']} • {res['source']})[/dim]: "
-                    f"{res['reply']}{web_note}{action_note}",
+                    f"{rich_escape(res['reply'])}{web_note}{action_note}",
                     title=f"Conversation with {citizen.name} ({citizen.occupation})"
                 )
             )

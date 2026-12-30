@@ -50,6 +50,8 @@ def _start_test_server(tmp_path):
         learning_path=tmp_path / "learning_state.json",
         chat_path=tmp_path / "conversations.json",
         agent_log_path=tmp_path / "agent_actions.json",
+        master_state_path=tmp_path / "master_runs.json",
+        projects_root=tmp_path / "projects",
         agent_dry_run=True,
         web_fetcher=fetcher,
     )
@@ -137,6 +139,26 @@ def test_observer_api_state_and_controls(tmp_path):
             assert "relationships" in city_state["citizens"][0]
             assert "planned_next" in city_state["citizens"][0]
             assert "learning" in city_state["citizens"][0]
+            assert "role_profile" in city_state["citizens"][0]
+
+        # 4j. Backend Engineer (CIT-0009 Omar) plays his Backend role in /api/chat
+        be_req = Request(
+            f"{base}/api/chat",
+            data=json.dumps({
+                "citizen_id": "CIT-0009",
+                "message": "Build a backend REST API and PostgreSQL schema for orders",
+                "allow_web": False,
+            }).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(be_req) as resp:
+            be_state = json.loads(resp.read().decode("utf-8"))
+            assert be_state["chat_response"]["source"] == "role-agent"
+            assert "CREATE TABLE" in be_state["chat_response"]["reply"]
+            assert be_state["chat_response"]["role_deliverable"]["handoff_name"] == "Riya"
+            omar = next(c for c in be_state["citizens"] if c["citizen_id"] == "CIT-0009")
+            assert omar["active_context"]["feature"] == "Orders"
 
         # 4d. Trains all 10 citizen PPO actor-critic models
         train_req = Request(
@@ -197,7 +219,7 @@ def test_observer_api_state_and_controls(tmp_path):
             chat_state = json.loads(resp.read().decode("utf-8"))
             assert chat_state["chat_response"]["citizen_id"] == "CIT-0002"
             assert "Software Engineering & Coding" in chat_state["chat_response"]["reply"]
-            assert len(chat_state["chat_feed"]) == 1
+            assert len(chat_state["chat_feed"]) >= 2
             mira = next(c for c in chat_state["citizens"] if c["citizen_id"] == "CIT-0002")
             assert len(mira["chat_history"]) == 2
             assert any("Talked with Architect" in m["description"] for m in mira["memories"])
@@ -256,6 +278,30 @@ def test_observer_api_state_and_controls(tmp_path):
         with urlopen(f"{base}/api/agent/history") as resp:
             hist = json.loads(resp.read().decode("utf-8"))
             assert len(hist["history"]) >= 2
+
+        # 4k. NEXUS Master Orchestrator builds a real multi-file project using all agents
+        master_req = Request(
+            f"{base}/api/master/build",
+            data=json.dumps({
+                "prompt": "Build a complete todo tracker web app",
+                "allow_pc": True,
+            }).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(master_req) as resp:
+            master_state = json.loads(resp.read().decode("utf-8"))
+            run = master_state["master_run"]
+            assert run["status"] == "built"
+            assert run["syntax_ok"] is True
+            assert len(run["steps"]) >= 8
+            assert len(run["files_created"]) >= 9
+            assert master_state["master_agent"]["runs"][0]["run_id"] == run["run_id"]
+
+        with urlopen(f"{base}/api/master/status") as resp:
+            mstat = json.loads(resp.read().decode("utf-8"))
+            assert mstat["profile"]["name"] == "NEXUS"
+            assert len(mstat["runs"]) == 1
 
         # 4c. Advances forward to target solar hour (sunset 18:15)
         sunset_req = Request(

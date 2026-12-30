@@ -4,74 +4,6 @@
     "short_term": {
         "CIT-0001": [
             {
-                "memory_id": "MEM-001550",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0002-01-02T17:30:21",
-                "event_type": "social",
-                "location": "home",
-                "description": "Talked with You at home: \"Explain it simpler\" -> replied \"Here's the simple version of **CRISPR gene editing**:\n\nOfficial websites use .gov A .gov website belongs to an\"",
-                "importance": 7,
-                "tags": [
-                    "chat",
-                    "conversation",
-                    "visitor",
-                    "home",
-                    "explain",
-                    "simpler"
-                ]
-            },
-            {
-                "memory_id": "MEM-001550",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0002-01-02T17:31:01",
-                "event_type": "learning",
-                "location": "home",
-                "description": "Learned (pmc.ncbi.nlm.nih.gov) [CRISPR gene editing]: CRISPR gene editing is a genetic engineering technique in molecular biology by which the genomes of living organisms may be modified. It is based on a simplified version of the bacterial CRISPR-Cas9 antiviral defense system.",
-                "importance": 8,
-                "tags": [
-                    "writing",
-                    "literature & storytelling",
-                    "learning",
-                    "crispr gene editing",
-                    "pmc.ncbi.nlm.nih.gov"
-                ]
-            },
-            {
-                "memory_id": "MEM-001551",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0002-01-02T17:31:01",
-                "event_type": "social",
-                "location": "home",
-                "description": "Talked with You at home: \"What is CRISPR gene editing?\" -> replied \"I searched the internet (4 web source(s): en.wikipedia.org, health.clevelandclinic.org, nigms.nih.gov), learne\"",
-                "importance": 7,
-                "tags": [
-                    "chat",
-                    "conversation",
-                    "visitor",
-                    "home",
-                    "crispr",
-                    "gene",
-                    "editing"
-                ]
-            },
-            {
-                "memory_id": "MEM-001551",
-                "citizen_id": "CIT-0001",
-                "timestamp": "0002-01-02T17:31:15",
-                "event_type": "social",
-                "location": "home",
-                "description": "Talked with You at home: \"Explain it simpler\" -> replied \"Here's the simple version of **CRISPR gene editing**:\n\nCRISPR gene editing is a genetic engineering technique \"",
-                "importance": 7,
-                "tags": [
-                    "chat",
-                    "conversation",
-                    "visitor",
-                    "home",
-                    "explain",
-                    "simpler"
-                ]
-            },
-            {
                 "memory_id": "MEM-001552",
                 "citizen_id": "CIT-0001",
                 "timestamp": "0002-01-02T17:39:00",
@@ -335,74 +267,75 @@
                     "clean architecture",
                     "domain"
                 ]
+            },
+            {
+                "memory_id": "MEM-001657",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0002-01-02T22:21:12",
+                "event_type": "social",
+                "location": "home",
+                "description": "Talked with You at home: \"what is your name and role\" -> replied \"As a software architect, I've been thinking about that while at the home. Right now I'm mostly Greeted a visit\"",
+                "importance": 7,
+                "tags": [
+                    "chat",
+                    "conversation",
+                    "visitor",
+                    "home",
+                    "your",
+                    "name",
+                    "role"
+                ]
+            },
+            {
+                "memory_id": "MEM-001658",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0002-01-02T22:32:30",
+                "event_type": "task",
+                "location": "home",
+                "description": "Collaborated with NEXUS (RUN-0001) on 'Smart Notes Web': delivered System Architecture.",
+                "importance": 8,
+                "tags": [
+                    "nexus",
+                    "master",
+                    "team",
+                    "software architect",
+                    "smart_notes_web"
+                ]
+            },
+            {
+                "memory_id": "MEM-001659",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0002-01-02T22:35:06",
+                "event_type": "task",
+                "location": "home",
+                "description": "Collaborated with NEXUS (RUN-0002) on 'Check Battery Laptop': delivered System Architecture.",
+                "importance": 8,
+                "tags": [
+                    "nexus",
+                    "master",
+                    "team",
+                    "software architect",
+                    "check_battery_laptop"
+                ]
+            },
+            {
+                "memory_id": "MEM-001667",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0002-01-02T22:35:28",
+                "event_type": "task",
+                "location": "home",
+                "description": "Collaborated with NEXUS (RUN-0003) on 'Check Battery Laptop': delivered System Architecture.",
+                "importance": 8,
+                "tags": [
+                    "nexus",
+                    "master",
+                    "team",
+                    "software architect",
+                    "check_battery_laptop"
+                ]
             }
         ],
         "CIT-0002": [
-            {
-                "memory_id": "MEM-000922",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0002-01-02T06:00:00",
-                "event_type": "activity",
-                "location": "home",
-                "description": "Completed sleep at home (8.0h).",
-                "importance": 4,
-                "tags": [
-                    "sleep",
-                    "home"
-                ]
-            },
-            {
-                "memory_id": "MEM-000924",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0002-01-02T06:30:00",
-                "event_type": "activity",
-                "location": "construction_site",
-                "description": "Completed walk at construction_site (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "construction_site"
-                ]
-            },
-            {
-                "memory_id": "MEM-000926",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0002-01-02T07:00:00",
-                "event_type": "activity",
-                "location": "workshop",
-                "description": "Completed walk at workshop (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "workshop"
-                ]
-            },
-            {
-                "memory_id": "MEM-000928",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0002-01-02T07:30:00",
-                "event_type": "activity",
-                "location": "dining_hall",
-                "description": "Completed eat at dining_hall (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "eat",
-                    "dining_hall"
-                ]
-            },
-            {
-                "memory_id": "MEM-000930",
-                "citizen_id": "CIT-0002",
-                "timestamp": "0002-01-02T08:00:00",
-                "event_type": "activity",
-                "location": "construction_site",
-                "description": "Completed walk at construction_site (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "construction_site"
-                ]
-            },
             {
                 "memory_id": "MEM-000932",
                 "citizen_id": "CIT-0002",
@@ -642,53 +575,87 @@
                     "concurrency (computer science)",
                     "domain"
                 ]
+            },
+            {
+                "memory_id": "MEM-001657",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0002-01-02T22:25:57",
+                "event_type": "task",
+                "location": "home",
+                "description": "Software Developer deliverable (Code Implementation) for 'Task Manager': Build a Python task manager module",
+                "importance": 8,
+                "tags": [
+                    "role",
+                    "development",
+                    "software developer",
+                    "task manager"
+                ]
+            },
+            {
+                "memory_id": "MEM-001657",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0002-01-02T22:26:23",
+                "event_type": "task",
+                "location": "home",
+                "description": "Software Developer deliverable (Code Implementation) for 'Task Manager': Build a Python task manager module",
+                "importance": 8,
+                "tags": [
+                    "role",
+                    "development",
+                    "software developer",
+                    "task manager"
+                ]
+            },
+            {
+                "memory_id": "MEM-001660",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0002-01-02T22:32:30",
+                "event_type": "task",
+                "location": "home",
+                "description": "Collaborated with NEXUS (RUN-0001) on 'Smart Notes Web': delivered Code Implementation.",
+                "importance": 8,
+                "tags": [
+                    "nexus",
+                    "master",
+                    "team",
+                    "software developer",
+                    "smart_notes_web"
+                ]
+            },
+            {
+                "memory_id": "MEM-001661",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0002-01-02T22:35:06",
+                "event_type": "task",
+                "location": "home",
+                "description": "Collaborated with NEXUS (RUN-0002) on 'Check Battery Laptop': delivered Code Implementation.",
+                "importance": 8,
+                "tags": [
+                    "nexus",
+                    "master",
+                    "team",
+                    "software developer",
+                    "check_battery_laptop"
+                ]
+            },
+            {
+                "memory_id": "MEM-001669",
+                "citizen_id": "CIT-0002",
+                "timestamp": "0002-01-02T22:35:28",
+                "event_type": "task",
+                "location": "home",
+                "description": "Collaborated with NEXUS (RUN-0003) on 'Check Battery Laptop': delivered Code Implementation.",
+                "importance": 8,
+                "tags": [
+                    "nexus",
+                    "master",
+                    "team",
+                    "software developer",
+                    "check_battery_laptop"
+                ]
             }
         ],
         "CIT-0003": [
-            {
-                "memory_id": "MEM-001138",
-                "citizen_id": "CIT-0003",
-                "timestamp": "0002-01-02T16:00:00",
-                "event_type": "life_state",
-                "location": "farm",
-                "description": "Started feeling strained while at farm.",
-                "importance": 7,
-                "tags": [
-                    "life_state",
-                    "strained"
-                ]
-            },
-            {
-                "memory_id": "MEM-001139",
-                "citizen_id": "CIT-0003",
-                "timestamp": "0002-01-02T16:40:28",
-                "event_type": "life_state",
-                "location": "home",
-                "description": "Recovered to a healthy state at home.",
-                "importance": 6,
-                "tags": [
-                    "life_state",
-                    "healthy"
-                ]
-            },
-            {
-                "memory_id": "MEM-001551",
-                "citizen_id": "CIT-0003",
-                "timestamp": "0002-01-02T17:23:05",
-                "event_type": "social",
-                "location": "home",
-                "description": "Talked with You at home: \"Hey! How are you feeling right now?\" -> replied \"Hey! I'm Kiran, the farmer here in Elysium. I'm at the home right now (sleep)—what's on your mind?\"",
-                "importance": 7,
-                "tags": [
-                    "chat",
-                    "conversation",
-                    "visitor",
-                    "home",
-                    "hey",
-                    "feeling",
-                    "right"
-                ]
-            },
             {
                 "memory_id": "MEM-001552",
                 "citizen_id": "CIT-0003",
@@ -982,48 +949,57 @@
                     "domain",
                     "testing"
                 ]
+            },
+            {
+                "memory_id": "MEM-001662",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0002-01-02T22:32:30",
+                "event_type": "task",
+                "location": "home",
+                "description": "Collaborated with NEXUS (RUN-0001) on 'Smart Notes Web': delivered QA Test Plan & pytest.",
+                "importance": 8,
+                "tags": [
+                    "nexus",
+                    "master",
+                    "team",
+                    "qa tester",
+                    "smart_notes_web"
+                ]
+            },
+            {
+                "memory_id": "MEM-001663",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0002-01-02T22:35:06",
+                "event_type": "task",
+                "location": "home",
+                "description": "Collaborated with NEXUS (RUN-0002) on 'Check Battery Laptop': delivered QA Test Plan & pytest.",
+                "importance": 8,
+                "tags": [
+                    "nexus",
+                    "master",
+                    "team",
+                    "qa tester",
+                    "check_battery_laptop"
+                ]
+            },
+            {
+                "memory_id": "MEM-001671",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0002-01-02T22:35:28",
+                "event_type": "task",
+                "location": "home",
+                "description": "Collaborated with NEXUS (RUN-0003) on 'Check Battery Laptop': delivered QA Test Plan & pytest.",
+                "importance": 8,
+                "tags": [
+                    "nexus",
+                    "master",
+                    "team",
+                    "qa tester",
+                    "check_battery_laptop"
+                ]
             }
         ],
         "CIT-0004": [
-            {
-                "memory_id": "MEM-001329",
-                "citizen_id": "CIT-0004",
-                "timestamp": "0002-01-02T06:00:00",
-                "event_type": "activity",
-                "location": "home",
-                "description": "Completed sleep at home (8.0h).",
-                "importance": 4,
-                "tags": [
-                    "sleep",
-                    "home"
-                ]
-            },
-            {
-                "memory_id": "MEM-001331",
-                "citizen_id": "CIT-0004",
-                "timestamp": "0002-01-02T06:30:00",
-                "event_type": "activity",
-                "location": "library",
-                "description": "Completed walk at library (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "library"
-                ]
-            },
-            {
-                "memory_id": "MEM-001333",
-                "citizen_id": "CIT-0004",
-                "timestamp": "0002-01-02T07:00:00",
-                "event_type": "activity",
-                "location": "school",
-                "description": "Completed walk at school (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "school"
-                ]
-            },
             {
                 "memory_id": "MEM-001335",
                 "citizen_id": "CIT-0004",
@@ -1289,48 +1265,57 @@
                     "domain",
                     "product management"
                 ]
+            },
+            {
+                "memory_id": "MEM-001657",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0002-01-02T22:32:30",
+                "event_type": "task",
+                "location": "home",
+                "description": "Collaborated with NEXUS (RUN-0001) on 'Smart Notes Web': delivered PRD & User Stories.",
+                "importance": 8,
+                "tags": [
+                    "nexus",
+                    "master",
+                    "team",
+                    "requirements analyst",
+                    "smart_notes_web"
+                ]
+            },
+            {
+                "memory_id": "MEM-001658",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0002-01-02T22:35:06",
+                "event_type": "task",
+                "location": "home",
+                "description": "Collaborated with NEXUS (RUN-0002) on 'Check Battery Laptop': delivered PRD & User Stories.",
+                "importance": 8,
+                "tags": [
+                    "nexus",
+                    "master",
+                    "team",
+                    "requirements analyst",
+                    "check_battery_laptop"
+                ]
+            },
+            {
+                "memory_id": "MEM-001666",
+                "citizen_id": "CIT-0004",
+                "timestamp": "0002-01-02T22:35:28",
+                "event_type": "task",
+                "location": "home",
+                "description": "Collaborated with NEXUS (RUN-0003) on 'Check Battery Laptop': delivered PRD & User Stories.",
+                "importance": 8,
+                "tags": [
+                    "nexus",
+                    "master",
+                    "team",
+                    "requirements analyst",
+                    "check_battery_laptop"
+                ]
             }
         ],
         "CIT-0005": [
-            {
-                "memory_id": "MEM-001540",
-                "citizen_id": "CIT-0005",
-                "timestamp": "0002-01-02T06:00:00",
-                "event_type": "activity",
-                "location": "home",
-                "description": "Completed sleep at home (8.0h).",
-                "importance": 4,
-                "tags": [
-                    "sleep",
-                    "home"
-                ]
-            },
-            {
-                "memory_id": "MEM-001542",
-                "citizen_id": "CIT-0005",
-                "timestamp": "0002-01-02T06:30:00",
-                "event_type": "activity",
-                "location": "market",
-                "description": "Completed walk at market (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "market"
-                ]
-            },
-            {
-                "memory_id": "MEM-001544",
-                "citizen_id": "CIT-0005",
-                "timestamp": "0002-01-02T07:00:00",
-                "event_type": "activity",
-                "location": "dining_hall",
-                "description": "Completed eat at dining_hall (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "eat",
-                    "dining_hall"
-                ]
-            },
             {
                 "memory_id": "MEM-001546",
                 "citizen_id": "CIT-0005",
@@ -1595,48 +1580,57 @@
                     "devops, cloud & infrastructure",
                     "domain"
                 ]
+            },
+            {
+                "memory_id": "MEM-001664",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0002-01-02T22:32:30",
+                "event_type": "task",
+                "location": "home",
+                "description": "Collaborated with NEXUS (RUN-0001) on 'Smart Notes Web': delivered Dockerfile & CI/CD Pipeline.",
+                "importance": 8,
+                "tags": [
+                    "nexus",
+                    "master",
+                    "team",
+                    "devops engineer",
+                    "smart_notes_web"
+                ]
+            },
+            {
+                "memory_id": "MEM-001665",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0002-01-02T22:35:06",
+                "event_type": "task",
+                "location": "home",
+                "description": "Collaborated with NEXUS (RUN-0002) on 'Check Battery Laptop': delivered Dockerfile & CI/CD Pipeline.",
+                "importance": 8,
+                "tags": [
+                    "nexus",
+                    "master",
+                    "team",
+                    "devops engineer",
+                    "check_battery_laptop"
+                ]
+            },
+            {
+                "memory_id": "MEM-001673",
+                "citizen_id": "CIT-0005",
+                "timestamp": "0002-01-02T22:35:28",
+                "event_type": "task",
+                "location": "home",
+                "description": "Collaborated with NEXUS (RUN-0003) on 'Check Battery Laptop': delivered Dockerfile & CI/CD Pipeline.",
+                "importance": 8,
+                "tags": [
+                    "nexus",
+                    "master",
+                    "team",
+                    "devops engineer",
+                    "check_battery_laptop"
+                ]
             }
         ],
         "CIT-0006": [
-            {
-                "memory_id": "MEM-001751",
-                "citizen_id": "CIT-0006",
-                "timestamp": "0002-01-02T06:00:00",
-                "event_type": "activity",
-                "location": "home",
-                "description": "Completed sleep at home (8.0h).",
-                "importance": 4,
-                "tags": [
-                    "sleep",
-                    "home"
-                ]
-            },
-            {
-                "memory_id": "MEM-001753",
-                "citizen_id": "CIT-0006",
-                "timestamp": "0002-01-02T06:30:00",
-                "event_type": "activity",
-                "location": "clinic",
-                "description": "Completed walk at clinic (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "clinic"
-                ]
-            },
-            {
-                "memory_id": "MEM-001755",
-                "citizen_id": "CIT-0006",
-                "timestamp": "0002-01-02T07:00:00",
-                "event_type": "activity",
-                "location": "dining_hall",
-                "description": "Completed walk at dining_hall (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "dining_hall"
-                ]
-            },
             {
                 "memory_id": "MEM-001757",
                 "citizen_id": "CIT-0006",
@@ -1901,6 +1895,54 @@
                     "transport layer security",
                     "learning",
                     "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001663",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0002-01-02T22:32:30",
+                "event_type": "task",
+                "location": "home",
+                "description": "Collaborated with NEXUS (RUN-0001) on 'Smart Notes Web': delivered Threat Model & Security Checklist.",
+                "importance": 8,
+                "tags": [
+                    "nexus",
+                    "master",
+                    "team",
+                    "cybersecurity engineer",
+                    "smart_notes_web"
+                ]
+            },
+            {
+                "memory_id": "MEM-001664",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0002-01-02T22:35:06",
+                "event_type": "task",
+                "location": "home",
+                "description": "Collaborated with NEXUS (RUN-0002) on 'Check Battery Laptop': delivered Threat Model & Security Checklist.",
+                "importance": 8,
+                "tags": [
+                    "nexus",
+                    "master",
+                    "team",
+                    "cybersecurity engineer",
+                    "check_battery_laptop"
+                ]
+            },
+            {
+                "memory_id": "MEM-001672",
+                "citizen_id": "CIT-0006",
+                "timestamp": "0002-01-02T22:35:28",
+                "event_type": "task",
+                "location": "home",
+                "description": "Collaborated with NEXUS (RUN-0003) on 'Check Battery Laptop': delivered Threat Model & Security Checklist.",
+                "importance": 8,
+                "tags": [
+                    "nexus",
+                    "master",
+                    "team",
+                    "cybersecurity engineer",
+                    "check_battery_laptop"
                 ]
             }
         ],
@@ -2520,58 +2562,6 @@
         ],
         "CIT-0009": [
             {
-                "memory_id": "MEM-002391",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0002-01-02T06:00:00",
-                "event_type": "activity",
-                "location": "home",
-                "description": "Completed sleep at home (8.0h).",
-                "importance": 4,
-                "tags": [
-                    "sleep",
-                    "home"
-                ]
-            },
-            {
-                "memory_id": "MEM-002393",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0002-01-02T06:30:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
-                "memory_id": "MEM-002395",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0002-01-02T07:00:00",
-                "event_type": "activity",
-                "location": "dining_hall",
-                "description": "Completed eat at dining_hall (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "eat",
-                    "dining_hall"
-                ]
-            },
-            {
-                "memory_id": "MEM-002397",
-                "citizen_id": "CIT-0009",
-                "timestamp": "0002-01-02T07:30:00",
-                "event_type": "activity",
-                "location": "plaza",
-                "description": "Completed walk at plaza (0.5h).",
-                "importance": 4,
-                "tags": [
-                    "walk",
-                    "plaza"
-                ]
-            },
-            {
                 "memory_id": "MEM-002399",
                 "citizen_id": "CIT-0009",
                 "timestamp": "0002-01-02T08:00:00",
@@ -2823,48 +2813,72 @@
                     "learning",
                     "domain"
                 ]
+            },
+            {
+                "memory_id": "MEM-001657",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0002-01-02T22:25:52",
+                "event_type": "task",
+                "location": "home",
+                "description": "Backend Engineer deliverable (Backend API & SQL Schema) for 'Orders': Build a backend REST API and PostgreSQL schema for orders",
+                "importance": 8,
+                "tags": [
+                    "role",
+                    "development",
+                    "backend engineer",
+                    "orders"
+                ]
+            },
+            {
+                "memory_id": "MEM-001659",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0002-01-02T22:32:30",
+                "event_type": "task",
+                "location": "home",
+                "description": "Collaborated with NEXUS (RUN-0001) on 'Smart Notes Web': delivered Backend API & SQL Schema.",
+                "importance": 8,
+                "tags": [
+                    "nexus",
+                    "master",
+                    "team",
+                    "backend engineer",
+                    "smart_notes_web"
+                ]
+            },
+            {
+                "memory_id": "MEM-001660",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0002-01-02T22:35:06",
+                "event_type": "task",
+                "location": "home",
+                "description": "Collaborated with NEXUS (RUN-0002) on 'Check Battery Laptop': delivered Backend API & SQL Schema.",
+                "importance": 8,
+                "tags": [
+                    "nexus",
+                    "master",
+                    "team",
+                    "backend engineer",
+                    "check_battery_laptop"
+                ]
+            },
+            {
+                "memory_id": "MEM-001668",
+                "citizen_id": "CIT-0009",
+                "timestamp": "0002-01-02T22:35:28",
+                "event_type": "task",
+                "location": "home",
+                "description": "Collaborated with NEXUS (RUN-0003) on 'Check Battery Laptop': delivered Backend API & SQL Schema.",
+                "importance": 8,
+                "tags": [
+                    "nexus",
+                    "master",
+                    "team",
+                    "backend engineer",
+                    "check_battery_laptop"
+                ]
             }
         ],
         "CIT-0010": [
-            {
-                "memory_id": "MEM-002615",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0002-01-02T11:00:00",
-                "event_type": "activity",
-                "location": "library",
-                "description": "Completed work at library (3.0h).",
-                "importance": 5,
-                "tags": [
-                    "work",
-                    "library"
-                ]
-            },
-            {
-                "memory_id": "MEM-002617",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0002-01-02T14:00:00",
-                "event_type": "activity",
-                "location": "library",
-                "description": "Completed work at library (3.0h).",
-                "importance": 5,
-                "tags": [
-                    "work",
-                    "library"
-                ]
-            },
-            {
-                "memory_id": "MEM-002619",
-                "citizen_id": "CIT-0010",
-                "timestamp": "0002-01-02T16:40:28",
-                "event_type": "life_state",
-                "location": "library",
-                "description": "Started feeling strained while at library.",
-                "importance": 7,
-                "tags": [
-                    "life_state",
-                    "strained"
-                ]
-            },
             {
                 "memory_id": "MEM-001549",
                 "citizen_id": "CIT-0010",
@@ -3138,6 +3152,54 @@
                     "domain-curriculum",
                     "learning",
                     "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001661",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0002-01-02T22:32:30",
+                "event_type": "task",
+                "location": "home",
+                "description": "Collaborated with NEXUS (RUN-0001) on 'Smart Notes Web': delivered UI Component & Accessibility.",
+                "importance": 8,
+                "tags": [
+                    "nexus",
+                    "master",
+                    "team",
+                    "frontend developer",
+                    "smart_notes_web"
+                ]
+            },
+            {
+                "memory_id": "MEM-001662",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0002-01-02T22:35:06",
+                "event_type": "task",
+                "location": "home",
+                "description": "Collaborated with NEXUS (RUN-0002) on 'Check Battery Laptop': delivered UI Component & Accessibility.",
+                "importance": 8,
+                "tags": [
+                    "nexus",
+                    "master",
+                    "team",
+                    "frontend developer",
+                    "check_battery_laptop"
+                ]
+            },
+            {
+                "memory_id": "MEM-001670",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0002-01-02T22:35:28",
+                "event_type": "task",
+                "location": "home",
+                "description": "Collaborated with NEXUS (RUN-0003) on 'Check Battery Laptop': delivered UI Component & Accessibility.",
+                "importance": 8,
+                "tags": [
+                    "nexus",
+                    "master",
+                    "team",
+                    "frontend developer",
+                    "check_battery_laptop"
                 ]
             }
         ]
@@ -5518,6 +5580,24 @@
                     "architecture",
                     "clean architecture",
                     "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-001551",
+                "citizen_id": "CIT-0001",
+                "timestamp": "0002-01-02T17:31:01",
+                "event_type": "social",
+                "location": "home",
+                "description": "Talked with You at home: \"What is CRISPR gene editing?\" -> replied \"I searched the internet (4 web source(s): en.wikipedia.org, health.clevelandclinic.org, nigms.nih.gov), learne\"",
+                "importance": 7,
+                "tags": [
+                    "chat",
+                    "conversation",
+                    "visitor",
+                    "home",
+                    "crispr",
+                    "gene",
+                    "editing"
                 ]
             }
         ],
@@ -9979,6 +10059,19 @@
                     "learning",
                     "domain",
                     "testing"
+                ]
+            },
+            {
+                "memory_id": "MEM-001138",
+                "citizen_id": "CIT-0003",
+                "timestamp": "0002-01-02T16:00:00",
+                "event_type": "life_state",
+                "location": "farm",
+                "description": "Started feeling strained while at farm.",
+                "importance": 7,
+                "tags": [
+                    "life_state",
+                    "strained"
                 ]
             }
         ],
@@ -25781,6 +25874,19 @@
                     "domain-curriculum",
                     "learning",
                     "domain"
+                ]
+            },
+            {
+                "memory_id": "MEM-002619",
+                "citizen_id": "CIT-0010",
+                "timestamp": "0002-01-02T16:40:28",
+                "event_type": "life_state",
+                "location": "library",
+                "description": "Started feeling strained while at library.",
+                "importance": 7,
+                "tags": [
+                    "life_state",
+                    "strained"
                 ]
             }
         ]

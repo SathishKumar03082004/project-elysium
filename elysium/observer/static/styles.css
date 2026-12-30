@@ -729,6 +729,123 @@ a.chat-web-pill:hover {
   white-space: pre-wrap;
 }
 
+.role-chip {
+  border-color: rgba(56, 189, 248, 0.55);
+  background: rgba(14, 165, 233, 0.16);
+  color: #e0f2fe;
+  font-weight: 600;
+}
+
+.role-chip:hover {
+  border-color: #38bdf8;
+  background: rgba(14, 165, 233, 0.32);
+}
+
+.role-deliverable-bar {
+  margin-top: 7px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: rgba(14, 165, 233, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.68rem;
+  color: #bae6fd;
+}
+
+.cw-role-chips {
+  margin-bottom: 2px;
+}
+
+.cw-role-tagline {
+  font-size: 0.72rem;
+  color: #7dd3fc;
+  margin-top: 2px;
+}
+
+.role-deliv-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 5px;
+}
+
+.role-deliv-tag {
+  font-size: 0.62rem;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(14, 165, 233, 0.18);
+  color: #bae6fd;
+  border: 1px solid rgba(56, 189, 248, 0.32);
+}
+
+/* NEXUS Master Orchestrator */
+.cw-master-item {
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(14, 165, 233, 0.12));
+  margin-bottom: 6px;
+}
+
+.cw-master-item.active {
+  border-color: #fbbf24;
+  box-shadow: 0 0 16px rgba(245, 158, 11, 0.28);
+}
+
+.cw-master-avatar {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.35), rgba(14, 165, 233, 0.3)) !important;
+  border-color: #fbbf24 !important;
+  color: #fde68a !important;
+}
+
+.cw-master-badge {
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.28);
+  color: #fde68a;
+  border: 1px solid rgba(251, 191, 36, 0.55);
+}
+
+.master-run-bar {
+  margin-top: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(16, 185, 129, 0.14));
+  border: 1px solid rgba(251, 191, 36, 0.48);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.7rem;
+  color: #fef3c7;
+}
+
+.cw-dir-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  font-size: 0.68rem;
+  color: #fde68a;
+}
+
+.cw-dir-wrap.hidden {
+  display: none;
+}
+
+.cw-dir-input {
+  width: 210px;
+  padding: 5px 8px;
+  font-size: 0.72rem;
+  border-color: rgba(251, 191, 36, 0.4);
+}
+
 .chat-chips {
   display: flex;
   flex-wrap: wrap;

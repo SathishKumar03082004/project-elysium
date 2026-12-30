@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Project Elysium — AI Citizen Chat</title>
-  <link rel="stylesheet" href="styles.css?v=0.14.0" />
+  <link rel="stylesheet" href="styles.css?v=0.16.0" />
 </head>
 <body class="chat-page">
   <!-- Header -->
@@ -86,31 +86,26 @@
             <span id="cw-web-state-label" class="switch-state">ON • Live web learning</span>
           </span>
         </label>
+
+        <label id="cw-master-dir-wrap" class="cw-dir-wrap hidden" title="Optional folder on your PC (e.g. Desktop, Documents, or D:\MyApps\todo). Blank = data/projects/<name>">
+          <span class="label">SAVE TO</span>
+          <input id="cw-master-dir" type="text" class="input cw-dir-input" placeholder="Default (or Desktop / D:\MyApps)" />
+        </label>
       </div>
 
       <div id="cw-messages" class="cw-messages"></div>
 
       <div class="cw-composer-area">
+        <div id="cw-role-chips" class="chat-chips cw-role-chips"></div>
         <div id="cw-chips" class="chat-chips">
           <button type="button" class="chat-chip agent-chip" data-msg="Check battery and laptop status">Check battery</button>
           <button type="button" class="chat-chip agent-chip" data-msg="Take a screenshot">Screenshot</button>
           <button type="button" class="chat-chip agent-chip" data-msg="List files on Desktop">Desktop files</button>
           <button type="button" class="chat-chip agent-chip" data-msg="Open Calculator">Open Calculator</button>
-          <button type="button" class="chat-chip agent-chip" data-msg="Open YouTube">Open YouTube</button>
-          <button type="button" class="chat-chip" data-msg="Hey! How are you feeling right now?">How are you?</button>
-          <button type="button" class="chat-chip" data-msg="What have you learned in your domain?">What did you learn?</button>
-          <button type="button" class="chat-chip" data-msg="Tell me about your PPO policy.">PPO policy?</button>
-          <button type="button" class="chat-chip" data-msg="Who is your closest friend here?">Friends?</button>
-          <button type="button" class="chat-chip" data-msg="What is a memory you remember well?">Recent memory?</button>
-          <button type="button" class="chat-chip" data-msg="Search latest James Webb Space Telescope discovery">Latest JWST news</button>
-          <button type="button" class="chat-chip" data-msg="What is quantum entanglement?">Quantum entanglement?</button>
           <button type="button" class="chat-chip" data-msg="Explain it simpler">Explain simpler</button>
           <button type="button" class="chat-chip" data-msg="Tell me more">Go deeper</button>
-          <button type="button" class="chat-chip" data-msg="Give me the key points">Key points</button>
-          <button type="button" class="chat-chip" data-msg="Learn about CRISPR gene editing.">Learn CRISPR</button>
-          <button type="button" class="chat-chip" data-msg="Go eat at the dining hall.">Go eat</button>
-          <button type="button" class="chat-chip" data-msg="Take a break and go for a walk.">Take a walk</button>
-          <button type="button" class="chat-chip" data-msg="Go get some sleep.">Go sleep</button>
+          <button type="button" class="chat-chip" data-msg="What have you learned in your domain?">Domain stats</button>
+          <button type="button" class="chat-chip" data-msg="Search latest James Webb Space Telescope discovery">Web search</button>
         </div>
         <form id="cw-form" class="cw-form">
           <textarea id="cw-input" class="input cw-textarea" rows="1" placeholder="Ask anything, paste a URL, or give a laptop task (e.g. 'open calculator', 'check battery', 'create note todo.txt saying ...')!"></textarea>
@@ -126,6 +121,17 @@
           <h2 id="cw-ctx-title">Citizen Mind</h2>
           <span id="cw-ctx-loc" class="muted">Live simulation state</span>
         </div>
+      </div>
+
+      <div class="section-title">Role Playbook &amp; Dev Context</div>
+      <div class="thought-box">
+        <div class="thought-head">
+          <span id="cw-ctx-role" class="label">ROLE</span>
+          <span id="cw-ctx-active-feature" class="pill">Ready</span>
+        </div>
+        <div id="cw-ctx-tagline" class="thought-text">—</div>
+        <div id="cw-ctx-deliverables" class="role-deliv-list"></div>
+        <div id="cw-ctx-handoff" class="thought-plan">—</div>
       </div>
 
       <div class="thought-box">
@@ -160,6 +166,6 @@
 
   <div id="cw-toast" class="toast hidden"></div>
 
-  <script type="module" src="chat.js?v=0.14.0"></script>
+  <script type="module" src="chat.js?v=0.16.0"></script>
 </body>
 </html>
